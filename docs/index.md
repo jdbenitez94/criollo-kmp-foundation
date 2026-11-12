@@ -35,9 +35,10 @@ replace, and debounce side effects by key.
 - [Project conventions](project-conventions.md)
 - [Publishing](publishing.md)
 - [API reference (Dokka)](api.md)
-- [KryptoStore crypto notes](kryptostore-crypto.md) — rotation, Web no-op, StreamingAead, iOS Keychain
+- [KryptoStore crypto notes](kryptostore-crypto.md) — rotation (incl. Web multi-key), StreamingAead, iOS Keychain
 - [KryptoStore migration](kryptostore-migration.md) — plaintext / AEAD / ESP / third-party
 - [KryptoStore completion (G1–G10)](kryptostore-complete.md)
+- [KryptoStore dogfood (consumer)](kryptostore-dogfood-consumer.md)
 
 ## Guides (continued)
 
