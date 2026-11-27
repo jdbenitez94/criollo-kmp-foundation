@@ -1,0 +1,15 @@
+{
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": true,
+  "showFrontmatter": true,
+  "strictLineBreaks": false,
+  "showUnsupportedFiles": false,
+  "userIgnoreFilters": [
+    "(^|/)\\.DS_Store$",
+    "^config/(detekt|ktlint|owasp)/"
+  ],
+  "attachmentFolderPath": "assets",
+  "defaultViewMode": "preview",
+  "showLineNumber": true
+}
