@@ -25,7 +25,7 @@ import io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers.Stor
  *
  * Ensure [CryptoRuntime] is Ready before use (REQ-STO-05).
  */
-fun createEncryptedPreferencesDataStore(
+public fun createEncryptedPreferencesDataStore(
     storage: PrefsStorage<Preferences>,
     migrations: List<PrefsDataMigration<Preferences>> = emptyList(),
     corruptionHandler: PrefsCorruptionHandler<Preferences>? = null,
@@ -42,7 +42,7 @@ fun createEncryptedPreferencesDataStore(
  * Canonical encrypted Preferences factory. Prefer [PrefsStoreLocator.Platform] from commonMain
  * (Okio on file targets, localStorage on JS/Wasm). Path must end with `.preferences_pb` when resolved to file.
  */
-fun createEncryptedPreferencesDataStore(
+public fun createEncryptedPreferencesDataStore(
     cipher: Cipher,
     locator: PrefsStoreLocator,
     options: EncryptedStoreOptions = EncryptedStoreOptions(),
@@ -91,7 +91,7 @@ private fun encryptedPreferencesForLocalStorage(
 /**
  * Okio Preferences path factory (encrypted). Requires a `.preferences_pb` suffix.
  */
-fun createEncryptedPreferencesDataStore(
+public fun createEncryptedPreferencesDataStore(
     cipher: Cipher,
     producePath: () -> Path,
     options: EncryptedStoreOptions = EncryptedStoreOptions(),
@@ -119,16 +119,14 @@ fun createEncryptedPreferencesDataStore(
 /**
  * Builds an [EncryptedPreferencesSerializer] for custom [PrefsStorage] (e.g. WebLocalStorage).
  */
-fun encryptedPreferencesSerializer(
-    cipher: Cipher,
-    options: EncryptedStoreOptions = EncryptedStoreOptions(),
-): EncryptedPreferencesSerializer = EncryptedPreferencesSerializer(cipher = cipher, options = options)
+public fun encryptedPreferencesSerializer(cipher: Cipher, options: EncryptedStoreOptions = EncryptedStoreOptions()): EncryptedPreferencesSerializer =
+    EncryptedPreferencesSerializer(cipher = cipher, options = options)
 
 /**
  * Canonical plain Preferences factory. Prefer [PrefsStoreLocator.Platform] from commonMain
  * (Okio on file targets, localStorage on JS/Wasm).
  */
-fun createPlainPreferencesDataStore(
+public fun createPlainPreferencesDataStore(
     locator: PrefsStoreLocator,
     migrations: List<PrefsDataMigration<Preferences>> = emptyList(),
     corruptionHandler: PrefsCorruptionHandler<Preferences>? = null,
@@ -150,7 +148,7 @@ fun createPlainPreferencesDataStore(
  * Okio Preferences path factory (unencrypted). Requires a `.preferences_pb` suffix.
  * Prefer [PrefsStoreLocator.File] / [PrefsStoreLocator.Platform] from shared code.
  */
-fun createPlainPreferencesDataStore(
+public fun createPlainPreferencesDataStore(
     producePath: () -> Path,
     migrations: List<PrefsDataMigration<Preferences>> = emptyList(),
     corruptionHandler: PrefsCorruptionHandler<Preferences>? = null,
@@ -168,7 +166,4 @@ internal expect fun createNamedEncryptedPreferencesDataStore(
     registry: StoreRegistry?,
 ): PrefsDataStore<Preferences>
 
-internal expect fun createNamedPlainPreferencesDataStore(
-    name: String,
-    migrations: List<PrefsDataMigration<Preferences>>,
-): PrefsDataStore<Preferences>
+internal expect fun createNamedPlainPreferencesDataStore(name: String, migrations: List<PrefsDataMigration<Preferences>>): PrefsDataStore<Preferences>

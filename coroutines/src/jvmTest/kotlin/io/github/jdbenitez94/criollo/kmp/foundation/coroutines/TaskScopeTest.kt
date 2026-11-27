@@ -347,11 +347,7 @@ class TaskScopeTest {
         @Test
         fun taskState_requiresDefaultTaskScope() {
             val unsupportedScope = object : TaskScope {
-                override fun launch(
-                    key: TaskKey,
-                    policy: TaskPolicy,
-                    block: suspend CoroutineScope.() -> Unit,
-                ): TaskLaunchResult = TaskLaunchResult.Skipped
+                override fun launch(key: TaskKey, policy: TaskPolicy, block: suspend CoroutineScope.() -> Unit): TaskLaunchResult = TaskLaunchResult.Skipped
 
                 override fun cancel(key: TaskKey) = Unit
 

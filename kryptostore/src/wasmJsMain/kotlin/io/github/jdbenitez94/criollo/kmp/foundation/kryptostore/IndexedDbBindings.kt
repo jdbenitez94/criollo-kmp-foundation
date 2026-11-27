@@ -43,42 +43,42 @@ internal actual object IndexedDbBindings {
         }
     }
 
-    actual fun install() {
+    public actual fun install() {
         ensureInitialized()
         jsInstall()
     }
 
-    actual fun read(name: String): Promise<JsAny?> {
+    public actual fun read(name: String): Promise<JsAny?> {
         ensureInitialized()
         return jsRead(name)
     }
 
-    actual fun write(name: String, payloadBase64: String): Promise<JsAny?> {
+    public actual fun write(name: String, payloadBase64: String): Promise<JsAny?> {
         ensureInitialized()
         return jsWrite(name, payloadBase64)
     }
 
-    actual fun version(name: String): Promise<JsAny?> {
+    public actual fun version(name: String): Promise<JsAny?> {
         ensureInitialized()
         return jsVersion(name)
     }
 
-    actual fun incrementVersion(name: String): Promise<JsAny?> {
+    public actual fun incrementVersion(name: String): Promise<JsAny?> {
         ensureInitialized()
         return jsIncrementVersion(name)
     }
 
-    actual fun lock(name: String): Promise<JsAny?> {
+    public actual fun lock(name: String): Promise<JsAny?> {
         ensureInitialized()
         return jsLock(name)
     }
 
-    actual fun tryLock(name: String): Promise<JsAny?> {
+    public actual fun tryLock(name: String): Promise<JsAny?> {
         ensureInitialized()
         return jsTryLock(name)
     }
 
-    actual fun unlock(name: String): Promise<JsAny?> {
+    public actual fun unlock(name: String): Promise<JsAny?> {
         ensureInitialized()
         return jsUnlock(name)
     }

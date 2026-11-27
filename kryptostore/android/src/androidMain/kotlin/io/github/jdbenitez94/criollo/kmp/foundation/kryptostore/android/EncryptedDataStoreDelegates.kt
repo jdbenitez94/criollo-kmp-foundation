@@ -24,7 +24,7 @@ import kotlin.reflect.KProperty
  * Builds [StoreLocator.Platform] with an app-files path and [fileName] as the web store id.
  * Never constructs EncryptedFile / MasterKeys (REQ-AND-04).
  */
-fun <T : Any> encryptedProtoDataStore(
+public fun <T : Any> encryptedProtoDataStore(
     fileName: String,
     kSerializer: KSerializer<T>,
     defaultValue: T,
@@ -54,7 +54,7 @@ fun <T : Any> encryptedProtoDataStore(
  * Singleton encrypted Preferences [DataStore] (REQ-AND-02).
  * File is stored as `{name}.preferences_pb`; [name] is the web/localStorage id.
  */
-fun encryptedPreferencesDataStore(
+public fun encryptedPreferencesDataStore(
     name: String,
     cipher: () -> Cipher,
     options: EncryptedStoreOptions.() -> Unit = {},
@@ -82,7 +82,7 @@ fun encryptedPreferencesDataStore(
 /**
  * Singleton plain Preferences [DataStore] (REQ-AND-03).
  */
-fun plainPreferencesDataStore(
+public fun plainPreferencesDataStore(
     name: String,
     produceMigrations: (Context) -> List<DataMigration<Preferences>> = { emptyList() },
     corruptionHandler: ReplaceFileCorruptionHandler<Preferences>? = null,
@@ -104,7 +104,7 @@ fun plainPreferencesDataStore(
  * Singleton plain proto [DataStore] for non-sensitive typed settings.
  * [fileName] is both the on-disk file and the web store id.
  */
-fun <T : Any> plainProtoDataStore(
+public fun <T : Any> plainProtoDataStore(
     fileName: String,
     kSerializer: KSerializer<T>,
     defaultValue: T,
@@ -123,19 +123,17 @@ fun <T : Any> plainProtoDataStore(
     )
 }
 
-internal fun Context.kryptostoreFile(fileName: String) =
-    applicationContext.filesDir.resolve("datastore").resolve(fileName).absolutePath.toPath()
+internal fun Context.kryptostoreFile(fileName: String) = applicationContext.filesDir.resolve("datastore").resolve(fileName).absolutePath.toPath()
 
-internal class ContextDataStoreSingleton<T>(private val key: String, private val create: (Context) -> DataStore<T>) :
-    ReadOnlyProperty<Context, DataStore<T>> {
+internal class ContextDataStoreSingleton<T>(private val key: String, private val create: (Context) -> DataStore<T>) : ReadOnlyProperty<Context, DataStore<T>> {
     private val lock = Any()
 
     @Volatile
     private var instance: DataStore<T>? = null
 
-    override fun getValue(thisRef: Context, property: KProperty<*>): DataStore<T> = instance ?: synchronized(lock) {
+    public override fun getValue(thisRef: Context, property: KProperty<*>): DataStore<T> = instance ?: synchronized(lock) {
         instance ?: create(thisRef.applicationContext).also { instance = it }
     }
 
-    override fun toString(): String = "ContextDataStoreSingleton($key)"
+    public override fun toString(): String = "ContextDataStoreSingleton($key)"
 }

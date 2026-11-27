@@ -70,6 +70,22 @@ class LoadableTest {
     }
 
     @Test
+    fun progress_withCurrentAndTotal_computesFractionAndForwardsUnits() = runTest {
+        val values = flow {
+            emit(LoadEvent.Progress(current = 50L, total = 100L))
+            emit(LoadEvent.Progress(current = 50L, total = null))
+            emit(LoadEvent.Done("ok"))
+        }.asLoadable().toList()
+
+        expectThat(values).containsExactly(
+            Loadable.Loading(),
+            Loadable.Loading(progress = 0.5f, current = 50L, total = 100L),
+            Loadable.Loading(progress = null, current = 50L, total = null),
+            Loadable.Success("ok"),
+        )
+    }
+
+    @Test
     fun toResult_mapsAllStatesAndDropsProgress() {
         val boom = IllegalStateException("boom")
         expectThat(Loadable.Loading(0.5f).toResult()).isEqualTo(Result.Loading)
@@ -83,5 +99,11 @@ class LoadableTest {
         expectThat(Result.Loading.toLoadable()).isEqualTo(Loadable.Loading())
         expectThat(Result.Success(1).toLoadable()).isEqualTo(Loadable.Success(1))
         expectThat(Result.Error(boom).toLoadable()).isEqualTo(Loadable.Error(boom))
+    }
+
+    @Test
+    fun loading_rejectsNegativeCurrentAndTotal() {
+        expectThrows<IllegalArgumentException> { Loadable.Loading(current = -1L) }
+        expectThrows<IllegalArgumentException> { Loadable.Loading(total = -1L) }
     }
 }

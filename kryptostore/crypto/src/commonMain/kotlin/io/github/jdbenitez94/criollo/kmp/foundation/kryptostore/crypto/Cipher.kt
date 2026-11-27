@@ -6,14 +6,14 @@ package io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto
  * Implementations must bind [associatedData] (when non-null) to the ciphertext so tampering
  * with either the ciphertext or store metadata fails authentication.
  */
-interface Cipher {
+public interface Cipher {
     /**
      * Encrypts plaintext [message] with optional AEAD [associatedData].
      */
-    suspend fun encrypt(message: ByteArray, associatedData: ByteArray? = null): ByteArray
+    public suspend fun encrypt(message: ByteArray, associatedData: ByteArray? = null): ByteArray
 
     /**
      * Decrypts and authenticates ciphertext [message] with optional AEAD [associatedData].
      */
-    suspend fun decrypt(message: ByteArray, associatedData: ByteArray? = null): ByteArray
+    public suspend fun decrypt(message: ByteArray, associatedData: ByteArray? = null): ByteArray
 }

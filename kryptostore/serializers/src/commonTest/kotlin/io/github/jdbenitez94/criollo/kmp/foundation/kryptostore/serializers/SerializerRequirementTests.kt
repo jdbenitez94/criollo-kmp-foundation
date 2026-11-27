@@ -122,8 +122,7 @@ class DecryptCancellationTest {
     fun cancellationDuringDecrypt_propagates() = runTest {
         val cipher = object : Cipher {
             override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
-            override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray =
-                throw CancellationException("cancelled mid-decrypt")
+            override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = throw CancellationException("cancelled mid-decrypt")
         }
         assertFailsWith<CancellationException> {
             decryptWithAssociatedDataFallback(

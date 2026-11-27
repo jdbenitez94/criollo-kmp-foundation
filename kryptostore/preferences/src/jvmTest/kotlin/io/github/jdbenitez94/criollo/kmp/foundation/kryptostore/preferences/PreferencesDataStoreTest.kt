@@ -187,9 +187,7 @@ class EncryptedPreferencesDataStoreTest {
 }
 
 private class PreferencesXorCipher : PrefsTestCipher {
-    override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray =
-        ByteArray(message.size) { index -> (message[index].toInt() xor 0x5A).toByte() }
+    override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = ByteArray(message.size) { index -> (message[index].toInt() xor 0x5A).toByte() }
 
-    override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray =
-        encrypt(message, associatedData)
+    override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = encrypt(message, associatedData)
 }

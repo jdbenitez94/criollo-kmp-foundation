@@ -14,12 +14,8 @@ import kotlinx.coroutines.sync.withLock
  * postMigrationCleanup → Ready (REQ-ROT-02). Re-encrypt runs before cleanup so old key
  * material can still decrypt existing ciphertext (notably iOS SecureKeyStore).
  */
-class CryptoRuntime(
-    private val stack: PlatformCryptoStack,
-    private val storeRegistry: StoreRegistry = StoreRegistry(),
-    private val log: KryptoLog = KryptoLog.NoOp,
-) {
-    constructor(
+public class CryptoRuntime(private val stack: PlatformCryptoStack, private val storeRegistry: StoreRegistry = StoreRegistry(), private val log: KryptoLog = KryptoLog.NoOp) {
+    public constructor(
         keyRotator: KeyRotator,
         postRotationInit: suspend () -> Unit,
         postMigrationCleanup: suspend () -> Unit = {},
@@ -40,18 +36,18 @@ class CryptoRuntime(
     /**
      * Active [Cipher] from the underlying [PlatformCryptoStack]; use after [state] reaches [CryptoRuntimeState.Ready].
      */
-    val cipher: Cipher
+    public val cipher: Cipher
         get() = stack.cipher
 
     /** Registry used for post-rotation re-encrypt; register encrypted stores here. */
-    val registry: StoreRegistry
+    public val registry: StoreRegistry
         get() = storeRegistry
 
     /**
      * Observable initialization state ([CryptoRuntimeState.Initializing], [CryptoRuntimeState.Ready],
      * or [CryptoRuntimeState.Error]).
      */
-    val state: StateFlow<CryptoRuntimeState>
+    public val state: StateFlow<CryptoRuntimeState>
         field = MutableStateFlow<CryptoRuntimeState>(CryptoRuntimeState.Initializing)
 
     private val initializeMutex = Mutex()
@@ -61,7 +57,7 @@ class CryptoRuntime(
      *
      * Idempotent once [CryptoRuntimeState.Ready]; retries if the previous attempt ended in [CryptoRuntimeState.Error].
      */
-    suspend fun initialize() {
+    public suspend fun initialize() {
         initializeMutex.withLock {
             if (state.value == CryptoRuntimeState.Ready) return
             state.value = CryptoRuntimeState.Initializing

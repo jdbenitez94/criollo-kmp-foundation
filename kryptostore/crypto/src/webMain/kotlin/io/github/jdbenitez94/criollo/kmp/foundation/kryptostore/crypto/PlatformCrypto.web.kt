@@ -10,7 +10,7 @@ import kotlin.js.Promise
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
-actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRotationConfig): PlatformCryptoStack {
+public actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRotationConfig): PlatformCryptoStack {
     require(appId.isNotBlank()) { "WebCrypto appId cannot be blank." }
     return PlatformCryptoStack(
         cipher = WebCryptoCipher(appId),
@@ -21,7 +21,7 @@ actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRotationC
 }
 
 private class WebCryptoCipher(private val appId: String) : Cipher {
-    override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
+    public override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
         val plaintextBase64 = Base64.encode(message)
         val associatedDataBase64 = associatedData?.let(Base64::encode)
         validateWebCryptoInput(appId, plaintextBase64, associatedDataBase64)
@@ -34,7 +34,7 @@ private class WebCryptoCipher(private val appId: String) : Cipher {
         return Base64.decode(ciphertext)
     }
 
-    override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
+    public override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
         val ciphertextBase64 = Base64.encode(message)
         val associatedDataBase64 = associatedData?.let(Base64::encode)
         validateWebCryptoInput(appId, ciphertextBase64, associatedDataBase64)
@@ -54,7 +54,7 @@ private class WebCryptoKeyRotator(
     private val rotationConfig: KeyRotationConfig,
     private val nowMillis: () -> Long = { Clock.System.now().toEpochMilliseconds() },
 ) : KeyRotator {
-    override suspend fun rotateKeyIfNeeded(): Boolean {
+    public override suspend fun rotateKeyIfNeeded(): Boolean {
         ensureWebCryptoHelpersInstalled()
         val result = CryptoBindings.rotateIfNeeded(
             appId = appId,
@@ -70,11 +70,8 @@ internal actual fun randomPlatformAesKey(): ByteArray = error("Raw WebCrypto key
 internal actual suspend fun aesGcmEncrypt(key: ByteArray, plaintext: ByteArray, associatedData: ByteArray?): ByteArray =
     error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
 
-internal actual suspend fun aesGcmDecrypt(
-    key: ByteArray,
-    ciphertext: ByteArray,
-    associatedData: ByteArray?,
-): ByteArray = error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
+internal actual suspend fun aesGcmDecrypt(key: ByteArray, ciphertext: ByteArray, associatedData: ByteArray?): ByteArray =
+    error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
 
 private suspend fun ensureWebCryptoKeyring(appId: String) {
     require(appId.isNotBlank()) { "WebCrypto appId cannot be blank." }

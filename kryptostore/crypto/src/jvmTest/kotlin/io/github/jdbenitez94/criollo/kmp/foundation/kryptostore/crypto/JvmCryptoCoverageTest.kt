@@ -178,3 +178,10 @@ private suspend inline fun withTemporaryHome(label: String, crossinline block: s
         directory.deleteRecursively()
     }
 }
+
+internal class JsonStringArrayCoverageTest {
+    @Test
+    fun parseJsonStringArray_rejectsNonStringElement() {
+        org.junit.jupiter.api.assertThrows<IllegalArgumentException> { parseJsonStringArray("[123]") }
+    }
+}

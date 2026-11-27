@@ -3,9 +3,13 @@ package io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.android
 import android.content.Context
 import android.content.ContextWrapper
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.AndroidCryptoContextHolder
 import io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.Cipher
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.Serializable
 import org.junit.jupiter.api.Test
 import strikt.api.expectThat
@@ -83,10 +87,81 @@ class AndroidDelegateTest {
             files.deleteRecursively()
         }
     }
+
+    @Test
+    fun encryptedProtoDataStore_readsAndWritesEndToEnd() = runTest {
+        withTempContext { ctx ->
+            val delegate = encryptedProtoDataStore(
+                fileName = "enc_proto.pb",
+                kSerializer = SampleSettings.serializer(),
+                defaultValue = SampleSettings(),
+                cipher = { IdentityCipher() },
+            )
+            val store = delegate.getValue(ctx, TestProps::unused)
+            store.updateData { SampleSettings(theme = "dark") }
+            expectThat(store.data.first()).isEqualTo(SampleSettings(theme = "dark"))
+        }
+    }
+
+    @Test
+    fun encryptedPreferencesDataStore_readsAndWritesEndToEnd() = runTest {
+        withTempContext { ctx ->
+            val key = stringPreferencesKey("token")
+            val delegate = encryptedPreferencesDataStore(
+                name = "enc_prefs",
+                cipher = { IdentityCipher() },
+            )
+            val store = delegate.getValue(ctx, TestProps::unusedPrefs)
+            store.edit { it[key] = "secret" }
+            expectThat(store.data.first()[key]).isEqualTo("secret")
+        }
+    }
+
+    @Test
+    fun plainPreferencesDataStore_readsAndWritesEndToEnd() = runTest {
+        withTempContext { ctx ->
+            val key = stringPreferencesKey("mode")
+            val delegate = plainPreferencesDataStore(name = "plain_prefs")
+            val store = delegate.getValue(ctx, TestProps::unusedPrefs)
+            store.edit { it[key] = "compact" }
+            expectThat(store.data.first()[key]).isEqualTo("compact")
+        }
+    }
+
+    @Test
+    fun plainProtoDataStore_readsAndWritesEndToEnd() = runTest {
+        withTempContext { ctx ->
+            val delegate = plainProtoDataStore(
+                fileName = "plain_proto.pb",
+                kSerializer = SampleSettings.serializer(),
+                defaultValue = SampleSettings(),
+            )
+            val store = delegate.getValue(ctx, TestProps::unused)
+            store.updateData { SampleSettings(theme = "light") }
+            expectThat(store.data.first()).isEqualTo(SampleSettings(theme = "light"))
+        }
+    }
+}
+
+private suspend fun withTempContext(block: suspend (Context) -> Unit) {
+    val files = java.io.File.createTempFile("ks-delegate", null).apply {
+        delete()
+        mkdirs()
+    }
+    try {
+        val ctx = object : ContextWrapper(null) {
+            override fun getApplicationContext(): Context = this
+            override fun getFilesDir(): java.io.File = files
+        }
+        block(ctx)
+    } finally {
+        files.deleteRecursively()
+    }
 }
 
 private object TestProps {
     val unused: DataStore<SampleSettings>? = null
+    val unusedPrefs: DataStore<androidx.datastore.preferences.core.Preferences>? = null
 }
 
 @Serializable
@@ -99,8 +174,7 @@ private class IdentityCipher : Cipher {
 
 private object FakeDataStore : DataStore<SampleSettings> {
     override val data = flowOf(SampleSettings())
-    override suspend fun updateData(transform: suspend (SampleSettings) -> SampleSettings): SampleSettings =
-        transform(SampleSettings())
+    override suspend fun updateData(transform: suspend (SampleSettings) -> SampleSettings): SampleSettings = transform(SampleSettings())
 }
 
 private object FakeContext : ContextWrapper(null) {

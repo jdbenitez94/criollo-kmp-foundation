@@ -187,9 +187,7 @@ private suspend fun withTempPb(label: String, block: suspend (Path) -> Unit) {
 private data class Sample(val enabled: Boolean = false)
 
 private class ProtoReverseCipher : ProtoFactoryCipher {
-    override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray =
-        message.copyOf().also { it.reverse() }
+    override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message.copyOf().also { it.reverse() }
 
-    override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray =
-        encrypt(message, associatedData)
+    override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = encrypt(message, associatedData)
 }

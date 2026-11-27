@@ -7,19 +7,19 @@ import kotlin.js.JsAny
 import kotlin.js.Promise
 
 internal expect object CryptoBindings {
-    fun install()
+    public fun install()
 
-    fun ensureKeyring(appId: String): Promise<JsAny?>
+    public fun ensureKeyring(appId: String): Promise<JsAny?>
 
-    fun encrypt(appId: String, plaintextBase64: String, associatedDataBase64: String?): Promise<JsAny?>
+    public fun encrypt(appId: String, plaintextBase64: String, associatedDataBase64: String?): Promise<JsAny?>
 
-    fun decrypt(appId: String, ciphertextBase64: String, associatedDataBase64: String?): Promise<JsAny?>
+    public fun decrypt(appId: String, ciphertextBase64: String, associatedDataBase64: String?): Promise<JsAny?>
 
-    fun rotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?>
+    public fun rotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?>
 
-    fun listKeyIds(appId: String): Promise<JsAny?>
+    public fun listKeyIds(appId: String): Promise<JsAny?>
 
-    fun deleteKey(appId: String, keyId: String): Promise<JsAny?>
+    public fun deleteKey(appId: String, keyId: String): Promise<JsAny?>
 
-    fun getActiveKeyId(appId: String): Promise<JsAny?>
+    public fun getActiveKeyId(appId: String): Promise<JsAny?>
 }

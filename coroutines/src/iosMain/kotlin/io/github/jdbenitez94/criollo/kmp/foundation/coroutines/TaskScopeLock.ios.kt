@@ -7,7 +7,7 @@ internal actual class TaskScopeLock {
     // synchronously on Unconfined/Main.immediate, which re-enters withLock.
     private val lock = NSRecursiveLock()
 
-    actual fun <T> withLock(block: () -> T): T {
+    public actual fun <T> withLock(block: () -> T): T {
         lock.lock()
         try {
             return block()

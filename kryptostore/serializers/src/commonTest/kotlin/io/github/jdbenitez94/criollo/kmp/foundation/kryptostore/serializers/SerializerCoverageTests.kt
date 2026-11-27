@@ -127,8 +127,7 @@ class DecryptAllAadsFailTest {
     fun allAadsFail_throwsCorruption() = runTest {
         val cipher = object : CovCipher {
             override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
-            override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray =
-                error("no aad works")
+            override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = error("no aad works")
         }
         assertFailsWith<CovCorruption> {
             decryptWithAssociatedDataFallback(

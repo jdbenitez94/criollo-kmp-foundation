@@ -3,14 +3,14 @@ package io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers
 import okio.FileSystem
 
 /** Platform Okio [FileSystem] for quarantine / file-backed stores; null on web. */
-val kryptostoreFileSystem: FileSystem?
+public val kryptostoreFileSystem: FileSystem?
     get() = platformKryptostoreFileSystem
 
 /**
  * Resolves the platform [FileSystem] or fails closed with the shared web-routing message.
  * Accepts an override so JVM tests can exercise the null branch without JS Kover merge.
  */
-fun requireKryptostoreFileSystem(fileSystem: FileSystem? = kryptostoreFileSystem): FileSystem = fileSystem
+public fun requireKryptostoreFileSystem(fileSystem: FileSystem? = kryptostoreFileSystem): FileSystem = fileSystem
     ?: error(
         "FileSystem is not available on this platform; " +
             "use StoreLocator.platform(..., name) or StoreLocator.named on JS/Wasm.",

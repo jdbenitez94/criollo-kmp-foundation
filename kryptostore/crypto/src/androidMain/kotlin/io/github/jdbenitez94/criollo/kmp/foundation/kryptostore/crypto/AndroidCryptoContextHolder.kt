@@ -8,13 +8,13 @@ import android.content.Context
  *
  * Initialized automatically by `KryptostoreAndroid.initialize(context)` or directly via [init].
  */
-object AndroidCryptoContextHolder {
+public object AndroidCryptoContextHolder {
     private lateinit var context: Context
 
-    val applicationContext: Context
+    public val applicationContext: Context
         get() = context
 
-    fun init(context: Context) {
+    public fun init(context: Context) {
         this.context = context.applicationContext ?: context
     }
 }

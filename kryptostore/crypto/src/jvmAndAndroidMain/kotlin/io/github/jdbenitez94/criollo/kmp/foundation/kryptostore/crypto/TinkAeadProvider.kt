@@ -14,15 +14,15 @@ internal class TinkAeadProvider(private var keysetHandle: KeysetHandle) : Algori
 
     private lateinit var initializedAlgorithm: Aead
 
-    override val algorithm: Aead
+    public override val algorithm: Aead
         get() = initializedAlgorithm
 
-    fun replaceKeyset(handle: KeysetHandle) {
+    public fun replaceKeyset(handle: KeysetHandle) {
         keysetHandle = handle
         initialized = false
     }
 
-    override suspend fun initialize() {
+    public override suspend fun initialize() {
         if (initialized) return
         mutex.withLock {
             if (initialized) return

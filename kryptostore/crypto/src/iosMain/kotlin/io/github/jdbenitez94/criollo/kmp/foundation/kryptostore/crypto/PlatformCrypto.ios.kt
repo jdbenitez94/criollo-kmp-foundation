@@ -13,7 +13,7 @@ import platform.Security.SecRandomCopyBytes
 private class IosSecureKeyStore(appId: String) : SecureKeyStore {
     private val keychain = IosKeychain(service = "$appId.crypto")
 
-    override suspend fun readKey(): ByteArray {
+    public override suspend fun readKey(): ByteArray {
         val existing = keychain.read(LEGACY_KEY_ACCOUNT)
         return if (existing != null && existing.length > 0u) {
             existing.toByteArray()
@@ -22,12 +22,12 @@ private class IosSecureKeyStore(appId: String) : SecureKeyStore {
         }
     }
 
-    override suspend fun writeKey(key: ByteArray) {
+    public override suspend fun writeKey(key: ByteArray) {
         keychain.write(LEGACY_KEY_ACCOUNT, key.toNSData())
         addKeyIdToIndex(VersionedAesGcmCipher.LEGACY_KEY_ID)
     }
 
-    override suspend fun readActiveKeyId(): String {
+    public override suspend fun readActiveKeyId(): String {
         val stored = keychain.read(ACTIVE_KEY_ID_ACCOUNT)?.toByteArray()?.decodeToString()
         if (!stored.isNullOrBlank()) return stored
         if (keychain.read(LEGACY_KEY_ACCOUNT) != null) {
@@ -39,12 +39,12 @@ private class IosSecureKeyStore(appId: String) : SecureKeyStore {
         return initialKeyId
     }
 
-    override suspend fun setActiveKeyId(keyId: String) {
+    public override suspend fun setActiveKeyId(keyId: String) {
         keychain.write(ACTIVE_KEY_ID_ACCOUNT, keyId.encodeToByteArray().toNSData())
         addKeyIdToIndex(keyId)
     }
 
-    override suspend fun readKey(keyId: String): ByteArray {
+    public override suspend fun readKey(keyId: String): ByteArray {
         if (keyId == VersionedAesGcmCipher.LEGACY_KEY_ID) {
             return readKey()
         }
@@ -56,22 +56,21 @@ private class IosSecureKeyStore(appId: String) : SecureKeyStore {
         return existing.toByteArray()
     }
 
-    override suspend fun writeKey(keyId: String, key: ByteArray) {
+    public override suspend fun writeKey(keyId: String, key: ByteArray) {
         keychain.write(accountForKeyId(keyId), key.toNSData())
         addKeyIdToIndex(keyId)
     }
 
-    override suspend fun listKeyIds(): List<String> = readKeyringIndex()
+    public override suspend fun listKeyIds(): List<String> = readKeyringIndex()
 
-    override suspend fun deleteKey(keyId: String) {
+    public override suspend fun deleteKey(keyId: String) {
         keychain.delete(accountForKeyId(keyId))
         removeKeyIdFromIndex(keyId)
     }
 
-    override suspend fun readLastRotationMillis(): Long =
-        keychain.read(ROTATION_ACCOUNT)?.toByteArray()?.decodeToString()?.toLongOrNull() ?: 0L
+    public override suspend fun readLastRotationMillis(): Long = keychain.read(ROTATION_ACCOUNT)?.toByteArray()?.decodeToString()?.toLongOrNull() ?: 0L
 
-    override suspend fun writeLastRotationMillis(value: Long) {
+    public override suspend fun writeLastRotationMillis(value: Long) {
         keychain.write(ROTATION_ACCOUNT, value.toString().encodeToByteArray().toNSData())
     }
 
@@ -120,7 +119,7 @@ private class IosSecureKeyStore(appId: String) : SecureKeyStore {
     }
 }
 
-actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRotationConfig): PlatformCryptoStack =
+public actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRotationConfig): PlatformCryptoStack =
     createAesPlatformStack(IosSecureKeyStore(appId), rotationConfig)
 
 internal actual fun randomPlatformAesKey(): ByteArray = ByteArray(32).also { bytes ->
@@ -141,11 +140,7 @@ internal actual suspend fun aesGcmEncrypt(key: ByteArray, plaintext: ByteArray, 
     )
 }
 
-internal actual suspend fun aesGcmDecrypt(
-    key: ByteArray,
-    ciphertext: ByteArray,
-    associatedData: ByteArray?,
-): ByteArray {
+internal actual suspend fun aesGcmDecrypt(key: ByteArray, ciphertext: ByteArray, associatedData: ByteArray?): ByteArray {
     val cipher = decodeAesKey(key).cipher()
     return cipher.decrypt(
         ciphertext = ciphertext,

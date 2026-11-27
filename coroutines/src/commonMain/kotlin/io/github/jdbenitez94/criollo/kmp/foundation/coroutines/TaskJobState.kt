@@ -9,18 +9,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-enum class TaskJobState {
+public enum class TaskJobState {
     Idle,
     Running,
 }
 
-fun TaskScope.taskState(key: TaskKey): StateFlow<TaskJobState> {
+public fun TaskScope.taskState(key: TaskKey): StateFlow<TaskJobState> {
     if (this is StatefulTaskScope) return taskState(key)
     error("taskState requires TaskScope created via TaskScope(coroutineScope)")
 }
 
 internal interface StatefulTaskScope : TaskScope {
-    fun taskState(key: TaskKey): StateFlow<TaskJobState>
+    public fun taskState(key: TaskKey): StateFlow<TaskJobState>
 }
 
 /**
@@ -38,11 +38,11 @@ internal class DefaultTaskScope(private val parentScope: CoroutineScope) : State
     private val jobs = mutableMapOf<TaskKey, Job>()
     private val jobStates = mutableMapOf<TaskKey, MutableStateFlow<TaskJobState>>()
 
-    override fun taskState(key: TaskKey): StateFlow<TaskJobState> = lock.withLock {
+    public override fun taskState(key: TaskKey): StateFlow<TaskJobState> = lock.withLock {
         jobStates.getOrPut(key) { MutableStateFlow(TaskJobState.Idle) }.asStateFlow()
     }
 
-    override fun launch(key: TaskKey, policy: TaskPolicy, block: suspend CoroutineScope.() -> Unit): TaskLaunchResult {
+    public override fun launch(key: TaskKey, policy: TaskPolicy, block: suspend CoroutineScope.() -> Unit): TaskLaunchResult {
         val started = lock.withLock {
             val activeJob = jobs[key]
             if (activeJob != null && activeJob.isActive) {
@@ -82,14 +82,14 @@ internal class DefaultTaskScope(private val parentScope: CoroutineScope) : State
         }
     }
 
-    override fun cancel(key: TaskKey) {
+    public override fun cancel(key: TaskKey) {
         lock.withLock {
             jobs.remove(key)?.cancel()
             jobStates[key]?.value = TaskJobState.Idle
         }
     }
 
-    override fun cancelAll() {
+    public override fun cancelAll() {
         lock.withLock {
             jobs.values.forEach { it.cancel() }
             jobs.clear()
@@ -97,7 +97,7 @@ internal class DefaultTaskScope(private val parentScope: CoroutineScope) : State
         }
     }
 
-    override fun isActive(key: TaskKey): Boolean = lock.withLock {
+    public override fun isActive(key: TaskKey): Boolean = lock.withLock {
         val job = jobs[key]
         job != null && job.isActive
     }

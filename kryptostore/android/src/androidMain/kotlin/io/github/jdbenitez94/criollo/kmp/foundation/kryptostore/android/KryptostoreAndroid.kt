@@ -12,8 +12,8 @@ import okio.Path.Companion.toPath
  *
  * Call from `Application.onCreate` (or an early ContentProvider).
  */
-object KryptostoreAndroid {
-    fun initialize(context: Context) {
+public object KryptostoreAndroid {
+    public fun initialize(context: Context) {
         val appContext = context.applicationContext ?: context
         AndroidCryptoContextHolder.init(appContext)
         val filesDir = appContext.filesDir.absolutePath.toPath()

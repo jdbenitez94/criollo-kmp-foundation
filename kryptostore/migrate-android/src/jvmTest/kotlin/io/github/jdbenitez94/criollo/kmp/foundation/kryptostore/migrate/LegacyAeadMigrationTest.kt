@@ -20,11 +20,9 @@ class LegacyAeadMigrationTest {
         val aead = KeysetHandle.generateNew(PredefinedAeadParameters.AES256_GCM)
             .getPrimitive(Aead::class.java)
         val cipher = object : Cipher {
-            override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray =
-                aead.encrypt(message, associatedData)
+            override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = aead.encrypt(message, associatedData)
 
-            override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray =
-                aead.decrypt(message, associatedData)
+            override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = aead.decrypt(message, associatedData)
         }
         val plain = "migrate-me".encodeToByteArray()
         val aad = "aad".encodeToByteArray()

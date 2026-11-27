@@ -7,13 +7,9 @@ import kotlin.time.Duration.Companion.milliseconds
 /**
  * Policy for automatic time-based key rotation in [createPlatformCryptoStack].
  */
-data class KeyRotationConfig(
-    val rotationPeriod: Duration = 90.days,
-    val initialBackoff: Duration = 500.milliseconds,
-    val maxRetries: Int = 3,
-) {
-    companion object {
+public data class KeyRotationConfig(public val rotationPeriod: Duration = 90.days, public val initialBackoff: Duration = 500.milliseconds, public val maxRetries: Int = 3) {
+    public companion object {
         /** Default rotation policy (90-day rotation period). */
-        val DEFAULT = KeyRotationConfig()
+        public val DEFAULT: KeyRotationConfig = KeyRotationConfig()
     }
 }

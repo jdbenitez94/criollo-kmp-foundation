@@ -10,7 +10,7 @@ import io.github.jdbenitez94.criollo.kmp.foundation.coroutines.TaskScope
  * Remembers a [TaskScope] for the current Composable, cancelling all tasks on dispose.
  */
 @Composable
-fun rememberTaskScope(): TaskScope {
+public fun rememberTaskScope(): TaskScope {
     val coroutineScope = rememberCoroutineScope()
     val taskScope = remember(coroutineScope) { TaskScope(coroutineScope) }
     DisposableEffect(taskScope) {

@@ -1,0 +1,129 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <criollo_kryptostore_serializers>
+sealed interface io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator|null[0]
+    final class File : io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.File|null[0]
+        constructor <init>(kotlin/Function0<okio/Path>) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.File.<init>|<init>(kotlin.Function0<okio.Path>){}[0]
+
+        final val producePath // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.File.producePath|{}producePath[0]
+            final fun <get-producePath>(): kotlin/Function0<okio/Path> // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.File.producePath.<get-producePath>|<get-producePath>(){}[0]
+
+        final fun component1(): kotlin/Function0<okio/Path> // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.File.component1|component1(){}[0]
+        final fun copy(kotlin/Function0<okio/Path> = ...): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.File // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.File.copy|copy(kotlin.Function0<okio.Path>){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.File.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.File.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.File.toString|toString(){}[0]
+    }
+
+    final class Named : io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Named|null[0]
+        constructor <init>(kotlin/String) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Named.<init>|<init>(kotlin.String){}[0]
+
+        final val name // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Named.name|{}name[0]
+            final fun <get-name>(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Named.name.<get-name>|<get-name>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Named.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Named // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Named.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Named.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Named.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Named.toString|toString(){}[0]
+    }
+
+    final class Platform : io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform|null[0]
+        constructor <init>(kotlin/Function0<okio/Path>, kotlin/String) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform.<init>|<init>(kotlin.Function0<okio.Path>;kotlin.String){}[0]
+
+        final val name // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform.name|{}name[0]
+            final fun <get-name>(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform.name.<get-name>|<get-name>(){}[0]
+        final val producePath // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform.producePath|{}producePath[0]
+            final fun <get-producePath>(): kotlin/Function0<okio/Path> // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform.producePath.<get-producePath>|<get-producePath>(){}[0]
+
+        final fun component1(): kotlin/Function0<okio/Path> // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform.component1|component1(){}[0]
+        final fun component2(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform.component2|component2(){}[0]
+        final fun copy(kotlin/Function0<okio/Path> = ..., kotlin/String = ...): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform.copy|copy(kotlin.Function0<okio.Path>;kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Platform.toString|toString(){}[0]
+    }
+
+    final object Companion { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Companion|null[0]
+        final fun file(kotlin/Function0<okio/Path>): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Companion.file|file(kotlin.Function0<okio.Path>){}[0]
+        final fun named(kotlin/String): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Companion.named|named(kotlin.String){}[0]
+        final fun platform(kotlin/Function0<okio/Path>, kotlin/String): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator.Companion.platform|platform(kotlin.Function0<okio.Path>;kotlin.String){}[0]
+    }
+}
+
+final class <#A: kotlin/Any> io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedProtoSerializer : androidx.datastore.core.okio/OkioSerializer<#A> { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedProtoSerializer|null[0]
+    constructor <init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/ProtoOkioSerializer<#A>, io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher, io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions = ...) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedProtoSerializer.<init>|<init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers.ProtoOkioSerializer<1:0>;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.Cipher;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers.EncryptedStoreOptions){}[0]
+    constructor <init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/ProtoOkioSerializer<#A>, io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher, kotlin/ByteArray, kotlin/ByteArray? = ..., kotlin/Boolean = ...) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedProtoSerializer.<init>|<init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers.ProtoOkioSerializer<1:0>;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.Cipher;kotlin.ByteArray;kotlin.ByteArray?;kotlin.Boolean){}[0]
+
+    final val defaultValue // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedProtoSerializer.defaultValue|{}defaultValue[0]
+        final fun <get-defaultValue>(): #A // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedProtoSerializer.defaultValue.<get-defaultValue>|<get-defaultValue>(){}[0]
+
+    final suspend fun readFrom(okio/BufferedSource): #A // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedProtoSerializer.readFrom|readFrom(okio.BufferedSource){}[0]
+    final suspend fun writeTo(#A, okio/BufferedSink) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedProtoSerializer.writeTo|writeTo(1:0;okio.BufferedSink){}[0]
+}
+
+final class <#A: kotlin/Any> io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/ProtoOkioSerializer : androidx.datastore.core.okio/OkioSerializer<#A> { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/ProtoOkioSerializer|null[0]
+    constructor <init>(kotlinx.serialization/KSerializer<#A>, #A) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/ProtoOkioSerializer.<init>|<init>(kotlinx.serialization.KSerializer<1:0>;1:0){}[0]
+
+    final val defaultValue // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/ProtoOkioSerializer.defaultValue|{}defaultValue[0]
+        final fun <get-defaultValue>(): #A // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/ProtoOkioSerializer.defaultValue.<get-defaultValue>|<get-defaultValue>(){}[0]
+
+    final fun decodeBytes(kotlin/ByteArray): #A // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/ProtoOkioSerializer.decodeBytes|decodeBytes(kotlin.ByteArray){}[0]
+    final fun encodeBytes(#A): kotlin/ByteArray // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/ProtoOkioSerializer.encodeBytes|encodeBytes(1:0){}[0]
+    final suspend fun readFrom(okio/BufferedSource): #A // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/ProtoOkioSerializer.readFrom|readFrom(okio.BufferedSource){}[0]
+    final suspend fun writeTo(#A, okio/BufferedSink) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/ProtoOkioSerializer.writeTo|writeTo(1:0;okio.BufferedSink){}[0]
+}
+
+final class io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedPreferencesSerializer : androidx.datastore.core.okio/OkioSerializer<androidx.datastore.preferences.core/Preferences> { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedPreferencesSerializer|null[0]
+    constructor <init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher, io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions = ...) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedPreferencesSerializer.<init>|<init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.Cipher;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers.EncryptedStoreOptions){}[0]
+    constructor <init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher, kotlin/ByteArray, kotlin/ByteArray? = ..., kotlin/Boolean = ...) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedPreferencesSerializer.<init>|<init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.Cipher;kotlin.ByteArray;kotlin.ByteArray?;kotlin.Boolean){}[0]
+
+    final val defaultValue // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedPreferencesSerializer.defaultValue|{}defaultValue[0]
+        final fun <get-defaultValue>(): androidx.datastore.preferences.core/Preferences // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedPreferencesSerializer.defaultValue.<get-defaultValue>|<get-defaultValue>(){}[0]
+
+    final suspend fun readFrom(okio/BufferedSource): androidx.datastore.preferences.core/Preferences // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedPreferencesSerializer.readFrom|readFrom(okio.BufferedSource){}[0]
+    final suspend fun writeTo(androidx.datastore.preferences.core/Preferences, okio/BufferedSink) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedPreferencesSerializer.writeTo|writeTo(androidx.datastore.preferences.core.Preferences;okio.BufferedSink){}[0]
+}
+
+final class io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions|null[0]
+    constructor <init>() // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.<init>|<init>(){}[0]
+
+    final var allowPlaintextRead // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.allowPlaintextRead|{}allowPlaintextRead[0]
+        final fun <get-allowPlaintextRead>(): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.allowPlaintextRead.<get-allowPlaintextRead>|<get-allowPlaintextRead>(){}[0]
+        final fun <set-allowPlaintextRead>(kotlin/Boolean) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.allowPlaintextRead.<set-allowPlaintextRead>|<set-allowPlaintextRead>(kotlin.Boolean){}[0]
+    final var associatedData // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.associatedData|{}associatedData[0]
+        final fun <get-associatedData>(): kotlin/ByteArray? // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.associatedData.<get-associatedData>|<get-associatedData>(){}[0]
+        final fun <set-associatedData>(kotlin/ByteArray?) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.associatedData.<set-associatedData>|<set-associatedData>(kotlin.ByteArray?){}[0]
+    final var legacyAssociatedData // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.legacyAssociatedData|{}legacyAssociatedData[0]
+        final fun <get-legacyAssociatedData>(): kotlin/ByteArray? // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.legacyAssociatedData.<get-legacyAssociatedData>|<get-legacyAssociatedData>(){}[0]
+        final fun <set-legacyAssociatedData>(kotlin/ByteArray?) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.legacyAssociatedData.<set-legacyAssociatedData>|<set-legacyAssociatedData>(kotlin.ByteArray?){}[0]
+    final var schemaVersion // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.schemaVersion|{}schemaVersion[0]
+        final fun <get-schemaVersion>(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.schemaVersion.<get-schemaVersion>|<get-schemaVersion>(){}[0]
+        final fun <set-schemaVersion>(kotlin/Int) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.schemaVersion.<set-schemaVersion>|<set-schemaVersion>(kotlin.Int){}[0]
+    final var storeName // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.storeName|{}storeName[0]
+        final fun <get-storeName>(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.storeName.<get-storeName>|<get-storeName>(){}[0]
+        final fun <set-storeName>(kotlin/String) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.storeName.<set-storeName>|<set-storeName>(kotlin.String){}[0]
+
+    final fun applyDefaultStoreName(kotlin/String) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.applyDefaultStoreName|applyDefaultStoreName(kotlin.String){}[0]
+    final fun resolvedAssociatedData(): kotlin/ByteArray // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions.resolvedAssociatedData|resolvedAssociatedData(){}[0]
+}
+
+final object io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/KryptostorePaths { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/KryptostorePaths|null[0]
+    final fun file(kotlin/String): okio/Path // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/KryptostorePaths.file|file(kotlin.String){}[0]
+}
+
+final val io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/kryptostoreFileSystem // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/kryptostoreFileSystem|{}kryptostoreFileSystem[0]
+    final fun <get-kryptostoreFileSystem>(): okio/FileSystem? // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/kryptostoreFileSystem.<get-kryptostoreFileSystem>|<get-kryptostoreFileSystem>(){}[0]
+
+final fun (io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator).io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/applyDefaultStoreNameTo(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/applyDefaultStoreNameTo|applyDefaultStoreNameTo@io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers.StoreLocator(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers.EncryptedStoreOptions){}[0]
+final fun <#A: kotlin/Any?> (io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator).io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/resolve(kotlin/Boolean, kotlin/Function1<kotlin/Function0<okio/Path>, #A>, kotlin/Function1<kotlin/String, #A>): #A // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/resolve|resolve@io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers.StoreLocator(kotlin.Boolean;kotlin.Function1<kotlin.Function0<okio.Path>,0:0>;kotlin.Function1<kotlin.String,0:0>){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/StoreLocator).io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/resolve(kotlin/Function1<kotlin/Function0<okio/Path>, #A>, kotlin/Function1<kotlin/String, #A>): #A // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/resolve|resolve@io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers.StoreLocator(kotlin.Function1<kotlin.Function0<okio.Path>,0:0>;kotlin.Function1<kotlin.String,0:0>){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/failClosedCorruptionHandler(kotlin/Function0<okio/Path>, kotlin/Function0<okio/FileSystem?> = ...): androidx.datastore.core.handlers/ReplaceFileCorruptionHandler<#A> // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/failClosedCorruptionHandler|failClosedCorruptionHandler(kotlin.Function0<okio.Path>;kotlin.Function0<okio.FileSystem?>){0§<kotlin.Any?>}[0]
+final fun io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions(kotlin/Function1<io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions, kotlin/Unit>): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/EncryptedStoreOptions|EncryptedStoreOptions(kotlin.Function1<io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers.EncryptedStoreOptions,kotlin.Unit>){}[0]
+final fun io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/deriveStoreAssociatedData(kotlin/String, kotlin/Int): kotlin/ByteArray // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/deriveStoreAssociatedData|deriveStoreAssociatedData(kotlin.String;kotlin.Int){}[0]
+final fun io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/requireKryptostoreFileSystem(okio/FileSystem? = ...): okio/FileSystem // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.serializers/requireKryptostoreFileSystem|requireKryptostoreFileSystem(okio.FileSystem?){}[0]

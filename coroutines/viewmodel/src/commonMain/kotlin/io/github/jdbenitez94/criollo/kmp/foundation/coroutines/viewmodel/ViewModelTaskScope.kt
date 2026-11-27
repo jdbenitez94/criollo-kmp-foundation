@@ -13,12 +13,12 @@ import kotlin.reflect.KProperty
  * private val tasks by taskScope()
  * ```
  */
-fun ViewModel.taskScope(): ReadOnlyProperty<Any?, TaskScope> = ViewModelTaskScopeProperty()
+public fun ViewModel.taskScope(): ReadOnlyProperty<Any?, TaskScope> = ViewModelTaskScopeProperty()
 
 private class ViewModelTaskScopeProperty : ReadOnlyProperty<Any?, TaskScope> {
     private var cached: TaskScope? = null
 
-    override fun getValue(thisRef: Any?, property: KProperty<*>): TaskScope {
+    public override fun getValue(thisRef: Any?, property: KProperty<*>): TaskScope {
         val viewModel = thisRef as ViewModel
         return cached ?: TaskScope(viewModel.viewModelScope).also { cached = it }
     }

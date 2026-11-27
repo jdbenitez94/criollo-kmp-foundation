@@ -21,42 +21,42 @@ internal actual object CryptoBindings {
         js("eval(script)")
     }
 
-    actual fun install() {
+    public actual fun install() {
         ensureInitialized()
         js("globalThis.__kryptostore_crypto.install()")
     }
 
-    actual fun ensureKeyring(appId: String): Promise<JsAny?> {
+    public actual fun ensureKeyring(appId: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_crypto.ensureKeyring(appId)")
     }
 
-    actual fun encrypt(appId: String, plaintextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
+    public actual fun encrypt(appId: String, plaintextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_crypto.encrypt(appId, plaintextBase64, associatedDataBase64)")
     }
 
-    actual fun decrypt(appId: String, ciphertextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
+    public actual fun decrypt(appId: String, ciphertextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_crypto.decrypt(appId, ciphertextBase64, associatedDataBase64)")
     }
 
-    actual fun rotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?> {
+    public actual fun rotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_crypto.rotateIfNeeded(appId, periodMs, nowMillis)")
     }
 
-    actual fun listKeyIds(appId: String): Promise<JsAny?> {
+    public actual fun listKeyIds(appId: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_crypto.listKeyIds(appId)")
     }
 
-    actual fun deleteKey(appId: String, keyId: String): Promise<JsAny?> {
+    public actual fun deleteKey(appId: String, keyId: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_crypto.deleteKey(appId, keyId)")
     }
 
-    actual fun getActiveKeyId(appId: String): Promise<JsAny?> {
+    public actual fun getActiveKeyId(appId: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_crypto.getActiveKeyId(appId)")
     }

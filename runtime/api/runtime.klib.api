@@ -1,0 +1,50 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <criollo_runtime>
+final class io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy { // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin.time/Duration = ..., kotlin.time/Duration = ..., kotlin/Double = ..., kotlin/Function1<kotlin/Exception, kotlin/Boolean> = ...) // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.<init>|<init>(kotlin.Int;kotlin.time.Duration;kotlin.time.Duration;kotlin.Double;kotlin.Function1<kotlin.Exception,kotlin.Boolean>){}[0]
+
+    final val initialBackoff // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.initialBackoff|{}initialBackoff[0]
+        final fun <get-initialBackoff>(): kotlin.time/Duration // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.initialBackoff.<get-initialBackoff>|<get-initialBackoff>(){}[0]
+    final val jitterFactor // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.jitterFactor|{}jitterFactor[0]
+        final fun <get-jitterFactor>(): kotlin/Double // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.jitterFactor.<get-jitterFactor>|<get-jitterFactor>(){}[0]
+    final val maxAttempts // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.maxAttempts|{}maxAttempts[0]
+        final fun <get-maxAttempts>(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.maxAttempts.<get-maxAttempts>|<get-maxAttempts>(){}[0]
+    final val maxBackoff // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.maxBackoff|{}maxBackoff[0]
+        final fun <get-maxBackoff>(): kotlin.time/Duration // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.maxBackoff.<get-maxBackoff>|<get-maxBackoff>(){}[0]
+    final val shouldRetry // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.shouldRetry|{}shouldRetry[0]
+        final fun <get-shouldRetry>(): kotlin/Function1<kotlin/Exception, kotlin/Boolean> // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.shouldRetry.<get-shouldRetry>|<get-shouldRetry>(){}[0]
+
+    final fun copy(kotlin/Int = ..., kotlin.time/Duration = ..., kotlin.time/Duration = ..., kotlin/Double = ..., kotlin/Function1<kotlin/Exception, kotlin/Boolean> = ...): io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.copy|copy(kotlin.Int;kotlin.time.Duration;kotlin.time.Duration;kotlin.Double;kotlin.Function1<kotlin.Exception,kotlin.Boolean>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.toString|toString(){}[0]
+
+    final object Companion { // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.Companion|null[0]
+        final const val DEFAULT_JITTER_FACTOR // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.Companion.DEFAULT_JITTER_FACTOR|{}DEFAULT_JITTER_FACTOR[0]
+            final fun <get-DEFAULT_JITTER_FACTOR>(): kotlin/Double // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.Companion.DEFAULT_JITTER_FACTOR.<get-DEFAULT_JITTER_FACTOR>|<get-DEFAULT_JITTER_FACTOR>(){}[0]
+        final const val DEFAULT_MAX_ATTEMPTS // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.Companion.DEFAULT_MAX_ATTEMPTS|{}DEFAULT_MAX_ATTEMPTS[0]
+            final fun <get-DEFAULT_MAX_ATTEMPTS>(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.Companion.DEFAULT_MAX_ATTEMPTS.<get-DEFAULT_MAX_ATTEMPTS>|<get-DEFAULT_MAX_ATTEMPTS>(){}[0]
+
+        final val DEFAULT // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.Companion.DEFAULT|{}DEFAULT[0]
+            final fun <get-DEFAULT>(): io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.Companion.DEFAULT.<get-DEFAULT>|<get-DEFAULT>(){}[0]
+        final val DEFAULT_INITIAL_BACKOFF // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.Companion.DEFAULT_INITIAL_BACKOFF|{}DEFAULT_INITIAL_BACKOFF[0]
+            final fun <get-DEFAULT_INITIAL_BACKOFF>(): kotlin.time/Duration // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.Companion.DEFAULT_INITIAL_BACKOFF.<get-DEFAULT_INITIAL_BACKOFF>|<get-DEFAULT_INITIAL_BACKOFF>(){}[0]
+        final val DEFAULT_MAX_BACKOFF // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.Companion.DEFAULT_MAX_BACKOFF|{}DEFAULT_MAX_BACKOFF[0]
+            final fun <get-DEFAULT_MAX_BACKOFF>(): kotlin.time/Duration // io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy.Companion.DEFAULT_MAX_BACKOFF.<get-DEFAULT_MAX_BACKOFF>|<get-DEFAULT_MAX_BACKOFF>(){}[0]
+    }
+}
+
+final fun <#A: kotlin/Any?> (kotlin/Result<#A>).io.github.jdbenitez94.criollo.kmp.foundation.runtime/rethrowCancellation(): kotlin/Result<#A> // io.github.jdbenitez94.criollo.kmp.foundation.runtime/rethrowCancellation|rethrowCancellation@kotlin.Result<0:0>(){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> (kotlin/Result<#A>).io.github.jdbenitez94.criollo.kmp.foundation.runtime/getOrElseCancellable(kotlin/Function1<kotlin/Throwable, #A>): #A // io.github.jdbenitez94.criollo.kmp.foundation.runtime/getOrElseCancellable|getOrElseCancellable@kotlin.Result<0:0>(kotlin.Function1<kotlin.Throwable,0:0>){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> (kotlin/Result<#A>).io.github.jdbenitez94.criollo.kmp.foundation.runtime/onFailureExceptCancellation(kotlin/Function1<kotlin/Throwable, kotlin/Unit>): kotlin/Result<#A> // io.github.jdbenitez94.criollo.kmp.foundation.runtime/onFailureExceptCancellation|onFailureExceptCancellation@kotlin.Result<0:0>(kotlin.Function1<kotlin.Throwable,kotlin.Unit>){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> io.github.jdbenitez94.criollo.kmp.foundation.runtime/resultOfCancellable(kotlin/Function0<#A>): kotlin/Result<#A> // io.github.jdbenitez94.criollo.kmp.foundation.runtime/resultOfCancellable|resultOfCancellable(kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> io.github.jdbenitez94.criollo.kmp.foundation.runtime/runCatchingCancellable(kotlin/Function0<#A>): kotlin/Result<#A> // io.github.jdbenitez94.criollo.kmp.foundation.runtime/runCatchingCancellable|runCatchingCancellable(kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Throwable, #B: kotlin/Any?> (kotlin/Result<#B>).io.github.jdbenitez94.criollo.kmp.foundation.runtime/onFailureOrRethrow(kotlin/Function1<kotlin/Throwable, kotlin/Unit>): kotlin/Result<#B> // io.github.jdbenitez94.criollo.kmp.foundation.runtime/onFailureOrRethrow|onFailureOrRethrow@kotlin.Result<0:1>(kotlin.Function1<kotlin.Throwable,kotlin.Unit>){0§<kotlin.Throwable>;1§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?> io.github.jdbenitez94.criollo.kmp.foundation.runtime/retryWithBackoff(io.github.jdbenitez94.criollo.kmp.foundation.runtime/RetryPolicy = ..., kotlin.random/Random = ..., kotlin.coroutines/SuspendFunction1<kotlin/Int, #A>): #A // io.github.jdbenitez94.criollo.kmp.foundation.runtime/retryWithBackoff|retryWithBackoff(io.github.jdbenitez94.criollo.kmp.foundation.runtime.RetryPolicy;kotlin.random.Random;kotlin.coroutines.SuspendFunction1<kotlin.Int,0:0>){0§<kotlin.Any?>}[0]
+final suspend inline fun <#A: kotlin/Any?> io.github.jdbenitez94.criollo.kmp.foundation.runtime/suspendRunCatchingCancellable(kotlin.coroutines/SuspendFunction0<#A>): kotlin/Result<#A> // io.github.jdbenitez94.criollo.kmp.foundation.runtime/suspendRunCatchingCancellable|suspendRunCatchingCancellable(kotlin.coroutines.SuspendFunction0<0:0>){0§<kotlin.Any?>}[0]

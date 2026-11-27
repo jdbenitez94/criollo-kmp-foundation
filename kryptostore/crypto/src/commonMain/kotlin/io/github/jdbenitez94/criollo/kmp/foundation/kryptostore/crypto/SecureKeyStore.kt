@@ -11,7 +11,7 @@ internal class SecureKeyRotator(
     private val config: KeyRotationConfig = KeyRotationConfig.DEFAULT,
     private val nowMillis: () -> Long = { Clock.System.now().toEpochMilliseconds() },
 ) : KeyRotator {
-    override suspend fun rotateKeyIfNeeded(): Boolean {
+    public override suspend fun rotateKeyIfNeeded(): Boolean {
         val lastRotation = store.readLastRotationMillis()
         val now = nowMillis()
         if (lastRotation == 0L) {
@@ -32,26 +32,26 @@ internal class SecureKeyRotator(
 
 internal interface SecureKeyStore {
     /** Legacy single-key read (account `aes_key`). */
-    suspend fun readKey(): ByteArray
+    public suspend fun readKey(): ByteArray
 
     /** Legacy single-key write (account `aes_key`). */
-    suspend fun writeKey(key: ByteArray)
+    public suspend fun writeKey(key: ByteArray)
 
-    suspend fun readActiveKeyId(): String
+    public suspend fun readActiveKeyId(): String
 
-    suspend fun setActiveKeyId(keyId: String)
+    public suspend fun setActiveKeyId(keyId: String)
 
-    suspend fun readKey(keyId: String): ByteArray
+    public suspend fun readKey(keyId: String): ByteArray
 
-    suspend fun writeKey(keyId: String, key: ByteArray)
+    public suspend fun writeKey(keyId: String, key: ByteArray)
 
-    suspend fun listKeyIds(): List<String>
+    public suspend fun listKeyIds(): List<String>
 
-    suspend fun deleteKey(keyId: String)
+    public suspend fun deleteKey(keyId: String)
 
-    suspend fun readLastRotationMillis(): Long
+    public suspend fun readLastRotationMillis(): Long
 
-    suspend fun writeLastRotationMillis(value: Long)
+    public suspend fun writeLastRotationMillis(value: Long)
 }
 
 internal expect fun randomPlatformAesKey(): ByteArray

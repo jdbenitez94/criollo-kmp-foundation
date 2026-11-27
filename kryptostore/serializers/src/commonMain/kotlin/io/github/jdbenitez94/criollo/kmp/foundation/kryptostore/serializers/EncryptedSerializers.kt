@@ -21,9 +21,8 @@ import okio.IOException
  * Throws [CorruptionException] when protobuf decoding or disk I/O fails.
  */
 @OptIn(ExperimentalSerializationApi::class)
-class ProtoOkioSerializer<T : Any>(private val kSerializer: KSerializer<T>, override val defaultValue: T) :
-    OkioSerializer<T> {
-    override suspend fun readFrom(source: BufferedSource): T = try {
+public class ProtoOkioSerializer<T : Any>(private val kSerializer: KSerializer<T>, override val defaultValue: T) : OkioSerializer<T> {
+    public override suspend fun readFrom(source: BufferedSource): T = try {
         val bytes = source.readByteArray()
         if (bytes.isEmpty()) {
             defaultValue
@@ -36,13 +35,13 @@ class ProtoOkioSerializer<T : Any>(private val kSerializer: KSerializer<T>, over
         throw CorruptionException("Cannot read proto from disk.", e)
     }
 
-    override suspend fun writeTo(t: T, sink: BufferedSink) {
+    public override suspend fun writeTo(t: T, sink: BufferedSink) {
         sink.write(ProtoBuf.encodeToByteArray(kSerializer, t))
     }
 
-    fun encodeBytes(value: T): ByteArray = ProtoBuf.encodeToByteArray(kSerializer, value)
+    public fun encodeBytes(value: T): ByteArray = ProtoBuf.encodeToByteArray(kSerializer, value)
 
-    fun decodeBytes(bytes: ByteArray): T = ProtoBuf.decodeFromByteArray(kSerializer, bytes)
+    public fun decodeBytes(bytes: ByteArray): T = ProtoBuf.decodeFromByteArray(kSerializer, bytes)
 }
 
 /**
@@ -51,12 +50,12 @@ class ProtoOkioSerializer<T : Any>(private val kSerializer: KSerializer<T>, over
  * Fails closed with [CorruptionException] on unencrypted payloads unless
  * [EncryptedStoreOptions.allowPlaintextRead] is explicitly enabled for migration.
  */
-class EncryptedProtoSerializer<T : Any>(
+public class EncryptedProtoSerializer<T : Any>(
     private val inner: ProtoOkioSerializer<T>,
     private val cipher: Cipher,
     private val options: EncryptedStoreOptions = EncryptedStoreOptions(),
 ) : OkioSerializer<T> {
-    constructor(
+    public constructor(
         inner: ProtoOkioSerializer<T>,
         cipher: Cipher,
         associatedData: ByteArray,
@@ -72,13 +71,13 @@ class EncryptedProtoSerializer<T : Any>(
         },
     )
 
-    override val defaultValue: T
+    public override val defaultValue: T
         get() = inner.defaultValue
 
     private val primaryAad: ByteArray
         get() = options.resolvedAssociatedData()
 
-    override suspend fun readFrom(source: BufferedSource): T {
+    public override suspend fun readFrom(source: BufferedSource): T {
         val bytes = source.readByteArray()
         return when {
             bytes.isEmpty() -> defaultValue
@@ -88,7 +87,7 @@ class EncryptedProtoSerializer<T : Any>(
         }
     }
 
-    override suspend fun writeTo(t: T, sink: BufferedSink) {
+    public override suspend fun writeTo(t: T, sink: BufferedSink) {
         val plain = inner.encodeBytes(t)
         val encrypted = cipher.encrypt(plain, primaryAad)
         sink.writeUtf8(ENCRYPTED_BLOB_MAGIC)
@@ -118,11 +117,8 @@ class EncryptedProtoSerializer<T : Any>(
  * Fails closed with [CorruptionException] on unencrypted payloads unless
  * [EncryptedStoreOptions.allowPlaintextRead] is explicitly enabled for migration.
  */
-class EncryptedPreferencesSerializer(
-    private val cipher: Cipher,
-    private val options: EncryptedStoreOptions = EncryptedStoreOptions(),
-) : OkioSerializer<Preferences> {
-    constructor(
+public class EncryptedPreferencesSerializer(private val cipher: Cipher, private val options: EncryptedStoreOptions = EncryptedStoreOptions()) : OkioSerializer<Preferences> {
+    public constructor(
         cipher: Cipher,
         associatedData: ByteArray,
         legacyAssociatedData: ByteArray? = null,
@@ -138,13 +134,13 @@ class EncryptedPreferencesSerializer(
 
     private val inner = PreferencesSerializer
 
-    override val defaultValue: Preferences
+    public override val defaultValue: Preferences
         get() = inner.defaultValue
 
     private val primaryAad: ByteArray
         get() = options.resolvedAssociatedData()
 
-    override suspend fun readFrom(source: BufferedSource): Preferences {
+    public override suspend fun readFrom(source: BufferedSource): Preferences {
         val bytes = source.readByteArray()
         return when {
             bytes.isEmpty() -> defaultValue
@@ -158,7 +154,7 @@ class EncryptedPreferencesSerializer(
         }
     }
 
-    override suspend fun writeTo(t: Preferences, sink: BufferedSink) {
+    public override suspend fun writeTo(t: Preferences, sink: BufferedSink) {
         val plainBuffer = Buffer()
         inner.writeTo(t, plainBuffer)
         val encrypted = cipher.encrypt(plainBuffer.readByteArray(), primaryAad)

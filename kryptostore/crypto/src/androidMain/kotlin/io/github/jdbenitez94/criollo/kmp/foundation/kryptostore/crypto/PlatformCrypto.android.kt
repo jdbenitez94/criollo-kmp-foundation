@@ -18,7 +18,7 @@ internal fun interface AndroidMasterAeadFactory {
 }
 
 internal object AndroidKeystoreMasterAeadFactory : AndroidMasterAeadFactory {
-    override fun getOrCreate(alias: String): Aead {
+    public override fun getOrCreate(alias: String): Aead {
         if (!AndroidKeystore.hasKey(alias)) {
             AndroidKeystore.generateNewAes256GcmKey(alias)
         }
@@ -29,10 +29,7 @@ internal object AndroidKeystoreMasterAeadFactory : AndroidMasterAeadFactory {
 internal var androidMasterAeadFactory: AndroidMasterAeadFactory = AndroidKeystoreMasterAeadFactory
 
 @OptIn(ExperimentalTime::class)
-internal fun createAndroidTinkStack(
-    appId: String,
-    rotationConfig: KeyRotationConfig = KeyRotationConfig.DEFAULT,
-): PlatformCryptoStack {
+internal fun createAndroidTinkStack(appId: String, rotationConfig: KeyRotationConfig = KeyRotationConfig.DEFAULT): PlatformCryptoStack {
     AeadConfig.register()
     val context = AndroidCryptoContextHolder.applicationContext
     val masterKeyAlias = "$appId.master_key"
@@ -70,13 +67,7 @@ internal fun SharedPreferences.editCommit(block: SharedPreferences.Editor.() -> 
     }
 }
 
-internal fun loadOrCreateKeyset(
-    context: Context,
-    preferenceFile: String,
-    keysetName: String,
-    masterAead: Aead,
-    associatedData: ByteArray,
-): KeysetHandle {
+internal fun loadOrCreateKeyset(context: Context, preferenceFile: String, keysetName: String, masterAead: Aead, associatedData: ByteArray): KeysetHandle {
     val prefs = context.getSharedPreferences(preferenceFile, Context.MODE_PRIVATE)
     val encryptedKeysetHex = prefs.getString(keysetName, null)
     return if (encryptedKeysetHex != null) {
@@ -104,7 +95,7 @@ internal class AndroidTimeBasedKeyRotator(
     private val preferenceFileName: String,
     private val config: KeyRotationConfig = KeyRotationConfig.DEFAULT,
 ) : KeyRotator {
-    override suspend fun rotateKeyIfNeeded(): Boolean {
+    public override suspend fun rotateKeyIfNeeded(): Boolean {
         val prefs = context.getSharedPreferences("$preferenceFileName.rotation", Context.MODE_PRIVATE)
         val lastRotation = prefs.getLong(KEY_LAST_ROTATION, 0L)
         val now = Clock.System.now().toEpochMilliseconds()
@@ -131,5 +122,4 @@ internal class AndroidTimeBasedKeyRotator(
     }
 }
 
-actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRotationConfig): PlatformCryptoStack =
-    createAndroidTinkStack(appId, rotationConfig)
+public actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRotationConfig): PlatformCryptoStack = createAndroidTinkStack(appId, rotationConfig)

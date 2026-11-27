@@ -12,22 +12,18 @@ import kotlinx.coroutines.Job
  * returns to [TaskJobState.Idle] only if that same [Job] instance is still registered. Concurrent
  * [launch]/[cancel]/ and completion callbacks are safe from any thread.
  */
-interface TaskScope {
-    fun launch(
-        key: TaskKey,
-        policy: TaskPolicy = TaskPolicy.SkipIfActive,
-        block: suspend CoroutineScope.() -> Unit,
-    ): TaskLaunchResult
+public interface TaskScope {
+    public fun launch(key: TaskKey, policy: TaskPolicy = TaskPolicy.SkipIfActive, block: suspend CoroutineScope.() -> Unit): TaskLaunchResult
 
-    fun cancel(key: TaskKey)
+    public fun cancel(key: TaskKey)
 
-    fun cancelAll()
+    public fun cancelAll()
 
-    fun isActive(key: TaskKey): Boolean
+    public fun isActive(key: TaskKey): Boolean
 }
 
 /** Creates a [TaskScope] bound to [coroutineScope]. */
-fun TaskScope(coroutineScope: CoroutineScope): TaskScope = DefaultTaskScope(coroutineScope)
+public fun TaskScope(coroutineScope: CoroutineScope): TaskScope = DefaultTaskScope(coroutineScope)
 
 internal fun removeJobIfCurrent(jobs: MutableMap<TaskKey, Job>, key: TaskKey, completedJob: Job) {
     if (jobs[key] === completedJob) {

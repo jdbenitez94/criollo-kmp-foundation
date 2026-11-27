@@ -6,19 +6,19 @@ import kotlinx.coroutines.Job
 /**
  * Opaque handle to a task started by [TaskScope].
  */
-class TaskHandle internal constructor(internal val job: Job) {
-    val isActive: Boolean
+public class TaskHandle internal constructor(internal val job: Job) {
+    public val isActive: Boolean
         get() = job.isActive
 
-    fun cancel() {
+    public fun cancel() {
         job.cancel()
     }
 
-    fun cancel(cause: CancellationException) {
+    public fun cancel(cause: CancellationException) {
         job.cancel(cause)
     }
 
-    override fun equals(other: Any?): Boolean = other is TaskHandle && job === other.job
+    public override fun equals(other: Any?): Boolean = other is TaskHandle && job === other.job
 
-    override fun hashCode(): Int = job.hashCode()
+    public override fun hashCode(): Int = job.hashCode()
 }

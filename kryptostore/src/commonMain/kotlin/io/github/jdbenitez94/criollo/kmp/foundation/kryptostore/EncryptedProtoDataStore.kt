@@ -24,7 +24,7 @@ import androidx.datastore.core.okio.OkioStorage as EncryptedOkioStorage
  *
  * Callers must ensure [CryptoRuntime] is Ready before reading/writing encrypted stores (REQ-STO-05).
  */
-fun <T : Any> createEncryptedProtoDataStore(
+public fun <T : Any> createEncryptedProtoDataStore(
     storage: Storage<T>,
     migrations: List<DataMigration<T>> = emptyList(),
     corruptionHandler: ReplaceFileCorruptionHandler<T>? = null,
@@ -41,7 +41,7 @@ fun <T : Any> createEncryptedProtoDataStore(
  * Canonical encrypted typed factory. Prefer [StoreLocator.Platform] from commonMain
  * (Okio on file targets, IndexedDB on JS/Wasm).
  */
-fun <T : Any> createEncryptedProtoDataStore(
+public fun <T : Any> createEncryptedProtoDataStore(
     cipher: Cipher,
     kSerializer: KSerializer<T>,
     defaultValue: T,
@@ -82,7 +82,7 @@ fun <T : Any> createEncryptedProtoDataStore(
 /**
  * Okio typed path factory with AEAD. Prefer [StoreLocator.File] / [StoreLocator.Platform] from shared code.
  */
-fun <T : Any> createEncryptedProtoDataStore(
+public fun <T : Any> createEncryptedProtoDataStore(
     cipher: Cipher,
     kSerializer: KSerializer<T>,
     defaultValue: T,
@@ -113,7 +113,7 @@ fun <T : Any> createEncryptedProtoDataStore(
 /**
  * Builds an [EncryptedProtoSerializer] for use with custom [Storage] (e.g. IndexedDB).
  */
-fun <T : Any> encryptedProtoSerializer(
+public fun <T : Any> encryptedProtoSerializer(
     cipher: Cipher,
     kSerializer: KSerializer<T>,
     defaultValue: T,

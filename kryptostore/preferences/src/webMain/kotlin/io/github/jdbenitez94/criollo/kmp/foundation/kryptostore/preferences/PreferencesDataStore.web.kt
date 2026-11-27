@@ -28,10 +28,7 @@ internal actual fun createNamedEncryptedPreferencesDataStore(
     )
 }
 
-internal actual fun createNamedPlainPreferencesDataStore(
-    name: String,
-    migrations: List<DataMigration<Preferences>>,
-): DataStore<Preferences> = PreferenceDataStoreFactory.create(
+internal actual fun createNamedPlainPreferencesDataStore(name: String, migrations: List<DataMigration<Preferences>>): DataStore<Preferences> = PreferenceDataStoreFactory.create(
     storage = WebLocalStorage(serializer = PreferencesSerializer, name = name),
     migrations = migrations,
 )

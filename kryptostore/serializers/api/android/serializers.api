@@ -1,0 +1,125 @@
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/CipherFailureHandlingKt {
+	public static final fun failClosedCorruptionHandler (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;
+	public static synthetic fun failClosedCorruptionHandler$default (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/EncryptedPreferencesSerializer : androidx/datastore/core/okio/OkioSerializer {
+	public fun <init> (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/Cipher;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/EncryptedStoreOptions;)V
+	public synthetic fun <init> (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/Cipher;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/EncryptedStoreOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/Cipher;[B[BZ)V
+	public synthetic fun <init> (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/Cipher;[B[BZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getDefaultValue ()Landroidx/datastore/preferences/core/Preferences;
+	public synthetic fun getDefaultValue ()Ljava/lang/Object;
+	public fun readFrom (Lokio/BufferedSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun writeTo (Landroidx/datastore/preferences/core/Preferences;Lokio/BufferedSink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun writeTo (Ljava/lang/Object;Lokio/BufferedSink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/EncryptedProtoSerializer : androidx/datastore/core/okio/OkioSerializer {
+	public fun <init> (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/ProtoOkioSerializer;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/Cipher;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/EncryptedStoreOptions;)V
+	public synthetic fun <init> (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/ProtoOkioSerializer;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/Cipher;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/EncryptedStoreOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/ProtoOkioSerializer;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/Cipher;[B[BZ)V
+	public synthetic fun <init> (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/ProtoOkioSerializer;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/Cipher;[B[BZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getDefaultValue ()Ljava/lang/Object;
+	public fun readFrom (Lokio/BufferedSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun writeTo (Ljava/lang/Object;Lokio/BufferedSink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/EncryptedStoreOptions {
+	public fun <init> ()V
+	public final fun applyDefaultStoreName (Ljava/lang/String;)V
+	public final fun getAllowPlaintextRead ()Z
+	public final fun getAssociatedData ()[B
+	public final fun getLegacyAssociatedData ()[B
+	public final fun getSchemaVersion ()I
+	public final fun getStoreName ()Ljava/lang/String;
+	public final fun resolvedAssociatedData ()[B
+	public final fun setAllowPlaintextRead (Z)V
+	public final fun setAssociatedData ([B)V
+	public final fun setLegacyAssociatedData ([B)V
+	public final fun setSchemaVersion (I)V
+	public final fun setStoreName (Ljava/lang/String;)V
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/EncryptedStoreOptionsKt {
+	public static final fun EncryptedStoreOptions (Lkotlin/jvm/functions/Function1;)Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/EncryptedStoreOptions;
+	public static final fun deriveStoreAssociatedData (Ljava/lang/String;I)[B
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/KryptostoreFileSystemKt {
+	public static final fun getKryptostoreFileSystem ()Lokio/FileSystem;
+	public static final fun requireKryptostoreFileSystem (Lokio/FileSystem;)Lokio/FileSystem;
+	public static synthetic fun requireKryptostoreFileSystem$default (Lokio/FileSystem;ILjava/lang/Object;)Lokio/FileSystem;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/KryptostorePaths {
+	public static final field INSTANCE Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/KryptostorePaths;
+	public final fun file (Ljava/lang/String;)Lokio/Path;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/KryptostorePaths_androidKt {
+	public static final fun getKryptostoreAndroidFilesDir ()Lokio/Path;
+	public static final fun installKryptostoreAndroidFilesDir (Lokio/Path;)V
+	public static final fun setKryptostoreAndroidFilesDir (Lokio/Path;)V
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/ProtoOkioSerializer : androidx/datastore/core/okio/OkioSerializer {
+	public fun <init> (Lkotlinx/serialization/KSerializer;Ljava/lang/Object;)V
+	public final fun decodeBytes ([B)Ljava/lang/Object;
+	public final fun encodeBytes (Ljava/lang/Object;)[B
+	public fun getDefaultValue ()Ljava/lang/Object;
+	public fun readFrom (Lokio/BufferedSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun writeTo (Ljava/lang/Object;Lokio/BufferedSink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator {
+	public static final field Companion Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$Companion;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$Companion {
+	public final fun file (Lkotlin/jvm/functions/Function0;)Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator;
+	public final fun named (Ljava/lang/String;)Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator;
+	public final fun platform (Lkotlin/jvm/functions/Function0;Ljava/lang/String;)Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$File : io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator {
+	public fun <init> (Lkotlin/jvm/functions/Function0;)V
+	public final fun component1 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Lkotlin/jvm/functions/Function0;)Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$File;
+	public static synthetic fun copy$default (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$File;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$File;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProducePath ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$Named : io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$Named;
+	public static synthetic fun copy$default (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$Named;Ljava/lang/String;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$Named;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$Platform : io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator {
+	public fun <init> (Lkotlin/jvm/functions/Function0;Ljava/lang/String;)V
+	public final fun component1 ()Lkotlin/jvm/functions/Function0;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lkotlin/jvm/functions/Function0;Ljava/lang/String;)Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$Platform;
+	public static synthetic fun copy$default (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$Platform;Lkotlin/jvm/functions/Function0;Ljava/lang/String;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator$Platform;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProducePath ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocatorKt {
+	public static final fun applyDefaultStoreNameTo (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/EncryptedStoreOptions;)V
+	public static final fun resolve (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun resolve (Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+}
+

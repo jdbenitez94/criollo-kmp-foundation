@@ -7,6 +7,6 @@ import io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.Encrypted
  * [EncryptedStoreHandle] that forces a DataStore rewrite so ciphertext is sealed under the
  * current primary key material after rotation.
  */
-fun <T> DataStore<T>.asEncryptedStoreHandle(): EncryptedStoreHandle = EncryptedStoreHandle {
+public fun <T> DataStore<T>.asEncryptedStoreHandle(): EncryptedStoreHandle = EncryptedStoreHandle {
     updateData { it }
 }

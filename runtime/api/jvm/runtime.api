@@ -1,0 +1,42 @@
+public final class io/github/jdbenitez94/criollo/kmp/foundation/runtime/ResultExtensionsKt {
+	public static final fun getOrElseCancellable (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun onFailureExceptCancellation (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/runtime/RetryPolicy {
+	public static final field Companion Lio/github/jdbenitez94/criollo/kmp/foundation/runtime/RetryPolicy$Companion;
+	public static final field DEFAULT_JITTER_FACTOR D
+	public static final field DEFAULT_MAX_ATTEMPTS I
+	public fun <init> ()V
+	public synthetic fun <init> (IJJDLkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (IJJDLkotlin/jvm/functions/Function1;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun copy-jKevqZI (IJJDLkotlin/jvm/functions/Function1;)Lio/github/jdbenitez94/criollo/kmp/foundation/runtime/RetryPolicy;
+	public static synthetic fun copy-jKevqZI$default (Lio/github/jdbenitez94/criollo/kmp/foundation/runtime/RetryPolicy;IJJDLkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/runtime/RetryPolicy;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInitialBackoff-UwyO8pc ()J
+	public final fun getJitterFactor ()D
+	public final fun getMaxAttempts ()I
+	public final fun getMaxBackoff-UwyO8pc ()J
+	public final fun getShouldRetry ()Lkotlin/jvm/functions/Function1;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/runtime/RetryPolicy$Companion {
+	public final fun getDEFAULT ()Lio/github/jdbenitez94/criollo/kmp/foundation/runtime/RetryPolicy;
+	public final fun getDEFAULT_INITIAL_BACKOFF-UwyO8pc ()J
+	public final fun getDEFAULT_MAX_BACKOFF-UwyO8pc ()J
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/runtime/RetryPolicyKt {
+	public static final fun retryWithBackoff (Lio/github/jdbenitez94/criollo/kmp/foundation/runtime/RetryPolicy;Lkotlin/random/Random;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun retryWithBackoff$default (Lio/github/jdbenitez94/criollo/kmp/foundation/runtime/RetryPolicy;Lkotlin/random/Random;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class io/github/jdbenitez94/criollo/kmp/foundation/runtime/RunCatchingCancellableKt {
+	public static final fun resultOfCancellable (Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+	public static final fun rethrowCancellation (Ljava/lang/Object;)Ljava/lang/Object;
+	public static final fun runCatchingCancellable (Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+	public static final fun suspendRunCatchingCancellable (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

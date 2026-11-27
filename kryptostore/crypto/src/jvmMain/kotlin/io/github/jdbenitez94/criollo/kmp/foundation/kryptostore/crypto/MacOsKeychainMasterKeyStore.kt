@@ -26,7 +26,7 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
         )
     }
 
-    override fun readOrCreate(account: String): ByteArray {
+    public override fun readOrCreate(account: String): ByteArray {
         read(account)?.let { return it.copyOf(32) }
         val generated = ByteArray(32).also { SecureRandom().nextBytes(it) }
         write(account, generated)
@@ -73,12 +73,7 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
         if (status != ERR_SEC_DUPLICATE_ITEM) checkStatus(status, "add")
     }
 
-    private fun find(
-        account: String,
-        passwordLength: IntByReference,
-        passwordData: PointerByReference,
-        itemRef: PointerByReference,
-    ): Int {
+    private fun find(account: String, passwordLength: IntByReference, passwordData: PointerByReference, itemRef: PointerByReference): Int {
         val service = SERVICE.encodeToByteArray()
         val accountBytes = account.encodeToByteArray()
         return security.secKeychainFindGenericPassword(
@@ -109,11 +104,11 @@ private object SecurityFunctionMapper : FunctionMapper {
         "cfRelease" to "CFRelease",
     )
 
-    override fun getFunctionName(library: NativeLibrary, method: Method): String = names.getValue(method.name)
+    public override fun getFunctionName(library: NativeLibrary, method: Method): String = names.getValue(method.name)
 }
 
 private interface SecurityLibrary : Library {
-    fun secKeychainFindGenericPassword(
+    public fun secKeychainFindGenericPassword(
         keychainOrArray: Pointer?,
         serviceNameLength: Int,
         serviceName: ByteArray,
@@ -124,7 +119,7 @@ private interface SecurityLibrary : Library {
         itemRef: PointerByReference?,
     ): Int
 
-    fun secKeychainAddGenericPassword(
+    public fun secKeychainAddGenericPassword(
         keychain: Pointer?,
         serviceNameLength: Int,
         serviceName: ByteArray,
@@ -135,9 +130,9 @@ private interface SecurityLibrary : Library {
         itemRef: PointerByReference?,
     ): Int
 
-    fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int
+    public fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int
 
-    fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int
+    public fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int
 
-    fun cfRelease(cf: Pointer?)
+    public fun cfRelease(cf: Pointer?)
 }

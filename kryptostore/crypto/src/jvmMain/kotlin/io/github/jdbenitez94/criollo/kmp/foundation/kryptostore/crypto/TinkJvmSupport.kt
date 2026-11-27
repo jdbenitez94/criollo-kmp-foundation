@@ -10,15 +10,13 @@ internal class JvmMasterKeyAead(private val appId: String) : Aead {
         AesGcmJce(keyBytes)
     }
 
-    override fun encrypt(plaintext: ByteArray, associatedData: ByteArray?): ByteArray =
-        delegate.encrypt(plaintext, associatedData)
+    public override fun encrypt(plaintext: ByteArray, associatedData: ByteArray?): ByteArray = delegate.encrypt(plaintext, associatedData)
 
-    override fun decrypt(ciphertext: ByteArray, associatedData: ByteArray?): ByteArray =
-        delegate.decrypt(ciphertext, associatedData)
+    public override fun decrypt(ciphertext: ByteArray, associatedData: ByteArray?): ByteArray = delegate.decrypt(ciphertext, associatedData)
 }
 
 internal interface JvmSecureMasterKeyStore {
-    fun readOrCreate(account: String): ByteArray
+    public fun readOrCreate(account: String): ByteArray
 
     companion object {
         fun current(appId: String = "default"): JvmSecureMasterKeyStore {

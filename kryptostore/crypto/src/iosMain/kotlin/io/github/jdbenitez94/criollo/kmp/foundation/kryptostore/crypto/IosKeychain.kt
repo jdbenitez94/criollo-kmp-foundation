@@ -49,7 +49,7 @@ import platform.posix.memcpy
  * for platform crypto stays focused on key-lifecycle logic.
  */
 internal class IosKeychain(private val service: String) {
-    fun read(account: String): NSData? = memScoped {
+    public fun read(account: String): NSData? = memScoped {
         val result = alloc<CFTypeRefVar>()
         val query = query(account, returnData = true, includeValue = null, forAdd = false)
         val status = SecItemCopyMatching(query, result.ptr)
@@ -59,7 +59,7 @@ internal class IosKeychain(private val service: String) {
         CFBridgingRelease(result.value) as? NSData
     }
 
-    fun write(account: String, data: NSData) {
+    public fun write(account: String, data: NSData) {
         val updateQuery = query(account, returnData = false, includeValue = null, forAdd = false)
         val values = valueDictionary(data)
         val updateStatus = SecItemUpdate(updateQuery, values)
@@ -76,7 +76,7 @@ internal class IosKeychain(private val service: String) {
         }
     }
 
-    fun delete(account: String) {
+    public fun delete(account: String) {
         val query = query(account, returnData = false, includeValue = null, forAdd = false)
         val status = SecItemDelete(query)
         if (query != null) CFRelease(query)
@@ -145,8 +145,7 @@ internal class IosKeychain(private val service: String) {
     }
 }
 
-internal fun String.toKeychainCfString(): CFStringRef? =
-    CFStringCreateWithCString(kCFAllocatorDefault, this, kCFStringEncodingUTF8)
+internal fun String.toKeychainCfString(): CFStringRef? = CFStringCreateWithCString(kCFAllocatorDefault, this, kCFStringEncodingUTF8)
 
 internal fun NSData.toByteArray(): ByteArray {
     val length = this.length.toInt()

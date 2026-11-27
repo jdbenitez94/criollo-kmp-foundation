@@ -98,8 +98,7 @@ private class MemoryContext : ContextWrapper(null) {
 
     override fun getApplicationContext(): Context = this
 
-    override fun getSharedPreferences(name: String, mode: Int): SharedPreferences =
-        stores.getOrPut(name) { MemoryPreferences() }
+    override fun getSharedPreferences(name: String, mode: Int): SharedPreferences = stores.getOrPut(name) { MemoryPreferences() }
 }
 
 private class MemoryPreferences : SharedPreferences {
@@ -109,8 +108,7 @@ private class MemoryPreferences : SharedPreferences {
     override fun getString(key: String, defValue: String?): String? = values[key] as? String ?: defValue
 
     @Suppress("UNCHECKED_CAST")
-    override fun getStringSet(key: String, defValues: Set<String>?): Set<String>? =
-        (values[key] as? Set<String>) ?: defValues
+    override fun getStringSet(key: String, defValues: Set<String>?): Set<String>? = (values[key] as? Set<String>) ?: defValues
 
     override fun getInt(key: String, defValue: Int): Int = values[key] as? Int ?: defValue
     override fun getLong(key: String, defValue: Long): Long = values[key] as? Long ?: defValue
@@ -118,13 +116,9 @@ private class MemoryPreferences : SharedPreferences {
     override fun getBoolean(key: String, defValue: Boolean): Boolean = values[key] as? Boolean ?: defValue
     override fun contains(key: String): Boolean = key in values
     override fun edit(): SharedPreferences.Editor = MemoryEditor(values)
-    override fun registerOnSharedPreferenceChangeListener(
-        listener: SharedPreferences.OnSharedPreferenceChangeListener?,
-    ) = Unit
+    override fun registerOnSharedPreferenceChangeListener(listener: SharedPreferences.OnSharedPreferenceChangeListener?) = Unit
 
-    override fun unregisterOnSharedPreferenceChangeListener(
-        listener: SharedPreferences.OnSharedPreferenceChangeListener?,
-    ) = Unit
+    override fun unregisterOnSharedPreferenceChangeListener(listener: SharedPreferences.OnSharedPreferenceChangeListener?) = Unit
 }
 
 private class MemoryEditor(private val values: MutableMap<String, Any?>) : SharedPreferences.Editor {
@@ -153,4 +147,16 @@ private class MemoryEditor(private val values: MutableMap<String, Any?>) : Share
     }
 
     private object Removed
+}
+
+class AlgorithmProviderCoverageTest {
+    @Test
+    fun algorithmProvider_defaultGetterThrowsBeforeInitialize() {
+        val provider = object : AlgorithmProvider<String> {
+            override suspend fun initialize() = Unit
+        }
+        kotlin.test.assertFailsWith<IllegalStateException> {
+            provider.algorithm
+        }
+    }
 }

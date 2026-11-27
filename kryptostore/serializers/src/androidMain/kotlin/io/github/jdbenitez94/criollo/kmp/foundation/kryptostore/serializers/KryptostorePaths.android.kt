@@ -8,7 +8,7 @@ import okio.Path
  * Public so the android-delegates artifact can install without sharing `internal` across modules.
  */
 @Volatile
-var kryptostoreAndroidFilesDir: Path? = null
+public var kryptostoreAndroidFilesDir: Path? = null
 
 internal actual fun resolveDataStoreFile(fileName: String): Path {
     val filesDir = kryptostoreAndroidFilesDir
@@ -22,6 +22,6 @@ internal actual fun resolveDataStoreFile(fileName: String): Path {
 }
 
 /** Installs the Android application files directory used by [KryptostorePaths.file]. */
-fun installKryptostoreAndroidFilesDir(directory: Path) {
+public fun installKryptostoreAndroidFilesDir(directory: Path) {
     kryptostoreAndroidFilesDir = directory
 }

@@ -15,20 +15,19 @@ import kotlin.coroutines.cancellation.CancellationException
  *
  * For suspend blocks, use [suspendRunCatchingCancellable] (separate name avoids overload ambiguity).
  */
-inline fun <T> runCatchingCancellable(block: () -> T): Result<T> = resultOfCancellable(block)
+public inline fun <T> runCatchingCancellable(block: () -> T): Result<T> = resultOfCancellable(block)
 
 /**
  * Suspend variant of [runCatchingCancellable]. Use instead of [runCatching] around suspend work.
  *
  * Non-[CancellationException] failures (including [Error]) become [Result.failure].
  */
-suspend inline fun <T> suspendRunCatchingCancellable(block: suspend () -> T): Result<T> =
-    resultOfCancellable { block() }
+public suspend inline fun <T> suspendRunCatchingCancellable(block: suspend () -> T): Result<T> = resultOfCancellable { block() }
 
 /**
  * If this [Result] is a failure caused by [CancellationException], rethrows it; otherwise returns this.
  */
-fun <T> Result<T>.rethrowCancellation(): Result<T> {
+public fun <T> Result<T>.rethrowCancellation(): Result<T> {
     exceptionOrNull()?.let { error ->
         if (error is CancellationException) throw error
     }

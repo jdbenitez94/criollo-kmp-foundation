@@ -20,11 +20,8 @@ import java.io.ByteArrayOutputStream
  * which manages key persistence and rotation automatically. If you construct a [StreamingAeadCipher]
  * for persistent stores, supply a [StreamingAead] primitive backed by a persisted `KeysetHandle`.
  */
-class StreamingAeadCipher(
-    private val streamingAead: StreamingAead,
-    private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
-) : Cipher {
-    override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = withContext(dispatcher) {
+public class StreamingAeadCipher(private val streamingAead: StreamingAead, private val dispatcher: CoroutineDispatcher = Dispatchers.Default) : Cipher {
+    public override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = withContext(dispatcher) {
         val out = ByteArrayOutputStream()
         streamingAead.newEncryptingStream(out, associatedData ?: ByteArray(0)).use { stream ->
             stream.write(message)
@@ -32,7 +29,7 @@ class StreamingAeadCipher(
         out.toByteArray()
     }
 
-    override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = withContext(dispatcher) {
+    public override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = withContext(dispatcher) {
         ByteArrayInputStream(message).use { input ->
             streamingAead.newDecryptingStream(input, associatedData ?: ByteArray(0)).use { stream ->
                 stream.readBytes()
@@ -48,7 +45,7 @@ class StreamingAeadCipher(
  * to a persistent `DataStore` across process restarts; for persistent stores, construct
  * [StreamingAeadCipher] with a [StreamingAead] primitive loaded from a persisted Tink `KeysetHandle`.
  */
-fun createStreamingAeadCipher(dispatcher: CoroutineDispatcher = Dispatchers.Default): StreamingAeadCipher {
+public fun createStreamingAeadCipher(dispatcher: CoroutineDispatcher = Dispatchers.Default): StreamingAeadCipher {
     StreamingAeadConfig.register()
     val handle = KeysetHandle.generateNew(PredefinedStreamingAeadParameters.AES256_GCM_HKDF_1MB)
     return StreamingAeadCipher(handle.getPrimitive(StreamingAead::class.java), dispatcher)

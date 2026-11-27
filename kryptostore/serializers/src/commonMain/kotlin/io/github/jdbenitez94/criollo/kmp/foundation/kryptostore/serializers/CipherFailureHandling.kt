@@ -17,12 +17,7 @@ internal const val ENCRYPTION_ENVELOPE_VERSION = 1
  * [CancellationException] always propagates so a cancelled read cannot be
  * misreported as [CorruptionException] and trigger quarantine.
  */
-internal suspend fun decryptWithAssociatedDataFallback(
-    cipher: Cipher,
-    ciphertext: ByteArray,
-    associatedData: ByteArray,
-    legacyAssociatedData: ByteArray? = null,
-): ByteArray {
+internal suspend fun decryptWithAssociatedDataFallback(cipher: Cipher, ciphertext: ByteArray, associatedData: ByteArray, legacyAssociatedData: ByteArray? = null): ByteArray {
     var lastError: Throwable? = null
     for (aad in associatedDataCandidates(associatedData, legacyAssociatedData)) {
         try {
@@ -43,20 +38,17 @@ internal fun ByteArray.startsWithEncryptedBlobMagic(): Boolean {
     return copyOfRange(0, magic.size).contentEquals(magic)
 }
 
-internal fun rejectPlaintextPayload(): Nothing =
-    throw CorruptionException("Encrypted store rejected plaintext payload (missing $ENCRYPTED_BLOB_MAGIC magic).")
+internal fun rejectPlaintextPayload(): Nothing = throw CorruptionException("Encrypted store rejected plaintext payload (missing $ENCRYPTED_BLOB_MAGIC magic).")
 
 /**
  * Fail-closed corruption handler: quarantine the unreadable file as `*.corrupt` and rethrow.
  * Defaults are never written automatically — recovery requires an explicit user action.
  */
-fun <T> failClosedCorruptionHandler(
-    producePath: () -> Path,
-    fileSystem: () -> FileSystem? = { kryptostoreFileSystem },
-): ReplaceFileCorruptionHandler<T> = ReplaceFileCorruptionHandler { exception ->
-    quarantineCorruptFile(producePath(), fileSystem())
-    throw exception
-}
+public fun <T> failClosedCorruptionHandler(producePath: () -> Path, fileSystem: () -> FileSystem? = { kryptostoreFileSystem }): ReplaceFileCorruptionHandler<T> =
+    ReplaceFileCorruptionHandler { exception ->
+        quarantineCorruptFile(producePath(), fileSystem())
+        throw exception
+    }
 
 internal fun quarantineCorruptFile(path: Path, fileSystem: FileSystem? = kryptostoreFileSystem) {
     if (fileSystem == null || !fileSystem.exists(path)) return
@@ -69,12 +61,11 @@ internal fun quarantineCorruptFile(path: Path, fileSystem: FileSystem? = kryptos
     }
 }
 
-private fun associatedDataCandidates(associatedData: ByteArray, legacyAssociatedData: ByteArray?): List<ByteArray> =
-    buildList {
-        add(associatedData)
-        legacyAssociatedData?.let { legacy ->
-            if (!legacy.contentEquals(associatedData)) add(legacy)
-        }
+private fun associatedDataCandidates(associatedData: ByteArray, legacyAssociatedData: ByteArray?): List<ByteArray> = buildList {
+    add(associatedData)
+    legacyAssociatedData?.let { legacy ->
+        if (!legacy.contentEquals(associatedData)) add(legacy)
     }
+}
 
 private const val CORRUPT_SUFFIX = ".corrupt"

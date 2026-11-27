@@ -18,7 +18,7 @@ import androidx.datastore.core.okio.OkioStorage as PlainOkioStorage
  *
  * Readable without a Cipher (unencrypted protobuf on disk / IndexedDB).
  */
-fun <T : Any> createPlainProtoDataStore(
+public fun <T : Any> createPlainProtoDataStore(
     storage: Storage<T>,
     migrations: List<PlainDataMigration<T>> = emptyList(),
     corruptionHandler: ReplaceFileCorruptionHandler<T>? = null,
@@ -32,7 +32,7 @@ fun <T : Any> createPlainProtoDataStore(
  * Canonical plain typed factory. Prefer [StoreLocator.Platform] from commonMain
  * (Okio on file targets, IndexedDB on JS/Wasm).
  */
-fun <T : Any> createPlainProtoDataStore(
+public fun <T : Any> createPlainProtoDataStore(
     kSerializer: KSerializer<T>,
     defaultValue: T,
     locator: StoreLocator,
@@ -61,7 +61,7 @@ fun <T : Any> createPlainProtoDataStore(
 /**
  * Okio typed path factory without encryption. Prefer [StoreLocator.File] from shared code.
  */
-fun <T : Any> createPlainProtoDataStore(
+public fun <T : Any> createPlainProtoDataStore(
     kSerializer: KSerializer<T>,
     defaultValue: T,
     producePath: () -> Path,
@@ -81,12 +81,6 @@ fun <T : Any> createPlainProtoDataStore(
 }
 
 /** Builds a [ProtoOkioSerializer] for custom [Storage] (e.g. IndexedDB) without encryption. */
-fun <T : Any> plainProtoSerializer(kSerializer: KSerializer<T>, defaultValue: T): ProtoOkioSerializer<T> =
-    ProtoOkioSerializer(kSerializer, defaultValue)
+public fun <T : Any> plainProtoSerializer(kSerializer: KSerializer<T>, defaultValue: T): ProtoOkioSerializer<T> = ProtoOkioSerializer(kSerializer, defaultValue)
 
-internal expect fun <T : Any> createNamedPlainProtoDataStore(
-    kSerializer: KSerializer<T>,
-    defaultValue: T,
-    name: String,
-    migrations: List<PlainDataMigration<T>>,
-): DataStore<T>
+internal expect fun <T : Any> createNamedPlainProtoDataStore(kSerializer: KSerializer<T>, defaultValue: T, name: String, migrations: List<PlainDataMigration<T>>): DataStore<T>

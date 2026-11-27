@@ -11,12 +11,12 @@ import kotlin.coroutines.cancellation.CancellationException
  *
  * Distinct from [kotlin.Result]; import this type explicitly when both are in scope.
  */
-sealed interface Result<out T> {
-    data class Success<T>(val data: T) : Result<T>
+public sealed interface Result<out T> {
+    public data class Success<T>(val data: T) : Result<T>
 
-    data class Error(val exception: Throwable) : Result<Nothing>
+    public data class Error(val exception: Throwable) : Result<Nothing>
 
-    data object Loading : Result<Nothing>
+    public data object Loading : Result<Nothing>
 }
 
 /**
@@ -25,9 +25,13 @@ sealed interface Result<out T> {
  *
  * [CancellationException] is rethrown so structured concurrency is preserved.
  */
-fun <T> Flow<T>.asResult(): Flow<Result<T>> = map<T, Result<T>> { Result.Success(it) }
+public fun <T> Flow<T>.asResult(): Flow<Result<T>> = map<T, Result<T>> { Result.Success(it) }
     .onStart { emit(Result.Loading) }
     .catch { cause ->
-        if (cause is CancellationException) throw cause
+        cause.rethrowIfCancellation()
         emit(Result.Error(cause))
     }
+
+internal fun Throwable.rethrowIfCancellation() {
+    if (this is CancellationException) throw this
+}

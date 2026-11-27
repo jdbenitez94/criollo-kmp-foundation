@@ -1,0 +1,4 @@
+public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/viewmodel/ViewModelTaskScopeKt {
+	public static final fun taskScope (Landroidx/lifecycle/ViewModel;)Lkotlin/properties/ReadOnlyProperty;
+}
+

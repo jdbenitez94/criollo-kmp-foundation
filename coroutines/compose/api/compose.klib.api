@@ -1,0 +1,9 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <criollo_coroutines_compose>
+final fun io.github.jdbenitez94.criollo.kmp.foundation.coroutines.compose/rememberTaskScope(androidx.compose.runtime/Composer?, kotlin/Int): io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope // io.github.jdbenitez94.criollo.kmp.foundation.coroutines.compose/rememberTaskScope|rememberTaskScope(androidx.compose.runtime.Composer?;kotlin.Int){}[0]

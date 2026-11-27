@@ -43,42 +43,42 @@ internal actual object CryptoBindings {
         }
     }
 
-    actual fun install() {
+    public actual fun install() {
         ensureInitialized()
         jsInstall()
     }
 
-    actual fun ensureKeyring(appId: String): Promise<JsAny?> {
+    public actual fun ensureKeyring(appId: String): Promise<JsAny?> {
         ensureInitialized()
         return jsEnsureKeyring(appId)
     }
 
-    actual fun encrypt(appId: String, plaintextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
+    public actual fun encrypt(appId: String, plaintextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
         ensureInitialized()
         return jsEncrypt(appId, plaintextBase64, associatedDataBase64)
     }
 
-    actual fun decrypt(appId: String, ciphertextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
+    public actual fun decrypt(appId: String, ciphertextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
         ensureInitialized()
         return jsDecrypt(appId, ciphertextBase64, associatedDataBase64)
     }
 
-    actual fun rotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?> {
+    public actual fun rotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?> {
         ensureInitialized()
         return jsRotateIfNeeded(appId, periodMs, nowMillis)
     }
 
-    actual fun listKeyIds(appId: String): Promise<JsAny?> {
+    public actual fun listKeyIds(appId: String): Promise<JsAny?> {
         ensureInitialized()
         return jsListKeyIds(appId)
     }
 
-    actual fun deleteKey(appId: String, keyId: String): Promise<JsAny?> {
+    public actual fun deleteKey(appId: String, keyId: String): Promise<JsAny?> {
         ensureInitialized()
         return jsDeleteKey(appId, keyId)
     }
 
-    actual fun getActiveKeyId(appId: String): Promise<JsAny?> {
+    public actual fun getActiveKeyId(appId: String): Promise<JsAny?> {
         ensureInitialized()
         return jsGetActiveKeyId(appId)
     }

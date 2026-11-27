@@ -11,36 +11,55 @@ import kotlin.coroutines.cancellation.CancellationException
  *
  * Use [Result] when a plain spinner is enough; use [Loadable] when the UI needs a progress bar.
  */
-sealed interface Loadable<out T> {
+public sealed interface Loadable<out T> {
     /**
      * Load in flight. [progress] is a fraction in `0f..1f`, or `null` when indeterminate.
+     * [current] and [total] optionally track raw units (e.g. bytes); when [progress] is `null`
+     * and [current] != null and [total] != null && [total] > 0, [progress] is not autofilled
+     * unless constructed via [LoadEvent.Progress] or explicitly provided.
      */
-    data class Loading(val progress: Float? = null) : Loadable<Nothing> {
+    public data class Loading(val progress: Float? = null, val current: Long? = null, val total: Long? = null) : Loadable<Nothing> {
         init {
             require(progress == null || progress in 0f..1f) {
                 "progress must be in 0f..1f or null, was $progress"
             }
+            require(current == null || current >= 0L) {
+                "current must be >= 0 or null, was $current"
+            }
+            require(total == null || total >= 0L) {
+                "total must be >= 0 or null, was $total"
+            }
         }
     }
 
-    data class Success<T>(val data: T) : Loadable<T>
+    public data class Success<T>(val data: T) : Loadable<T>
 
-    data class Error(val exception: Throwable) : Loadable<Nothing>
+    public data class Error(val exception: Throwable) : Loadable<Nothing>
 }
 
 /**
  * Events emitted by a producer that reports progress before delivering its value.
  */
-sealed interface LoadEvent<out T> {
+public sealed interface LoadEvent<out T> {
     /** Intermediate progress. [fraction] in `0f..1f`, or `null` when indeterminate. */
-    data class Progress(val fraction: Float? = null) : LoadEvent<Nothing>
+    public data class Progress(val fraction: Float? = null, val current: Long? = null, val total: Long? = null) : LoadEvent<Nothing> {
+        public constructor(current: Long, total: Long?) : this(
+            fraction = if (total != null && total > 0L) {
+                (current.toFloat() / total.toFloat()).coerceIn(0f, 1f)
+            } else {
+                null
+            },
+            current = current,
+            total = total,
+        )
+    }
 
     /** Final (or next) value. */
-    data class Done<T>(val value: T) : LoadEvent<T>
+    public data class Done<T>(val value: T) : LoadEvent<T>
 }
 
-/** Shorthand for a [Flow] of [LoadEvent]s, e.g. the return type of a download or upload producer. */
-typealias LoadFlow<T> = Flow<LoadEvent<T>>
+/** Shorthand for a [Flow] of [LoadEvent]s, e.g. the return type of download or upload producer. */
+public typealias LoadFlow<T> = Flow<LoadEvent<T>>
 
 /**
  * Maps [LoadEvent]s to [Loadable]: emits [Loadable.Loading] (indeterminate) on start,
@@ -49,27 +68,27 @@ typealias LoadFlow<T> = Flow<LoadEvent<T>>
  *
  * [CancellationException] is rethrown so structured concurrency is preserved.
  */
-fun <T> LoadFlow<T>.asLoadable(): Flow<Loadable<T>> = map<LoadEvent<T>, Loadable<T>> { event ->
+public fun <T> LoadFlow<T>.asLoadable(): Flow<Loadable<T>> = map<LoadEvent<T>, Loadable<T>> { event ->
     when (event) {
-        is LoadEvent.Progress -> Loadable.Loading(event.fraction)
+        is LoadEvent.Progress -> Loadable.Loading(event.fraction, event.current, event.total)
         is LoadEvent.Done -> Loadable.Success(event.value)
     }
 }
     .onStart { emit(Loadable.Loading()) }
     .catch { cause ->
-        if (cause is CancellationException) throw cause
+        cause.rethrowIfCancellation()
         emit(Loadable.Error(cause))
     }
 
 /** Converts to [Result]; progress information is dropped. */
-fun <T> Loadable<T>.toResult(): Result<T> = when (this) {
+public fun <T> Loadable<T>.toResult(): Result<T> = when (this) {
     is Loadable.Loading -> Result.Loading
     is Loadable.Success -> Result.Success(data)
     is Loadable.Error -> Result.Error(exception)
 }
 
 /** Converts to [Loadable]; [Result.Loading] becomes an indeterminate [Loadable.Loading]. */
-fun <T> Result<T>.toLoadable(): Loadable<T> = when (this) {
+public fun <T> Result<T>.toLoadable(): Loadable<T> = when (this) {
     is Result.Loading -> Loadable.Loading()
     is Result.Success -> Loadable.Success(data)
     is Result.Error -> Loadable.Error(exception)

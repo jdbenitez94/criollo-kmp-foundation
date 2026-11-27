@@ -11,7 +11,7 @@ import java.util.EnumSet
  * `~/.kryptostore/<appId>/`. Prefer OS credential stores when available.
  */
 internal class PosixSealedFileMasterKeyStore(private val appId: String) : JvmSecureMasterKeyStore {
-    override fun readOrCreate(account: String): ByteArray {
+    public override fun readOrCreate(account: String): ByteArray {
         val baseDir = File(System.getProperty("user.home"), ".kryptostore/$appId/crypto").apply {
             mkdirs()
             runCatching {

@@ -5,4 +5,4 @@ package io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.migrate
  * Prefer this artifact only from Android/JVM apps migrating off unenveloped AEAD blobs.
  */
 @Suppress("unused")
-object KryptostoreMigrateAndroid
+public object KryptostoreMigrateAndroid

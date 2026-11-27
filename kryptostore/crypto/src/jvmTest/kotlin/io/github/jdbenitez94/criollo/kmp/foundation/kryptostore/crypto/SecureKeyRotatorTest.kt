@@ -49,8 +49,7 @@ private class InMemorySecureKeyStore : SecureKeyStore {
         if (keyId !in index) index += keyId
     }
 
-    override suspend fun readKey(keyId: String): ByteArray =
-        keys[keyId] ?: randomPlatformAesKey().also { writeKey(keyId, it) }
+    override suspend fun readKey(keyId: String): ByteArray = keys[keyId] ?: randomPlatformAesKey().also { writeKey(keyId, it) }
 
     override suspend fun writeKey(keyId: String, key: ByteArray) {
         keys[keyId] = key

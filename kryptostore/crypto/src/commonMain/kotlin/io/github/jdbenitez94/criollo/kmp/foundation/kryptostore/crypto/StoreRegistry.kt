@@ -7,8 +7,8 @@ import kotlinx.coroutines.sync.withLock
  * Handle for an encrypted store that can rewrite ciphertext under the current [Cipher]
  * after key rotation (REQ-ROT-01).
  */
-fun interface EncryptedStoreHandle {
-    suspend fun reEncryptInPlace()
+public fun interface EncryptedStoreHandle {
+    public suspend fun reEncryptInPlace()
 }
 
 /**
@@ -17,7 +17,7 @@ fun interface EncryptedStoreHandle {
  * Register stores during app startup (before concurrent [CryptoRuntime.initialize]).
  * [reEncryptAll] runs handles sequentially so a failure fails closed (REQ-ROT-03).
  */
-class StoreRegistry {
+public class StoreRegistry {
     private val mutex = Mutex()
     private val handles = mutableListOf<EncryptedStoreHandle>()
 
@@ -26,7 +26,7 @@ class StoreRegistry {
      *
      * Must not race with [reEncryptAll]; call during single-threaded startup.
      */
-    fun register(handle: EncryptedStoreHandle) {
+    public fun register(handle: EncryptedStoreHandle) {
         check(mutex.tryLock()) {
             "StoreRegistry.register contended; register stores before CryptoRuntime.initialize()"
         }
@@ -42,7 +42,7 @@ class StoreRegistry {
     /**
      * Removes [handle] from the registry if present.
      */
-    fun unregister(handle: EncryptedStoreHandle) {
+    public fun unregister(handle: EncryptedStoreHandle) {
         check(mutex.tryLock()) {
             "StoreRegistry.unregister contended; unregister outside of initialize()"
         }
@@ -56,7 +56,7 @@ class StoreRegistry {
     /**
      * Sequentially invokes [EncryptedStoreHandle.reEncryptInPlace] on all registered handles.
      */
-    suspend fun reEncryptAll() {
+    public suspend fun reEncryptAll() {
         val snapshot = mutex.withLock { handles.toList() }
         for (handle in snapshot) {
             handle.reEncryptInPlace()
@@ -64,7 +64,7 @@ class StoreRegistry {
     }
 
     /** Test / diagnostics: number of registered handles. */
-    fun size(): Int {
+    public fun size(): Int {
         check(mutex.tryLock()) { "StoreRegistry.size contended" }
         try {
             return handles.size

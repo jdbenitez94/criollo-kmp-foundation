@@ -1,0 +1,139 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <criollo_kryptostore_crypto>
+abstract fun interface io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/EncryptedStoreHandle { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/EncryptedStoreHandle|null[0]
+    abstract suspend fun reEncryptInPlace() // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/EncryptedStoreHandle.reEncryptInPlace|reEncryptInPlace(){}[0]
+}
+
+abstract fun interface io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KryptoLog { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KryptoLog|null[0]
+    abstract fun error(kotlin/Throwable?, kotlin/Function0<kotlin/String>) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KryptoLog.error|error(kotlin.Throwable?;kotlin.Function0<kotlin.String>){}[0]
+
+    final object Companion { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KryptoLog.Companion|null[0]
+        final val NoOp // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KryptoLog.Companion.NoOp|{}NoOp[0]
+            final fun <get-NoOp>(): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KryptoLog // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KryptoLog.Companion.NoOp.<get-NoOp>|<get-NoOp>(){}[0]
+    }
+}
+
+abstract interface <#A: kotlin/Any?> io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/AlgorithmProvider { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/AlgorithmProvider|null[0]
+    open val algorithm // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/AlgorithmProvider.algorithm|{}algorithm[0]
+        open fun <get-algorithm>(): #A // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/AlgorithmProvider.algorithm.<get-algorithm>|<get-algorithm>(){}[0]
+
+    abstract suspend fun initialize() // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/AlgorithmProvider.initialize|initialize(){}[0]
+}
+
+abstract interface io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher|null[0]
+    abstract suspend fun decrypt(kotlin/ByteArray, kotlin/ByteArray? = ...): kotlin/ByteArray // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher.decrypt|decrypt(kotlin.ByteArray;kotlin.ByteArray?){}[0]
+    abstract suspend fun encrypt(kotlin/ByteArray, kotlin/ByteArray? = ...): kotlin/ByteArray // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher.encrypt|encrypt(kotlin.ByteArray;kotlin.ByteArray?){}[0]
+}
+
+abstract interface io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotator { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotator|null[0]
+    abstract suspend fun rotateKeyIfNeeded(): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotator.rotateKeyIfNeeded|rotateKeyIfNeeded(){}[0]
+}
+
+sealed interface io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState|null[0]
+    final class Error : io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Error|null[0]
+        constructor <init>(kotlin/Throwable) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Error.<init>|<init>(kotlin.Throwable){}[0]
+
+        final val cause // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Error.cause|{}cause[0]
+            final fun <get-cause>(): kotlin/Throwable // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Error.cause.<get-cause>|<get-cause>(){}[0]
+
+        final fun component1(): kotlin/Throwable // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Error.component1|component1(){}[0]
+        final fun copy(kotlin/Throwable = ...): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Error // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Error.copy|copy(kotlin.Throwable){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Error.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Error.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Error.toString|toString(){}[0]
+    }
+
+    final object Initializing : io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Initializing|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Initializing.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Initializing.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Initializing.toString|toString(){}[0]
+    }
+
+    final object Ready : io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Ready|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Ready.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Ready.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState.Ready.toString|toString(){}[0]
+    }
+}
+
+final class io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntime { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntime|null[0]
+    constructor <init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotator, kotlin.coroutines/SuspendFunction0<kotlin/Unit>, kotlin.coroutines/SuspendFunction0<kotlin/Unit> = ..., io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher, io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/StoreRegistry = ..., io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KryptoLog = ...) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntime.<init>|<init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.KeyRotator;kotlin.coroutines.SuspendFunction0<kotlin.Unit>;kotlin.coroutines.SuspendFunction0<kotlin.Unit>;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.Cipher;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.StoreRegistry;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.KryptoLog){}[0]
+    constructor <init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack, io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/StoreRegistry = ..., io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KryptoLog = ...) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntime.<init>|<init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.PlatformCryptoStack;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.StoreRegistry;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.KryptoLog){}[0]
+
+    final val cipher // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntime.cipher|{}cipher[0]
+        final fun <get-cipher>(): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntime.cipher.<get-cipher>|<get-cipher>(){}[0]
+    final val registry // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntime.registry|{}registry[0]
+        final fun <get-registry>(): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/StoreRegistry // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntime.registry.<get-registry>|<get-registry>(){}[0]
+    final val state // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntime.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntimeState> // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntime.state.<get-state>|<get-state>(){}[0]
+
+    final suspend fun initialize() // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/CryptoRuntime.initialize|initialize(){}[0]
+}
+
+final class io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig|null[0]
+    constructor <init>(kotlin.time/Duration = ..., kotlin.time/Duration = ..., kotlin/Int = ...) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.<init>|<init>(kotlin.time.Duration;kotlin.time.Duration;kotlin.Int){}[0]
+
+    final val initialBackoff // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.initialBackoff|{}initialBackoff[0]
+        final fun <get-initialBackoff>(): kotlin.time/Duration // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.initialBackoff.<get-initialBackoff>|<get-initialBackoff>(){}[0]
+    final val maxRetries // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.maxRetries|{}maxRetries[0]
+        final fun <get-maxRetries>(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.maxRetries.<get-maxRetries>|<get-maxRetries>(){}[0]
+    final val rotationPeriod // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.rotationPeriod|{}rotationPeriod[0]
+        final fun <get-rotationPeriod>(): kotlin.time/Duration // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.rotationPeriod.<get-rotationPeriod>|<get-rotationPeriod>(){}[0]
+
+    final fun component1(): kotlin.time/Duration // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.component1|component1(){}[0]
+    final fun component2(): kotlin.time/Duration // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.component3|component3(){}[0]
+    final fun copy(kotlin.time/Duration = ..., kotlin.time/Duration = ..., kotlin/Int = ...): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.copy|copy(kotlin.time.Duration;kotlin.time.Duration;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.toString|toString(){}[0]
+
+    final object Companion { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.Companion|null[0]
+        final val DEFAULT // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.Companion.DEFAULT|{}DEFAULT[0]
+            final fun <get-DEFAULT>(): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig.Companion.DEFAULT.<get-DEFAULT>|<get-DEFAULT>(){}[0]
+    }
+}
+
+final class io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack|null[0]
+    constructor <init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher, io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotator, kotlin.coroutines/SuspendFunction0<kotlin/Unit> = ..., kotlin.coroutines/SuspendFunction0<kotlin/Unit> = ...) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.<init>|<init>(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.Cipher;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.KeyRotator;kotlin.coroutines.SuspendFunction0<kotlin.Unit>;kotlin.coroutines.SuspendFunction0<kotlin.Unit>){}[0]
+
+    final val cipher // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.cipher|{}cipher[0]
+        final fun <get-cipher>(): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.cipher.<get-cipher>|<get-cipher>(){}[0]
+    final val keyRotator // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.keyRotator|{}keyRotator[0]
+        final fun <get-keyRotator>(): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotator // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.keyRotator.<get-keyRotator>|<get-keyRotator>(){}[0]
+    final val postMigrationCleanup // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.postMigrationCleanup|{}postMigrationCleanup[0]
+        final fun <get-postMigrationCleanup>(): kotlin.coroutines/SuspendFunction0<kotlin/Unit> // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.postMigrationCleanup.<get-postMigrationCleanup>|<get-postMigrationCleanup>(){}[0]
+    final val postRotationInit // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.postRotationInit|{}postRotationInit[0]
+        final fun <get-postRotationInit>(): kotlin.coroutines/SuspendFunction0<kotlin/Unit> // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.postRotationInit.<get-postRotationInit>|<get-postRotationInit>(){}[0]
+
+    final fun component1(): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.component1|component1(){}[0]
+    final fun component2(): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotator // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.component2|component2(){}[0]
+    final fun component3(): kotlin.coroutines/SuspendFunction0<kotlin/Unit> // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.component3|component3(){}[0]
+    final fun component4(): kotlin.coroutines/SuspendFunction0<kotlin/Unit> // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.component4|component4(){}[0]
+    final fun copy(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher = ..., io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotator = ..., kotlin.coroutines/SuspendFunction0<kotlin/Unit> = ..., kotlin.coroutines/SuspendFunction0<kotlin/Unit> = ...): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.copy|copy(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.Cipher;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.KeyRotator;kotlin.coroutines.SuspendFunction0<kotlin.Unit>;kotlin.coroutines.SuspendFunction0<kotlin.Unit>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack.toString|toString(){}[0]
+}
+
+final class io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/StoreRegistry { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/StoreRegistry|null[0]
+    constructor <init>() // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/StoreRegistry.<init>|<init>(){}[0]
+
+    final fun register(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/EncryptedStoreHandle) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/StoreRegistry.register|register(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.EncryptedStoreHandle){}[0]
+    final fun size(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/StoreRegistry.size|size(){}[0]
+    final fun unregister(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/EncryptedStoreHandle) // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/StoreRegistry.unregister|unregister(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.EncryptedStoreHandle){}[0]
+    final suspend fun reEncryptAll() // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/StoreRegistry.reEncryptAll|reEncryptAll(){}[0]
+}
+
+final const val io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/ENCRYPTED_BLOB_MAGIC // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/ENCRYPTED_BLOB_MAGIC|{}ENCRYPTED_BLOB_MAGIC[0]
+    final fun <get-ENCRYPTED_BLOB_MAGIC>(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/ENCRYPTED_BLOB_MAGIC.<get-ENCRYPTED_BLOB_MAGIC>|<get-ENCRYPTED_BLOB_MAGIC>(){}[0]
+final const val io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/WEB_CRYPTO_DB_NAME // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/WEB_CRYPTO_DB_NAME|{}WEB_CRYPTO_DB_NAME[0]
+    final fun <get-WEB_CRYPTO_DB_NAME>(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/WEB_CRYPTO_DB_NAME.<get-WEB_CRYPTO_DB_NAME>|<get-WEB_CRYPTO_DB_NAME>(){}[0]
+
+final fun io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/createPlatformCryptoStack(kotlin/String, io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/KeyRotationConfig = ...): io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/PlatformCryptoStack // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/createPlatformCryptoStack|createPlatformCryptoStack(kotlin.String;io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.KeyRotationConfig){}[0]

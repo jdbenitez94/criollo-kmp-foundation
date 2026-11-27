@@ -10,7 +10,7 @@ import io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.ENCRYPTED
  * (REQ-MIG-03, REQ-MIG-04). Automatic decrypt of security-crypto formats is out of scope
  * without forbidden dependencies.
  */
-object LegacyAeadMigration {
+public object LegacyAeadMigration {
     /**
      * Decrypts a raw Tink AEAD (or [Cipher]-compatible) blob that has **no**
      * [ENCRYPTED_BLOB_MAGIC] envelope — e.g. older AeadSerializer-shaped payloads.
@@ -18,11 +18,7 @@ object LegacyAeadMigration {
      * After decrypt, re-write via EncryptedProtoSerializer / EncryptedPreferencesSerializer
      * so subsequent reads use envelope v1.
      */
-    suspend fun decryptUnenveloped(
-        cipher: Cipher,
-        ciphertext: ByteArray,
-        associatedData: ByteArray? = null,
-    ): ByteArray {
+    public suspend fun decryptUnenveloped(cipher: Cipher, ciphertext: ByteArray, associatedData: ByteArray? = null): ByteArray {
         require(ciphertext.isNotEmpty()) { "ciphertext must not be empty" }
         require(!ciphertext.startsWithMagic()) {
             "Payload already has $ENCRYPTED_BLOB_MAGIC envelope; use Encrypted*Serializer instead"

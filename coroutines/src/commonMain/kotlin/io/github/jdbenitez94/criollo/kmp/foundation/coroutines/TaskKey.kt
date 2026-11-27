@@ -6,18 +6,18 @@ package io.github.jdbenitez94.criollo.kmp.foundation.coroutines
  * Prefer defining domain keys in the app layer (for example a sealed hierarchy with `TaskKey.of(...)`)
  * instead of scattering raw strings at call sites.
  */
-class TaskKey private constructor(val value: String) {
+public class TaskKey private constructor(public val value: String) {
     init {
         require(value.isNotBlank()) { "TaskKey must not be blank" }
     }
 
-    override fun equals(other: Any?): Boolean = other is TaskKey && value == other.value
+    public override fun equals(other: Any?): Boolean = other is TaskKey && value == other.value
 
-    override fun hashCode(): Int = value.hashCode()
+    public override fun hashCode(): Int = value.hashCode()
 
-    override fun toString(): String = value
+    public override fun toString(): String = value
 
-    companion object {
-        fun of(value: String): TaskKey = TaskKey(value)
+    public companion object {
+        public fun of(value: String): TaskKey = TaskKey(value)
     }
 }
