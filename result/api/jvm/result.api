@@ -1,18 +1,18 @@
-public abstract interface class io/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent {
+public abstract interface class dev/jdbenitez94/criollo/result/LoadEvent {
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent$Done : io/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent {
+public final class dev/jdbenitez94/criollo/result/LoadEvent$Done : dev/jdbenitez94/criollo/result/LoadEvent {
 	public fun <init> (Ljava/lang/Object;)V
 	public final fun component1 ()Ljava/lang/Object;
-	public final fun copy (Ljava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent$Done;
-	public static synthetic fun copy$default (Lio/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent$Done;Ljava/lang/Object;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent$Done;
+	public final fun copy (Ljava/lang/Object;)Ldev/jdbenitez94/criollo/result/LoadEvent$Done;
+	public static synthetic fun copy$default (Ldev/jdbenitez94/criollo/result/LoadEvent$Done;Ljava/lang/Object;ILjava/lang/Object;)Ldev/jdbenitez94/criollo/result/LoadEvent$Done;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getValue ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent$Progress : io/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent {
+public final class dev/jdbenitez94/criollo/result/LoadEvent$Progress : dev/jdbenitez94/criollo/result/LoadEvent {
 	public fun <init> ()V
 	public fun <init> (JLjava/lang/Long;)V
 	public fun <init> (Ljava/lang/Float;Ljava/lang/Long;Ljava/lang/Long;)V
@@ -20,8 +20,8 @@ public final class io/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent
 	public final fun component1 ()Ljava/lang/Float;
 	public final fun component2 ()Ljava/lang/Long;
 	public final fun component3 ()Ljava/lang/Long;
-	public final fun copy (Ljava/lang/Float;Ljava/lang/Long;Ljava/lang/Long;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent$Progress;
-	public static synthetic fun copy$default (Lio/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent$Progress;Ljava/lang/Float;Ljava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent$Progress;
+	public final fun copy (Ljava/lang/Float;Ljava/lang/Long;Ljava/lang/Long;)Ldev/jdbenitez94/criollo/result/LoadEvent$Progress;
+	public static synthetic fun copy$default (Ldev/jdbenitez94/criollo/result/LoadEvent$Progress;Ljava/lang/Float;Ljava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Ldev/jdbenitez94/criollo/result/LoadEvent$Progress;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCurrent ()Ljava/lang/Long;
 	public final fun getFraction ()Ljava/lang/Float;
@@ -30,29 +30,29 @@ public final class io/github/jdbenitez94/criollo/kmp/foundation/result/LoadEvent
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class io/github/jdbenitez94/criollo/kmp/foundation/result/Loadable {
+public abstract interface class dev/jdbenitez94/criollo/result/Loadable {
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Error : io/github/jdbenitez94/criollo/kmp/foundation/result/Loadable {
+public final class dev/jdbenitez94/criollo/result/Loadable$Error : dev/jdbenitez94/criollo/result/Loadable {
 	public fun <init> (Ljava/lang/Throwable;)V
 	public final fun component1 ()Ljava/lang/Throwable;
-	public final fun copy (Ljava/lang/Throwable;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Error;
-	public static synthetic fun copy$default (Lio/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Error;Ljava/lang/Throwable;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Error;
+	public final fun copy (Ljava/lang/Throwable;)Ldev/jdbenitez94/criollo/result/Loadable$Error;
+	public static synthetic fun copy$default (Ldev/jdbenitez94/criollo/result/Loadable$Error;Ljava/lang/Throwable;ILjava/lang/Object;)Ldev/jdbenitez94/criollo/result/Loadable$Error;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getException ()Ljava/lang/Throwable;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Loading : io/github/jdbenitez94/criollo/kmp/foundation/result/Loadable {
+public final class dev/jdbenitez94/criollo/result/Loadable$Loading : dev/jdbenitez94/criollo/result/Loadable {
 	public fun <init> ()V
 	public fun <init> (Ljava/lang/Float;Ljava/lang/Long;Ljava/lang/Long;)V
 	public synthetic fun <init> (Ljava/lang/Float;Ljava/lang/Long;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/Float;
 	public final fun component2 ()Ljava/lang/Long;
 	public final fun component3 ()Ljava/lang/Long;
-	public final fun copy (Ljava/lang/Float;Ljava/lang/Long;Ljava/lang/Long;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Loading;
-	public static synthetic fun copy$default (Lio/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Loading;Ljava/lang/Float;Ljava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Loading;
+	public final fun copy (Ljava/lang/Float;Ljava/lang/Long;Ljava/lang/Long;)Ldev/jdbenitez94/criollo/result/Loadable$Loading;
+	public static synthetic fun copy$default (Ldev/jdbenitez94/criollo/result/Loadable$Loading;Ljava/lang/Float;Ljava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Ldev/jdbenitez94/criollo/result/Loadable$Loading;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCurrent ()Ljava/lang/Long;
 	public final fun getProgress ()Ljava/lang/Float;
@@ -61,56 +61,57 @@ public final class io/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Success : io/github/jdbenitez94/criollo/kmp/foundation/result/Loadable {
+public final class dev/jdbenitez94/criollo/result/Loadable$Success : dev/jdbenitez94/criollo/result/Loadable {
 	public fun <init> (Ljava/lang/Object;)V
 	public final fun component1 ()Ljava/lang/Object;
-	public final fun copy (Ljava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Success;
-	public static synthetic fun copy$default (Lio/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Success;Ljava/lang/Object;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Loadable$Success;
+	public final fun copy (Ljava/lang/Object;)Ldev/jdbenitez94/criollo/result/Loadable$Success;
+	public static synthetic fun copy$default (Ldev/jdbenitez94/criollo/result/Loadable$Success;Ljava/lang/Object;ILjava/lang/Object;)Ldev/jdbenitez94/criollo/result/Loadable$Success;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getData ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/result/LoadableKt {
+public final class dev/jdbenitez94/criollo/result/LoadableKt {
 	public static final fun asLoadable (Lkotlinx/coroutines/flow/Flow;)Lkotlinx/coroutines/flow/Flow;
-	public static final fun toLoadable (Lio/github/jdbenitez94/criollo/kmp/foundation/result/Result;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Loadable;
-	public static final fun toResult (Lio/github/jdbenitez94/criollo/kmp/foundation/result/Loadable;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Result;
+	public static final fun toLoadable (Ldev/jdbenitez94/criollo/result/Outcome;)Ldev/jdbenitez94/criollo/result/Loadable;
+	public static final fun toOutcome (Ldev/jdbenitez94/criollo/result/Loadable;)Ldev/jdbenitez94/criollo/result/Outcome;
 }
 
-public abstract interface class io/github/jdbenitez94/criollo/kmp/foundation/result/Result {
+public abstract interface class dev/jdbenitez94/criollo/result/Outcome {
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/result/Result$Error : io/github/jdbenitez94/criollo/kmp/foundation/result/Result {
+public final class dev/jdbenitez94/criollo/result/Outcome$Error : dev/jdbenitez94/criollo/result/Outcome {
 	public fun <init> (Ljava/lang/Throwable;)V
 	public final fun component1 ()Ljava/lang/Throwable;
-	public final fun copy (Ljava/lang/Throwable;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Result$Error;
-	public static synthetic fun copy$default (Lio/github/jdbenitez94/criollo/kmp/foundation/result/Result$Error;Ljava/lang/Throwable;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Result$Error;
+	public final fun copy (Ljava/lang/Throwable;)Ldev/jdbenitez94/criollo/result/Outcome$Error;
+	public static synthetic fun copy$default (Ldev/jdbenitez94/criollo/result/Outcome$Error;Ljava/lang/Throwable;ILjava/lang/Object;)Ldev/jdbenitez94/criollo/result/Outcome$Error;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getException ()Ljava/lang/Throwable;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/result/Result$Loading : io/github/jdbenitez94/criollo/kmp/foundation/result/Result {
-	public static final field INSTANCE Lio/github/jdbenitez94/criollo/kmp/foundation/result/Result$Loading;
+public final class dev/jdbenitez94/criollo/result/Outcome$Loading : dev/jdbenitez94/criollo/result/Outcome {
+	public static final field INSTANCE Ldev/jdbenitez94/criollo/result/Outcome$Loading;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/result/Result$Success : io/github/jdbenitez94/criollo/kmp/foundation/result/Result {
+public final class dev/jdbenitez94/criollo/result/Outcome$Success : dev/jdbenitez94/criollo/result/Outcome {
 	public fun <init> (Ljava/lang/Object;)V
 	public final fun component1 ()Ljava/lang/Object;
-	public final fun copy (Ljava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Result$Success;
-	public static synthetic fun copy$default (Lio/github/jdbenitez94/criollo/kmp/foundation/result/Result$Success;Ljava/lang/Object;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/result/Result$Success;
+	public final fun copy (Ljava/lang/Object;)Ldev/jdbenitez94/criollo/result/Outcome$Success;
+	public static synthetic fun copy$default (Ldev/jdbenitez94/criollo/result/Outcome$Success;Ljava/lang/Object;ILjava/lang/Object;)Ldev/jdbenitez94/criollo/result/Outcome$Success;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getData ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/result/ResultKt {
-	public static final fun asResult (Lkotlinx/coroutines/flow/Flow;)Lkotlinx/coroutines/flow/Flow;
+public final class dev/jdbenitez94/criollo/result/OutcomeKt {
+	public static final fun asOutcome (Lkotlinx/coroutines/flow/Flow;)Lkotlinx/coroutines/flow/Flow;
+	public static final fun toOutcome (Ljava/lang/Object;)Ldev/jdbenitez94/criollo/result/Outcome;
 }
 

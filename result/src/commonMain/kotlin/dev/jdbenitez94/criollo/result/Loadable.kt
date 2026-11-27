@@ -1,4 +1,4 @@
-package io.github.jdbenitez94.criollo.kmp.foundation.result
+package dev.jdbenitez94.criollo.result
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -9,7 +9,7 @@ import kotlin.coroutines.cancellation.CancellationException
 /**
  * Async state for long-running loads that can report progress (downloads, uploads, sync).
  *
- * Use [Result] when a plain spinner is enough; use [Loadable] when the UI needs a progress bar.
+ * Use [Outcome] when a plain spinner is enough; use [Loadable] when the UI needs a progress bar.
  */
 public sealed interface Loadable<out T> {
     /**
@@ -80,16 +80,16 @@ public fun <T> LoadFlow<T>.asLoadable(): Flow<Loadable<T>> = map<LoadEvent<T>, L
         emit(Loadable.Error(cause))
     }
 
-/** Converts to [Result]; progress information is dropped. */
-public fun <T> Loadable<T>.toResult(): Result<T> = when (this) {
-    is Loadable.Loading -> Result.Loading
-    is Loadable.Success -> Result.Success(data)
-    is Loadable.Error -> Result.Error(exception)
+/** Converts to [Outcome]; progress information is dropped. */
+public fun <T> Loadable<T>.toOutcome(): Outcome<T> = when (this) {
+    is Loadable.Loading -> Outcome.Loading
+    is Loadable.Success -> Outcome.Success(data)
+    is Loadable.Error -> Outcome.Error(exception)
 }
 
-/** Converts to [Loadable]; [Result.Loading] becomes an indeterminate [Loadable.Loading]. */
-public fun <T> Result<T>.toLoadable(): Loadable<T> = when (this) {
-    is Result.Loading -> Loadable.Loading()
-    is Result.Success -> Loadable.Success(data)
-    is Result.Error -> Loadable.Error(exception)
+/** Converts to [Loadable]; [Outcome.Loading] becomes an indeterminate [Loadable.Loading]. */
+public fun <T> Outcome<T>.toLoadable(): Loadable<T> = when (this) {
+    is Outcome.Loading -> Loadable.Loading()
+    is Outcome.Success -> Loadable.Success(data)
+    is Outcome.Error -> Loadable.Error(exception)
 }

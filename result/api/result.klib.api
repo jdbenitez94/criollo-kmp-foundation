@@ -6,123 +6,124 @@
 // - Show declarations: true
 
 // Library unique name: <criollo_result>
-sealed interface <#A: out kotlin/Any?> io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent { // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent|null[0]
-    final class <#A1: kotlin/Any?> Done : io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent<#A1> { // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Done|null[0]
-        constructor <init>(#A1) // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Done.<init>|<init>(1:0){}[0]
+sealed interface <#A: out kotlin/Any?> dev.jdbenitez94.criollo.result/LoadEvent { // dev.jdbenitez94.criollo.result/LoadEvent|null[0]
+    final class <#A1: kotlin/Any?> Done : dev.jdbenitez94.criollo.result/LoadEvent<#A1> { // dev.jdbenitez94.criollo.result/LoadEvent.Done|null[0]
+        constructor <init>(#A1) // dev.jdbenitez94.criollo.result/LoadEvent.Done.<init>|<init>(1:0){}[0]
 
-        final val value // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Done.value|{}value[0]
-            final fun <get-value>(): #A1 // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Done.value.<get-value>|<get-value>(){}[0]
+        final val value // dev.jdbenitez94.criollo.result/LoadEvent.Done.value|{}value[0]
+            final fun <get-value>(): #A1 // dev.jdbenitez94.criollo.result/LoadEvent.Done.value.<get-value>|<get-value>(){}[0]
 
-        final fun component1(): #A1 // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Done.component1|component1(){}[0]
-        final fun copy(#A1 = ...): io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Done<#A1> // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Done.copy|copy(1:0){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Done.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Done.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Done.toString|toString(){}[0]
+        final fun component1(): #A1 // dev.jdbenitez94.criollo.result/LoadEvent.Done.component1|component1(){}[0]
+        final fun copy(#A1 = ...): dev.jdbenitez94.criollo.result/LoadEvent.Done<#A1> // dev.jdbenitez94.criollo.result/LoadEvent.Done.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.result/LoadEvent.Done.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.result/LoadEvent.Done.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.result/LoadEvent.Done.toString|toString(){}[0]
     }
 
-    final class Progress : io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent<kotlin/Nothing> { // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress|null[0]
-        constructor <init>(kotlin/Float? = ..., kotlin/Long? = ..., kotlin/Long? = ...) // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.<init>|<init>(kotlin.Float?;kotlin.Long?;kotlin.Long?){}[0]
-        constructor <init>(kotlin/Long, kotlin/Long?) // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.<init>|<init>(kotlin.Long;kotlin.Long?){}[0]
+    final class Progress : dev.jdbenitez94.criollo.result/LoadEvent<kotlin/Nothing> { // dev.jdbenitez94.criollo.result/LoadEvent.Progress|null[0]
+        constructor <init>(kotlin/Float? = ..., kotlin/Long? = ..., kotlin/Long? = ...) // dev.jdbenitez94.criollo.result/LoadEvent.Progress.<init>|<init>(kotlin.Float?;kotlin.Long?;kotlin.Long?){}[0]
+        constructor <init>(kotlin/Long, kotlin/Long?) // dev.jdbenitez94.criollo.result/LoadEvent.Progress.<init>|<init>(kotlin.Long;kotlin.Long?){}[0]
 
-        final val current // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.current|{}current[0]
-            final fun <get-current>(): kotlin/Long? // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.current.<get-current>|<get-current>(){}[0]
-        final val fraction // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.fraction|{}fraction[0]
-            final fun <get-fraction>(): kotlin/Float? // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.fraction.<get-fraction>|<get-fraction>(){}[0]
-        final val total // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.total|{}total[0]
-            final fun <get-total>(): kotlin/Long? // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.total.<get-total>|<get-total>(){}[0]
+        final val current // dev.jdbenitez94.criollo.result/LoadEvent.Progress.current|{}current[0]
+            final fun <get-current>(): kotlin/Long? // dev.jdbenitez94.criollo.result/LoadEvent.Progress.current.<get-current>|<get-current>(){}[0]
+        final val fraction // dev.jdbenitez94.criollo.result/LoadEvent.Progress.fraction|{}fraction[0]
+            final fun <get-fraction>(): kotlin/Float? // dev.jdbenitez94.criollo.result/LoadEvent.Progress.fraction.<get-fraction>|<get-fraction>(){}[0]
+        final val total // dev.jdbenitez94.criollo.result/LoadEvent.Progress.total|{}total[0]
+            final fun <get-total>(): kotlin/Long? // dev.jdbenitez94.criollo.result/LoadEvent.Progress.total.<get-total>|<get-total>(){}[0]
 
-        final fun component1(): kotlin/Float? // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.component1|component1(){}[0]
-        final fun component2(): kotlin/Long? // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.component2|component2(){}[0]
-        final fun component3(): kotlin/Long? // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.component3|component3(){}[0]
-        final fun copy(kotlin/Float? = ..., kotlin/Long? = ..., kotlin/Long? = ...): io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.copy|copy(kotlin.Float?;kotlin.Long?;kotlin.Long?){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent.Progress.toString|toString(){}[0]
-    }
-}
-
-sealed interface <#A: out kotlin/Any?> io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable { // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable|null[0]
-    final class <#A1: kotlin/Any?> Success : io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable<#A1> { // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Success|null[0]
-        constructor <init>(#A1) // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Success.<init>|<init>(1:0){}[0]
-
-        final val data // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Success.data|{}data[0]
-            final fun <get-data>(): #A1 // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Success.data.<get-data>|<get-data>(){}[0]
-
-        final fun component1(): #A1 // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Success.component1|component1(){}[0]
-        final fun copy(#A1 = ...): io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Success<#A1> // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Success.copy|copy(1:0){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Success.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Success.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Success.toString|toString(){}[0]
-    }
-
-    final class Error : io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable<kotlin/Nothing> { // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Error|null[0]
-        constructor <init>(kotlin/Throwable) // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Error.<init>|<init>(kotlin.Throwable){}[0]
-
-        final val exception // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Error.exception|{}exception[0]
-            final fun <get-exception>(): kotlin/Throwable // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Error.exception.<get-exception>|<get-exception>(){}[0]
-
-        final fun component1(): kotlin/Throwable // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Error.component1|component1(){}[0]
-        final fun copy(kotlin/Throwable = ...): io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Error // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Error.copy|copy(kotlin.Throwable){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Error.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Error.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Error.toString|toString(){}[0]
-    }
-
-    final class Loading : io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable<kotlin/Nothing> { // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading|null[0]
-        constructor <init>(kotlin/Float? = ..., kotlin/Long? = ..., kotlin/Long? = ...) // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.<init>|<init>(kotlin.Float?;kotlin.Long?;kotlin.Long?){}[0]
-
-        final val current // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.current|{}current[0]
-            final fun <get-current>(): kotlin/Long? // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.current.<get-current>|<get-current>(){}[0]
-        final val progress // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.progress|{}progress[0]
-            final fun <get-progress>(): kotlin/Float? // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.progress.<get-progress>|<get-progress>(){}[0]
-        final val total // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.total|{}total[0]
-            final fun <get-total>(): kotlin/Long? // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.total.<get-total>|<get-total>(){}[0]
-
-        final fun component1(): kotlin/Float? // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.component1|component1(){}[0]
-        final fun component2(): kotlin/Long? // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.component2|component2(){}[0]
-        final fun component3(): kotlin/Long? // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.component3|component3(){}[0]
-        final fun copy(kotlin/Float? = ..., kotlin/Long? = ..., kotlin/Long? = ...): io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.copy|copy(kotlin.Float?;kotlin.Long?;kotlin.Long?){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable.Loading.toString|toString(){}[0]
+        final fun component1(): kotlin/Float? // dev.jdbenitez94.criollo.result/LoadEvent.Progress.component1|component1(){}[0]
+        final fun component2(): kotlin/Long? // dev.jdbenitez94.criollo.result/LoadEvent.Progress.component2|component2(){}[0]
+        final fun component3(): kotlin/Long? // dev.jdbenitez94.criollo.result/LoadEvent.Progress.component3|component3(){}[0]
+        final fun copy(kotlin/Float? = ..., kotlin/Long? = ..., kotlin/Long? = ...): dev.jdbenitez94.criollo.result/LoadEvent.Progress // dev.jdbenitez94.criollo.result/LoadEvent.Progress.copy|copy(kotlin.Float?;kotlin.Long?;kotlin.Long?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.result/LoadEvent.Progress.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.result/LoadEvent.Progress.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.result/LoadEvent.Progress.toString|toString(){}[0]
     }
 }
 
-sealed interface <#A: out kotlin/Any?> io.github.jdbenitez94.criollo.kmp.foundation.result/Result { // io.github.jdbenitez94.criollo.kmp.foundation.result/Result|null[0]
-    final class <#A1: kotlin/Any?> Success : io.github.jdbenitez94.criollo.kmp.foundation.result/Result<#A1> { // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Success|null[0]
-        constructor <init>(#A1) // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Success.<init>|<init>(1:0){}[0]
+sealed interface <#A: out kotlin/Any?> dev.jdbenitez94.criollo.result/Loadable { // dev.jdbenitez94.criollo.result/Loadable|null[0]
+    final class <#A1: kotlin/Any?> Success : dev.jdbenitez94.criollo.result/Loadable<#A1> { // dev.jdbenitez94.criollo.result/Loadable.Success|null[0]
+        constructor <init>(#A1) // dev.jdbenitez94.criollo.result/Loadable.Success.<init>|<init>(1:0){}[0]
 
-        final val data // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Success.data|{}data[0]
-            final fun <get-data>(): #A1 // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Success.data.<get-data>|<get-data>(){}[0]
+        final val data // dev.jdbenitez94.criollo.result/Loadable.Success.data|{}data[0]
+            final fun <get-data>(): #A1 // dev.jdbenitez94.criollo.result/Loadable.Success.data.<get-data>|<get-data>(){}[0]
 
-        final fun component1(): #A1 // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Success.component1|component1(){}[0]
-        final fun copy(#A1 = ...): io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Success<#A1> // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Success.copy|copy(1:0){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Success.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Success.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Success.toString|toString(){}[0]
+        final fun component1(): #A1 // dev.jdbenitez94.criollo.result/Loadable.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): dev.jdbenitez94.criollo.result/Loadable.Success<#A1> // dev.jdbenitez94.criollo.result/Loadable.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.result/Loadable.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.result/Loadable.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.result/Loadable.Success.toString|toString(){}[0]
     }
 
-    final class Error : io.github.jdbenitez94.criollo.kmp.foundation.result/Result<kotlin/Nothing> { // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Error|null[0]
-        constructor <init>(kotlin/Throwable) // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Error.<init>|<init>(kotlin.Throwable){}[0]
+    final class Error : dev.jdbenitez94.criollo.result/Loadable<kotlin/Nothing> { // dev.jdbenitez94.criollo.result/Loadable.Error|null[0]
+        constructor <init>(kotlin/Throwable) // dev.jdbenitez94.criollo.result/Loadable.Error.<init>|<init>(kotlin.Throwable){}[0]
 
-        final val exception // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Error.exception|{}exception[0]
-            final fun <get-exception>(): kotlin/Throwable // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Error.exception.<get-exception>|<get-exception>(){}[0]
+        final val exception // dev.jdbenitez94.criollo.result/Loadable.Error.exception|{}exception[0]
+            final fun <get-exception>(): kotlin/Throwable // dev.jdbenitez94.criollo.result/Loadable.Error.exception.<get-exception>|<get-exception>(){}[0]
 
-        final fun component1(): kotlin/Throwable // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Error.component1|component1(){}[0]
-        final fun copy(kotlin/Throwable = ...): io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Error // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Error.copy|copy(kotlin.Throwable){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Error.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Error.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Error.toString|toString(){}[0]
+        final fun component1(): kotlin/Throwable // dev.jdbenitez94.criollo.result/Loadable.Error.component1|component1(){}[0]
+        final fun copy(kotlin/Throwable = ...): dev.jdbenitez94.criollo.result/Loadable.Error // dev.jdbenitez94.criollo.result/Loadable.Error.copy|copy(kotlin.Throwable){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.result/Loadable.Error.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.result/Loadable.Error.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.result/Loadable.Error.toString|toString(){}[0]
     }
 
-    final object Loading : io.github.jdbenitez94.criollo.kmp.foundation.result/Result<kotlin/Nothing> { // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Loading|null[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Loading.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Loading.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.result/Result.Loading.toString|toString(){}[0]
+    final class Loading : dev.jdbenitez94.criollo.result/Loadable<kotlin/Nothing> { // dev.jdbenitez94.criollo.result/Loadable.Loading|null[0]
+        constructor <init>(kotlin/Float? = ..., kotlin/Long? = ..., kotlin/Long? = ...) // dev.jdbenitez94.criollo.result/Loadable.Loading.<init>|<init>(kotlin.Float?;kotlin.Long?;kotlin.Long?){}[0]
+
+        final val current // dev.jdbenitez94.criollo.result/Loadable.Loading.current|{}current[0]
+            final fun <get-current>(): kotlin/Long? // dev.jdbenitez94.criollo.result/Loadable.Loading.current.<get-current>|<get-current>(){}[0]
+        final val progress // dev.jdbenitez94.criollo.result/Loadable.Loading.progress|{}progress[0]
+            final fun <get-progress>(): kotlin/Float? // dev.jdbenitez94.criollo.result/Loadable.Loading.progress.<get-progress>|<get-progress>(){}[0]
+        final val total // dev.jdbenitez94.criollo.result/Loadable.Loading.total|{}total[0]
+            final fun <get-total>(): kotlin/Long? // dev.jdbenitez94.criollo.result/Loadable.Loading.total.<get-total>|<get-total>(){}[0]
+
+        final fun component1(): kotlin/Float? // dev.jdbenitez94.criollo.result/Loadable.Loading.component1|component1(){}[0]
+        final fun component2(): kotlin/Long? // dev.jdbenitez94.criollo.result/Loadable.Loading.component2|component2(){}[0]
+        final fun component3(): kotlin/Long? // dev.jdbenitez94.criollo.result/Loadable.Loading.component3|component3(){}[0]
+        final fun copy(kotlin/Float? = ..., kotlin/Long? = ..., kotlin/Long? = ...): dev.jdbenitez94.criollo.result/Loadable.Loading // dev.jdbenitez94.criollo.result/Loadable.Loading.copy|copy(kotlin.Float?;kotlin.Long?;kotlin.Long?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.result/Loadable.Loading.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.result/Loadable.Loading.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.result/Loadable.Loading.toString|toString(){}[0]
     }
 }
 
-final fun <#A: kotlin/Any?> (io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable<#A>).io.github.jdbenitez94.criollo.kmp.foundation.result/toResult(): io.github.jdbenitez94.criollo.kmp.foundation.result/Result<#A> // io.github.jdbenitez94.criollo.kmp.foundation.result/toResult|toResult@io.github.jdbenitez94.criollo.kmp.foundation.result.Loadable<0:0>(){0§<kotlin.Any?>}[0]
-final fun <#A: kotlin/Any?> (io.github.jdbenitez94.criollo.kmp.foundation.result/Result<#A>).io.github.jdbenitez94.criollo.kmp.foundation.result/toLoadable(): io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable<#A> // io.github.jdbenitez94.criollo.kmp.foundation.result/toLoadable|toLoadable@io.github.jdbenitez94.criollo.kmp.foundation.result.Result<0:0>(){0§<kotlin.Any?>}[0]
-final fun <#A: kotlin/Any?> (kotlinx.coroutines.flow/Flow<#A>).io.github.jdbenitez94.criollo.kmp.foundation.result/asResult(): kotlinx.coroutines.flow/Flow<io.github.jdbenitez94.criollo.kmp.foundation.result/Result<#A>> // io.github.jdbenitez94.criollo.kmp.foundation.result/asResult|asResult@kotlinx.coroutines.flow.Flow<0:0>(){0§<kotlin.Any?>}[0]
-final fun <#A: kotlin/Any?> (kotlinx.coroutines.flow/Flow<io.github.jdbenitez94.criollo.kmp.foundation.result/LoadEvent<#A>>).io.github.jdbenitez94.criollo.kmp.foundation.result/asLoadable(): kotlinx.coroutines.flow/Flow<io.github.jdbenitez94.criollo.kmp.foundation.result/Loadable<#A>> // io.github.jdbenitez94.criollo.kmp.foundation.result/asLoadable|asLoadable@kotlinx.coroutines.flow.Flow<io.github.jdbenitez94.criollo.kmp.foundation.result.LoadEvent<0:0>>(){0§<kotlin.Any?>}[0]
+sealed interface <#A: out kotlin/Any?> dev.jdbenitez94.criollo.result/Outcome { // dev.jdbenitez94.criollo.result/Outcome|null[0]
+    final class <#A1: kotlin/Any?> Success : dev.jdbenitez94.criollo.result/Outcome<#A1> { // dev.jdbenitez94.criollo.result/Outcome.Success|null[0]
+        constructor <init>(#A1) // dev.jdbenitez94.criollo.result/Outcome.Success.<init>|<init>(1:0){}[0]
+
+        final val data // dev.jdbenitez94.criollo.result/Outcome.Success.data|{}data[0]
+            final fun <get-data>(): #A1 // dev.jdbenitez94.criollo.result/Outcome.Success.data.<get-data>|<get-data>(){}[0]
+
+        final fun component1(): #A1 // dev.jdbenitez94.criollo.result/Outcome.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): dev.jdbenitez94.criollo.result/Outcome.Success<#A1> // dev.jdbenitez94.criollo.result/Outcome.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.result/Outcome.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.result/Outcome.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.result/Outcome.Success.toString|toString(){}[0]
+    }
+
+    final class Error : dev.jdbenitez94.criollo.result/Outcome<kotlin/Nothing> { // dev.jdbenitez94.criollo.result/Outcome.Error|null[0]
+        constructor <init>(kotlin/Throwable) // dev.jdbenitez94.criollo.result/Outcome.Error.<init>|<init>(kotlin.Throwable){}[0]
+
+        final val exception // dev.jdbenitez94.criollo.result/Outcome.Error.exception|{}exception[0]
+            final fun <get-exception>(): kotlin/Throwable // dev.jdbenitez94.criollo.result/Outcome.Error.exception.<get-exception>|<get-exception>(){}[0]
+
+        final fun component1(): kotlin/Throwable // dev.jdbenitez94.criollo.result/Outcome.Error.component1|component1(){}[0]
+        final fun copy(kotlin/Throwable = ...): dev.jdbenitez94.criollo.result/Outcome.Error // dev.jdbenitez94.criollo.result/Outcome.Error.copy|copy(kotlin.Throwable){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.result/Outcome.Error.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.result/Outcome.Error.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.result/Outcome.Error.toString|toString(){}[0]
+    }
+
+    final object Loading : dev.jdbenitez94.criollo.result/Outcome<kotlin/Nothing> { // dev.jdbenitez94.criollo.result/Outcome.Loading|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.result/Outcome.Loading.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.result/Outcome.Loading.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.result/Outcome.Loading.toString|toString(){}[0]
+    }
+}
+
+final fun <#A: kotlin/Any?> (dev.jdbenitez94.criollo.result/Loadable<#A>).dev.jdbenitez94.criollo.result/toOutcome(): dev.jdbenitez94.criollo.result/Outcome<#A> // dev.jdbenitez94.criollo.result/toOutcome|toOutcome@dev.jdbenitez94.criollo.result.Loadable<0:0>(){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (dev.jdbenitez94.criollo.result/Outcome<#A>).dev.jdbenitez94.criollo.result/toLoadable(): dev.jdbenitez94.criollo.result/Loadable<#A> // dev.jdbenitez94.criollo.result/toLoadable|toLoadable@dev.jdbenitez94.criollo.result.Outcome<0:0>(){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (kotlin/Result<#A>).dev.jdbenitez94.criollo.result/toOutcome(): dev.jdbenitez94.criollo.result/Outcome<#A> // dev.jdbenitez94.criollo.result/toOutcome|toOutcome@kotlin.Result<0:0>(){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (kotlinx.coroutines.flow/Flow<#A>).dev.jdbenitez94.criollo.result/asOutcome(): kotlinx.coroutines.flow/Flow<dev.jdbenitez94.criollo.result/Outcome<#A>> // dev.jdbenitez94.criollo.result/asOutcome|asOutcome@kotlinx.coroutines.flow.Flow<0:0>(){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (kotlinx.coroutines.flow/Flow<dev.jdbenitez94.criollo.result/LoadEvent<#A>>).dev.jdbenitez94.criollo.result/asLoadable(): kotlinx.coroutines.flow/Flow<dev.jdbenitez94.criollo.result/Loadable<#A>> // dev.jdbenitez94.criollo.result/asLoadable|asLoadable@kotlinx.coroutines.flow.Flow<dev.jdbenitez94.criollo.result.LoadEvent<0:0>>(){0§<kotlin.Any?>}[0]

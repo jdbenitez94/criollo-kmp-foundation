@@ -1,4 +1,4 @@
-package io.github.jdbenitez94.criollo.kmp.foundation.result
+package dev.jdbenitez94.criollo.result
 
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.toList
@@ -86,19 +86,19 @@ class LoadableTest {
     }
 
     @Test
-    fun toResult_mapsAllStatesAndDropsProgress() {
+    fun toOutcome_mapsAllStatesAndDropsProgress() {
         val boom = IllegalStateException("boom")
-        expectThat(Loadable.Loading(0.5f).toResult()).isEqualTo(Result.Loading)
-        expectThat(Loadable.Success(1).toResult()).isEqualTo(Result.Success(1))
-        expectThat(Loadable.Error(boom).toResult()).isEqualTo(Result.Error(boom))
+        expectThat(Loadable.Loading(0.5f).toOutcome()).isEqualTo(Outcome.Loading)
+        expectThat(Loadable.Success(1).toOutcome()).isEqualTo(Outcome.Success(1))
+        expectThat(Loadable.Error(boom).toOutcome()).isEqualTo(Outcome.Error(boom))
     }
 
     @Test
     fun toLoadable_mapsAllStates() {
         val boom = IllegalStateException("boom")
-        expectThat(Result.Loading.toLoadable()).isEqualTo(Loadable.Loading())
-        expectThat(Result.Success(1).toLoadable()).isEqualTo(Loadable.Success(1))
-        expectThat(Result.Error(boom).toLoadable()).isEqualTo(Loadable.Error(boom))
+        expectThat(Outcome.Loading.toLoadable()).isEqualTo(Loadable.Loading())
+        expectThat(Outcome.Success(1).toLoadable()).isEqualTo(Loadable.Success(1))
+        expectThat(Outcome.Error(boom).toLoadable()).isEqualTo(Loadable.Error(boom))
     }
 
     @Test
