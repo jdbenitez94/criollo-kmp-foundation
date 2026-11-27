@@ -1,4 +1,4 @@
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.localProperty
+import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.readCriolloProperty
 
 plugins {
     alias(libs.plugins.convention.root)
@@ -12,18 +12,6 @@ plugins {
     alias(libs.plugins.io.gitlab.arturbosch.detekt) apply false
     alias(libs.plugins.dev.detekt) apply false
     alias(libs.plugins.org.owasp.dependencycheck)
-    alias(libs.plugins.org.jetbrains.kotlinx.binary.compatibility.validator)
-}
-
-apiValidation {
-    // REQ-HRD-02 — JVM public API dumps for kryptostore family only
-    ignoredProjects += listOf(
-        "bom",
-        "coroutines",
-        "compose",
-        "viewmodel",
-        "project-conventions",
-    )
 }
 
 dependencyCheck {
@@ -37,7 +25,7 @@ dependencyCheck {
     // Provide via env `NVD_API_KEY`, `-PnvdApiKey=…`, or `nvdApiKey` in local.properties.
     nvd {
         apiKey = providers.environmentVariable("NVD_API_KEY").orNull
-            ?: localProperty<String>("nvdApiKey")
+            ?: readCriolloProperty("nvdApiKey")
         validForHours = 168
         datafeedUrl = "https://dependency-check.github.io/DependencyCheck_Builder/nvd_cache/nvdcve-{0}.json.gz"
     }

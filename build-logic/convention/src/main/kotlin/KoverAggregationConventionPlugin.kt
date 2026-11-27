@@ -38,7 +38,7 @@ class KoverAggregationConventionPlugin : Plugin<Project> {
                     }
                     verify {
                         rule("published-library-line-coverage") {
-                            minBound(70)
+                            minBound(100)
                         }
                     }
                 }

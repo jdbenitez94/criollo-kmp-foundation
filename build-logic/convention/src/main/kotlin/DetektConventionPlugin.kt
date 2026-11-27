@@ -45,11 +45,6 @@ class DetektConventionPlugin : Plugin<Project> {
     }
 
     private fun configureDetektV1(target: Project) {
-        val formatting = target.rootProject.libs
-            .findLibrary("io-gitlab-arturbosch-detekt-formatting")
-            .orElseThrow { IllegalArgumentException("Missing detekt-formatting library") }
-        target.dependencies.add("detektPlugins", formatting)
-
         target.extensions.configure<DetektExtensionV1> {
             buildUponDefaultConfig = true
             allRules = false

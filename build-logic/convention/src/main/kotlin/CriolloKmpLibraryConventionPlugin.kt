@@ -4,7 +4,7 @@ import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.ProjectConfig
 import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.criolloResolvedVersion
 import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.isXcodeAvailable
 import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.libs
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.localProperty
+import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.readCriolloBooleanProperty
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
@@ -13,6 +13,7 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -57,6 +58,9 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
         pluginManager.apply("com.android.kotlin.multiplatform.library")
 
         extensions.configure<KotlinMultiplatformExtension> {
+            explicitApi()
+            @OptIn(ExperimentalAbiValidation::class)
+            abiValidation()
             applyDefaultHierarchyTemplate()
 
             targets.withType<KotlinMultiplatformAndroidLibraryTarget>().configureEach {
@@ -65,12 +69,13 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
                 minSdk = ProjectConfig.Android.minSdk
                 compilerOptions {
                     jvmTarget.set(JvmTarget.JVM_11)
+                    freeCompilerArgs.add("-jvm-default=no-compatibility")
                 }
             }
 
             // Apple targets need Xcode (klibs). Linux CI skips them; Maven publish must
             // run on macOS with -Pcriollo.requireAppleTargets=true so Central gets iOS.
-            val requireAppleTargets = localProperty("criollo.requireAppleTargets", false)
+            val requireAppleTargets = readCriolloBooleanProperty("criollo.requireAppleTargets", default = false)
             val xcodeAvailable = isXcodeAvailable()
             if (requireAppleTargets && !xcodeAvailable) {
                 error(
@@ -83,7 +88,11 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
                 iosSimulatorArm64()
             }
 
-            jvm()
+            jvm {
+                compilerOptions {
+                    freeCompilerArgs.add("-jvm-default=no-compatibility")
+                }
+            }
             js {
                 browser {
                     if (path in KRYPTOSTORE_JS_BROWSER_TEST_MODULES) {

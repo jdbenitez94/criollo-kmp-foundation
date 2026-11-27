@@ -1,15 +1,13 @@
 package io.github.jdbenitez94.criollo.kmp.foundation.buildlogic
 
 import org.gradle.api.Project
-import org.gradle.api.plugins.BasePluginExtension
 import org.gradle.kotlin.dsl.configure
+import org.jetbrains.kotlin.gradle.dsl.KotlinJsCompilerOptions
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmCompilerOptions
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinNativeCompilerOptions
 
 object KlibModuleNaming {
-    val jsWasmTargets = setOf("js", "wasmJs")
-
     private const val KLIB_DUPLICATED_UNIQUE_NAME_STRATEGY_ARG =
         "-Xklib-duplicated-unique-name-strategy=allow-all-with-warning"
 
@@ -34,13 +32,8 @@ object KlibModuleNaming {
 
     fun configureUniqueModuleName(project: Project) {
         val baseModuleName = project.uniqueKlibModuleName()
-        project.pluginManager.apply("base")
-        project.extensions.configure<BasePluginExtension> {
-            archivesName.set(baseModuleName)
-        }
         project.extensions.configure<KotlinMultiplatformExtension> {
             targets.configureEach {
-                if (name in jsWasmTargets) return@configureEach
                 compilations.configureEach {
                     val compilationName = name
                     val uniqueModuleName = compilationModuleName(baseModuleName, compilationName)
@@ -50,6 +43,10 @@ object KlibModuleNaming {
                             when (this) {
                                 is KotlinNativeCompilerOptions -> moduleName.set(uniqueModuleName)
                                 is KotlinJvmCompilerOptions -> moduleName.set(uniqueModuleName)
+                                is KotlinJsCompilerOptions -> {
+                                    val args = freeCompilerArgs.get().filterNot { it.startsWith("-Xir-module-name=") }
+                                    freeCompilerArgs.set(args + "-Xir-module-name=$uniqueModuleName")
+                                }
                                 else -> {
                                     val args = freeCompilerArgs.get().filterNot { it.startsWith("-module-name=") }
                                     freeCompilerArgs.set(args + "-module-name=$uniqueModuleName")
@@ -62,16 +59,16 @@ object KlibModuleNaming {
         }
     }
 
-    internal fun compilationModuleName(baseModuleName: String, compilationName: String): String = if (compilationName ==
-        "main"
-    ) {
-        baseModuleName
-    } else {
-        "${baseModuleName}_$compilationName"
-    }
+    internal fun compilationModuleName(baseModuleName: String, compilationName: String): String =
+        if (compilationName == "main") {
+            baseModuleName
+        } else {
+            "${baseModuleName}_$compilationName"
+        }
 
     internal fun supportsKlibDuplicatedUniqueNameStrategy(compilationTaskName: String): Boolean =
         !compilationTaskName.contains("Metadata", ignoreCase = true)
 
-    fun Project.uniqueKlibModuleName(): String = "criollo_" + path.removePrefix(":").replace(':', '_').replace('-', '_')
+    fun Project.uniqueKlibModuleName(): String =
+        "criollo_" + path.removePrefix(":").replace(':', '_').replace('-', '_')
 }

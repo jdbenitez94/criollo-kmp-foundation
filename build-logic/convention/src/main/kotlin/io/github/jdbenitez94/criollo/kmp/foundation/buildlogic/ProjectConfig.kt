@@ -30,12 +30,21 @@ object ProjectConfig {
     const val projectConventionsPluginId =
         "io.github.jdbenitez94.criollo.kmp.foundation.project-conventions"
 
+    /** Published Gradle plugin id for JUnit 5 `@Tag` filtering and dedicated test suite tasks. */
+    const val testingConventionsPluginId =
+        "io.github.jdbenitez94.criollo.kmp.foundation.testing-conventions"
+
     object Publishing {
         const val repoUrl = "https://github.com/jdbenitez94/criollo-kmp-foundation"
+        const val websiteUrl = "https://jdbenitez94.github.io/criollo-kmp-foundation/"
+        const val issuesUrl = "$repoUrl/issues"
+        const val inceptionYear = "2026"
         const val licenseName = "MIT License"
         const val licenseUrl = "https://opensource.org/licenses/MIT"
+        const val licenseDistribution = "repo"
         const val developerId = "jdbenitez94"
         const val developerName = "Joaquin Daniel Benitez"
+        const val developerUrl = "https://github.com/jdbenitez94"
 
         // Central Publisher Portal (OSSRH staging compatibility API; s01 OSSRH is EOL).
         const val mavenCentralReleaseUrl =

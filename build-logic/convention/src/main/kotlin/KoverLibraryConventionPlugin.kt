@@ -1,3 +1,4 @@
+import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.CRIOLLO_KOVER_MERGED_MODULE_PATHS
 import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.KoverExcludes.applyLibraryExcludes
 import kotlinx.kover.gradle.plugin.KoverGradlePlugin
 import kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension
@@ -26,6 +27,15 @@ class KoverLibraryConventionPlugin : Plugin<Project> {
                 filters {
                     excludes {
                         applyLibraryExcludes()
+                    }
+                }
+                if (target.path in CRIOLLO_KOVER_MERGED_MODULE_PATHS) {
+                    total {
+                        verify {
+                            rule("library-line-coverage") {
+                                minBound(100)
+                            }
+                        }
                     }
                 }
             }
