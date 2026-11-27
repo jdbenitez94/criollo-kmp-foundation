@@ -2,10 +2,12 @@ import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.ProjectConfig
 import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.criolloResolvedVersion
 import org.gradle.api.publish.maven.MavenPublication
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
     alias(libs.plugins.org.jetbrains.kotlin.jvm)
     `java-library`
+    alias(libs.plugins.convention.kover.library)
     alias(libs.plugins.convention.ktlint)
     alias(libs.plugins.convention.detekt)
     alias(libs.plugins.convention.dokka)
@@ -22,6 +24,9 @@ java {
 }
 
 kotlin {
+    explicitApi()
+    @OptIn(ExperimentalAbiValidation::class)
+    abiValidation()
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_21)
     }

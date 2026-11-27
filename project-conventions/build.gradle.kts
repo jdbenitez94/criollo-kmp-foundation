@@ -1,6 +1,7 @@
 import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.ProjectConfig
 import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.criolloResolvedVersion
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
     alias(libs.plugins.org.jetbrains.kotlin.jvm)
@@ -22,6 +23,9 @@ java {
 }
 
 kotlin {
+    explicitApi()
+    @OptIn(ExperimentalAbiValidation::class)
+    abiValidation()
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_21)
     }
@@ -45,6 +49,15 @@ gradlePlugin {
             description =
                 "Syncs Criollo .editorconfig and Detekt configs into consumer projects."
             tags.set(listOf("criollo", "editorconfig", "detekt", "ktlint", "conventions"))
+        }
+        create("testingConventions") {
+            id = ProjectConfig.testingConventionsPluginId
+            implementationClass =
+                "io.github.jdbenitez94.criollo.kmp.foundation.conventions.TestingConventionsPlugin"
+            displayName = "Criollo testing conventions"
+            description =
+                "Configures JUnit 5 @Tag filtering (excludeTags/includeTags) and dedicated suite tasks."
+            tags.set(listOf("criollo", "junit5", "testing", "robolectric", "conventions"))
         }
     }
 }

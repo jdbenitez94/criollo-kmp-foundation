@@ -5,9 +5,9 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.UntrackedTask
 
 @UntrackedTask(because = "Reads consumer project tree files outside this module's build dir.")
-abstract class CheckProjectConventionsTask : AbstractProjectConventionsTask() {
+public abstract class CheckProjectConventionsTask : AbstractProjectConventionsTask() {
     @TaskAction
-    fun check() {
+    public fun check() {
         val root = targetRoot.get().asFile
         val mismatches = mutableListOf<String>()
 

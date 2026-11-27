@@ -9,8 +9,8 @@ import org.gradle.api.Project
  *
  * Does not apply Detekt/KtLint engines — only syncs/checks the shared config files.
  */
-class ProjectConventionsPlugin : Plugin<Project> {
-    override fun apply(target: Project) {
+public class ProjectConventionsPlugin : Plugin<Project> {
+    public override fun apply(target: Project) {
         val extension = target.extensions.create(
             "criolloProjectConventions",
             ProjectConventionsExtension::class.java,

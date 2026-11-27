@@ -37,5 +37,13 @@ class MainTestDispatcherExtensionTest {
             expectThat(main.dispatcher.toString()).isEqualTo(main.dispatcher.toString())
             expectCatching { Dispatchers.Main.toString() }.isSuccess()
         }
+
+        @Test
+        fun dispatcher_throwsBeforeBeforeEach() {
+            val uninitialized = MainTestDispatcherExtension()
+            org.junit.jupiter.api.assertThrows<UninitializedPropertyAccessException> {
+                uninitialized.dispatcher
+            }
+        }
     }
 }

@@ -4,9 +4,9 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.UntrackedTask
 
 @UntrackedTask(because = "Writes into the consumer project tree outside this module's build dir.")
-abstract class SyncProjectConventionsTask : AbstractProjectConventionsTask() {
+public abstract class SyncProjectConventionsTask : AbstractProjectConventionsTask() {
     @TaskAction
-    fun sync() {
+    public fun sync() {
         val root = targetRoot.get().asFile
         selectedKinds().forEach { kind ->
             val target = ConventionFiles.targetFile(root, kind)

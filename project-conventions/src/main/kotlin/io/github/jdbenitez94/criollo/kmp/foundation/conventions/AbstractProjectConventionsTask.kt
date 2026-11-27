@@ -5,16 +5,20 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Internal
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Shared inputs for sync/check of packaged convention files into a consumer repo.
  */
-abstract class AbstractProjectConventionsTask : DefaultTask() {
+@DisableCachingByDefault(
+    because = "Base task; subclasses declare @UntrackedTask because they touch consumer project files.",
+)
+public abstract class AbstractProjectConventionsTask : DefaultTask() {
     @get:Internal
-    abstract val targetRoot: DirectoryProperty
+    public abstract val targetRoot: DirectoryProperty
 
     @get:Input
-    abstract val kinds: ListProperty<String>
+    public abstract val kinds: ListProperty<String>
 
     internal fun selectedKinds(): List<ConventionFiles.Kind> = kinds.get().map { ConventionFiles.Kind.valueOf(it) }
 }

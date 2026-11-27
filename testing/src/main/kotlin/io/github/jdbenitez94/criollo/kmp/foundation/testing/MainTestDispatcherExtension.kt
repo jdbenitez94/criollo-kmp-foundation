@@ -30,19 +30,23 @@ import org.junit.jupiter.api.extension.ExtensionContext
  * ```
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-class MainTestDispatcherExtension(private val dispatcherFactory: () -> TestDispatcher = { StandardTestDispatcher() }) :
+public class MainTestDispatcherExtension(private val dispatcherFactory: () -> TestDispatcher = { StandardTestDispatcher() }) :
     BeforeEachCallback,
     AfterEachCallback {
 
-    lateinit var dispatcher: TestDispatcher
-        private set
+    private var _dispatcher: TestDispatcher? = null
 
-    override fun beforeEach(context: ExtensionContext) {
-        dispatcher = dispatcherFactory()
-        Dispatchers.setMain(dispatcher)
+    public val dispatcher: TestDispatcher
+        get() = _dispatcher
+            ?: throw UninitializedPropertyAccessException("lateinit property dispatcher has not been initialized")
+
+    public override fun beforeEach(context: ExtensionContext) {
+        val created = dispatcherFactory()
+        _dispatcher = created
+        Dispatchers.setMain(created)
     }
 
-    override fun afterEach(context: ExtensionContext) {
+    public override fun afterEach(context: ExtensionContext) {
         Dispatchers.resetMain()
     }
 }
@@ -51,4 +55,4 @@ class MainTestDispatcherExtension(private val dispatcherFactory: () -> TestDispa
 @ExtendWith(MainTestDispatcherExtension::class)
 @Retention(AnnotationRetention.RUNTIME)
 @Target(AnnotationTarget.CLASS)
-annotation class MainTestDispatcher
+public annotation class MainTestDispatcher
