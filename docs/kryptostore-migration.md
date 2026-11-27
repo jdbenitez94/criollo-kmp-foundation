@@ -20,7 +20,7 @@ ciphertext **without** the KryptoStore magic header.
 Use `:kryptostore:migrate-android` / `LegacyAeadMigration.decryptUnenveloped(cipher, bytes, aad)`,
 then re-save through `EncryptedProtoSerializer` / `EncryptedPreferencesSerializer`.
 
-Artifact: `io.github.jdbenitez94.criollo.kmp.foundation:kryptostore-migrate-android`
+Artifact: `dev.jdbenitez94.criollo:kryptostore-migrate-android`
 
 ## osipxd / security-crypto EncryptedFile (REQ-MIG-03)
 

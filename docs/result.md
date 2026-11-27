@@ -3,14 +3,14 @@
 UI-oriented async triad for Kotlin Flows: **Loading → Success / Error**, plus
 `Loadable<T>` for loads that report progress.
 
-Distinct from `kotlin.Result`. Import `io.github.jdbenitez94.criollo.kmp.foundation.result.Result`
+Distinct from `kotlin.Result`. Import `dev.jdbenitez94.criollo.result.Result`
 explicitly when both are in scope.
 
 ## Dependency
 
 ```kotlin
-implementation(platform("io.github.jdbenitez94.criollo.kmp.foundation:bom:<version>"))
-implementation("io.github.jdbenitez94.criollo.kmp.foundation:result")
+implementation(platform("dev.jdbenitez94.criollo:bom:<version>"))
+implementation("dev.jdbenitez94.criollo:result")
 ```
 
 ## Usage

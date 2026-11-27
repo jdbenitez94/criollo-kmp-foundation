@@ -13,8 +13,8 @@ plugin JAR at publish time). Per-project `baseline.xml` is **not** shipped — b
 
 ## Coordinates
 
-- Plugin id: `io.github.jdbenitez94.criollo.kmp.foundation.project-conventions`
-- Artifact: `io.github.jdbenitez94.criollo.kmp.foundation:project-conventions:<version>`
+- Plugin id: `dev.jdbenitez94.criollo.project-conventions`
+- Artifact: `dev.jdbenitez94.criollo:project-conventions:<version>`
 
 ## Consumer setup
 
@@ -29,7 +29,7 @@ pluginManagement {
 
 // root build.gradle.kts
 plugins {
-    id("io.github.jdbenitez94.criollo.kmp.foundation.project-conventions") version "0.1.0"
+    id("dev.jdbenitez94.criollo.project-conventions") version "0.1.0"
 }
 ```
 

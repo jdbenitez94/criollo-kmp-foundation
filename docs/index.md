@@ -5,7 +5,7 @@ Kotlin Multiplatform building blocks for the Criollo architecture.
 This release focuses on **keyed coroutine task management** (`TaskScope`): launch, skip,
 replace, and debounce side effects by key.
 
-**Group:** `io.github.jdbenitez94.criollo.kmp.foundation`
+**Group:** `dev.jdbenitez94.criollo`
 
 ## Artifacts
 

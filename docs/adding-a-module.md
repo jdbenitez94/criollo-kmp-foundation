@@ -24,7 +24,7 @@ For a **JVM-only library** (see `:testing`), use `org.jetbrains.kotlin.jvm` + `j
    include(":logging")
    ```
 
-3. **Extend** [`ProjectConfig`](../build-logic/convention/src/main/kotlin/io/github/jdbenitez94/criollo/kmp/foundation/buildlogic/ProjectConfig.kt):
+3. **Extend** [`ProjectConfig`](../build-logic/convention/src/main/kotlin/dev/jdbenitez94/criollo/buildlogic/ProjectConfig.kt):
    - `Artifacts.*` constant
    - `Namespaces.*` Android namespace
    - POM description branch in `CriolloPublishingCommon.kt`

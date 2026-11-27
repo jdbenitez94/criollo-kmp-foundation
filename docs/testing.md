@@ -47,11 +47,11 @@ Shared helpers stay on the outer class and remain visible to nested suites.
 
 ## Published helpers (`testing`)
 
-Maven: `io.github.jdbenitez94.criollo.kmp.foundation:testing`
+Maven: `dev.jdbenitez94.criollo:testing`
 
 ```kotlin
-testImplementation(platform("io.github.jdbenitez94.criollo.kmp.foundation:bom:<version>"))
-testImplementation("io.github.jdbenitez94.criollo.kmp.foundation:testing")
+testImplementation(platform("dev.jdbenitez94.criollo:bom:<version>"))
+testImplementation("dev.jdbenitez94.criollo:testing")
 ```
 
 ### `MainTestDispatcherExtension`
@@ -82,4 +82,4 @@ class SignInViewModelTest {
 }
 ```
 
-Package: `io.github.jdbenitez94.criollo.kmp.foundation.testing`.
+Package: `dev.jdbenitez94.criollo.testing`.

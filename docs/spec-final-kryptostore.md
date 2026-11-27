@@ -16,7 +16,7 @@
 | GitHub | [jdbenitez94/criollo-kmp-foundation](https://github.com/jdbenitez94/criollo-kmp-foundation) |
 | Note | There is **no** `criollo-kmp-infrastructure` folder under Projects; the owner’s “infrastructure” monorepo is **`criollo-kmp-foundation`** (README: more infrastructure modules land here over time). |
 | Existing artifacts | `bom`, `coroutines`, `coroutines-viewmodel`, `coroutines-compose`, `project-conventions` |
-| Maven group (repo) | `io.github.jdbenitez94.criollo.kmp.foundation` |
+| Maven group (repo) | `dev.jdbenitez94.criollo` |
 | Module guide | `criollo-kmp-foundation/docs/adding-a-module.md` |
 | Publish guide | `criollo-kmp-foundation/docs/publishing.md` |
 
@@ -104,9 +104,9 @@ Every formerly “open” question is decided here. Changing one requires an exp
 | ID | Decision | Choice | Rationale |
 | ---- | ---------- | -------- | ----------- |
 | DEC-01 | Product / artifact name | **KryptoStore** / Maven artifact ids `kryptostore`, `kryptostore-crypto`, … | Owner filename; family of artifacts under foundation |
-| DEC-02 | Maven `groupId` | **`io.github.jdbenitez94.criollo.kmp.foundation`** (same as coroutines/bom) | Matches foundation publishing; one BOM aligns all infrastructure modules |
+| DEC-02 | Maven `groupId` | **`dev.jdbenitez94.criollo`** (same as coroutines/bom) | Matches foundation publishing; one BOM aligns all infrastructure modules |
 | DEC-03 | Monorepo / path | **`criollo-kmp-foundation`**, projects under `kryptostore/` (e.g. `:kryptostore`, `:kryptostore:crypto`) | Owner: library is part of Criollo KMP infrastructure monorepo; follow `docs/adding-a-module.md` |
-| DEC-04 | Package root | `io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.*` | Same pattern as `…foundation.coroutines` |
+| DEC-04 | Package root | `dev.jdbenitez94.criollo.kryptostore.*` | Same pattern as `…foundation.coroutines` |
 | DEC-05 | Wire magic | Keep **`SVBLENC1`** | Compatibility with existing sample blobs; document historical name; do not rename without envelope v2 |
 | DEC-06 | Envelope version | `1` only for v1.x writes | Unknown versions → CorruptionException |
 | DEC-07 | `allowPlaintextRead` | **Ship in v1**, default **`false`** | Fail-closed default; opt-in migrators |
@@ -214,8 +214,8 @@ Exact nesting (`:kryptostore` as umbrella vs leaf) must follow `adding-a-module.
 and `canonicalArtifactId` so Maven names stay `kryptostore-*`. Agent must verify
 naming with one `publishToMavenLocal` dry-run in Phase A.
 
-**GroupId for all:** `io.github.jdbenitez94.criollo.kmp.foundation`  
-**Packages:** `io.github.jdbenitez94.criollo.kmp.foundation.kryptostore…`
+**GroupId for all:** `dev.jdbenitez94.criollo`  
+**Packages:** `dev.jdbenitez94.criollo.kryptostore…`
 
 ### 3.3 Allowed / forbidden dependencies
 
@@ -317,7 +317,7 @@ write magic + version(1) + ciphertext
 
 ## 5. Public API (normative sketch)
 
-Packages under `io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.*`.
+Packages under `dev.jdbenitez94.criollo.kryptostore.*`.
 
 ### 5.1 Crypto — `kryptostore-crypto`
 
@@ -558,7 +558,7 @@ Each requirement has ID, statement, acceptance criteria (AC), and primary tests 
 | REQ-PKG-03 | Existing foundation `:bom` gains kryptostore (+ DataStore / Tink) constraints | Importing foundation BOM resolves kryptostore modules | BOM resolution test |
 | REQ-PKG-04 | No forbidden deps on kryptostore classpaths | DependencyInsight / check fails if security-crypto or datastore-tink appear | ArchUnit or Gradle check |
 | REQ-PKG-05 | No `api` dependency from kryptostore → saveable/composeApp | Same | Arch / dependency check |
-| REQ-PKG-06 | Packages are `io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.*` | No public `composeApp.core.crypto` types remain as the **library** API | Compile consumers |
+| REQ-PKG-06 | Packages are `dev.jdbenitez94.criollo.kryptostore.*` | No public `composeApp.core.crypto` types remain as the **library** API | Compile consumers |
 | REQ-PKG-07 | Module registration updates `ProjectConfig`, RootPlugin, namespaces, README, CHANGELOG in foundation | Checklist in `adding-a-module.md` complete | Review checklist |
 
 ### 7.2 Crypto
@@ -824,7 +824,7 @@ Execute in order. Each phase is a PR-sized unit unless owner batches.
 KryptoStore is **complete** when:
 
 1. Another KMP repo can depend on
-   `io.github.jdbenitez94.criollo.kmp.foundation:bom` + `kryptostore` +
+   `dev.jdbenitez94.criollo:bom` + `kryptostore` +
    `kryptostore-preferences` and run encrypted proto + encrypted prefs + plain
    prefs on Android, JVM, iOS, JS, Wasm without copying saveable internals.
 2. Web matrix holds: IndexedDB / localStorage / WebCrypto / keys in IndexedDB.
@@ -910,7 +910,7 @@ saveable/composeApp/docs/CRYPTO_KMP.md (stale until consumer Phase 0 hygiene)
 saveable/local-extra/encrypted-datastore-1.1.1-beta03/ (reference only — do NOT depend on it)
 
 Hard constraints:
-- Product KryptoStore; Maven group io.github.jdbenitez94.criollo.kmp.foundation
+- Product KryptoStore; Maven group dev.jdbenitez94.criollo
 - Artifacts kryptostore-* under foundation; packages …foundation.kryptostore.*
 - Use criollo.kmp-library / ProjectConfig / existing BOM (extend :bom — no second BOM)
 - No androidx.security:security-crypto, no datastore-tink on kryptostore classpaths

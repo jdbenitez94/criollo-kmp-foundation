@@ -6,7 +6,7 @@ library modules (`coroutines`, `coroutines-compose`, `coroutines-viewmodel`, `re
 `kryptostore-preferences`, `kryptostore-android-delegates`, and `kryptostore-migrate-android`).
 
 On GitHub Pages they are published next to this site at
-[jdbenitez94.github.io/criollo-kmp-foundation/api/](https://jdbenitez94.github.io/criollo-kmp-foundation/api/).
+[criollo-kmp-foundation.jdbenitez94.dev/api/](https://criollo-kmp-foundation.jdbenitez94.dev/api/).
 
 Locally:
 

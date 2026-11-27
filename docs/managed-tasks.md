@@ -5,11 +5,11 @@ Keyed coroutine management for ViewModels and Compose without fire-and-forget `l
 ## Dependencies
 
 ```kotlin
-implementation(platform("io.github.jdbenitez94.criollo.kmp.foundation:bom:<version>"))
-api("io.github.jdbenitez94.criollo.kmp.foundation:coroutines")
+implementation(platform("dev.jdbenitez94.criollo:bom:<version>"))
+api("dev.jdbenitez94.criollo:coroutines")
 // Optional adapters:
-implementation("io.github.jdbenitez94.criollo.kmp.foundation:coroutines-viewmodel")
-implementation("io.github.jdbenitez94.criollo.kmp.foundation:coroutines-compose")
+implementation("dev.jdbenitez94.criollo:coroutines-viewmodel")
+implementation("dev.jdbenitez94.criollo:coroutines-compose")
 ```
 
 `coroutines` is the only required library module. ViewModel and Compose adapters are optional.
@@ -40,8 +40,8 @@ implementation("io.github.jdbenitez94.criollo.kmp.foundation:coroutines-compose"
 ## ViewModel usage
 
 ```kotlin
-import io.github.jdbenitez94.criollo.kmp.foundation.coroutines.TaskPolicy
-import io.github.jdbenitez94.criollo.kmp.foundation.coroutines.viewmodel.taskScope
+import dev.jdbenitez94.criollo.coroutines.TaskPolicy
+import dev.jdbenitez94.criollo.coroutines.viewmodel.taskScope
 
 class SignInViewModel(...) : ViewModel() {
     private val tasks by taskScope()
@@ -57,7 +57,7 @@ class SignInViewModel(...) : ViewModel() {
 ## Compose usage (no ViewModel)
 
 ```kotlin
-import io.github.jdbenitez94.criollo.kmp.foundation.coroutines.compose.rememberTaskScope
+import dev.jdbenitez94.criollo.coroutines.compose.rememberTaskScope
 
 @Composable
 fun Example() {

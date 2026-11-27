@@ -5,8 +5,8 @@ Shared coroutine runtime utilities for Criollo KMP apps.
 ## Dependency
 
 ```kotlin
-implementation(platform("io.github.jdbenitez94.criollo.kmp.foundation:bom:<version>"))
-implementation("io.github.jdbenitez94.criollo.kmp.foundation:runtime")
+implementation(platform("dev.jdbenitez94.criollo:bom:<version>"))
+implementation("dev.jdbenitez94.criollo:runtime")
 ```
 
 ## Cancellation-safe `runCatching`

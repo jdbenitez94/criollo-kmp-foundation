@@ -6,7 +6,7 @@ with in-memory PGP signing in CI.
 
 ## Coordinates
 
-- Group: `io.github.jdbenitez94.criollo.kmp.foundation`
+- Group: `dev.jdbenitez94.criollo`
 - Namespace (Portal): `io.github.jdbenitez94` (GitHub username namespace)
 - Version: `ProjectConfig.version` in build-logic (must match git tag `vX.Y.Z` and `version.txt`)
 - Override: `-Pcriollo.version=…` (CI snapshots use the next patch + `-SNAPSHOT`)
@@ -69,7 +69,7 @@ repositories {
     }
 }
 dependencies {
-    implementation("io.github.jdbenitez94.criollo.kmp.foundation:coroutines:0.1.5-SNAPSHOT")
+    implementation("dev.jdbenitez94.criollo:coroutines:0.1.5-SNAPSHOT")
 }
 ```
 
@@ -106,13 +106,13 @@ GitHub Release only if one does not already exist.
 ./gradlew publishToMavenLocal
 ```
 
-Artifacts land under `~/.m2/repository/io/github/jdbenitez94/criollo/kmp/foundation/`,
+Artifacts land under `~/.m2/repository/dev/jdbenitez94/criollo/`,
 including:
 
 - `bom` (Java Platform / dependencyManagement for all modules)
 - library modules (`coroutines`, `coroutines-compose`, `coroutines-viewmodel` — Gradle `:coroutines`, `:coroutines:compose`, `:coroutines:viewmodel`)
 - `project-conventions` Gradle plugin (+ plugin-marker POM for id
-  `io.github.jdbenitez94.criollo.kmp.foundation.project-conventions`)
+  `dev.jdbenitez94.criollo.project-conventions`)
 
 ## GPG signing key
 

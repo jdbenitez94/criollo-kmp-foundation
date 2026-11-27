@@ -4,12 +4,12 @@
 [![Release](https://img.shields.io/github/v/release/jdbenitez94/criollo-kmp-foundation)](https://github.com/jdbenitez94/criollo-kmp-foundation/releases)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.10-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/docs/releases.html)
 [![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin_Multiplatform-Platform_Support-%237F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/docs/multiplatform.html)
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.jdbenitez94.criollo.kmp.foundation/coroutines.svg)](https://central.sonatype.com/artifact/io.github.jdbenitez94.criollo.kmp.foundation/coroutines)
+[![Maven Central](https://img.shields.io/maven-central/v/dev.jdbenitez94.criollo/coroutines.svg)](https://central.sonatype.com/artifact/dev.jdbenitez94.criollo/coroutines)
 [![codecov](https://codecov.io/gh/jdbenitez94/criollo-kmp-foundation/graph/badge.svg)](https://codecov.io/gh/jdbenitez94/criollo-kmp-foundation)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/09897325adbd4047ab7fc603b46c5a97)](https://app.codacy.com/gh/jdbenitez94/criollo-kmp-foundation/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![Codacy Badge](https://app.codacy.com/project/badge/Coverage/09897325adbd4047ab7fc603b46c5a97)](https://app.codacy.com/gh/jdbenitez94/criollo-kmp-foundation/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_coverage)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/jdbenitez94/criollo-kmp-foundation/codeql.yml?branch=main&label=CodeQL)](https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/codeql.yml)
-[![Docs](https://img.shields.io/github/deployments/jdbenitez94/criollo-kmp-foundation/github-pages?label=docs)](https://jdbenitez94.github.io/criollo-kmp-foundation/)
+[![Docs](https://img.shields.io/github/deployments/jdbenitez94/criollo-kmp-foundation/github-pages?label=docs)](https://criollo-kmp-foundation.jdbenitez94.dev/)
 [![Open Worldwide Application Security Project (OWASP) Dependency Check](https://img.shields.io/badge/Security-OWASP_Scan-brightgreen)](https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
@@ -19,7 +19,7 @@ This release focuses on **keyed coroutine task management** (`TaskScope`): launc
 debounce side effects by key—without fire-and-forget `launch` calls. More infrastructure modules will
 land in this monorepo over time.
 
-**Group:** `io.github.jdbenitez94.criollo.kmp.foundation`
+**Group:** `dev.jdbenitez94.criollo`
 
 ## Artifacts
 
@@ -54,12 +54,12 @@ testing: `…foundation.testing`.
 ```kotlin
 dependencies {
     // Version is bumped by release-please with each GitHub Release / Maven Central publish.
-    implementation(platform("io.github.jdbenitez94.criollo.kmp.foundation:bom:0.2.1")) // x-release-please-version
-    implementation("io.github.jdbenitez94.criollo.kmp.foundation:coroutines")
+    implementation(platform("dev.jdbenitez94.criollo:bom:0.2.1")) // x-release-please-version
+    implementation("dev.jdbenitez94.criollo:coroutines")
 
     // Optional adapters — add what you use:
-    implementation("io.github.jdbenitez94.criollo.kmp.foundation:coroutines-viewmodel")
-    implementation("io.github.jdbenitez94.criollo.kmp.foundation:coroutines-compose")
+    implementation("dev.jdbenitez94.criollo:coroutines-viewmodel")
+    implementation("dev.jdbenitez94.criollo:coroutines-compose")
 }
 ```
 
@@ -112,9 +112,9 @@ tasks.launch(TaskKey.of("sync.refresh"), TaskPolicy.ReplaceActive) {
 
 ```kotlin
 dependencies {
-    implementation(platform("io.github.jdbenitez94.criollo.kmp.foundation:bom:0.2.1")) // x-release-please-version
-    implementation("io.github.jdbenitez94.criollo.kmp.foundation:result")
-    implementation("io.github.jdbenitez94.criollo.kmp.foundation:runtime")
+    implementation(platform("dev.jdbenitez94.criollo:bom:0.2.1")) // x-release-please-version
+    implementation("dev.jdbenitez94.criollo:result")
+    implementation("dev.jdbenitez94.criollo:runtime")
 }
 ```
 
@@ -161,17 +161,17 @@ result.onFailureExceptCancellation { log(it) }
 
 ```kotlin
 dependencies {
-    implementation(platform("io.github.jdbenitez94.criollo.kmp.foundation:bom:0.2.1")) // x-release-please-version
-    implementation("io.github.jdbenitez94.criollo.kmp.foundation:kryptostore")
-    implementation("io.github.jdbenitez94.criollo.kmp.foundation:kryptostore-preferences")
+    implementation(platform("dev.jdbenitez94.criollo:bom:0.2.1")) // x-release-please-version
+    implementation("dev.jdbenitez94.criollo:kryptostore")
+    implementation("dev.jdbenitez94.criollo:kryptostore-preferences")
     // Android Context delegates (artifact id avoids clash with kryptostore's android KMP target):
-    implementation("io.github.jdbenitez94.criollo.kmp.foundation:kryptostore-android-delegates")
+    implementation("dev.jdbenitez94.criollo:kryptostore-android-delegates")
 }
 ```
 
 **All targets — one factory + StoreLocator + KryptostorePaths**
-([StoreLocator](kryptostore/serializers/src/commonMain/kotlin/io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/StoreLocator.kt),
-[KryptostorePaths](kryptostore/serializers/src/commonMain/kotlin/io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/serializers/KryptostorePaths.kt)):
+([StoreLocator](kryptostore/serializers/src/commonMain/kotlin/dev/jdbenitez94/criollo/kryptostore/serializers/StoreLocator.kt),
+[KryptostorePaths](kryptostore/serializers/src/commonMain/kotlin/dev/jdbenitez94/criollo/kryptostore/serializers/KryptostorePaths.kt)):
 
 ```kotlin
 val stack = createPlatformCryptoStack("my.app")
@@ -226,7 +226,7 @@ Migration guides: [kryptostore-migration.md](docs/kryptostore-migration.md). Cry
 
 ## Docs
 
-Site (MkDocs + Dokka API HTML): [jdbenitez94.github.io/criollo-kmp-foundation](https://jdbenitez94.github.io/criollo-kmp-foundation/).
+Site (MkDocs + Dokka API HTML): [criollo-kmp-foundation.jdbenitez94.dev](https://criollo-kmp-foundation.jdbenitez94.dev/).
 
 + [Managed tasks (`TaskScope`)](docs/managed-tasks.md) — policies, adapters, anti-patterns
 + [Project conventions](docs/project-conventions.md) — sync shared style configs into consumer repos
