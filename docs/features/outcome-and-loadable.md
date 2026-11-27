@@ -16,10 +16,11 @@ updated: "2026-11-27"
 
 ```mermaid
 flowchart LR
-    FLOW["Flow&lt;T&gt;"] -->|"asOutcome()"| OUT["Outcome&lt;T&gt;<br/>(Loading / Success / Error)"]
-    KR["kotlin.Result&lt;T&gt;"] -->|"toOutcome()<br/>(rethrows CancellationException)"| OUT
-    LF["LoadFlow&lt;T&gt;"] -->|"asLoadable()"| LOAD["Loadable&lt;T&gt;<br/>(Loading(progress) / Success / Error)"]
-    OUT <-->|"toLoadable() / toOutcome()"| LOAD
+    FLOW["Flow<T>"] -->|"asOutcome()"| OUT["Outcome<T><br/>(Loading / Success / Error)"]
+    KR["kotlin.Result<T>"] -->|"toOutcome()<br/>(rethrows CancellationException)"| OUT
+    LF["LoadFlow<T>"] -->|"asLoadable()"| LOAD["Loadable<T><br/>(Loading(progress) / Success / Error)"]
+    OUT -->|"toLoadable()"| LOAD
+    LOAD -->|"toOutcome()"| OUT
 ```
 
 ## Dependency

@@ -22,14 +22,16 @@ updated: "2026-11-27"
 ## Decision
 
 - Migrate the Maven group, Kotlin package root, Android namespaces, and Gradle plugin IDs to **`dev.jdbenitez94.criollo`**.
-- Keep the `:result` module name and `dev.jdbenitez94.criollo.result` package, while renaming `Result<out T>` → **`Outcome<out T>`**, `Flow<T>.asResult()` → **`Flow<T>.asOutcome()`**, and `Loadable<T>.toResult()` → **`Loadable<T>.toOutcome()`**.
+- Keep the `:result` module name and `dev.jdbenitez94.criollo.result` package, while renaming `Result<out T>` → **`Outcome<out T>`**,
+  `Flow<T>.asResult()` → **`Flow<T>.asOutcome()`**, and `Loadable<T>.toResult()` → **`Loadable<T>.toOutcome()`**.
 - Add **`kotlin.Result<T>.toOutcome()`** with a `CancellationException` rethrow guard so structured concurrency is never swallowed.
 
 ```mermaid
 flowchart LR
-    KR["kotlin.Result&lt;T&gt;"] -->|"toOutcome()<br/>(rethrows CancellationException)"| OUT["Outcome&lt;T&gt;<br/>(Loading / Success / Error)"]
-    FLOW["Flow&lt;T&gt;"] -->|"asOutcome()"| OUT
-    OUT <-->|"toLoadable() / toOutcome()"| LOAD["Loadable&lt;T&gt;<br/>(progress 0f..1f)"]
+    KR["kotlin.Result<T>"] -->|"toOutcome()<br/>(rethrows CancellationException)"| OUT["Outcome<T><br/>(Loading / Success / Error)"]
+    FLOW["Flow<T>"] -->|"asOutcome()"| OUT
+    OUT -->|"toLoadable()"| LOAD["Loadable<T><br/>(progress 0f..1f)"]
+    LOAD -->|"toOutcome()"| OUT
 ```
 
 ## Consequences

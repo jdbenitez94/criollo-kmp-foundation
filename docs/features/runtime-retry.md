@@ -18,7 +18,7 @@ flowchart TD
     START["retryWithBackoff(policy)"] --> RUN["Execute block(attempt)"]
     RUN -->|"Success"| DONE["Return value"]
     RUN -->|"CancellationException"| RETHROW["Rethrow immediately"]
-    RUN -->|"Other Throwable"| CHECK{"attempt &lt; maxAttempts<br/>&amp;&amp; shouldRetry(e)?"}
+    RUN -->|"Other Throwable"| CHECK{"attempt < maxAttempts<br/>and shouldRetry(e)?"}
     CHECK -->|"Yes"| DELAY["Delay(backoff + jitter)"] --> RUN
     CHECK -->|"No"| FAIL["Rethrow Throwable"]
 ```
