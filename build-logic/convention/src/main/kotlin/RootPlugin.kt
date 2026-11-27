@@ -256,6 +256,8 @@ class RootPlugin : Plugin<Project> {
 
     private fun Project.registerLocalCloudParityTask() {
         val coverageEnabled = readCriolloBooleanProperty("localCloudParity.coverage", default = false)
+        val strictMarkdown = readCriolloBooleanProperty("localCloudParity.strictMarkdown", default = true)
+        val strictDuplication = readCriolloBooleanProperty("localCloudParity.strictDuplication", default = true)
         val localCloudParity = tasks.register<LocalCloudParityTask>("localCloudParity") {
             group = "verification"
             description =
@@ -265,14 +267,21 @@ class RootPlugin : Plugin<Project> {
             rootDirProperty.set(layout.projectDirectory)
             codecovSlug.set("jdbenitez94/criollo-kmp-foundation")
             runCoverageUploads.set(coverageEnabled)
-            failOnMarkdownlint.set(true)
-            failOnJscpd.set(true)
+            failOnMarkdownlint.set(strictMarkdown)
+            failOnJscpd.set(strictDuplication)
             koverReportFile.set(layout.buildDirectory.file("reports/kover/report.xml"))
         }
         if (coverageEnabled) {
             localCloudParity.configure {
                 dependsOn("jvmLibraryTests", "koverXmlReport")
             }
+        }
+
+        tasks.register<SyncObsidianDocsFilterTask>("syncObsidianDocsFilter") {
+            group = "documentation"
+            description = "Synchronizes .vault/ symlinks and Obsidian CSS allowlist for documentation folders."
+            rootDirProperty.set(layout.projectDirectory)
+            outputCssFile.set(layout.projectDirectory.file(".vault/.obsidian/snippets/hide-non-doc-folders.css"))
         }
 
         tasks.register("preparePullRequest") {
