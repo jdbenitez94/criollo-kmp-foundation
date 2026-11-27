@@ -43,3 +43,11 @@ markdown_extensions:
 
 plugins:
   - search
+
+copyright: Created by Joaquín Daniel Benítez
+
+extra:
+  social:
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/jdbenitez94
+      name: Joaquín Daniel Benítez on LinkedIn
