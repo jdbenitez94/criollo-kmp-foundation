@@ -1,0 +1,31 @@
+---
+title: "Artifact Matrix"
+description: "All 14 Maven coordinates under dev.jdbenitez94.criollo, Gradle paths, KMP targets, ABI, and Kover status."
+category: "reference"
+tags:
+  - "reference"
+  - "artifacts"
+  - "maven"
+updated: "2026-11-27"
+---
+
+# Artifact Matrix
+
+Group: **`dev.jdbenitez94.criollo`**
+
+| Artifact ID | Gradle Path | Targets | ABI | Kover |
+| :--- | :--- | :--- | :---: | :---: |
+| `bom` | `:bom` | Java Platform | — | — |
+| `coroutines` | `:coroutines` | KMP (Android, JVM, JS, Wasm, iOS) | ✅ | 100% |
+| `coroutines-compose` | `:coroutines:compose` | KMP | ✅ | 100% |
+| `coroutines-viewmodel` | `:coroutines:viewmodel` | KMP | ✅ | 100% |
+| `result` | `:result` | KMP | ✅ | 100% |
+| `runtime` | `:runtime` | KMP | ✅ | 100% |
+| `kryptostore` | `:kryptostore` | KMP | ✅ | 100% |
+| `kryptostore-crypto` | `:kryptostore:crypto` | KMP | ✅ | 100% |
+| `kryptostore-serializers` | `:kryptostore:serializers` | KMP | ✅ | 100% |
+| `kryptostore-preferences` | `:kryptostore:preferences` | KMP | ✅ | 100% |
+| `kryptostore-android-delegates` | `:kryptostore:android` | KMP | ✅ | 100% |
+| `kryptostore-migrate-android` | `:kryptostore:migrate-android` | KMP | ✅ | 100% |
+| `testing` | `:testing` | JVM | ✅ | 100% |
+| `project-conventions` | `:project-conventions` | Gradle Plugin (JVM) | ✅ | — |

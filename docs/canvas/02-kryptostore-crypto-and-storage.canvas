@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    { "id": "crypto", "type": "text", "text": "**:kryptostore:crypto**\nTink / Keystore / Keychain / WebCrypto", "x": 0, "y": -160, "width": 280, "height": 90 },
+    { "id": "serializers", "type": "text", "text": "**:kryptostore:serializers**\nEnvelopeFormat + StoreLocator + AAD", "x": 0, "y": 0, "width": 280, "height": 90 },
+    { "id": "stores", "type": "text", "text": "**:kryptostore** & **:preferences**\nProto + Preferences DataStore", "x": -180, "y": 160, "width": 260, "height": 90 },
+    { "id": "android", "type": "text", "text": "**:android** & **:migrate-android**\nContext Delegates + Legacy Migration", "x": 180, "y": 160, "width": 260, "height": 90 }
+  ],
+  "edges": [
+    { "id": "e1", "fromNode": "crypto", "fromSide": "bottom", "toNode": "serializers", "toSide": "top" },
+    { "id": "e2", "fromNode": "serializers", "fromSide": "bottom", "toNode": "stores", "toSide": "top" },
+    { "id": "e3", "fromNode": "serializers", "fromSide": "bottom", "toNode": "android", "toSide": "top" }
+  ]
+}
