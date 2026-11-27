@@ -1,0 +1,182 @@
+package dev.jdbenitez94.criollo.buildlogic
+
+import org.gradle.api.Project
+import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.provider.Provider
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.api.tasks.bundling.Jar
+import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.register
+import org.gradle.kotlin.dsl.withType
+import org.gradle.plugins.signing.SigningExtension
+
+fun Project.configureCriolloPublishing(artifactIdOverride: String? = null) {
+    pluginManager.apply("maven-publish")
+    pluginManager.apply("signing")
+
+    val versionString = version.toString().takeUnless { it == "unspecified" } ?: ProjectConfig.version
+    require(versionString != "unspecified") {
+        "Project $path must have a version (set ProjectConfig.version in build-logic)."
+    }
+    version = versionString
+    group = ProjectConfig.group
+
+    val baseArtifactId = artifactIdOverride ?: canonicalArtifactId(path, name)
+    val scmRevision = resolveScmRevision()
+
+    configureJarManifests(versionString, scmRevision)
+    configureJavaSourcesAndJavadocJars()
+    configureKmpJavadocJar()
+    configureMavenPublications(baseArtifactId, versionString, scmRevision)
+    configurePublicationSigning()
+}
+
+private fun Project.resolveScmRevision(): Provider<String> = providers.environmentVariable("GITHUB_SHA")
+    .map { it.take(12) }
+    .orElse(
+        providers.exec {
+            commandLine("git", "rev-parse", "--short", "HEAD")
+            isIgnoreExitValue = true
+        }.standardOutput.asText.map { it.trim().ifEmpty { "unknown" } },
+    )
+
+private fun Project.configureJarManifests(versionString: String, scmRevision: Provider<String>) {
+    tasks.withType(org.gradle.jvm.tasks.Jar::class.java).configureEach {
+        manifest {
+            attributes(
+                mapOf(
+                    "Implementation-Version" to versionString,
+                    "SCM-Revision" to scmRevision,
+                ),
+            )
+        }
+    }
+}
+
+private fun Project.configureJavaSourcesAndJavadocJars() {
+    plugins.withId("java") {
+        extensions.configure<JavaPluginExtension> {
+            withSourcesJar()
+            withJavadocJar()
+        }
+    }
+}
+
+private fun Project.configureKmpJavadocJar() {
+    plugins.withId("org.jetbrains.kotlin.multiplatform") {
+        val kmpJavadocJar = tasks.register<Jar>("kmpJavadocJar") {
+            archiveClassifier.set("javadoc")
+        }
+        extensions.configure<PublishingExtension> {
+            publications.withType<MavenPublication>().configureEach {
+                if (name == "kotlinMultiplatform" || name == "jvm") {
+                    artifact(kmpJavadocJar)
+                }
+            }
+        }
+    }
+}
+
+private fun Project.configureMavenPublications(
+    baseArtifactId: String,
+    versionString: String,
+    scmRevision: Provider<String>,
+) {
+    fun configurePublicationArtifactIds() {
+        extensions.configure<PublishingExtension> {
+            publications.withType<MavenPublication>().configureEach {
+                groupId = ProjectConfig.group
+                // Plugin markers must keep Gradle's artifactId (= plugin id) for resolution.
+                if (name.endsWith("PluginMarkerMaven")) {
+                    return@configureEach
+                }
+                artifactId = when (name) {
+                    "kotlinMultiplatform", "mavenJava", "pluginMaven" -> baseArtifactId
+                    else -> "$baseArtifactId-$name"
+                }
+            }
+        }
+    }
+
+    extensions.configure<PublishingExtension> {
+        publications.withType<MavenPublication>().configureEach {
+            pom {
+                name.set(baseArtifactId)
+                description.set(pomDescriptionFor(baseArtifactId))
+                url.set(ProjectConfig.Publishing.websiteUrl)
+                inceptionYear.set(ProjectConfig.Publishing.inceptionYear)
+                licenses {
+                    license {
+                        name.set(ProjectConfig.Publishing.licenseName)
+                        url.set(ProjectConfig.Publishing.licenseUrl)
+                        distribution.set(ProjectConfig.Publishing.licenseDistribution)
+                    }
+                }
+                developers {
+                    developer {
+                        id.set(ProjectConfig.Publishing.developerId)
+                        name.set(ProjectConfig.Publishing.developerName)
+                        url.set(ProjectConfig.Publishing.developerUrl)
+                    }
+                }
+                scm {
+                    url.set(ProjectConfig.Publishing.repoUrl)
+                    connection.set("scm:git:git://${ProjectConfig.Publishing.repoUrl.removePrefix("https://")}.git")
+                    developerConnection.set(
+                        "scm:git:ssh://${ProjectConfig.Publishing.repoUrl.removePrefix("https://")}.git",
+                    )
+                    tag.set(
+                        if (versionString.endsWith("SNAPSHOT")) {
+                            scmRevision
+                        } else {
+                            providers.provider { "v$versionString" }
+                        },
+                    )
+                }
+                issueManagement {
+                    system.set("GitHub Issues")
+                    url.set(ProjectConfig.Publishing.issuesUrl)
+                }
+            }
+        }
+
+        repositories {
+            maven {
+                name = "mavenCentral"
+                val releaseUrl = ProjectConfig.Publishing.mavenCentralReleaseUrl
+                val snapshotUrl = ProjectConfig.Publishing.mavenCentralSnapshotUrl
+                url = uri(if (versionString.endsWith("SNAPSHOT")) snapshotUrl else releaseUrl)
+                credentials {
+                    username = readCriolloProperty("mavenCentralUsername")
+                    password = readCriolloProperty("mavenCentralPassword")
+                }
+            }
+            maven {
+                name = "centralBundle"
+                url = uri(rootProject.layout.buildDirectory.dir("central-bundle"))
+            }
+        }
+    }
+
+    configurePublicationArtifactIds()
+    afterEvaluate { configurePublicationArtifactIds() }
+}
+
+private fun Project.configurePublicationSigning() {
+    extensions.configure<SigningExtension> {
+        val key = readCriolloProperty("signingInMemoryKey")
+        val password = readCriolloProperty("signingInMemoryPassword")
+        val keyId = readCriolloProperty("signingInMemoryKeyId")
+
+        if (!key.isNullOrBlank() && !password.isNullOrBlank()) {
+            useInMemoryPgpKeys(keyId, key, password)
+        }
+
+        isRequired = readCriolloBooleanProperty("signing.required", default = false)
+
+        this@configurePublicationSigning.extensions.configure<PublishingExtension> {
+            sign(publications)
+        }
+    }
+}

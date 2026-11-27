@@ -1,10 +1,10 @@
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.KlibModuleNaming
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.ProjectConfig
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.criolloResolvedVersion
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.isXcodeAvailable
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.libs
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.readCriolloBooleanProperty
+import dev.jdbenitez94.criollo.buildlogic.KlibModuleNaming
+import dev.jdbenitez94.criollo.buildlogic.ProjectConfig
+import dev.jdbenitez94.criollo.buildlogic.criolloResolvedVersion
+import dev.jdbenitez94.criollo.buildlogic.isXcodeAvailable
+import dev.jdbenitez94.criollo.buildlogic.libs
+import dev.jdbenitez94.criollo.buildlogic.readCriolloBooleanProperty
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure

@@ -1,16 +1,16 @@
-public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/android/EncryptedDataStoreDelegatesKt {
-	public static final fun encryptedPreferencesDataStore (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/StoreRegistry;)Lkotlin/properties/ReadOnlyProperty;
-	public static synthetic fun encryptedPreferencesDataStore$default (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/StoreRegistry;ILjava/lang/Object;)Lkotlin/properties/ReadOnlyProperty;
-	public static final fun encryptedProtoDataStore (Ljava/lang/String;Lkotlinx/serialization/KSerializer;Ljava/lang/Object;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/StoreRegistry;)Lkotlin/properties/ReadOnlyProperty;
-	public static synthetic fun encryptedProtoDataStore$default (Ljava/lang/String;Lkotlinx/serialization/KSerializer;Ljava/lang/Object;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/crypto/StoreRegistry;ILjava/lang/Object;)Lkotlin/properties/ReadOnlyProperty;
+public final class dev/jdbenitez94/criollo/kryptostore/android/EncryptedDataStoreDelegatesKt {
+	public static final fun encryptedPreferencesDataStore (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Ldev/jdbenitez94/criollo/kryptostore/crypto/StoreRegistry;)Lkotlin/properties/ReadOnlyProperty;
+	public static synthetic fun encryptedPreferencesDataStore$default (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Ldev/jdbenitez94/criollo/kryptostore/crypto/StoreRegistry;ILjava/lang/Object;)Lkotlin/properties/ReadOnlyProperty;
+	public static final fun encryptedProtoDataStore (Ljava/lang/String;Lkotlinx/serialization/KSerializer;Ljava/lang/Object;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Ldev/jdbenitez94/criollo/kryptostore/crypto/StoreRegistry;)Lkotlin/properties/ReadOnlyProperty;
+	public static synthetic fun encryptedProtoDataStore$default (Ljava/lang/String;Lkotlinx/serialization/KSerializer;Ljava/lang/Object;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Ldev/jdbenitez94/criollo/kryptostore/crypto/StoreRegistry;ILjava/lang/Object;)Lkotlin/properties/ReadOnlyProperty;
 	public static final fun plainPreferencesDataStore (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;)Lkotlin/properties/ReadOnlyProperty;
 	public static synthetic fun plainPreferencesDataStore$default (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;ILjava/lang/Object;)Lkotlin/properties/ReadOnlyProperty;
 	public static final fun plainProtoDataStore (Ljava/lang/String;Lkotlinx/serialization/KSerializer;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;)Lkotlin/properties/ReadOnlyProperty;
 	public static synthetic fun plainProtoDataStore$default (Ljava/lang/String;Lkotlinx/serialization/KSerializer;Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;ILjava/lang/Object;)Lkotlin/properties/ReadOnlyProperty;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/kryptostore/android/KryptostoreAndroid {
-	public static final field INSTANCE Lio/github/jdbenitez94/criollo/kmp/foundation/kryptostore/android/KryptostoreAndroid;
+public final class dev/jdbenitez94/criollo/kryptostore/android/KryptostoreAndroid {
+	public static final field INSTANCE Ldev/jdbenitez94/criollo/kryptostore/android/KryptostoreAndroid;
 	public final fun initialize (Landroid/content/Context;)V
 }
 

@@ -21,7 +21,8 @@ root kryptostore-android-delegates
 root kryptostore-migrate-android
 root testing
 root project-conventions
-plugin io.github.jdbenitez94.criollo.kmp.foundation.project-conventions.gradle.plugin
+plugin dev.jdbenitez94.criollo.project-conventions.gradle.plugin
+plugin dev.jdbenitez94.criollo.testing-conventions.gradle.plugin
 
 platform coroutines android
 platform coroutines jvm

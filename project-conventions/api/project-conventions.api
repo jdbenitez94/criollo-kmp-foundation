@@ -1,15 +1,15 @@
-public abstract class io/github/jdbenitez94/criollo/kmp/foundation/conventions/AbstractProjectConventionsTask : org/gradle/api/DefaultTask {
+public abstract class dev/jdbenitez94/criollo/conventions/AbstractProjectConventionsTask : org/gradle/api/DefaultTask {
 	public fun <init> ()V
 	public abstract fun getKinds ()Lorg/gradle/api/provider/ListProperty;
 	public abstract fun getTargetRoot ()Lorg/gradle/api/file/DirectoryProperty;
 }
 
-public abstract class io/github/jdbenitez94/criollo/kmp/foundation/conventions/CheckProjectConventionsTask : io/github/jdbenitez94/criollo/kmp/foundation/conventions/AbstractProjectConventionsTask {
+public abstract class dev/jdbenitez94/criollo/conventions/CheckProjectConventionsTask : dev/jdbenitez94/criollo/conventions/AbstractProjectConventionsTask {
 	public fun <init> ()V
 	public final fun check ()V
 }
 
-public abstract class io/github/jdbenitez94/criollo/kmp/foundation/conventions/ProjectConventionsExtension {
+public abstract class dev/jdbenitez94/criollo/conventions/ProjectConventionsExtension {
 	public fun <init> ()V
 	public abstract fun getAttachCheckToLifecycle ()Lorg/gradle/api/provider/Property;
 	public abstract fun getIncludeDetektV1 ()Lorg/gradle/api/provider/Property;
@@ -18,25 +18,25 @@ public abstract class io/github/jdbenitez94/criollo/kmp/foundation/conventions/P
 	public abstract fun getTargetRoot ()Lorg/gradle/api/file/DirectoryProperty;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/conventions/ProjectConventionsPlugin : org/gradle/api/Plugin {
+public final class dev/jdbenitez94/criollo/conventions/ProjectConventionsPlugin : org/gradle/api/Plugin {
 	public fun <init> ()V
 	public synthetic fun apply (Ljava/lang/Object;)V
 	public fun apply (Lorg/gradle/api/Project;)V
 }
 
-public abstract class io/github/jdbenitez94/criollo/kmp/foundation/conventions/SyncProjectConventionsTask : io/github/jdbenitez94/criollo/kmp/foundation/conventions/AbstractProjectConventionsTask {
+public abstract class dev/jdbenitez94/criollo/conventions/SyncProjectConventionsTask : dev/jdbenitez94/criollo/conventions/AbstractProjectConventionsTask {
 	public fun <init> ()V
 	public final fun sync ()V
 }
 
-public abstract class io/github/jdbenitez94/criollo/kmp/foundation/conventions/TestingConventionsExtension {
+public abstract class dev/jdbenitez94/criollo/conventions/TestingConventionsExtension {
 	public fun <init> ()V
 	public abstract fun getExcludeTagsFromDefault ()Lorg/gradle/api/provider/SetProperty;
 	public abstract fun getRegisterIntegrationTestTask ()Lorg/gradle/api/provider/Property;
 	public abstract fun getRegisterRobolectricTasks ()Lorg/gradle/api/provider/Property;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/conventions/TestingConventionsPlugin : org/gradle/api/Plugin {
+public final class dev/jdbenitez94/criollo/conventions/TestingConventionsPlugin : org/gradle/api/Plugin {
 	public fun <init> ()V
 	public synthetic fun apply (Ljava/lang/Object;)V
 	public fun apply (Lorg/gradle/api/Project;)V

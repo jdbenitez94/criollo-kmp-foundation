@@ -9,7 +9,7 @@ Coverage is configured via Gradle convention plugins (Kover 0.9.x DSL), not a ch
 | `convention.kover.library` | Published KMP/JVM libraries | Per-module reports + `minBound(100)` |
 | `convention.kover.aggregation` | Root (via `convention.root`) | Merges all 12 library modules and enforces `minBound(100)` |
 
-Implementation: [`KoverLibraryConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverLibraryConventionPlugin.kt), [`KoverAggregationConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverAggregationConventionPlugin.kt), [`CriolloKoverPolicy.kt`](../../build-logic/convention/src/main/kotlin/io/github/jdbenitez94/criollo/kmp/foundation/buildlogic/CriolloKoverPolicy.kt).
+Implementation: [`KoverLibraryConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverLibraryConventionPlugin.kt), [`KoverAggregationConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverAggregationConventionPlugin.kt), [`CriolloKoverPolicy.kt`](../../build-logic/convention/src/main/kotlin/dev/jdbenitez94/criollo/buildlogic/CriolloKoverPolicy.kt).
 
 ## Thresholds
 

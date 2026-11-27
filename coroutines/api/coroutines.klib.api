@@ -6,94 +6,94 @@
 // - Show declarations: true
 
 // Library unique name: <criollo_coroutines>
-final enum class io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState : kotlin/Enum<io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState> { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState|null[0]
-    enum entry Idle // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState.Idle|null[0]
-    enum entry Running // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState.Running|null[0]
+final enum class dev.jdbenitez94.criollo.coroutines/TaskJobState : kotlin/Enum<dev.jdbenitez94.criollo.coroutines/TaskJobState> { // dev.jdbenitez94.criollo.coroutines/TaskJobState|null[0]
+    enum entry Idle // dev.jdbenitez94.criollo.coroutines/TaskJobState.Idle|null[0]
+    enum entry Running // dev.jdbenitez94.criollo.coroutines/TaskJobState.Running|null[0]
 
-    final val entries // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState> // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState.entries.<get-entries>|<get-entries>#static(){}[0]
+    final val entries // dev.jdbenitez94.criollo.coroutines/TaskJobState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.jdbenitez94.criollo.coroutines/TaskJobState> // dev.jdbenitez94.criollo.coroutines/TaskJobState.entries.<get-entries>|<get-entries>#static(){}[0]
 
-    final fun valueOf(kotlin/String): io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState> // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState.values|values#static(){}[0]
+    final fun valueOf(kotlin/String): dev.jdbenitez94.criollo.coroutines/TaskJobState // dev.jdbenitez94.criollo.coroutines/TaskJobState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.jdbenitez94.criollo.coroutines/TaskJobState> // dev.jdbenitez94.criollo.coroutines/TaskJobState.values|values#static(){}[0]
 }
 
-abstract interface io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope|null[0]
-    abstract fun cancel(io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey) // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope.cancel|cancel(io.github.jdbenitez94.criollo.kmp.foundation.coroutines.TaskKey){}[0]
-    abstract fun cancelAll() // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope.cancelAll|cancelAll(){}[0]
-    abstract fun isActive(io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope.isActive|isActive(io.github.jdbenitez94.criollo.kmp.foundation.coroutines.TaskKey){}[0]
-    abstract fun launch(io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey, io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy = ..., kotlin.coroutines/SuspendFunction1<kotlinx.coroutines/CoroutineScope, kotlin/Unit>): io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope.launch|launch(io.github.jdbenitez94.criollo.kmp.foundation.coroutines.TaskKey;io.github.jdbenitez94.criollo.kmp.foundation.coroutines.TaskPolicy;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,kotlin.Unit>){}[0]
+abstract interface dev.jdbenitez94.criollo.coroutines/TaskScope { // dev.jdbenitez94.criollo.coroutines/TaskScope|null[0]
+    abstract fun cancel(dev.jdbenitez94.criollo.coroutines/TaskKey) // dev.jdbenitez94.criollo.coroutines/TaskScope.cancel|cancel(dev.jdbenitez94.criollo.coroutines.TaskKey){}[0]
+    abstract fun cancelAll() // dev.jdbenitez94.criollo.coroutines/TaskScope.cancelAll|cancelAll(){}[0]
+    abstract fun isActive(dev.jdbenitez94.criollo.coroutines/TaskKey): kotlin/Boolean // dev.jdbenitez94.criollo.coroutines/TaskScope.isActive|isActive(dev.jdbenitez94.criollo.coroutines.TaskKey){}[0]
+    abstract fun launch(dev.jdbenitez94.criollo.coroutines/TaskKey, dev.jdbenitez94.criollo.coroutines/TaskPolicy = ..., kotlin.coroutines/SuspendFunction1<kotlinx.coroutines/CoroutineScope, kotlin/Unit>): dev.jdbenitez94.criollo.coroutines/TaskLaunchResult // dev.jdbenitez94.criollo.coroutines/TaskScope.launch|launch(dev.jdbenitez94.criollo.coroutines.TaskKey;dev.jdbenitez94.criollo.coroutines.TaskPolicy;kotlin.coroutines.SuspendFunction1<kotlinx.coroutines.CoroutineScope,kotlin.Unit>){}[0]
 }
 
-sealed interface io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult|null[0]
-    final class Started : io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Started|null[0]
-        constructor <init>(io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle) // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Started.<init>|<init>(io.github.jdbenitez94.criollo.kmp.foundation.coroutines.TaskHandle){}[0]
+sealed interface dev.jdbenitez94.criollo.coroutines/TaskLaunchResult { // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult|null[0]
+    final class Started : dev.jdbenitez94.criollo.coroutines/TaskLaunchResult { // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Started|null[0]
+        constructor <init>(dev.jdbenitez94.criollo.coroutines/TaskHandle) // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Started.<init>|<init>(dev.jdbenitez94.criollo.coroutines.TaskHandle){}[0]
 
-        final val handle // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Started.handle|{}handle[0]
-            final fun <get-handle>(): io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Started.handle.<get-handle>|<get-handle>(){}[0]
+        final val handle // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Started.handle|{}handle[0]
+            final fun <get-handle>(): dev.jdbenitez94.criollo.coroutines/TaskHandle // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Started.handle.<get-handle>|<get-handle>(){}[0]
 
-        final fun component1(): io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Started.component1|component1(){}[0]
-        final fun copy(io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle = ...): io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Started // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Started.copy|copy(io.github.jdbenitez94.criollo.kmp.foundation.coroutines.TaskHandle){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Started.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Started.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Started.toString|toString(){}[0]
+        final fun component1(): dev.jdbenitez94.criollo.coroutines/TaskHandle // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Started.component1|component1(){}[0]
+        final fun copy(dev.jdbenitez94.criollo.coroutines/TaskHandle = ...): dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Started // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Started.copy|copy(dev.jdbenitez94.criollo.coroutines.TaskHandle){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Started.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Started.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Started.toString|toString(){}[0]
     }
 
-    final object Skipped : io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Skipped|null[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Skipped.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Skipped.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskLaunchResult.Skipped.toString|toString(){}[0]
-    }
-}
-
-sealed interface io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy|null[0]
-    final class Debounce : io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.Debounce|null[0]
-        constructor <init>(kotlin.time/Duration) // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.Debounce.<init>|<init>(kotlin.time.Duration){}[0]
-
-        final val delay // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.Debounce.delay|{}delay[0]
-            final fun <get-delay>(): kotlin.time/Duration // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.Debounce.delay.<get-delay>|<get-delay>(){}[0]
-
-        final fun component1(): kotlin.time/Duration // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.Debounce.component1|component1(){}[0]
-        final fun copy(kotlin.time/Duration = ...): io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.Debounce // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.Debounce.copy|copy(kotlin.time.Duration){}[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.Debounce.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.Debounce.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.Debounce.toString|toString(){}[0]
-    }
-
-    final object ReplaceActive : io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.ReplaceActive|null[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.ReplaceActive.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.ReplaceActive.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.ReplaceActive.toString|toString(){}[0]
-    }
-
-    final object SkipIfActive : io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.SkipIfActive|null[0]
-        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.SkipIfActive.equals|equals(kotlin.Any?){}[0]
-        final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.SkipIfActive.hashCode|hashCode(){}[0]
-        final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskPolicy.SkipIfActive.toString|toString(){}[0]
+    final object Skipped : dev.jdbenitez94.criollo.coroutines/TaskLaunchResult { // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Skipped|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Skipped.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Skipped.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.coroutines/TaskLaunchResult.Skipped.toString|toString(){}[0]
     }
 }
 
-final class io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle|null[0]
-    final val isActive // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle.isActive|{}isActive[0]
-        final fun <get-isActive>(): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle.isActive.<get-isActive>|<get-isActive>(){}[0]
+sealed interface dev.jdbenitez94.criollo.coroutines/TaskPolicy { // dev.jdbenitez94.criollo.coroutines/TaskPolicy|null[0]
+    final class Debounce : dev.jdbenitez94.criollo.coroutines/TaskPolicy { // dev.jdbenitez94.criollo.coroutines/TaskPolicy.Debounce|null[0]
+        constructor <init>(kotlin.time/Duration) // dev.jdbenitez94.criollo.coroutines/TaskPolicy.Debounce.<init>|<init>(kotlin.time.Duration){}[0]
 
-    final fun cancel() // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle.cancel|cancel(){}[0]
-    final fun cancel(kotlin.coroutines.cancellation/CancellationException) // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle.cancel|cancel(kotlin.coroutines.cancellation.CancellationException){}[0]
-    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskHandle.hashCode|hashCode(){}[0]
-}
+        final val delay // dev.jdbenitez94.criollo.coroutines/TaskPolicy.Debounce.delay|{}delay[0]
+            final fun <get-delay>(): kotlin.time/Duration // dev.jdbenitez94.criollo.coroutines/TaskPolicy.Debounce.delay.<get-delay>|<get-delay>(){}[0]
 
-final class io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey|null[0]
-    final val value // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey.value|{}value[0]
-        final fun <get-value>(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey.value.<get-value>|<get-value>(){}[0]
+        final fun component1(): kotlin.time/Duration // dev.jdbenitez94.criollo.coroutines/TaskPolicy.Debounce.component1|component1(){}[0]
+        final fun copy(kotlin.time/Duration = ...): dev.jdbenitez94.criollo.coroutines/TaskPolicy.Debounce // dev.jdbenitez94.criollo.coroutines/TaskPolicy.Debounce.copy|copy(kotlin.time.Duration){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.coroutines/TaskPolicy.Debounce.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.coroutines/TaskPolicy.Debounce.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.coroutines/TaskPolicy.Debounce.toString|toString(){}[0]
+    }
 
-    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey.hashCode|hashCode(){}[0]
-    final fun toString(): kotlin/String // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey.toString|toString(){}[0]
+    final object ReplaceActive : dev.jdbenitez94.criollo.coroutines/TaskPolicy { // dev.jdbenitez94.criollo.coroutines/TaskPolicy.ReplaceActive|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.coroutines/TaskPolicy.ReplaceActive.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.coroutines/TaskPolicy.ReplaceActive.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.coroutines/TaskPolicy.ReplaceActive.toString|toString(){}[0]
+    }
 
-    final object Companion { // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey.Companion|null[0]
-        final fun of(kotlin/String): io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey.Companion.of|of(kotlin.String){}[0]
+    final object SkipIfActive : dev.jdbenitez94.criollo.coroutines/TaskPolicy { // dev.jdbenitez94.criollo.coroutines/TaskPolicy.SkipIfActive|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.coroutines/TaskPolicy.SkipIfActive.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.coroutines/TaskPolicy.SkipIfActive.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // dev.jdbenitez94.criollo.coroutines/TaskPolicy.SkipIfActive.toString|toString(){}[0]
     }
 }
 
-final fun (io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope).io.github.jdbenitez94.criollo.kmp.foundation.coroutines/taskState(io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskKey): kotlinx.coroutines.flow/StateFlow<io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskJobState> // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/taskState|taskState@io.github.jdbenitez94.criollo.kmp.foundation.coroutines.TaskScope(io.github.jdbenitez94.criollo.kmp.foundation.coroutines.TaskKey){}[0]
-final fun io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope(kotlinx.coroutines/CoroutineScope): io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope // io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope|TaskScope(kotlinx.coroutines.CoroutineScope){}[0]
+final class dev.jdbenitez94.criollo.coroutines/TaskHandle { // dev.jdbenitez94.criollo.coroutines/TaskHandle|null[0]
+    final val isActive // dev.jdbenitez94.criollo.coroutines/TaskHandle.isActive|{}isActive[0]
+        final fun <get-isActive>(): kotlin/Boolean // dev.jdbenitez94.criollo.coroutines/TaskHandle.isActive.<get-isActive>|<get-isActive>(){}[0]
+
+    final fun cancel() // dev.jdbenitez94.criollo.coroutines/TaskHandle.cancel|cancel(){}[0]
+    final fun cancel(kotlin.coroutines.cancellation/CancellationException) // dev.jdbenitez94.criollo.coroutines/TaskHandle.cancel|cancel(kotlin.coroutines.cancellation.CancellationException){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.coroutines/TaskHandle.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.coroutines/TaskHandle.hashCode|hashCode(){}[0]
+}
+
+final class dev.jdbenitez94.criollo.coroutines/TaskKey { // dev.jdbenitez94.criollo.coroutines/TaskKey|null[0]
+    final val value // dev.jdbenitez94.criollo.coroutines/TaskKey.value|{}value[0]
+        final fun <get-value>(): kotlin/String // dev.jdbenitez94.criollo.coroutines/TaskKey.value.<get-value>|<get-value>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.jdbenitez94.criollo.coroutines/TaskKey.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.jdbenitez94.criollo.coroutines/TaskKey.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.jdbenitez94.criollo.coroutines/TaskKey.toString|toString(){}[0]
+
+    final object Companion { // dev.jdbenitez94.criollo.coroutines/TaskKey.Companion|null[0]
+        final fun of(kotlin/String): dev.jdbenitez94.criollo.coroutines/TaskKey // dev.jdbenitez94.criollo.coroutines/TaskKey.Companion.of|of(kotlin.String){}[0]
+    }
+}
+
+final fun (dev.jdbenitez94.criollo.coroutines/TaskScope).dev.jdbenitez94.criollo.coroutines/taskState(dev.jdbenitez94.criollo.coroutines/TaskKey): kotlinx.coroutines.flow/StateFlow<dev.jdbenitez94.criollo.coroutines/TaskJobState> // dev.jdbenitez94.criollo.coroutines/taskState|taskState@dev.jdbenitez94.criollo.coroutines.TaskScope(dev.jdbenitez94.criollo.coroutines.TaskKey){}[0]
+final fun dev.jdbenitez94.criollo.coroutines/TaskScope(kotlinx.coroutines/CoroutineScope): dev.jdbenitez94.criollo.coroutines/TaskScope // dev.jdbenitez94.criollo.coroutines/TaskScope|TaskScope(kotlinx.coroutines.CoroutineScope){}[0]

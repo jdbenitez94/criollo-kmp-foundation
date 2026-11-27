@@ -1,4 +1,4 @@
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.readCriolloProperty
+import dev.jdbenitez94.criollo.buildlogic.readCriolloProperty
 
 plugins {
     alias(libs.plugins.convention.root)

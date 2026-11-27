@@ -6,4 +6,4 @@
 // - Show declarations: true
 
 // Library unique name: <criollo_coroutines_compose>
-final fun io.github.jdbenitez94.criollo.kmp.foundation.coroutines.compose/rememberTaskScope(androidx.compose.runtime/Composer?, kotlin/Int): io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope // io.github.jdbenitez94.criollo.kmp.foundation.coroutines.compose/rememberTaskScope|rememberTaskScope(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun dev.jdbenitez94.criollo.coroutines.compose/rememberTaskScope(androidx.compose.runtime/Composer?, kotlin/Int): dev.jdbenitez94.criollo.coroutines/TaskScope // dev.jdbenitez94.criollo.coroutines.compose/rememberTaskScope|rememberTaskScope(androidx.compose.runtime.Composer?;kotlin.Int){}[0]

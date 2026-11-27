@@ -1,10 +1,10 @@
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.AndroidxMetadataStubKlibs
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.ProjectConfig
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.VerifyKlibMetadata
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.configureXcodeAvailability
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.criolloResolvedVersion
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.libsVersion
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.readCriolloBooleanProperty
+import dev.jdbenitez94.criollo.buildlogic.AndroidxMetadataStubKlibs
+import dev.jdbenitez94.criollo.buildlogic.ProjectConfig
+import dev.jdbenitez94.criollo.buildlogic.VerifyKlibMetadata
+import dev.jdbenitez94.criollo.buildlogic.configureXcodeAvailability
+import dev.jdbenitez94.criollo.buildlogic.criolloResolvedVersion
+import dev.jdbenitez94.criollo.buildlogic.libsVersion
+import dev.jdbenitez94.criollo.buildlogic.readCriolloBooleanProperty
 import org.gradle.api.DefaultTask
 import org.gradle.api.Plugin
 import org.gradle.api.Project

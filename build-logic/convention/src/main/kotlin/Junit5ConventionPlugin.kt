@@ -1,4 +1,4 @@
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.libs
+import dev.jdbenitez94.criollo.buildlogic.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalog
@@ -67,13 +67,12 @@ class Junit5ConventionPlugin : Plugin<Project> {
         }
     }
 
-    private fun parseTagList(raw: String?): Set<String> =
-        raw
-            ?.split(",")
-            ?.map { it.trim() }
-            ?.filter { it.isNotEmpty() }
-            ?.toSet()
-            .orEmpty()
+    private fun parseTagList(raw: String?): Set<String> = raw
+        ?.split(",")
+        ?.map { it.trim() }
+        ?.filter { it.isNotEmpty() }
+        ?.toSet()
+        .orEmpty()
 
     private fun Project.addJunitPlatformLauncher(catalog: VersionCatalog, configurationName: String) {
         val configuration = configurations.findByName(configurationName) ?: return

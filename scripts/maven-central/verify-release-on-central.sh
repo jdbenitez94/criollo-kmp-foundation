@@ -4,7 +4,7 @@
 # Required env:
 #   RELEASE_VERSION
 # Optional env:
-#   GROUP_PATH (default io/github/jdbenitez94/criollo/kmp/foundation)
+#   GROUP_PATH (default dev/jdbenitez94/criollo)
 #   EXPECTED_ARTIFACTS_FILE (default beside this script)
 #   VERIFY_POLL_SECONDS (default 30)
 #   VERIFY_TIMEOUT_SECONDS (default 2400 = 40m)
@@ -14,7 +14,7 @@ set -euo pipefail
 : "${RELEASE_VERSION:?}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-GROUP_PATH="${GROUP_PATH:-io/github/jdbenitez94/criollo/kmp/foundation}"
+GROUP_PATH="${GROUP_PATH:-dev/jdbenitez94/criollo}"
 EXPECTED_ARTIFACTS_FILE="${EXPECTED_ARTIFACTS_FILE:-${SCRIPT_DIR}/expected-release-artifacts.txt}"
 POLL_SECONDS="${VERIFY_POLL_SECONDS:-30}"
 TIMEOUT_SECONDS="${VERIFY_TIMEOUT_SECONDS:-2400}"

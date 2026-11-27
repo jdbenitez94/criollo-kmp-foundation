@@ -21,7 +21,7 @@ gradle.beforeProject {
             gradlePluginPortal()
         }
         dependencies {
-            classpath("io.github.jdbenitez94.criollo.kmp.foundation.buildlogic:convention")
+            classpath("dev.jdbenitez94.criollo.buildlogic:convention")
         }
     }
 }

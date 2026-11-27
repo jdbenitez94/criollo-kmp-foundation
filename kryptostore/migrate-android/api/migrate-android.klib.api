@@ -6,6 +6,6 @@
 // - Show declarations: true
 
 // Library unique name: <criollo_kryptostore_migrate_android>
-final object io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.migrate/LegacyAeadMigration { // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.migrate/LegacyAeadMigration|null[0]
-    final suspend fun decryptUnenveloped(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto/Cipher, kotlin/ByteArray, kotlin/ByteArray? = ...): kotlin/ByteArray // io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.migrate/LegacyAeadMigration.decryptUnenveloped|decryptUnenveloped(io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto.Cipher;kotlin.ByteArray;kotlin.ByteArray?){}[0]
+final object dev.jdbenitez94.criollo.kryptostore.migrate/LegacyAeadMigration { // dev.jdbenitez94.criollo.kryptostore.migrate/LegacyAeadMigration|null[0]
+    final suspend fun decryptUnenveloped(dev.jdbenitez94.criollo.kryptostore.crypto/Cipher, kotlin/ByteArray, kotlin/ByteArray? = ...): kotlin/ByteArray // dev.jdbenitez94.criollo.kryptostore.migrate/LegacyAeadMigration.decryptUnenveloped|decryptUnenveloped(dev.jdbenitez94.criollo.kryptostore.crypto.Cipher;kotlin.ByteArray;kotlin.ByteArray?){}[0]
 }

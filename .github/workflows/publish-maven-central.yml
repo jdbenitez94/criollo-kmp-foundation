@@ -65,7 +65,7 @@ jobs:
         run: |
           set -euo pipefail
           BASE="$(grep 'const val version' \
-            build-logic/convention/src/main/kotlin/io/github/jdbenitez94/criollo/kmp/foundation/buildlogic/ProjectConfig.kt \
+            build-logic/convention/src/main/kotlin/dev/jdbenitez94/criollo/buildlogic/ProjectConfig.kt \
             | sed -E 's/.*"([^"]+)".*/\1/')"
           OVERRIDE="${{ inputs.version }}"
           if [ -n "$OVERRIDE" ]; then

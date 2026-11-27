@@ -1,4 +1,4 @@
-public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskHandle {
+public final class dev/jdbenitez94/criollo/coroutines/TaskHandle {
 	public final fun cancel ()V
 	public final fun cancel (Ljava/util/concurrent/CancellationException;)V
 	public fun equals (Ljava/lang/Object;)Z
@@ -6,88 +6,88 @@ public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskH
 	public final fun isActive ()Z
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskJobState : java/lang/Enum {
-	public static final field Idle Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskJobState;
-	public static final field Running Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskJobState;
+public final class dev/jdbenitez94/criollo/coroutines/TaskJobState : java/lang/Enum {
+	public static final field Idle Ldev/jdbenitez94/criollo/coroutines/TaskJobState;
+	public static final field Running Ldev/jdbenitez94/criollo/coroutines/TaskJobState;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskJobState;
-	public static fun values ()[Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskJobState;
+	public static fun valueOf (Ljava/lang/String;)Ldev/jdbenitez94/criollo/coroutines/TaskJobState;
+	public static fun values ()[Ldev/jdbenitez94/criollo/coroutines/TaskJobState;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskJobStateKt {
-	public static final fun taskState (Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskScope;Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskKey;)Lkotlinx/coroutines/flow/StateFlow;
+public final class dev/jdbenitez94/criollo/coroutines/TaskJobStateKt {
+	public static final fun taskState (Ldev/jdbenitez94/criollo/coroutines/TaskScope;Ldev/jdbenitez94/criollo/coroutines/TaskKey;)Lkotlinx/coroutines/flow/StateFlow;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskKey {
-	public static final field Companion Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskKey$Companion;
+public final class dev/jdbenitez94/criollo/coroutines/TaskKey {
+	public static final field Companion Ldev/jdbenitez94/criollo/coroutines/TaskKey$Companion;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getValue ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskKey$Companion {
-	public final fun of (Ljava/lang/String;)Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskKey;
+public final class dev/jdbenitez94/criollo/coroutines/TaskKey$Companion {
+	public final fun of (Ljava/lang/String;)Ldev/jdbenitez94/criollo/coroutines/TaskKey;
 }
 
-public abstract interface class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskLaunchResult {
+public abstract interface class dev/jdbenitez94/criollo/coroutines/TaskLaunchResult {
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskLaunchResult$Skipped : io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskLaunchResult {
-	public static final field INSTANCE Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskLaunchResult$Skipped;
+public final class dev/jdbenitez94/criollo/coroutines/TaskLaunchResult$Skipped : dev/jdbenitez94/criollo/coroutines/TaskLaunchResult {
+	public static final field INSTANCE Ldev/jdbenitez94/criollo/coroutines/TaskLaunchResult$Skipped;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskLaunchResult$Started : io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskLaunchResult {
-	public fun <init> (Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskHandle;)V
-	public final fun component1 ()Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskHandle;
-	public final fun copy (Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskHandle;)Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskLaunchResult$Started;
-	public static synthetic fun copy$default (Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskLaunchResult$Started;Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskHandle;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskLaunchResult$Started;
+public final class dev/jdbenitez94/criollo/coroutines/TaskLaunchResult$Started : dev/jdbenitez94/criollo/coroutines/TaskLaunchResult {
+	public fun <init> (Ldev/jdbenitez94/criollo/coroutines/TaskHandle;)V
+	public final fun component1 ()Ldev/jdbenitez94/criollo/coroutines/TaskHandle;
+	public final fun copy (Ldev/jdbenitez94/criollo/coroutines/TaskHandle;)Ldev/jdbenitez94/criollo/coroutines/TaskLaunchResult$Started;
+	public static synthetic fun copy$default (Ldev/jdbenitez94/criollo/coroutines/TaskLaunchResult$Started;Ldev/jdbenitez94/criollo/coroutines/TaskHandle;ILjava/lang/Object;)Ldev/jdbenitez94/criollo/coroutines/TaskLaunchResult$Started;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getHandle ()Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskHandle;
+	public final fun getHandle ()Ldev/jdbenitez94/criollo/coroutines/TaskHandle;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy {
+public abstract interface class dev/jdbenitez94/criollo/coroutines/TaskPolicy {
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy$Debounce : io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy {
+public final class dev/jdbenitez94/criollo/coroutines/TaskPolicy$Debounce : dev/jdbenitez94/criollo/coroutines/TaskPolicy {
 	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-UwyO8pc ()J
-	public final fun copy-LRDsOJo (J)Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy$Debounce;
-	public static synthetic fun copy-LRDsOJo$default (Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy$Debounce;JILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy$Debounce;
+	public final fun copy-LRDsOJo (J)Ldev/jdbenitez94/criollo/coroutines/TaskPolicy$Debounce;
+	public static synthetic fun copy-LRDsOJo$default (Ldev/jdbenitez94/criollo/coroutines/TaskPolicy$Debounce;JILjava/lang/Object;)Ldev/jdbenitez94/criollo/coroutines/TaskPolicy$Debounce;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDelay-UwyO8pc ()J
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy$ReplaceActive : io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy {
-	public static final field INSTANCE Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy$ReplaceActive;
+public final class dev/jdbenitez94/criollo/coroutines/TaskPolicy$ReplaceActive : dev/jdbenitez94/criollo/coroutines/TaskPolicy {
+	public static final field INSTANCE Ldev/jdbenitez94/criollo/coroutines/TaskPolicy$ReplaceActive;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy$SkipIfActive : io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy {
-	public static final field INSTANCE Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy$SkipIfActive;
+public final class dev/jdbenitez94/criollo/coroutines/TaskPolicy$SkipIfActive : dev/jdbenitez94/criollo/coroutines/TaskPolicy {
+	public static final field INSTANCE Ldev/jdbenitez94/criollo/coroutines/TaskPolicy$SkipIfActive;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskScope {
-	public abstract fun cancel (Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskKey;)V
+public abstract interface class dev/jdbenitez94/criollo/coroutines/TaskScope {
+	public abstract fun cancel (Ldev/jdbenitez94/criollo/coroutines/TaskKey;)V
 	public abstract fun cancelAll ()V
-	public abstract fun isActive (Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskKey;)Z
-	public abstract fun launch (Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskKey;Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy;Lkotlin/jvm/functions/Function2;)Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskLaunchResult;
-	public static synthetic fun launch$default (Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskScope;Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskKey;Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskPolicy;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskLaunchResult;
+	public abstract fun isActive (Ldev/jdbenitez94/criollo/coroutines/TaskKey;)Z
+	public abstract fun launch (Ldev/jdbenitez94/criollo/coroutines/TaskKey;Ldev/jdbenitez94/criollo/coroutines/TaskPolicy;Lkotlin/jvm/functions/Function2;)Ldev/jdbenitez94/criollo/coroutines/TaskLaunchResult;
+	public static synthetic fun launch$default (Ldev/jdbenitez94/criollo/coroutines/TaskScope;Ldev/jdbenitez94/criollo/coroutines/TaskKey;Ldev/jdbenitez94/criollo/coroutines/TaskPolicy;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Ldev/jdbenitez94/criollo/coroutines/TaskLaunchResult;
 }
 
-public final class io/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskScopeKt {
-	public static final fun TaskScope (Lkotlinx/coroutines/CoroutineScope;)Lio/github/jdbenitez94/criollo/kmp/foundation/coroutines/TaskScope;
+public final class dev/jdbenitez94/criollo/coroutines/TaskScopeKt {
+	public static final fun TaskScope (Lkotlinx/coroutines/CoroutineScope;)Ldev/jdbenitez94/criollo/coroutines/TaskScope;
 }
 

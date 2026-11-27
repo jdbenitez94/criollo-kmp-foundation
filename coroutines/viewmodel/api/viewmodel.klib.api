@@ -6,4 +6,4 @@
 // - Show declarations: true
 
 // Library unique name: <criollo_coroutines_viewmodel>
-final fun (androidx.lifecycle/ViewModel).io.github.jdbenitez94.criollo.kmp.foundation.coroutines.viewmodel/taskScope(): kotlin.properties/ReadOnlyProperty<kotlin/Any?, io.github.jdbenitez94.criollo.kmp.foundation.coroutines/TaskScope> // io.github.jdbenitez94.criollo.kmp.foundation.coroutines.viewmodel/taskScope|taskScope@androidx.lifecycle.ViewModel(){}[0]
+final fun (androidx.lifecycle/ViewModel).dev.jdbenitez94.criollo.coroutines.viewmodel/taskScope(): kotlin.properties/ReadOnlyProperty<kotlin/Any?, dev.jdbenitez94.criollo.coroutines/TaskScope> // dev.jdbenitez94.criollo.coroutines.viewmodel/taskScope|taskScope@androidx.lifecycle.ViewModel(){}[0]

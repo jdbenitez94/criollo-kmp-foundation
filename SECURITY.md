@@ -23,7 +23,7 @@ on this repository. GitHub notifies maintainers and supports coordinated disclos
 Please include:
 
 - Maven coordinates and version(s) affected, for example
-  `io.github.jdbenitez94.criollo.kmp.foundation:coroutines:0.1.0`,
+  `dev.jdbenitez94.criollo:coroutines:0.1.0`,
   `:coroutines-compose`, `:coroutines-viewmodel`, `:bom`, or `:project-conventions`
 - Description and impact (confidentiality / integrity / availability)
 - Reproduction steps or a minimal proof of concept

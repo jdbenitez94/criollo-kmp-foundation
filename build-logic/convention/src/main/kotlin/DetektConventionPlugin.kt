@@ -1,6 +1,5 @@
 @file:Suppress("UnstableApiUsage")
 
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.apply

@@ -1,5 +1,5 @@
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.ProjectConfig
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.criolloResolvedVersion
+import dev.jdbenitez94.criollo.buildlogic.ProjectConfig
+import dev.jdbenitez94.criollo.buildlogic.criolloResolvedVersion
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
@@ -44,7 +44,7 @@ gradlePlugin {
         create("projectConventions") {
             id = ProjectConfig.projectConventionsPluginId
             implementationClass =
-                "io.github.jdbenitez94.criollo.kmp.foundation.conventions.ProjectConventionsPlugin"
+                "dev.jdbenitez94.criollo.conventions.ProjectConventionsPlugin"
             displayName = "Criollo project conventions"
             description =
                 "Syncs Criollo .editorconfig and Detekt configs into consumer projects."
@@ -53,7 +53,7 @@ gradlePlugin {
         create("testingConventions") {
             id = ProjectConfig.testingConventionsPluginId
             implementationClass =
-                "io.github.jdbenitez94.criollo.kmp.foundation.conventions.TestingConventionsPlugin"
+                "dev.jdbenitez94.criollo.conventions.TestingConventionsPlugin"
             displayName = "Criollo testing conventions"
             description =
                 "Configures JUnit 5 @Tag filtering (excludeTags/includeTags) and dedicated suite tasks."
