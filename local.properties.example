@@ -24,9 +24,10 @@ mavenCentralPassword=your-password
 # GPG Signing Credentials
 # ==============================================================================
 signing.required=false
-# signingInMemoryKeyId=your-key-id
-# signingInMemoryKey=-----BEGIN PGP PRIVATE KEY BLOCK-----...
-# signingInMemoryPassword=your-password
+signing.enable=false
+# signing.keyId=your-key-id
+# signing.password=your-password
+# signing.secretKeyRingFile=config/secret-key-ring.gpg
 
 # ==============================================================================
 # CI / Coverage / Security

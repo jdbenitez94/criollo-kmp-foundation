@@ -164,13 +164,28 @@ private fun Project.configureMavenPublications(
 }
 
 private fun Project.configurePublicationSigning() {
-    extensions.configure<SigningExtension> {
-        val key = readCriolloProperty("signingInMemoryKey")
-        val password = readCriolloProperty("signingInMemoryPassword")
-        val keyId = readCriolloProperty("signingInMemoryKeyId")
+    val inMemoryKey = readCriolloProperty("signingInMemoryKey")
+    val inMemoryPassword = readCriolloProperty("signingInMemoryPassword")
+    val inMemoryKeyId = readCriolloProperty("signingInMemoryKeyId")
 
-        if (!key.isNullOrBlank() && !password.isNullOrBlank()) {
-            useInMemoryPgpKeys(keyId, key, password)
+    val useLocalKeyring = inMemoryKey.isNullOrBlank() &&
+        readCriolloBooleanProperty("signing.enable", default = false)
+    if (useLocalKeyring) {
+        val localKeyId = readCriolloProperty("signing.keyId")
+        val localPassword = readCriolloProperty("signing.password")
+        val localKeyRing = readCriolloProperty("signing.secretKeyRingFile")
+        if (!localKeyId.isNullOrBlank() && !localPassword.isNullOrBlank() && !localKeyRing.isNullOrBlank()) {
+            val resolvedRing = rootProject.file(localKeyRing).absolutePath
+            val extra = extensions.extraProperties
+            extra.set("signing.keyId", localKeyId)
+            extra.set("signing.password", localPassword)
+            extra.set("signing.secretKeyRingFile", resolvedRing)
+        }
+    }
+
+    extensions.configure<SigningExtension> {
+        if (!inMemoryKey.isNullOrBlank() && !inMemoryPassword.isNullOrBlank()) {
+            useInMemoryPgpKeys(inMemoryKeyId, inMemoryKey, inMemoryPassword)
         }
 
         isRequired = readCriolloBooleanProperty("signing.required", default = false)
