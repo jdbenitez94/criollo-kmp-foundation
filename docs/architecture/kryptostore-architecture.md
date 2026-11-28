@@ -1,15 +1,17 @@
 ---
 title: "KryptoStore Architecture"
-description: "6-module encrypted DataStore stack, platform crypto backends, envelope format, and fail-closed corruption policy."
+description: "6-module encrypted DataStore stack, Envelope v1 wire format, store-derived AAD, and fail-closed corruption policy."
 category: "architecture"
 tags:
   - "architecture"
   - "kryptostore"
   - "crypto"
-updated: "2026-11-27"
+updated: "2026-11-28"
 ---
 
 # KryptoStore Architecture
+
+KryptoStore splits crypto primitives, envelope serialization, DataStore factories, Android delegates, and legacy migration into six focused modules:
 
 ```mermaid
 flowchart TD
@@ -24,8 +26,11 @@ flowchart TD
     MIG["kryptostore-migrate-android"] --> SER
 ```
 
-## Key Invariants
+## Envelope v1 Wire Format & Invariants
 
-- **Fail-closed corruption handling:** Unreadable or tampered envelopes throw `CorruptionException` unless `allowPlaintextRead = true` is explicitly configured for migration.
-- **Store-derived AAD:** Associated Data is derived per store name so ciphertext cannot be transplanted across stores.
-- **Web key isolation:** WebCrypto keys live in IndexedDB (`app-crypto`), never `localStorage`.
+- **Wire Format:** `ENCRYPTED_BLOB_MAGIC` + version byte (`1`) + AEAD ciphertext. Frozen compatibility fixtures in `:kryptostore:serializers` guard against accidental format regressions.
+- **Store-Derived AAD:** Associated Data is derived per store name (`deriveStoreAssociatedData(storeName)`), preventing ciphertext transplantation between stores.
+- **Fail-Closed Corruption Handling:** Unencrypted or tampered payloads throw `CorruptionException` unless `allowPlaintextRead = true` is explicitly enabled for migration.
+- **Shared Envelope Helpers:** `EncryptedProtoSerializer` and `EncryptedPreferencesSerializer` share
+  `writeEncryptedEnvelope` / `readEncryptedEnvelope` so Proto and Preferences stores enforce identical invariants.
+- **Unified Locator (`StoreLocator`):** `StoreLocator.platform(producePath, name)` resolves Okio files on Android/iOS/JVM via `KryptostorePaths` and IndexedDB/localStorage on JS/Wasm.

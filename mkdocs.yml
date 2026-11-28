@@ -29,40 +29,40 @@ theme:
     - content.code.copy
 
 nav:
-  - Home: index.md
-  - Knowledge Base MOC: README.md
-  - Architecture:
-      - Core: architecture/core.md
-      - KryptoStore: architecture/kryptostore-architecture.md
-      - Testing: architecture/testing.md
-      - Testing inventory: architecture/testing-inventory.md
-      - Repository structure: architecture/repository-structure.md
+  - Getting Started:
+      - Home: index.md
+      - Quick Start: guides/quick-start.md
+      - Knowledge Base MOC: README.md
   - Features:
-      - Managed tasks: features/managed-tasks.md
+      - Managed Tasks (TaskScope): features/managed-tasks.md
       - Outcome & Loadable: features/outcome-and-loadable.md
       - Runtime & Retry: features/runtime-retry.md
-      - KryptoStore crypto: features/kryptostore-crypto.md
-      - KryptoStore migration: features/kryptostore-migration.md
-      - Testing utilities: features/testing-utilities.md
-      - Project conventions: features/project-conventions.md
+      - KryptoStore Crypto: features/kryptostore-crypto.md
+      - KryptoStore Migration: features/kryptostore-migration.md
+      - Testing Utilities: features/testing-utilities.md
+      - Project Conventions: features/project-conventions.md
   - Guides:
-      - Quick start: guides/quick-start.md
       - JS & Wasm: guides/js-and-wasm.md
-      - Adding a module: guides/adding-a-module.md
-      - Publishing: guides/publishing.md
+      - Adding a Module: guides/adding-a-module.md
       - Contributing: guides/contributing.md
-      - Scripts & tooling: guides/scripts-and-tooling.md
+      - Scripts & Tooling: guides/scripts-and-tooling.md
   - Reference:
-      - Artifact matrix: reference/artifact-matrix.md
-      - API reference: reference/api-reference.md
-      - KryptoStore spec: reference/kryptostore-spec.md
+      - Artifact Matrix: reference/artifact-matrix.md
+      - API Reference: reference/api-reference.md
+      - KryptoStore Spec: reference/kryptostore-spec.md
+  - Architecture:
+      - Core Internals: architecture/core.md
+      - KryptoStore Architecture: architecture/kryptostore-architecture.md
+      - Testing Strategy: architecture/testing.md
+      - Testing Inventory: architecture/testing-inventory.md
+      - Repository Structure: architecture/repository-structure.md
   - ADRs & RFCs:
-      - "ADR 0001: Domain & Outcome": adr/0001-domain-migration-and-outcome-rename.md
-      - "ADR 0002: KryptoStore Envelope": adr/0002-kryptostore-envelope-encryption-and-key-rotation.md
-      - "ADR 0003: Test Tags & Conventions": adr/0003-junit5-test-tags-and-project-conventions.md
-      - "RFC 0001: KryptoStore Storage": rfc/0001-kryptostore-multiplatform-storage.md
+      - "ADR 0001 · Domain & Outcome": adr/0001-domain-migration-and-outcome-rename.md
+      - "ADR 0002 · KryptoStore Envelope": adr/0002-kryptostore-envelope-encryption-and-key-rotation.md
+      - "ADR 0003 · Test Tags & Conventions": adr/0003-junit5-test-tags-and-project-conventions.md
+      - "RFC 0001 · KryptoStore Storage": rfc/0001-kryptostore-multiplatform-storage.md
   - Standards:
-      - Documentation standard: standards/documentation-standard.md
+      - Documentation Standard: standards/documentation-standard.md
 
 markdown_extensions:
   - admonition

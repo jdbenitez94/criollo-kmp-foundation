@@ -56,11 +56,11 @@ jobs:
           CODACY_PROJECT_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN }}
         run: |
           if [ -z "${CODECOV_TOKEN}" ]; then
-            echo "::error::CODECOV_TOKEN secret is required (see BADGES-SETUP.md)."
+            echo "::error::CODECOV_TOKEN secret is required."
             exit 1
           fi
           if [ -z "${CODACY_API_TOKEN}" ] && [ -z "${CODACY_PROJECT_TOKEN}" ]; then
-            echo "::error::Set GitHub secret CODACY_API_TOKEN or CODACY_PROJECT_TOKEN (see BADGES-SETUP.md)."
+            echo "::error::Set GitHub secret CODACY_API_TOKEN or CODACY_PROJECT_TOKEN."
             exit 1
           fi
 
@@ -169,7 +169,7 @@ jobs:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
           if [ -z "${NVD_API_KEY}" ]; then
-            echo "::error::NVD_API_KEY secret is required for OWASP Dependency Check (see BADGES-SETUP.md). Without it, NVD updates are heavily rate-limited."
+            echo "::error::NVD_API_KEY secret is required for OWASP Dependency Check. Without it, NVD updates are heavily rate-limited."
             exit 1
           fi
 

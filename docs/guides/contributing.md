@@ -1,30 +1,68 @@
 ---
 title: "Contributing"
-description: "Git hooks, quality gates, Conventional Commits, and PR checklist."
+description: "Local prerequisites, Git hooks, quality gates, Conventional Commits, and PR workflow."
 category: "guides"
 tags:
   - "guides"
   - "contributing"
   - "git-hooks"
-updated: "2026-11-27"
+  - "quality"
+updated: "2026-11-28"
 ---
 
 # Contributing
 
-## Local Hooks
+Thank you for contributing to Criollo KMP Foundation. Every pull request is validated against strict compiler, ABI, coverage, and static-analysis gates.
+
+## Prerequisites
+
+- **JDK 21 (Temurin):** Required for Gradle JVM (`-XX:+UseZGC`) and Kotlin/JVM toolchains.
+- **Android SDK:** Configure `sdk.dir` in gitignored `local.properties` (see `local.properties.example`) or set `ANDROID_HOME`.
+- **Node.js 24 & Yarn 1.22.22:** Required for JS/Wasm targets and `localCloudParity` (`markdownlint-cli2` / `jscpd`).
+- **Xcode (macOS only):** Required when building/testing `iosArm64` and `iosSimulatorArm64` targets.
+
+## Local Git Hooks
+
+Install the repository hooks once per clone:
 
 ```bash
 ./gradlew installGitHooks
 ```
 
-Configures `core.hooksPath=gradle/hooks` and `git config alias.pr '!./bin/pr'`.
+This sets `core.hooksPath=gradle/hooks` and configures a local alias `git pr` → `./bin/pr`:
 
-## Commit Conventions
+- **`pre-commit`:** Runs `ktlintFormat` (re-staging formatted Kotlin files), `ktlintCheck`, `detekt`, and `syncObsidianDocsFilter` when Markdown files are staged.
+- **`pre-push`:** Runs `qualityCheck` and `jvmLibraryTests`.
 
-Use **Conventional Commits** (`feat(scope): ...`, `fix(scope): ...`, `refactor!: ...`) with imperative present-tense verbs and no `Co-authored-by` trailers.
+## Quality Gates
 
-## Pre-PR Verification
+Run the full local verification suite before opening a PR:
 
 ```bash
 ./gradlew qualityCheck jvmLibraryTests apiCheck koverVerify verifyKlibMetadata --configuration-cache --configuration-cache-problems=fail
+./gradlew :project-conventions:check
+./gradlew checkKotlinYarnLocks --no-configuration-cache
 ```
+
+If you modify any public API:
+
+```bash
+./gradlew apiDump
+```
+
+## Commit Conventions
+
+All commits must follow **Conventional Commits** with imperative, present-tense verbs and no `Co-authored-by` trailers:
+
+| Type | When to use |
+| :--- | :--- |
+| `feat(scope): ...` | New public API or capability |
+| `fix(scope): ...` | Bug fix |
+| `refactor(scope)!: ...` | Breaking or non-functional code restructure |
+| `docs: ...` | Documentation or Obsidian vault updates |
+| `test(scope): ...` | Test additions or coverage improvements |
+| `build(scope): ...` | Gradle, build-logic, or dependency updates |
+| `ci: ...` | GitHub Actions workflows |
+| `chore(scope): ...` | Maintenance tasks |
+
+Keep the subject line under **100 characters**.

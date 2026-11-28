@@ -1,13 +1,13 @@
 ---
 title: "KryptoStore Crypto"
-description: "Platform crypto stacks (Tink, Keystore, Keychain, WebCrypto) and multi-key rotation."
+description: "Platform crypto stacks (Tink, Keystore, Keychain, WebCrypto), CryptoRuntime lifecycle, and key rotation."
 category: "features"
 tags:
   - "kryptostore"
   - "crypto"
   - "tink"
   - "webcrypto"
-updated: "2026-11-27"
+updated: "2026-11-28"
 ---
 
 # KryptoStore Crypto
@@ -16,18 +16,40 @@ updated: "2026-11-27"
 
 ```mermaid
 flowchart TD
-    RT["CryptoRuntime(stack)"] -->|"Android"| AK["Android Keystore + Tink"]
-    RT -->|"JVM"| JT["JVM Tink"]
-    RT -->|"iOS"| IK["iOS Keychain"]
+    RT["CryptoRuntime(stack)"] -->|"Android"| AK["Android Keystore + Tink AEAD"]
+    RT -->|"JVM"| JT["JVM Tink AEAD"]
+    RT -->|"iOS"| IK["iOS Keychain + Crypto"]
     RT -->|"JS / Wasm"| WC["WebCrypto + IndexedDB (app-crypto)"]
 ```
 
-## Initialization & Rotation
+## Dependency
+
+```kotlin
+implementation(platform("dev.jdbenitez94.criollo:bom:<version>"))
+implementation("dev.jdbenitez94.criollo:kryptostore-crypto")
+```
+
+## Platform Stacks
+
+| Target | Key Storage | Cipher Backend |
+| :--- | :--- | :--- |
+| **Android** | Android Keystore master key + encrypted keyset | Google Tink AEAD / StreamingAEAD |
+| **JVM** | Local keyset file | Google Tink AEAD / StreamingAEAD |
+| **iOS** | Apple Keychain | Native iOS crypto |
+| **JS / Wasm** | IndexedDB (`app-crypto` object store) | Browser WebCrypto API (`AES-GCM`) |
+
+> [!IMPORTANT]
+> On JS/Wasm, cryptographic keys stay in IndexedDB (`app-crypto`) and are **never** written to `localStorage`.
+
+## `CryptoRuntime` Lifecycle & Key Rotation
 
 ```kotlin
 val stack = createPlatformCryptoStack("my.app")
 val runtime = CryptoRuntime(stack)
-runtime.initialize() // Ready before encrypted use
+runtime.initialize() // Transitions state to Ready before encrypted DataStore access
 ```
 
-Key rotation re-encrypts registered store handles atomically via `KeyRotator`.
+- **State Machine:** `CryptoRuntime` tracks initialization state (`Uninitialized` → `Ready` or `Error`),
+  surfacing initialization failures cleanly instead of silently falling back to plaintext.
+- **Key Rotation:** `KeyRotator` coordinates multi-key rotation and calls `reEncryptAll()` across
+  registered store handles so existing encrypted payloads are re-wrapped under the new primary key.

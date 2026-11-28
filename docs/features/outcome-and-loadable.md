@@ -7,12 +7,13 @@ tags:
   - "outcome"
   - "loadable"
   - "flow"
-updated: "2026-11-27"
+updated: "2026-11-28"
 ---
 
 # Outcome and Loadable
 
-`dev.jdbenitez94.criollo.result` provides `Outcome<out T>` (**Loading → Success / Error**) without colliding with `kotlin.Result`, plus `Loadable<out T>` for loads that report progress.
+`dev.jdbenitez94.criollo.result` provides `Outcome<out T>` (**Loading → Success / Error**) without colliding with
+`kotlin.Result`, plus `Loadable<out T>` for long-running loads that report progress.
 
 ```mermaid
 flowchart LR
@@ -30,7 +31,15 @@ implementation(platform("dev.jdbenitez94.criollo:bom:<version>"))
 implementation("dev.jdbenitez94.criollo:result")
 ```
 
-## `Outcome<T>` & `asOutcome()`
+## `Outcome<out T>`
+
+`Outcome<out T>` models the standard presentation-layer async triad:
+
+- `Outcome.Loading` — operation in flight
+- `Outcome.Success<T>(val data: T)` — terminal or emitted value
+- `Outcome.Error(val exception: Throwable)` — non-cancellation failure
+
+### Flow Adapter (`asOutcome()`)
 
 ```kotlin
 repository.observeItems()
@@ -38,26 +47,56 @@ repository.observeItems()
     .collect { outcome ->
         when (outcome) {
             is Outcome.Loading -> showSpinner()
-            is Outcome.Success -> show(outcome.data)
+            is Outcome.Success -> render(outcome.data)
             is Outcome.Error -> showError(outcome.exception)
         }
     }
 ```
 
-`kotlin.Result<T>.toOutcome()` converts a `kotlin.Result` to `Outcome` while rethrowing `CancellationException` so structured concurrency is preserved.
+> [!IMPORTANT]
+> `asOutcome()` rethrows `CancellationException` before emitting `Outcome.Error`, preserving structured concurrency.
 
-## `Loadable<T>` (Loads with Progress)
+### `kotlin.Result<T>.toOutcome()`
+
+Converts a standard library `kotlin.Result<T>` into `Outcome<T>` while guarding against swallowed cancellations:
 
 ```kotlin
+val outcome: Outcome<User> = suspendRunCatchingCancellable { api.fetchUser() }.toOutcome()
+```
+
+If the `kotlin.Result` holds a `CancellationException`, `toOutcome()` rethrows it instead of wrapping it in `Outcome.Error`.
+
+## `Loadable<out T>` (Progress-Aware Loads)
+
+Use `Loadable<out T>` when the UI needs a determinate or indeterminate progress bar (downloads, uploads, syncs).
+
+| Upstream `LoadEvent` | Emitted `Loadable` |
+| :--- | :--- |
+| Collection start | `Loadable.Loading()` (indeterminate) |
+| `LoadEvent.Progress(fraction)` | `Loadable.Loading(progress = fraction)` |
+| `LoadEvent.Progress(current, total)` | `Loadable.Loading(progress = current / total, current, total)` |
+| `LoadEvent.Done(value)` | `Loadable.Success(value)` |
+| Upstream failure | `Loadable.Error(cause)` (`CancellationException` is rethrown) |
+
+```kotlin
+fun download(url: String): LoadFlow<ByteArray> = flow {
+    emit(LoadEvent.Progress(current = 50L, total = 100L))
+    emit(LoadEvent.Done(bytes))
+}
+
 download(url)
     .asLoadable()
     .collect { state ->
         when (state) {
             is Loadable.Loading -> showProgress(state.progress) // null = indeterminate
-            is Loadable.Success -> show(state.data)
+            is Loadable.Success -> saveFile(state.data)
             is Loadable.Error -> showError(state.exception)
         }
     }
 ```
 
-Interop: `Loadable.toOutcome()` (drops progress) and `Outcome.toLoadable()` (`Loading` becomes indeterminate).
+### Validation Invariants & Interop
+
+- `Loadable.Loading` validates `progress in 0f..1f` (or `null`), `current >= 0L` (or `null`), and `total >= 0L` (or `null`), throwing `IllegalArgumentException` otherwise.
+- `Loadable<T>.toOutcome()` drops progress metadata and maps `Loadable.Loading` → `Outcome.Loading`.
+- `Outcome<T>.toLoadable()` maps `Outcome.Loading` → indeterminate `Loadable.Loading()`.

@@ -10,7 +10,7 @@ CI for the Criollo KMP Foundation monorepo.
 | `security` | OWASP `dependencyCheckAnalyze` (`failBuildOnCVSS=7.0`). Dedicated Actions cache for the NVD DB (`OWASP_NVD_DIR`); skipped on Dependabot and fork PRs (no secrets). |
 
 Required secrets: `CODECOV_TOKEN`, `CODACY_API_TOKEN` (or `CODACY_PROJECT_TOKEN`),
-`GRADLE_ENCRYPTION_KEY`, `NVD_API_KEY` (see [`BADGES-SETUP.md`](../../BADGES-SETUP.md)).
+`GRADLE_ENCRYPTION_KEY`, `NVD_API_KEY`.
 
 Triggers: push and pull_request to **`main`** and **`dev`** (docs-only / markdown-only
 changes are skipped via `paths-ignore`), matching Saveable.
@@ -46,7 +46,7 @@ reset to that SHA. Version sources for releases:
 and the install snippet BOM version in `README.md` (`x-release-please-version`).
 SNAPSHOT override: `-Pcriollo.version` / next patch from `ProjectConfig.version`.
 
-See [`docs/publishing.md`](../../docs/publishing.md).
+See [`docs/publishing.md`](../../docs/guides/publishing.md).
 
 Other workflows:
 
@@ -114,4 +114,4 @@ layout, so AGP `compileSdk = 37` resolves. See [`action.yml`](../actions/setup-a
 ./gradlew qualityCheck jvmLibraryTests
 ```
 
-See [`docs/contributing.md`](../../docs/contributing.md).
+See [`docs/contributing.md`](../../docs/guides/contributing.md).

@@ -6,12 +6,12 @@ tags:
   - "testing"
   - "junit5"
   - "coroutines"
-updated: "2026-11-27"
+updated: "2026-11-28"
 ---
 
 # Testing Utilities
 
-`dev.jdbenitez94.criollo:testing` provides JUnit 5 extensions, tag constants, and packaging assertions.
+`dev.jdbenitez94.criollo:testing` provides JUnit 5 extensions, `@Tag` constants, meta-annotations, and packaging assertions.
 
 ## Dependency
 
@@ -20,8 +20,39 @@ testImplementation(platform("dev.jdbenitez94.criollo:bom:<version>"))
 testImplementation("dev.jdbenitez94.criollo:testing")
 ```
 
-## Key Helpers
+## Source Set Rules
 
-- `MainTestDispatcherExtension` / `@MainTestDispatcher`: installs `Dispatchers.Main` with a `TestDispatcher`.
-- `TestTags` (`unit`, `robolectric`, `integration`, `slow`, `docker`) and meta-annotations (`@RobolectricTest`, `@IntegrationTest`, `@SlowTest`, `@DockerTest`).
-- `KryptostorePackagingAssertions`: verifies JVM/consumer classpaths exclude forbidden Android/legacy artifacts.
+| Source Set | Framework | Notes |
+| :--- | :--- | :--- |
+| `commonTest` | `kotlin.test` | Runs on JVM, JS, Wasm, Apple, Android |
+| `jvmTest` / `androidHostTest` | JUnit Jupiter (`org.junit.jupiter`) | Supports `@Nested`, extensions, parameterized tests |
+
+> [!CAUTION]
+> Never mix `kotlin.test.Test` with `useJUnitPlatform()` on JVM — JUnit Jupiter will not discover `kotlin.test.Test` methods. Plain assertion functions from `kotlin.test` remain safe.
+
+## `MainTestDispatcherExtension` & `@MainTestDispatcher`
+
+Installs `Dispatchers.Main` with a `TestDispatcher` for ViewModel and UI tests:
+
+```kotlin
+@MainTestDispatcher
+class SignInViewModelTest {
+    @Test
+    fun loads() = runTest {
+        // Dispatchers.Main is automatically backed by a TestDispatcher
+    }
+}
+```
+
+## `TestTags` & Meta-Annotations
+
+| Annotation | Underlying `@Tag` | Purpose |
+| :--- | :--- | :--- |
+| `@RobolectricTest` | `TestTags.ROBOLECTRIC` (`"robolectric"`) | Excluded by default; runs sequentially in `test*UnitTestRobolectric` |
+| `@IntegrationTest` | `TestTags.INTEGRATION` (`"integration"`) | Targeted by `integrationTest` |
+| `@SlowTest` | `TestTags.SLOW` (`"slow"`) | Long-running tests |
+| `@DockerTest` | `TestTags.DOCKER` (`"docker"`) | Containerized tests |
+
+## `KryptostorePackagingAssertions`
+
+Verifies that JVM/consumer test classpaths exclude forbidden Android-only or legacy artifacts (`assertJvmClasspathExcludesForbiddenArtifacts`).

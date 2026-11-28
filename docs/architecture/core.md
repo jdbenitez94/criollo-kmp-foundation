@@ -1,22 +1,22 @@
 ---
 title: "Core Architecture"
-description: "Monorepo planes, module dependency graph, KMP targets, explicitApi(), ABI validation, and KLIB defense."
+description: "Monorepo planes, module dependency graph, KMP targets, explicitApi(), ABI validation, Kover 100%, and KLIB defense."
 category: "architecture"
 tags:
   - "architecture"
   - "kmp"
   - "abi"
   - "klib"
-updated: "2026-11-27"
+updated: "2026-11-28"
 ---
 
 # Core Architecture
 
-Criollo KMP Foundation is organized into four independent planes under `dev.jdbenitez94.criollo`:
+Criollo KMP Foundation is organized into four independent planes under **`dev.jdbenitez94.criollo`**:
 
 ```mermaid
 flowchart TD
-    BOM["bom<br/>(Version Alignment)"]
+    BOM["dev.jdbenitez94.criollo:bom"]
     BOM --> COR["coroutines<br/>(+ compose, viewmodel)"]
     BOM --> RES["result<br/>(Outcome + Loadable)"]
     BOM --> RUN["runtime<br/>(retryWithBackoff + runCatchingCancellable)"]
@@ -24,10 +24,22 @@ flowchart TD
     BOM --> TOOL["Tooling<br/>(testing, project-conventions)"]
 ```
 
-## Compiler & Quality Guarantees
+## KMP Target Matrix
 
-- **Targets:** `android`, `jvm`, `js`, `wasmJs`, `iosArm64`, `iosSimulatorArm64` on all KMP library modules.
-- **`explicitApi()`:** Enforced on all KMP and JVM library modules.
-- **Kotlin 2.x `abiValidation()`:** Tracked `.api` and `.klib.api` dumps verified via `./gradlew apiCheck` and `:project-conventions:checkKotlinAbi`.
-- **100% Kover Line Coverage:** Enforced per-module and at root (`./gradlew koverVerify`).
-- **KLIB Metadata Defense:** `VerifyKlibMetadata` and `stripAllAndroidxMetadataStubKlibs` prevent AndroidX metadata stub collisions on Compose/Android KMP modules.
+All 11 KMP library modules target:
+
+- `android` (AGP KMP library, `minSdk = 24`, `compileSdk = 37`)
+- `jvm` (Java 21 toolchain, `-jvm-default=no-compatibility`)
+- `js` (Browser / Karma Chrome Headless)
+- `wasmJs` (Browser)
+- `iosArm64` & `iosSimulatorArm64` (built and verified on macOS runners with `-Pcriollo.requireAppleTargets=true`)
+
+## Compiler, ABI & Coverage Guarantees
+
+| Guarantee | Enforcement |
+| :--- | :--- |
+| **Explicit API** | `explicitApi()` enabled on all KMP & JVM libraries |
+| **Binary Compatibility** | Kotlin 2.x `abiValidation()` (`.api` + `.klib.api`), checked via `./gradlew apiCheck` |
+| **Line Coverage** | **100%** Kover (`minBound(100)`) per module and at root (`./gradlew koverVerify`) |
+| **KLIB Metadata Defense** | `VerifyKlibMetadata` + `stripAllAndroidxMetadataStubKlibs` prevent AndroidX stub collisions |
+| **Static Analysis** | Detekt 2.x + KtLint (180-col `.editorconfig`) |
