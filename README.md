@@ -1,18 +1,18 @@
-<p align="center">
-  <img src="assets/logo.svg" alt="Criollo KMP Foundation" width="320" />
-</p>
+# Criollo KMP Foundation
 
-<p align="center">
-  <a href="https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml"><img src="https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml/badge.svg?branch=main&event=push" alt="CI" /></a>
-  <a href="https://github.com/jdbenitez94/criollo-kmp-foundation/releases"><img src="https://img.shields.io/github/v/release/jdbenitez94/criollo-kmp-foundation" alt="Release" /></a>
-  <a href="https://kotlinlang.org/docs/releases.html"><img src="https://img.shields.io/badge/Kotlin-2.4.10-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin" /></a>
-  <a href="https://central.sonatype.com/artifact/dev.jdbenitez94.criollo/coroutines"><img src="https://img.shields.io/maven-central/v/dev.jdbenitez94.criollo/coroutines.svg" alt="Maven Central" /></a>
-  <a href="https://codecov.io/gh/jdbenitez94/criollo-kmp-foundation"><img src="https://codecov.io/gh/jdbenitez94/criollo-kmp-foundation/graph/badge.svg" alt="codecov" /></a>
-  <a href="https://criollo-kmp-foundation.jdbenitez94.dev/"><img src="https://img.shields.io/github/deployments/jdbenitez94/criollo-kmp-foundation/github-pages?label=docs" alt="Docs" /></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License" /></a>
-</p>
+![Criollo KMP Foundation](assets/logo.svg)
 
-Kotlin Multiplatform building blocks for the Criollo architecture under **`dev.jdbenitez94.criollo`** — covering keyed coroutine execution (`TaskScope`), cancellation-safe `Outcome<T>` & `Loadable<T>`, resilient `retryWithBackoff`, encrypted multiplatform `KryptoStore`, JUnit 5 test utilities, and shared project conventions.
+[![CI][ci-badge]][ci-url]
+[![Release][release-badge]][release-url]
+[![Kotlin][kotlin-badge]][kotlin-url]
+[![Maven Central][central-badge]][central-url]
+[![codecov][codecov-badge]][codecov-url]
+[![Docs][docs-badge]][docs-url]
+[![License][license-badge]][license-url]
+
+Kotlin Multiplatform building blocks for the Criollo architecture under **`dev.jdbenitez94.criollo`** —
+covering keyed coroutine execution (`TaskScope`), cancellation-safe `Outcome<T>` & `Loadable<T>`,
+resilient `retryWithBackoff`, encrypted multiplatform `KryptoStore`, JUnit 5 test utilities, and shared project conventions.
 
 ```mermaid
 flowchart TD
@@ -131,3 +131,18 @@ Site (MkDocs + Dokka API HTML): [criollo-kmp-foundation.jdbenitez94.dev](https:/
 ## License
 
 [MIT](LICENSE)
+
+[ci-badge]: https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml/badge.svg?branch=main&event=push
+[ci-url]: https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml
+[release-badge]: https://img.shields.io/github/v/release/jdbenitez94/criollo-kmp-foundation
+[release-url]: https://github.com/jdbenitez94/criollo-kmp-foundation/releases
+[kotlin-badge]: https://img.shields.io/badge/Kotlin-2.4.10-7F52FF?logo=kotlin&logoColor=white
+[kotlin-url]: https://kotlinlang.org/docs/releases.html
+[central-badge]: https://img.shields.io/maven-central/v/dev.jdbenitez94.criollo/coroutines.svg
+[central-url]: https://central.sonatype.com/artifact/dev.jdbenitez94.criollo/coroutines
+[codecov-badge]: https://codecov.io/gh/jdbenitez94/criollo-kmp-foundation/graph/badge.svg
+[codecov-url]: https://codecov.io/gh/jdbenitez94/criollo-kmp-foundation
+[docs-badge]: https://img.shields.io/github/deployments/jdbenitez94/criollo-kmp-foundation/github-pages?label=docs
+[docs-url]: https://criollo-kmp-foundation.jdbenitez94.dev/
+[license-badge]: https://img.shields.io/badge/License-MIT-blue.svg
+[license-url]: https://opensource.org/licenses/MIT

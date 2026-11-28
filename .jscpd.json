@@ -9,7 +9,7 @@
     "**/.git/**",
     "**/.venv/**",
     "**/site/**",
-    "**/iosApp/**",
+    "**/.vault/**",
     "**/gradlew",
     "**/gradlew.bat",
     "**/gradle/wrapper/**",

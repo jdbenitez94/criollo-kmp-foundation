@@ -33,14 +33,14 @@ implementation("dev.jdbenitez94.criollo:coroutines-compose")
 
 ## Core Types
 
-| Type               | Role                                                    |
-|:-------------------|:--------------------------------------------------------|
-| `TaskKey`          | Stable task identifier (`TaskKey.of("feature.action")`) |
-| `TaskPolicy`       | `SkipIfActive`, `ReplaceActive`, `Debounce(Duration)`   |
-| `TaskLaunchResult` | `Started(handle)` or `Skipped`                          |
-| `TaskHandle`       | Cancel a started task without exposing raw `Job`        |
-| `TaskScope`        | Registry bound to a parent `CoroutineScope`             |
-| `taskState(key)`   | `StateFlow<TaskJobState>` (`Idle` / `Running`)          |
+| Type | Role |
+| :--- | :--- |
+| `TaskKey` | Stable task identifier (`TaskKey.of("feature.action")`) |
+| `TaskPolicy` | `SkipIfActive`, `ReplaceActive`, `Debounce(Duration)` |
+| `TaskLaunchResult` | `Started(handle)` or `Skipped` |
+| `TaskHandle` | Cancel a started task without exposing raw `Job` |
+| `TaskScope` | Registry bound to a parent `CoroutineScope` |
+| `taskState(key)` | `StateFlow<TaskJobState>` (`Idle` / `Running`) |
 
 ## ViewModel & Compose Usage
 

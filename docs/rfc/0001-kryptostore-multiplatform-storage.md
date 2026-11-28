@@ -13,7 +13,8 @@ updated: "2026-11-27"
 
 ## Summary
 
-KryptoStore provides a unified, encrypted `androidx.datastore.core.DataStore<T>` abstraction across Android, iOS, JVM, JS, and WasmJs without exposing platform-specific storage or crypto APIs to `commonMain` callers.
+KryptoStore provides a unified, encrypted `androidx.datastore.core.DataStore<T>` abstraction across Android,
+iOS, JVM, JS, and WasmJs without exposing platform-specific storage or crypto APIs to `commonMain` callers.
 
 ## Module Split
 

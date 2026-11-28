@@ -9,13 +9,19 @@ Coverage is configured via Gradle convention plugins (Kover 0.9.x DSL), not a ch
 | `convention.kover.library` | Published KMP/JVM libraries | Per-module reports + `minBound(100)` |
 | `convention.kover.aggregation` | Root (via `convention.root`) | Merges all 12 library modules and enforces `minBound(100)` |
 
-Implementation: [`KoverLibraryConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverLibraryConventionPlugin.kt), [`KoverAggregationConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverAggregationConventionPlugin.kt), [`CriolloKoverPolicy.kt`](../../build-logic/convention/src/main/kotlin/dev/jdbenitez94/criollo/buildlogic/CriolloKoverPolicy.kt).
+Implementation: [`KoverLibraryConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverLibraryConventionPlugin.kt),
+[`KoverAggregationConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverAggregationConventionPlugin.kt),
+[`CriolloKoverPolicy.kt`](../../build-logic/convention/src/main/kotlin/dev/jdbenitez94/criollo/buildlogic/CriolloKoverPolicy.kt).
 
 ## Thresholds
 
-- **All published libraries (12 modules):** `:coroutines`, `:coroutines:compose`, `:coroutines:viewmodel`, `:result`, `:runtime`, `:kryptostore`, `:kryptostore:crypto`, `:kryptostore:serializers`, `:kryptostore:preferences`, `:kryptostore:android`, `:kryptostore:migrate-android`, `:testing` — minimum **100%** line coverage (`published-library-line-coverage`).
+- **All published libraries (12 modules):** `:coroutines`, `:coroutines:compose`, `:coroutines:viewmodel`,
+  `:result`, `:runtime`, `:kryptostore`, `:kryptostore:crypto`, `:kryptostore:serializers`,
+  `:kryptostore:preferences`, `:kryptostore:android`, `:kryptostore:migrate-android`, `:testing`
+  — minimum **100%** line coverage (`published-library-line-coverage`).
 - `:bom` and `:project-conventions` are outside the merged Kover gate (platform BOM / Gradle plugin).
-- **Exclusions (`KoverExcludes.kt`):** empty module markers (`KryptostoreAndroidMarker`, `KryptostoreMigrateMarker`, `KryptostoreMigrateAndroid`) and Android-framework-only `KeyStore` wrappers (`PlatformCrypto_androidKt*`, `AndroidKeystoreMasterAeadFactory*`).
+- **Exclusions (`KoverExcludes.kt`):** empty module markers (`KryptostoreAndroidMarker`, `KryptostoreMigrateMarker`,
+  `KryptostoreMigrateAndroid`) and Android-framework-only `KeyStore` wrappers (`PlatformCrypto_androidKt*`, `AndroidKeystoreMasterAeadFactory*`).
 
 ## Commands
 

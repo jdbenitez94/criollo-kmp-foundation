@@ -1,3 +1,8 @@
 [global]
-disable = ["MD013", "MD025", "MD033", "MD041"]
+disable = ["MD025"]
 exclude = ["**/build/**", ".gradle/**", ".vault/**", "site/**", "**/node_modules/**"]
+
+[MD013]
+line-length = 180
+code-blocks = false
+tables = false
