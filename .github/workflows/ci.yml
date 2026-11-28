@@ -36,6 +36,7 @@ env:
   OWASP_NVD_DIR: ${{ github.workspace }}/.owasp-nvd
   # Secrets are available on same-repo maintainer PRs and pushes, not Dependabot/forks.
   HAS_REPO_SECRETS: ${{ github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]') }}
+  RUN_HEAVY_JOBS: ${{ github.ref == 'refs/heads/main' || github.base_ref == 'main' }}
 
 jobs:
   # Independent of OWASP: a 60-minute NVD timeout must not skip tests.
@@ -77,7 +78,7 @@ jobs:
 
       - name: Quality checks and JVM tests
         run: |
-          ./gradlew qualityCheck jvmLibraryTests koverXmlReport \
+          ./gradlew qualityCheck jvmLibraryTests apiCheck koverVerify koverXmlReport verifyKlibMetadata \
             --configuration-cache \
             --configuration-cache-problems=fail
 
@@ -91,7 +92,11 @@ jobs:
           corepack enable
           corepack prepare yarn@1.22.22 --activate
 
+      - name: Check Kotlin yarn locks
+        run: ./gradlew checkKotlinYarnLocks --no-configuration-cache
+
       - name: Kryptostore JS browser tests (IndexedDB / localStorage)
+        if: env.RUN_HEAVY_JOBS == 'true'
         env:
           CHROME_BIN: /usr/bin/google-chrome
         run: |
@@ -152,7 +157,7 @@ jobs:
 
   security:
     name: Security scan
-    if: github.event_name == 'push' || (github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: (github.ref == 'refs/heads/main' || github.base_ref == 'main') && (github.event_name == 'push' || (github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:

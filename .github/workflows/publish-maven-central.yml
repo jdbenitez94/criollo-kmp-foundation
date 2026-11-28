@@ -97,7 +97,7 @@ jobs:
 
       - name: Quality checks and tests
         run: |
-          ./gradlew qualityCheck jvmLibraryTests \
+          ./gradlew qualityCheck jvmLibraryTests apiCheck koverVerify verifyKlibMetadata \
             -Pcriollo.version=${{ steps.ver.outputs.version }} \
             -Pcriollo.requireAppleTargets=true \
             --configuration-cache \
@@ -106,7 +106,7 @@ jobs:
       - name: Verify Apple KMP targets are registered
         run: |
           set -euo pipefail
-          for module in coroutines coroutines:compose coroutines:viewmodel; do
+          for module in coroutines coroutines:compose coroutines:viewmodel result runtime kryptostore kryptostore:crypto kryptostore:serializers kryptostore:preferences kryptostore:android kryptostore:migrate-android; do
             ./gradlew ":${module}:outgoingVariants" \
               -Pcriollo.version=${{ steps.ver.outputs.version }} \
               -Pcriollo.requireAppleTargets=true \

@@ -42,6 +42,10 @@ jobs:
             --offline
             --no-progress
             README.md
+            CONTRIBUTING.md
+            kryptostore/README.md
+            testing/README.md
+            project-conventions/README.md
             'docs/**/*.md'
             'config/**/*.md'
 
