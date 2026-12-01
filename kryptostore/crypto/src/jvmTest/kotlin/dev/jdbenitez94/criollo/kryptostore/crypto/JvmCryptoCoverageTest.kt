@@ -199,6 +199,134 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
+    fun windowsDpapi_protectFailure_failClosed() {
+        val previous = JvmCryptoTestSeams.windowsCrypt32Override
+        val appId = "dpapi-protect-fail-${System.nanoTime()}"
+        val account = "master"
+        val keyDir = File(System.getProperty("user.home"), ".kryptostore/$appId")
+        keyDir.deleteRecursively()
+        try {
+            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
+                override fun CryptProtectData(
+                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    szDataDescr: String?,
+                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pvReserved: Pointer?,
+                    pPromptStruct: Pointer?,
+                    dwFlags: Int,
+                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                ): Boolean = false
+
+                override fun CryptUnprotectData(
+                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    ppszDataDescr: PointerByReference?,
+                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pvReserved: Pointer?,
+                    pPromptStruct: Pointer?,
+                    dwFlags: Int,
+                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                ): Boolean = error("unused")
+            }
+            val error = assertFailsWith<IllegalArgumentException> {
+                WindowsDpapiMasterKeyStore(appId).readOrCreate(account)
+            }
+            assertTrue(error.message!!.contains("CryptProtectData failed"))
+        } finally {
+            JvmCryptoTestSeams.windowsCrypt32Override = previous
+            keyDir.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun windowsDpapi_unprotectFailureAndWrongLength_failClosed() {
+        val previous = JvmCryptoTestSeams.windowsCrypt32Override
+        val appId = "dpapi-unprotect-fail-${System.nanoTime()}"
+        val account = "master"
+        val keyFile = File(System.getProperty("user.home"), ".kryptostore/$appId/crypto/$account.dpapi")
+        keyFile.parentFile.mkdirs()
+        keyFile.writeBytes(byteArrayOf(1, 2, 3))
+        try {
+            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
+                override fun CryptProtectData(
+                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    szDataDescr: String?,
+                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pvReserved: Pointer?,
+                    pPromptStruct: Pointer?,
+                    dwFlags: Int,
+                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                ): Boolean = error("unused")
+
+                override fun CryptUnprotectData(
+                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    ppszDataDescr: PointerByReference?,
+                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pvReserved: Pointer?,
+                    pPromptStruct: Pointer?,
+                    dwFlags: Int,
+                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                ): Boolean = false
+            }
+            val unprotectError = assertFailsWith<IllegalArgumentException> {
+                WindowsDpapiMasterKeyStore(appId).readOrCreate(account)
+            }
+            assertTrue(unprotectError.message!!.contains("CryptUnprotectData failed"))
+
+            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
+                override fun CryptProtectData(
+                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    szDataDescr: String?,
+                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pvReserved: Pointer?,
+                    pPromptStruct: Pointer?,
+                    dwFlags: Int,
+                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                ): Boolean = error("unused")
+
+                override fun CryptUnprotectData(
+                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    ppszDataDescr: PointerByReference?,
+                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pvReserved: Pointer?,
+                    pPromptStruct: Pointer?,
+                    dwFlags: Int,
+                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                ): Boolean {
+                    val plain = byteArrayOf(9)
+                    val memory = Memory(1).also { it.write(0, plain, 0, 1) }
+                    pDataOut.cbData = 1
+                    pDataOut.pbData = memory
+                    return true
+                }
+            }
+            val lengthError = assertFailsWith<IllegalArgumentException> {
+                WindowsDpapiMasterKeyStore(appId).readOrCreate(account)
+            }
+            assertTrue(lengthError.message!!.contains("DPAPI master key must be 32 bytes"))
+        } finally {
+            JvmCryptoTestSeams.windowsCrypt32Override = previous
+            keyFile.parentFile?.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun windowsDpapi_withoutOverride_attemptsNativeCrypt32Load() {
+        val previous = JvmCryptoTestSeams.windowsCrypt32Override
+        val appId = "dpapi-native-load-${System.nanoTime()}"
+        val keyDir = File(System.getProperty("user.home"), ".kryptostore/$appId")
+        keyDir.deleteRecursively()
+        try {
+            JvmCryptoTestSeams.windowsCrypt32Override = null
+            // On non-Windows hosts Crypt32 is missing; on Windows this may succeed or fail closed.
+            // Either way exercises the production Native.load path when no test seam is set.
+            runCatching { WindowsDpapiMasterKeyStore(appId).readOrCreate("master") }
+        } finally {
+            JvmCryptoTestSeams.windowsCrypt32Override = previous
+            keyDir.deleteRecursively()
+        }
+    }
+
+    @Test
     fun registry_contentionFailsFastForLifecycleMutations() = runTest {
         val registry = StoreRegistry()
         val mutexField = StoreRegistry::class.java.getDeclaredField("mutex").apply { isAccessible = true }
