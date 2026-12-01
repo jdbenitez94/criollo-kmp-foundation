@@ -1,7 +1,7 @@
 package dev.jdbenitez94.criollo.kryptostore.crypto
 
-import org.junit.jupiter.api.Test
-import kotlin.test.assertContentEquals
+import org.junit.Assert.assertArrayEquals
+import org.junit.Test
 
 /**
  * Exercises [AndroidKeystoreMasterAeadFactory] against a real Android Keystore (requires connected device/emulator).
@@ -16,6 +16,6 @@ class AndroidKeystoreInstrumentedTest {
         val associatedData = alias.toByteArray()
         val plain = byteArrayOf(0x0A, 0x0B, 0x0C)
         val cipher = aead.encrypt(plain, associatedData)
-        assertContentEquals(plain, aead.decrypt(cipher, associatedData))
+        assertArrayEquals(plain, aead.decrypt(cipher, associatedData))
     }
 }

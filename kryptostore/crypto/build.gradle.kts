@@ -9,7 +9,9 @@ kotlin {
     android {
         withHostTest {}
         @Suppress("UnstableApiUsage")
-        withDeviceTest {}
+        withDeviceTest {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
     }
     sourceSets {
         val jvmAndAndroidMain by creating {
@@ -37,6 +39,14 @@ kotlin {
         iosMain.dependencies {
             implementation(libs.dev.whyoleg.cryptography.core)
             implementation(libs.dev.whyoleg.cryptography.provider.apple)
+        }
+        // Device tests are Android-instrumented (JUnit4); Jupiter is not dex-compatible here.
+        named("androidDeviceTest") {
+            dependencies {
+                implementation(libs.junit)
+                implementation(libs.androidx.test.ext.junit)
+                implementation(libs.androidx.test.runner)
+            }
         }
     }
 }
