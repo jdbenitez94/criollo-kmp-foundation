@@ -37,7 +37,7 @@ class DokkaConventionPlugin : Plugin<Project> {
                     target.rootProject.file("config/dokka/logo-icon.svg"),
                 )
                 customStyleSheets.from(target.rootProject.file("config/dokka/logo-styles.css"))
-                footerMessage.set("© 2026 Criollo KMP Foundation · MIT License")
+                footerMessage.set("© 2026 Criollo KMP Foundation · Apache-2.0 License")
                 homepageLink.set(ProjectConfig.Publishing.websiteUrl)
             }
         }

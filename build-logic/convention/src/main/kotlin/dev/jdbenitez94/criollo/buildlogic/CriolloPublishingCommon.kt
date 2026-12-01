@@ -1,6 +1,7 @@
 package dev.jdbenitez94.criollo.buildlogic
 
 import org.gradle.api.Project
+import org.gradle.api.file.DuplicatesStrategy
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.provider.Provider
 import org.gradle.api.publish.PublishingExtension
@@ -44,7 +45,22 @@ private fun Project.resolveScmRevision(): Provider<String> = providers.environme
     )
 
 private fun Project.configureJarManifests(versionString: String, scmRevision: Provider<String>) {
+    val licenseFile = rootProject.file("LICENSE")
+    val noticeFile = rootProject.file("NOTICE")
     tasks.withType(org.gradle.jvm.tasks.Jar::class.java).configureEach {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        if (licenseFile.isFile) {
+            from(licenseFile) {
+                into("META-INF")
+                rename { "LICENSE.txt" }
+            }
+        }
+        if (noticeFile.isFile) {
+            from(noticeFile) {
+                into("META-INF")
+                rename { "NOTICE.txt" }
+            }
+        }
         manifest {
             attributes(
                 mapOf(
