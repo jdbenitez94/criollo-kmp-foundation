@@ -33,7 +33,8 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
     public override fun readOrCreate(account: String): ByteArray {
         read(account)?.let { return it }
         val generated = ByteArray(MASTER_KEY_BYTES).also { SecureRandom().nextBytes(it) }
-        write(account, generated)
+        // Create-only: never overwrite a winner's key if another thread/process raced us.
+        write(account, generated, overwriteIfExists = false)
         // Another thread/process may have won the create race (DUPLICATE); always trust Keychain.
         return read(account)
             ?: error("macOS Keychain write completed but master key for account=$account is unreadable")
@@ -63,11 +64,20 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
         }
     }
 
+    /** Explicit overwrite path (also targeted by reflective coverage tests). */
     private fun write(account: String, value: ByteArray) {
+        write(account, value, overwriteIfExists = true)
+    }
+
+    private fun write(account: String, value: ByteArray, overwriteIfExists: Boolean) {
         val itemRef = PointerByReference()
         val findStatus = find(account, IntByReference(), PointerByReference(), itemRef)
         val existing = itemRef.value
         if (findStatus == NO_ERR && existing != null) {
+            if (!overwriteIfExists) {
+                security.cfRelease(existing)
+                return
+            }
             val updateStatus = security.secKeychainItemModifyAttributesAndData(existing, null, value.size, value)
             security.cfRelease(existing)
             checkStatus(updateStatus, "update")

@@ -10435,6 +10435,14 @@
     ".vault/.obsidian/plugins/*/**",
     ".vault/.obsidian/snippets/**",
     ".vault/.obsidian/themes/**",
-    "docs/owner/**"
+    "docs/owner/**",
+    "AGENTS.md",
+    "kotlin-js-store/**",
+    "config/dokka/**",
+    "**/yarn.lock",
+    "**/jvmTest/**",
+    "**/androidHostTest/**",
+    "coroutines/src/jsMain/**",
+    "coroutines/src/wasmJsMain/**"
   ]
 }

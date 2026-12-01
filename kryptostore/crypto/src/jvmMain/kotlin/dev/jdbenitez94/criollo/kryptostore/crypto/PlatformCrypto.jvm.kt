@@ -76,21 +76,26 @@ private class JvmTimeBasedKeyRotator(
         }
         val lastRotation = state.lastRotationMs
         val now = Clock.System.now().toEpochMilliseconds()
-        if (isWithinRotationPeriod(lastRotation, now, config.rotationPeriod.inWholeMilliseconds)) {
-            return false
+        val rotated = when {
+            isWithinRotationPeriod(lastRotation, now, config.rotationPeriod.inWholeMilliseconds) -> false
+
+            isUnsetRotationStamp(lastRotation) -> {
+                // Existing install without a stamp: record now without rotating.
+                writeJvmRotationStamp(rotationFile, lastRotationMs = now, reencryptPendingMs = 0L)
+                false
+            }
+
+            else -> {
+                val newHandle = keysetHandle.withRotatedAes256GcmPrimary()
+                val encrypted = newHandle.serializeEncryptedKeyset(masterAead, associatedData)
+                writeBytesAtomically(keysetFile, encrypted)
+                writeJvmRotationStamp(rotationFile, lastRotationMs = 0L, reencryptPendingMs = now)
+                keysetHandle = newHandle
+                aeadProvider.replaceKeyset(newHandle)
+                true
+            }
         }
-        if (isUnsetRotationStamp(lastRotation)) {
-            // Existing install without a stamp: record now without rotating.
-            writeJvmRotationStamp(rotationFile, lastRotationMs = now, reencryptPendingMs = 0L)
-            return false
-        }
-        val newHandle = keysetHandle.withRotatedAes256GcmPrimary()
-        val encrypted = newHandle.serializeEncryptedKeyset(masterAead, associatedData)
-        writeBytesAtomically(keysetFile, encrypted)
-        writeJvmRotationStamp(rotationFile, lastRotationMs = 0L, reencryptPendingMs = now)
-        keysetHandle = newHandle
-        aeadProvider.replaceKeyset(newHandle)
-        return true
+        return rotated
     }
 
     public override suspend fun commitRotationStamp() {

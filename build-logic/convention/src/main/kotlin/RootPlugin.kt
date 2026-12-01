@@ -312,24 +312,18 @@ class RootPlugin : Plugin<Project> {
             }
         }
 
+        val transformedMetadataDirs = transformedMetadataDirsForSubprojects()
+
         tasks.register("cleanKotlinTransformedMetadata", CleanKotlinTransformedMetadataTask::class.java) {
             group = "build"
             description = "Deletes kotlinTransformedMetadataLibraries in all subprojects (stale AndroidX stub klibs)."
-            transformedMetadataDirs.set(
-                subprojects.map { subproject ->
-                    subproject.layout.buildDirectory.dir("kotlinTransformedMetadataLibraries").get()
-                },
-            )
+            this.transformedMetadataDirs.set(transformedMetadataDirs)
         }
 
         tasks.register("stripAllAndroidxMetadataStubKlibs", StripAllAndroidxMetadataStubKlibsTask::class.java) {
             group = "build"
             description = "Removes Google AndroidX metadata stub klibs from all KMP subprojects."
-            transformedMetadataDirs.set(
-                subprojects.map { subproject ->
-                    subproject.layout.buildDirectory.dir("kotlinTransformedMetadataLibraries").get()
-                },
-            )
+            this.transformedMetadataDirs.set(transformedMetadataDirs)
             includeComposeRuntime.set(true)
         }
 
@@ -437,6 +431,11 @@ class RootPlugin : Plugin<Project> {
         }
     }
 }
+
+private fun Project.transformedMetadataDirsForSubprojects() =
+    subprojects.map { subproject ->
+        subproject.layout.buildDirectory.dir("kotlinTransformedMetadataLibraries").get()
+    }
 
 private fun Project.serializeKotlinNativeLinkTasks() {
     val linkTasks = subprojects

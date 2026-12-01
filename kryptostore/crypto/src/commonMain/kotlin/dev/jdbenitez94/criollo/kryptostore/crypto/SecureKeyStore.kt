@@ -18,19 +18,24 @@ internal class SecureKeyRotator(
         }
         val lastRotation = store.readLastRotationMillis()
         val now = nowMillis()
-        if (lastRotation == 0L) {
-            // First initialize: stamp without rotating (matches Android/JVM Tink rotators).
-            store.writeLastRotationMillis(now)
-            return false
+        val rotated = when {
+            lastRotation == 0L -> {
+                // First initialize: stamp without rotating (matches Android/JVM Tink rotators).
+                store.writeLastRotationMillis(now)
+                false
+            }
+
+            (now - lastRotation) <= config.rotationPeriod.inWholeMilliseconds -> false
+
+            else -> {
+                val newKeyId = Uuid.random().toString()
+                store.writeKey(newKeyId, randomPlatformAesKey())
+                store.setActiveKeyId(newKeyId)
+                store.writeReencryptPendingMillis(now)
+                true
+            }
         }
-        if ((now - lastRotation) <= config.rotationPeriod.inWholeMilliseconds) {
-            return false
-        }
-        val newKeyId = Uuid.random().toString()
-        store.writeKey(newKeyId, randomPlatformAesKey())
-        store.setActiveKeyId(newKeyId)
-        store.writeReencryptPendingMillis(now)
-        return true
+        return rotated
     }
 
     public override suspend fun commitRotationStamp() {

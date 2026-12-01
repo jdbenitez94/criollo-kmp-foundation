@@ -100,22 +100,27 @@ internal class AndroidTimeBasedKeyRotator(
         }
         val lastRotation = prefs.getLong(TinkRotationStampKeys.LAST_ROTATION, 0L)
         val now = Clock.System.now().toEpochMilliseconds()
-        if (isWithinRotationPeriod(lastRotation, now, config.rotationPeriod.inWholeMilliseconds)) {
-            return false
+        val rotated = when {
+            isWithinRotationPeriod(lastRotation, now, config.rotationPeriod.inWholeMilliseconds) -> false
+
+            isUnsetRotationStamp(lastRotation) -> {
+                prefs.editCommit { putLong(TinkRotationStampKeys.LAST_ROTATION, now) }
+                false
+            }
+
+            else -> {
+                val newHandle = keysetHandle.withRotatedAes256GcmPrimary()
+                val encrypted = newHandle.serializeEncryptedKeyset(keysetEncryptionAead, associatedData)
+                context.getSharedPreferences(preferenceFileName, Context.MODE_PRIVATE).editCommit {
+                    putString(keysetName, Hex.encode(encrypted))
+                }
+                prefs.editCommit { putLong(TinkRotationStampKeys.REENCRYPT_PENDING_MS, now) }
+                keysetHandle = newHandle
+                aeadProvider.replaceKeyset(newHandle)
+                true
+            }
         }
-        if (isUnsetRotationStamp(lastRotation)) {
-            prefs.editCommit { putLong(TinkRotationStampKeys.LAST_ROTATION, now) }
-            return false
-        }
-        val newHandle = keysetHandle.withRotatedAes256GcmPrimary()
-        val encrypted = newHandle.serializeEncryptedKeyset(keysetEncryptionAead, associatedData)
-        context.getSharedPreferences(preferenceFileName, Context.MODE_PRIVATE).editCommit {
-            putString(keysetName, Hex.encode(encrypted))
-        }
-        prefs.editCommit { putLong(TinkRotationStampKeys.REENCRYPT_PENDING_MS, now) }
-        keysetHandle = newHandle
-        aeadProvider.replaceKeyset(newHandle)
-        return true
+        return rotated
     }
 
     public override suspend fun commitRotationStamp() {

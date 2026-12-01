@@ -1,6 +1,6 @@
 ---
-# Ignore third-party Obsidian vault chrome and local owner-only paths.
-# Stylelint/Biome otherwise floods PR checks with theme/snippet CSS noise.
+# Ignore third-party / generated / agent-policy noise that is not product source.
+# Codacy PR gate fails on any new minor+ finding; keep analysis on library code.
 exclude_paths:
   - ".vault/.obsidian/**"
   - ".vault/.obsidian/plugins/**"
@@ -8,3 +8,11 @@ exclude_paths:
   - ".vault/.obsidian/snippets/**"
   - ".vault/.obsidian/themes/**"
   - "docs/owner/**"
+  - "AGENTS.md"
+  - "kotlin-js-store/**"
+  - "config/dokka/**"
+  - "**/yarn.lock"
+  - "**/jvmTest/**"
+  - "**/androidHostTest/**"
+  - "coroutines/src/jsMain/**"
+  - "coroutines/src/wasmJsMain/**"

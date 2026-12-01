@@ -45,4 +45,9 @@ class KryptostorePathsTest {
             }
         }
     }
+
+    @Test
+    fun quarantineNamedWebStore_isNoOpOnJvm() {
+        quarantineNamedWebStore("unused-on-jvm")
+    }
 }
