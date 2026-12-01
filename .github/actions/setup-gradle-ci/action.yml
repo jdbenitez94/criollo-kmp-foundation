@@ -102,8 +102,8 @@ runs:
         "${sedi[@]}" '/^systemProp\.org\.gradle\.internal\.http\.connectionTimeout=/d' gradle.properties
         "${sedi[@]}" '/^systemProp\.org\.gradle\.internal\.http\.socketTimeout=/d' gradle.properties
         {
-          echo "systemProp.org.gradle.internal.repository.max.retries=6"
-          echo "systemProp.org.gradle.internal.repository.initial.backoff=2000"
+          echo "systemProp.org.gradle.internal.repository.max.retries=8"
+          echo "systemProp.org.gradle.internal.repository.initial.backoff=2500"
           echo "systemProp.org.gradle.internal.http.connectionTimeout=120000"
           echo "systemProp.org.gradle.internal.http.socketTimeout=120000"
         } >> gradle.properties
