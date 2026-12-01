@@ -6,10 +6,12 @@
       <trusted-artifacts>
          <!-- Plugin Portal vs Maven Central publish different detekt marker POM bytes. -->
          <trust group="dev.detekt" name="dev.detekt.gradle.plugin" version="2.0.0-alpha.6" file="dev.detekt.gradle.plugin-2.0.0-alpha.6.pom"/>
-         <!-- IDE sync (Android Studio / IntelliJ) downloads *-sources.jar / *-javadoc.jar;
-              checksumming every sources artifact breaks local sync without improving CI. -->
+         <!-- IDE sync (Android Studio / IntelliJ) downloads *-sources.jar / *-javadoc.jar
+              and gradle-*-src.zip for Kotlin MPP model import; checksumming these breaks
+              local sync without improving CI. -->
          <trust file=".*-sources[.]jar" regex="true"/>
          <trust file=".*-javadoc[.]jar" regex="true"/>
+         <trust file="gradle-.*-src[.]zip" regex="true"/>
       </trusted-artifacts>
    </configuration>
    <components>
