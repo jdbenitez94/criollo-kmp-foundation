@@ -26,6 +26,7 @@ dokka = "2.3.0"
 jackson = "2.22.2"
 kover = "0.9.11"
 dependencycheck = "13.0.0"
+cyclonedx = "2.3.1"
 strikt = "0.35.1"
 junit-jupiter = "6.1.3"
 tink = "1.24.0"
@@ -60,6 +61,7 @@ criollo-kmp-library = { id = "criollo.kmp-library" }
 criollo-maven-publish = { id = "criollo.maven-publish" }
 criollo-project-conventions = { id = "dev.jdbenitez94.criollo.project-conventions" }
 org-owasp-dependencycheck = { id = "org.owasp.dependencycheck", version.ref = "dependencycheck" }
+org-cyclonedx-bom = { id = "org.cyclonedx.bom", version.ref = "cyclonedx" }
 
 [libraries]
 com-android-tools-build-gradle = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }

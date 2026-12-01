@@ -43,5 +43,7 @@ Master AES keys live in the iOS Keychain (`kSecAttrAccessibleAfterFirstUnlockThi
 
 ## JVM Windows master key (P2)
 
-Windows uses the same sealed-file fallback as Linux with an stderr `P2 TODO` for DPAPI / Credential Manager.
+Windows seals the master key with **DPAPI** (`CryptProtectData` / `CryptUnprotectData`) into
+`~/.kryptostore/<appId>/crypto/*.dpapi` (same user profile). Linux keeps the POSIX owner-only
+sealed-file fallback.
 Do not add a broken CryptoAPI stub — track full `CryptProtectData` integration separately.

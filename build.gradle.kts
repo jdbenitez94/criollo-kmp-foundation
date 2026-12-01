@@ -12,6 +12,18 @@ plugins {
     alias(libs.plugins.io.gitlab.arturbosch.detekt) apply false
     alias(libs.plugins.dev.detekt) apply false
     alias(libs.plugins.org.owasp.dependencycheck)
+    alias(libs.plugins.org.cyclonedx.bom)
+}
+
+tasks.cyclonedxBom {
+    // Library SBOM for CI artifact (complements Dependency Review + OWASP).
+    // Run with --no-parallel on Gradle 9 to avoid unsafe multi-project config resolution.
+    setIncludeConfigs(listOf("runtimeClasspath", "compileClasspath"))
+    setProjectType("library")
+    setSchemaVersion("1.5")
+    setDestination(layout.buildDirectory.dir("reports/sbom").get().asFile)
+    setOutputName("bom")
+    setOutputFormat("json")
 }
 
 dependencyCheck {

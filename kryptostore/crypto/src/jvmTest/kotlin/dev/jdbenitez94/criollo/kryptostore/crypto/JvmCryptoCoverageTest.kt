@@ -128,15 +128,73 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun masterKeySelection_coversPosixAndMacSelection() {
+    fun masterKeySelection_coversPosixMacAndWindowsSelection() {
         val original = System.getProperty("os.name")
         try {
             System.setProperty("os.name", "Linux")
             assertTrue(JvmSecureMasterKeyStore.current("linux") is PosixSealedFileMasterKeyStore)
             System.setProperty("os.name", "Mac OS X")
             assertTrue(JvmSecureMasterKeyStore.current("mac") === MacOsKeychainMasterKeyStore)
+            System.setProperty("os.name", "Windows 11")
+            assertTrue(JvmSecureMasterKeyStore.current("win") is WindowsDpapiMasterKeyStore)
         } finally {
             System.setProperty("os.name", original)
+        }
+    }
+
+    @Test
+    fun windowsDpapi_roundTripsThroughSealedBlob() {
+        val previous = JvmCryptoTestSeams.windowsCrypt32Override
+        val appId = "dpapi-coverage-${System.nanoTime()}"
+        val account = "roundtrip"
+        val keyFile = File(System.getProperty("user.home"), ".kryptostore/$appId/crypto/$account.dpapi")
+        keyFile.parentFile?.deleteRecursively()
+        try {
+            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
+                override fun CryptProtectData(
+                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    szDataDescr: String?,
+                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pvReserved: Pointer?,
+                    pPromptStruct: Pointer?,
+                    dwFlags: Int,
+                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                ): Boolean {
+                    val plain = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
+                    val sealed = byteArrayOf(0x44, 0x50) + plain // "DP" + plaintext (test-only)
+                    val memory = Memory(sealed.size.toLong()).also { it.write(0, sealed, 0, sealed.size) }
+                    pDataOut.cbData = sealed.size
+                    pDataOut.pbData = memory
+                    return true
+                }
+
+                override fun CryptUnprotectData(
+                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    ppszDataDescr: PointerByReference?,
+                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pvReserved: Pointer?,
+                    pPromptStruct: Pointer?,
+                    dwFlags: Int,
+                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                ): Boolean {
+                    val sealed = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
+                    require(sealed.size >= 2 && sealed[0] == 0x44.toByte() && sealed[1] == 0x50.toByte())
+                    val plain = sealed.copyOfRange(2, sealed.size)
+                    val memory = Memory(plain.size.toLong()).also { it.write(0, plain, 0, plain.size) }
+                    pDataOut.cbData = plain.size
+                    pDataOut.pbData = memory
+                    return true
+                }
+            }
+            val store = WindowsDpapiMasterKeyStore(appId)
+            val first = store.readOrCreate(account)
+            assertEquals(32, first.size)
+            assertTrue(keyFile.exists())
+            val second = store.readOrCreate(account)
+            assertContentEquals(first, second)
+        } finally {
+            JvmCryptoTestSeams.windowsCrypt32Override = previous
+            keyFile.parentFile?.deleteRecursively()
         }
     }
 

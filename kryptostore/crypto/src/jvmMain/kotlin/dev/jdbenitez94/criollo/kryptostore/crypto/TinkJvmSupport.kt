@@ -24,15 +24,7 @@ internal interface JvmSecureMasterKeyStore {
             return when {
                 os.contains("mac") -> MacOsKeychainMasterKeyStore
 
-                os.contains("win") -> {
-                    // P2(C-02): DPAPI or Windows Credential Manager — do not land a partial JNA/CryptoAPI stub.
-                    System.err.println(
-                        "[kryptostore-crypto] P2 TODO: Windows JVM master-key path uses a plaintext sealed file " +
-                            "under ~/.kryptostore/$appId (no DPAPI). Treat as user-profile readable until " +
-                            "Win32 CryptProtectData / Credential Manager integration ships.",
-                    )
-                    PosixSealedFileMasterKeyStore(appId)
-                }
+                os.contains("win") -> WindowsDpapiMasterKeyStore(appId)
 
                 else -> {
                     System.err.println(

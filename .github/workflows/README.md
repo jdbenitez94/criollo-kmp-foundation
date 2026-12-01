@@ -9,8 +9,11 @@ CI for the Criollo KMP Foundation monorepo.
 | `changes` | Path filters (`dorny/paths-filter`) for optional Kryptostore jobs. |
 | `build` | `qualityCheck` + `jvmLibraryTests` + `koverXmlReport`; required Codecov + Codacy coverage uploads (`fetch-depth: 0` for Codacy git path matching). Runs **in parallel** with security so an NVD timeout cannot skip tests. Static analysis on Codacy is the GitHub App check (`Codacy Static Code Analysis`); Diff Coverage / Variation are **not** required status checks (Codacy never posts them on this repo). |
 | `kryptostore-android-host-test` | `testAndroidHostTest` for crypto / serializers / android when `kryptostore/**` (or shared build deps) changes. |
+| `kryptostore-crypto-android-device-test` | Emulator `connectedAndroidDeviceTest` for real Android Keystore when `kryptostore/crypto/**` changes. |
 | `kryptostore-crypto-macos-jvm-test` | `:kryptostore:crypto:jvmTest` on **macos-15** when `kryptostore/crypto/**` (or shared build deps) changes. |
-| `dependency-review` | GitHub **Dependency Review** on pull requests (`fail-on-severity: high`); complements OWASP without a CycloneDX SBOM job. |
+| `kryptostore-crypto-windows-jvm-test` | `:kryptostore:crypto:jvmTest` on **windows-2025** (real DPAPI) when `kryptostore/crypto/**` changes. |
+| `sbom` | CycloneDX JSON BOM (`./gradlew cyclonedxBom`) uploaded as `cyclonedx-sbom` artifact. |
+| `dependency-review` | GitHub **Dependency Review** on pull requests (`fail-on-severity: high`); complements OWASP + CycloneDX SBOM. |
 | `security` | OWASP `dependencyCheckAnalyze` (`failBuildOnCVSS=7.0`) on **`main` and `dev`**. Dedicated Actions cache for the NVD DB (`OWASP_NVD_DIR`); skipped on Dependabot and fork PRs (no secrets). |
 
 Required secrets: `CODECOV_TOKEN`, `CODACY_API_TOKEN` (or `CODACY_PROJECT_TOKEN`),
