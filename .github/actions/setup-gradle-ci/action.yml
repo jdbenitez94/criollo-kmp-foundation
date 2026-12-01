@@ -33,6 +33,22 @@ outputs:
 runs:
   using: 'composite'
   steps:
+    - name: Verify Gradle wrapper checksums
+      shell: bash
+      run: |
+        set -euo pipefail
+        expected_dist="$(grep -E '^distributionSha256Sum=' gradle/wrapper/gradle-wrapper.properties | cut -d= -f2-)"
+        if [ -z "${expected_dist}" ]; then
+          echo "::error::distributionSha256Sum missing from gradle/wrapper/gradle-wrapper.properties"
+          exit 1
+        fi
+        expected_jar="$(tr -d '[:space:]' < gradle/wrapper/gradle-wrapper.jar.sha256)"
+        actual_jar="$(shasum -a 256 gradle/wrapper/gradle-wrapper.jar | awk '{print $1}')"
+        if [ "${expected_jar}" != "${actual_jar}" ]; then
+          echo "::error::gradle-wrapper.jar SHA-256 mismatch (expected ${expected_jar}, got ${actual_jar})"
+          exit 1
+        fi
+
     - name: Set up JDK
       uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
       with:

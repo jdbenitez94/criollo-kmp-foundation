@@ -14,4 +14,4 @@ updated: "2026-12-01"
 
 - **WebCrypto & IndexedDB:** KryptoStore stores keys in IndexedDB (`app-crypto`), never `localStorage`.
 - **Browser Tests:** Run `./gradlew kryptostoreJsBrowserTests` (uses Karma Chrome Headless).
-- **Yarn Locks:** Verify lockfiles via `./gradlew checkKotlinYarnLocks --no-configuration-cache` or update with `./gradlew upgradeKotlinYarnLocks`.
+- **Yarn locks (committed):** Kotlin stores lockfiles at `kotlin-js-store/yarn.lock` (JS) and `kotlin-js-store/wasm/yarn.lock` (Wasm). They are versioned in git; root `yarn.lock` stays gitignored. Verify with `./gradlew checkKotlinYarnLocks --no-configuration-cache` or refresh with `./gradlew upgradeKotlinYarnLocks`.

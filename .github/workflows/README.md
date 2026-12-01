@@ -6,8 +6,12 @@ CI for the Criollo KMP Foundation monorepo.
 
 | Job | Purpose |
 | ----- | --------- |
+| `changes` | Path filters (`dorny/paths-filter`) for optional Kryptostore jobs. |
 | `build` | `qualityCheck` + `jvmLibraryTests` + `koverXmlReport`; required Codecov coverage + Test Analytics; best-effort Codacy coverage. Runs **in parallel** with security so an NVD timeout cannot skip tests. Static analysis on Codacy is the GitHub App check, not a CLI upload. |
-| `security` | OWASP `dependencyCheckAnalyze` (`failBuildOnCVSS=7.0`). Dedicated Actions cache for the NVD DB (`OWASP_NVD_DIR`); skipped on Dependabot and fork PRs (no secrets). |
+| `kryptostore-android-host-test` | `testAndroidHostTest` for crypto / serializers / android when `kryptostore/**` (or shared build deps) changes. |
+| `kryptostore-crypto-macos-jvm-test` | `:kryptostore:crypto:jvmTest` on **macos-15** when `kryptostore/crypto/**` (or shared build deps) changes. |
+| `dependency-review` | GitHub **Dependency Review** on pull requests (`fail-on-severity: high`); complements OWASP without a CycloneDX SBOM job. |
+| `security` | OWASP `dependencyCheckAnalyze` (`failBuildOnCVSS=7.0`) on **`main` and `dev`**. Dedicated Actions cache for the NVD DB (`OWASP_NVD_DIR`); skipped on Dependabot and fork PRs (no secrets). |
 
 Required secrets: `CODECOV_TOKEN`, `CODACY_API_TOKEN` (or `CODACY_PROJECT_TOKEN`),
 `GRADLE_ENCRYPTION_KEY`, `NVD_API_KEY`.
@@ -82,6 +86,15 @@ Third-party actions use immutable commit SHAs with a version comment for humans,
 | `GRADLE_ENCRYPTION_KEY` | Encrypts Gradle configuration-cache entries in Actions cache (required for warm CC) |
 | `NVD_API_KEY` | NIST NVD API key for OWASP Dependency Check (required; avoids multi-minute rate limits) |
 | `DEV_SYNC_SSH_KEY` | Private half of write Deploy Key `dev-tip-sync` (ruleset DeployKey bypass) to force-align `dev` → `main` tip |
+
+### Deploy Key scope (`dev-tip-sync`)
+
+- **Purpose only:** `git push --force` to update `refs/heads/dev` after `main` moves ([`sync-dev-to-main.yml`](sync-dev-to-main.yml)).
+- **Access:** read/write on **this repository**; must **not** be granted org-wide or reused for other automation.
+- **Ruleset:** deploy key is allow-listed for Deploy Key bypass on the branch protection ruleset protecting `dev`.
+- **Rotation:** revoke the key under repo Settings → Deploy keys, generate a new pair, update `DEV_SYNC_SSH_KEY`. See [Contributing](../../docs/guides/contributing.md#dev-tip-sync-maintainers).
+
+Publish jobs use GitHub Environments **`maven-central`** (releases) and **`snapshots`** (SNAPSHOT branches); configure required reviewers in repo Settings → Environments. See [Publishing](../../docs/guides/publishing.md#github-environments-maintainers).
 
 ## Variables (release)
 

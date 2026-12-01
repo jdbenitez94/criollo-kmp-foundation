@@ -23,6 +23,7 @@ concurrency:
 
 permissions:
   contents: read
+  pull-requests: read
   security-events: write
 
 env:
@@ -39,6 +40,48 @@ env:
   RUN_HEAVY_JOBS: ${{ github.ref == 'refs/heads/main' || github.base_ref == 'main' }}
 
 jobs:
+  dependency-review:
+    name: Dependency review (PR)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Dependency Review
+        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4.8.3
+        with:
+          fail-on-severity: high
+
+  changes:
+    name: Path filters
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      kryptostore-android: ${{ steps.filter.outputs.kryptostore-android }}
+      kryptostore-crypto: ${{ steps.filter.outputs.kryptostore-crypto }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed paths
+        uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3.0.2
+        id: filter
+        with:
+          filters: |
+            kryptostore-android:
+              - 'kryptostore/**'
+              - 'build-logic/**'
+              - 'gradle/libs.versions.toml'
+              - '.github/actions/setup-android-sdk/**'
+            kryptostore-crypto:
+              - 'kryptostore/crypto/**'
+              - 'build-logic/**'
+              - 'gradle/libs.versions.toml'
+
   # Independent of OWASP: a 60-minute NVD timeout must not skip tests.
   build:
     name: Quality, tests, and coverage
@@ -155,9 +198,65 @@ jobs:
           language: Kotlin
           force-coverage-parser: jacoco
 
+  kryptostore-android-host-test:
+    name: Kryptostore androidHostTest
+    needs: changes
+    if: needs.changes.outputs.kryptostore-android == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Gradle for CI
+        uses: ./.github/actions/setup-gradle-ci
+        with:
+          jdk-version: ${{ env.JDK_VERSION }}
+          jdk-distribution: ${{ env.JDK_DISTRIBUTION }}
+          gradle-memory: ${{ env.GRADLE_MEMORY }}
+          cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: Ensure Android SDK platform 37
+        uses: ./.github/actions/setup-android-sdk
+
+      - name: androidHostTest (crypto, serializers, android)
+        run: |
+          ./gradlew \
+            :kryptostore:crypto:testAndroidHostTest \
+            :kryptostore:serializers:testAndroidHostTest \
+            :kryptostore:android:testAndroidHostTest \
+            --configuration-cache \
+            --configuration-cache-problems=fail
+
+  kryptostore-crypto-macos-jvm-test:
+    name: Kryptostore crypto JVM (macOS Keychain)
+    needs: changes
+    if: needs.changes.outputs.kryptostore-crypto == 'true'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Gradle for CI
+        uses: ./.github/actions/setup-gradle-ci
+        with:
+          jdk-version: ${{ env.JDK_VERSION }}
+          jdk-distribution: ${{ env.JDK_DISTRIBUTION }}
+          gradle-memory: ${{ env.GRADLE_MEMORY }}
+          cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: JVM tests (@EnabledOnOs MAC Keychain)
+        run: |
+          ./gradlew :kryptostore:crypto:jvmTest \
+            --configuration-cache \
+            --configuration-cache-problems=fail
+
   security:
     name: Security scan
-    if: (github.ref == 'refs/heads/main' || github.base_ref == 'main') && (github.event_name == 'push' || (github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository))
+    if: ${{ (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.base_ref == 'main' || github.base_ref == 'dev') && (github.event_name == 'push' || (github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:

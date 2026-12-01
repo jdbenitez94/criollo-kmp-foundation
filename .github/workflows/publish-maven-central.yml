@@ -36,6 +36,7 @@ jobs:
     name: Publish to Maven Central
     # macOS + Xcode so iosArm64 / iosSimulatorArm64 publications are included.
     # Ubuntu-only publishes omit Apple variants (isXcodeAvailable() == false).
+    environment: ${{ inputs.snapshot && 'snapshots' || 'maven-central' }}
     runs-on: macos-15
     timeout-minutes: 120
     # Releases and snapshots share the OSSRH default staging repo (per credentials).

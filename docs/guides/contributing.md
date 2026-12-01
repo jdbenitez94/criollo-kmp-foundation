@@ -51,6 +51,22 @@ If you modify any public API:
 ./gradlew apiDump
 ```
 
+## Supply chain verification
+
+- **Gradle Wrapper:** `gradle/wrapper/gradle-wrapper.properties` pins `distributionSha256Sum`; `gradle/wrapper/gradle-wrapper.jar.sha256` records the wrapper JAR. CI verifies the JAR before any Gradle run (composite `setup-gradle-ci`).
+- **Dependencies:** `gradle/verification-metadata.xml` enables Gradle dependency verification (SHA-256). Any `./gradlew` resolve fails on checksum mismatch — including CI.
+- **Regenerate metadata** after dependency or repository changes:
+
+  ```bash
+  ./gradlew --write-verification-metadata sha256 help --no-configuration-cache
+  ```
+
+  Commit the updated `gradle/verification-metadata.xml` with the dependency change.
+
+## `dev` tip sync (maintainers)
+
+After each push to `main`, [`sync-dev-to-main.yml`](../../.github/workflows/sync-dev-to-main.yml) force-aligns `origin/dev` to the same commit. It uses deploy key **`dev-tip-sync`** (write access to this repo only) stored as `DEV_SYNC_SSH_KEY`, with **ruleset Deploy Key bypass** so protected `dev` can be updated. The key must not be reused elsewhere; rotate by revoking the deploy key on GitHub, adding a new key pair, and updating the secret. Long-term direction is a dedicated GitHub App instead of a deploy key.
+
 ## Commit Conventions
 
 All commits must follow **Conventional Commits** with imperative, present-tense verbs and no `Co-authored-by` trailers:

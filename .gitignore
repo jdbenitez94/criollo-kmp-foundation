@@ -34,8 +34,12 @@ local.properties
 .kotlin/
 **/build/
 !gradle/wrapper/gradle-wrapper.jar
-kotlin-js-store/
-yarn.lock
+kotlin-js-store/*
+!kotlin-js-store/yarn.lock
+!kotlin-js-store/wasm
+kotlin-js-store/wasm/*
+!kotlin-js-store/wasm/yarn.lock
+/yarn.lock
 
 # =============================================================================
 # Android
