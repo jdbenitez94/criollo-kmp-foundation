@@ -1,5 +1,6 @@
 package dev.jdbenitez94.criollo.kryptostore.crypto
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.sync.Mutex
@@ -69,6 +70,8 @@ public class CryptoRuntime(private val stack: PlatformCryptoStack, private val s
                     stack.postMigrationCleanup()
                 }
                 state.value = CryptoRuntimeState.Ready
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (e: Exception) {
                 log.error(e) { "Unable to initialize crypto runtime" }
                 state.value = CryptoRuntimeState.Error(e)

@@ -61,10 +61,9 @@ internal fun createAndroidTinkStack(appId: String, rotationConfig: KeyRotationCo
 }
 
 internal fun SharedPreferences.editCommit(block: SharedPreferences.Editor.() -> Unit) {
-    edit().apply {
-        block()
-        apply()
-    }
+    val editor = edit()
+    editor.block()
+    check(editor.commit()) { "SharedPreferences commit failed for KryptoStore keyset metadata" }
 }
 
 internal fun loadOrCreateKeyset(context: Context, preferenceFile: String, keysetName: String, masterAead: Aead, associatedData: ByteArray): KeysetHandle {

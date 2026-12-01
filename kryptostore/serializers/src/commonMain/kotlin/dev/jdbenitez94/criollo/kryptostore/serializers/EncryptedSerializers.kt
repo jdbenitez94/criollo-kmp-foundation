@@ -49,12 +49,12 @@ public class ProtoOkioSerializer<T : Any>(private val kSerializer: KSerializer<T
  *
  * Fails closed with [CorruptionException] on unencrypted payloads unless
  * [EncryptedStoreOptions.allowPlaintextRead] is explicitly enabled for migration.
+ *
+ * Options are snapshotted at construction so later mutation of the builder instance cannot
+ * weaken fail-closed behavior or AAD bindings under concurrent reads.
  */
-public class EncryptedProtoSerializer<T : Any>(
-    private val inner: ProtoOkioSerializer<T>,
-    private val cipher: Cipher,
-    private val options: EncryptedStoreOptions = EncryptedStoreOptions(),
-) : OkioSerializer<T> {
+public class EncryptedProtoSerializer<T : Any>(private val inner: ProtoOkioSerializer<T>, private val cipher: Cipher, options: EncryptedStoreOptions = EncryptedStoreOptions()) :
+    OkioSerializer<T> {
     public constructor(
         inner: ProtoOkioSerializer<T>,
         cipher: Cipher,
@@ -67,6 +67,8 @@ public class EncryptedProtoSerializer<T : Any>(
         options = encryptedStoreOptionsOf(associatedData, legacyAssociatedData, allowPlaintextRead),
     )
 
+    private val frozen = FrozenEncryptedStoreOptions.from(options)
+
     public override val defaultValue: T
         get() = inner.defaultValue
 
@@ -74,14 +76,14 @@ public class EncryptedProtoSerializer<T : Any>(
         val bytes = source.readByteArray()
         return when {
             bytes.isEmpty() -> defaultValue
-            bytes.startsWithEncryptedBlobMagic() -> inner.decodeBytes(readEncryptedEnvelope(bytes, cipher, options))
-            options.allowPlaintextRead -> inner.decodeBytes(bytes)
+            bytes.startsWithEncryptedBlobMagic() -> inner.decodeBytes(readEncryptedEnvelope(bytes, cipher, frozen))
+            frozen.allowPlaintextRead -> inner.decodeBytes(bytes)
             else -> rejectPlaintextPayload()
         }
     }
 
     public override suspend fun writeTo(t: T, sink: BufferedSink) {
-        writeEncryptedEnvelope(inner.encodeBytes(t), cipher, options.resolvedAssociatedData(), sink)
+        writeEncryptedEnvelope(inner.encodeBytes(t), cipher, frozen.associatedData, sink)
     }
 }
 
@@ -90,8 +92,11 @@ public class EncryptedProtoSerializer<T : Any>(
  *
  * Fails closed with [CorruptionException] on unencrypted payloads unless
  * [EncryptedStoreOptions.allowPlaintextRead] is explicitly enabled for migration.
+ *
+ * Options are snapshotted at construction so later mutation of the builder instance cannot
+ * weaken fail-closed behavior or AAD bindings under concurrent reads.
  */
-public class EncryptedPreferencesSerializer(private val cipher: Cipher, private val options: EncryptedStoreOptions = EncryptedStoreOptions()) : OkioSerializer<Preferences> {
+public class EncryptedPreferencesSerializer(private val cipher: Cipher, options: EncryptedStoreOptions = EncryptedStoreOptions()) : OkioSerializer<Preferences> {
     public constructor(
         cipher: Cipher,
         associatedData: ByteArray,
@@ -102,6 +107,7 @@ public class EncryptedPreferencesSerializer(private val cipher: Cipher, private 
         options = encryptedStoreOptionsOf(associatedData, legacyAssociatedData, allowPlaintextRead),
     )
 
+    private val frozen = FrozenEncryptedStoreOptions.from(options)
     private val inner = PreferencesSerializer
 
     public override val defaultValue: Preferences
@@ -113,9 +119,9 @@ public class EncryptedPreferencesSerializer(private val cipher: Cipher, private 
             bytes.isEmpty() -> defaultValue
 
             bytes.startsWithEncryptedBlobMagic() ->
-                inner.readFrom(Buffer().write(readEncryptedEnvelope(bytes, cipher, options)))
+                inner.readFrom(Buffer().write(readEncryptedEnvelope(bytes, cipher, frozen)))
 
-            options.allowPlaintextRead -> inner.readFrom(Buffer().write(bytes))
+            frozen.allowPlaintextRead -> inner.readFrom(Buffer().write(bytes))
 
             else -> rejectPlaintextPayload()
         }
@@ -124,7 +130,18 @@ public class EncryptedPreferencesSerializer(private val cipher: Cipher, private 
     public override suspend fun writeTo(t: Preferences, sink: BufferedSink) {
         val plainBuffer = Buffer()
         inner.writeTo(t, plainBuffer)
-        writeEncryptedEnvelope(plainBuffer.readByteArray(), cipher, options.resolvedAssociatedData(), sink)
+        writeEncryptedEnvelope(plainBuffer.readByteArray(), cipher, frozen.associatedData, sink)
+    }
+}
+
+/** Immutable copy of [EncryptedStoreOptions] used by live serializers. */
+internal class FrozenEncryptedStoreOptions(val associatedData: ByteArray, val legacyAssociatedData: ByteArray?, val allowPlaintextRead: Boolean) {
+    internal companion object {
+        fun from(options: EncryptedStoreOptions): FrozenEncryptedStoreOptions = FrozenEncryptedStoreOptions(
+            associatedData = options.resolvedAssociatedData().copyOf(),
+            legacyAssociatedData = options.legacyAssociatedData?.copyOf(),
+            allowPlaintextRead = options.allowPlaintextRead,
+        )
     }
 }
 
@@ -141,7 +158,7 @@ private suspend fun writeEncryptedEnvelope(plain: ByteArray, cipher: Cipher, ass
     sink.write(encrypted)
 }
 
-private suspend fun readEncryptedEnvelope(bytes: ByteArray, cipher: Cipher, options: EncryptedStoreOptions): ByteArray {
+private suspend fun readEncryptedEnvelope(bytes: ByteArray, cipher: Cipher, options: FrozenEncryptedStoreOptions): ByteArray {
     val payload = bytes.copyOfRange(ENCRYPTED_BLOB_MAGIC.length, bytes.size)
     if (payload.isEmpty()) throw CorruptionException("Encrypted payload is empty.")
     if (payload.first().toInt() != ENCRYPTION_ENVELOPE_VERSION) {
@@ -150,7 +167,7 @@ private suspend fun readEncryptedEnvelope(bytes: ByteArray, cipher: Cipher, opti
     return decryptWithAssociatedDataFallback(
         cipher = cipher,
         ciphertext = payload.copyOfRange(1, payload.size),
-        associatedData = options.resolvedAssociatedData(),
+        associatedData = options.associatedData,
         legacyAssociatedData = options.legacyAssociatedData,
     )
 }

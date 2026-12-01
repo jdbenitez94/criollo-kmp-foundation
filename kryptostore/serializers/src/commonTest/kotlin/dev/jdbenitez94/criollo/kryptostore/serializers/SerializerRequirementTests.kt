@@ -80,6 +80,35 @@ class PlaintextMigrationOptionTest {
         val plain = inner.encodeBytes(Sample(enabled = true))
         assertEquals(Sample(enabled = true), serializer.readFrom(Buffer().write(plain)))
     }
+
+    @Test
+    fun optionsMutation_afterConstruction_doesNotWeakenFailClosed() = runTest {
+        val options = EncryptedStoreOptions {
+            associatedData = AAD
+            allowPlaintextRead = false
+        }
+        val serializer = EncryptedProtoSerializer(
+            inner = inner,
+            cipher = IdentityCipher(),
+            options = options,
+        )
+        options.allowPlaintextRead = true
+        assertFailsWith<CorruptionException> {
+            serializer.readFrom(Buffer().write(inner.encodeBytes(Sample(enabled = true))))
+        }
+    }
+
+    @Test
+    fun defaultOptions_constructors_failClosedOnPlaintext() = runTest {
+        val proto = EncryptedProtoSerializer(inner, IdentityCipher())
+        assertFailsWith<CorruptionException> {
+            proto.readFrom(Buffer().write(inner.encodeBytes(Sample(enabled = true))))
+        }
+        val prefs = EncryptedPreferencesSerializer(IdentityCipher())
+        assertFailsWith<CorruptionException> {
+            prefs.readFrom(Buffer().write(byteArrayOf(1, 2, 3)))
+        }
+    }
 }
 
 /** REQ-SER-05 */

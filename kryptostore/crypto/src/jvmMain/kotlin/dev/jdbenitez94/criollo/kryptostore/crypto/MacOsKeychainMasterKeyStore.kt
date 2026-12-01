@@ -15,6 +15,7 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
     internal const val ERR_SEC_ITEM_NOT_FOUND = -25300
     internal const val ERR_SEC_DUPLICATE_ITEM = -25299
     private const val SERVICE = "dev.jdbenitez94.criollo.kryptostore"
+    private const val MASTER_KEY_BYTES = 32
 
     /**
      * Test seam: when non-null, used instead of loading Security.framework.
@@ -37,10 +38,12 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
         get() = securityOverride ?: defaultSecurity
 
     public override fun readOrCreate(account: String): ByteArray {
-        read(account)?.let { return it.copyOf(32) }
-        val generated = ByteArray(32).also { SecureRandom().nextBytes(it) }
+        read(account)?.let { return it }
+        val generated = ByteArray(MASTER_KEY_BYTES).also { SecureRandom().nextBytes(it) }
         write(account, generated)
-        return generated
+        // Another thread/process may have won the create race (DUPLICATE); always trust Keychain.
+        return read(account)
+            ?: error("macOS Keychain write completed but master key for account=$account is unreadable")
     }
 
     private fun read(account: String): ByteArray? {
@@ -52,7 +55,13 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
         checkStatus(status, "read")
         val ref = itemRef.value
         return try {
-            passwordData.value.getByteArray(0, passwordLength.value)
+            val length = passwordLength.value
+            require(length == MASTER_KEY_BYTES) {
+                "macOS Keychain master key must be $MASTER_KEY_BYTES bytes, got $length"
+            }
+            val pointer = passwordData.value
+                ?: error("macOS Keychain read returned null password data")
+            pointer.getByteArray(0, MASTER_KEY_BYTES)
         } finally {
             security.secKeychainItemFreeContent(null, passwordData.value)
             if (ref != null) {

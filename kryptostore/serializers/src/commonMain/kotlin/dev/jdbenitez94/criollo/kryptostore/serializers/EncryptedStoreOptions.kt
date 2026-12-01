@@ -7,6 +7,9 @@ package dev.jdbenitez94.criollo.kryptostore.serializers
  *   (`"$storeName|v$schemaVersion"`) unless [associatedData] is explicitly provided.
  * - [legacyAssociatedData] enables transparent fallback decryption when migrating AAD bindings.
  * - [allowPlaintextRead] defaults to **false** (fail-closed). Opt in only for one-way plaintext migration reads.
+ *
+ * Live serializers snapshot these values at construction; mutating this instance afterward
+ * does not affect an already-built serializer.
  */
 public class EncryptedStoreOptions {
     /** Logical store identifier used to derive default AEAD associated data. */

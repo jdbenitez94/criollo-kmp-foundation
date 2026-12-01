@@ -9,6 +9,9 @@ import java.util.EnumSet
 /**
  * Reduced-security fallback for Windows/Linux: master key bytes in a owner-only file under
  * `~/.kryptostore/<appId>/`. Prefer OS credential stores when available.
+ *
+ * Unexpected key-file lengths fail closed (no silent regenerate) so a truncated write cannot
+ * mint a new wrapping key and orphan existing keysets.
  */
 internal class PosixSealedFileMasterKeyStore(private val appId: String) : JvmSecureMasterKeyStore {
     public override fun readOrCreate(account: String): ByteArray {
@@ -26,11 +29,15 @@ internal class PosixSealedFileMasterKeyStore(private val appId: String) : JvmSec
             }
         }
         val keyFile = File(baseDir, "$account.key")
-        if (keyFile.exists() && keyFile.length() == 32L) {
-            return keyFile.readBytes()
+        if (keyFile.exists()) {
+            val existing = keyFile.readBytes()
+            require(existing.size == MASTER_KEY_BYTES) {
+                "posix master key at ${keyFile.path} must be $MASTER_KEY_BYTES bytes, got ${existing.size}"
+            }
+            return existing
         }
-        val generated = ByteArray(32).also { SecureRandom().nextBytes(it) }
-        keyFile.writeBytes(generated)
+        val generated = ByteArray(MASTER_KEY_BYTES).also { SecureRandom().nextBytes(it) }
+        writeAtomically(keyFile, generated)
         runCatching {
             Files.setPosixFilePermissions(
                 keyFile.toPath(),
@@ -41,5 +48,15 @@ internal class PosixSealedFileMasterKeyStore(private val appId: String) : JvmSec
             )
         }
         return generated
+    }
+
+    private fun writeAtomically(file: File, bytes: ByteArray) {
+        val tmp = File(file.parentFile, "${file.name}.tmp")
+        tmp.writeBytes(bytes)
+        AtomicFileIo.moveReplace(tmp, file)
+    }
+
+    private companion object {
+        const val MASTER_KEY_BYTES = 32
     }
 }

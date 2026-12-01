@@ -54,6 +54,21 @@ class CryptoRuntimeStateTest {
     }
 
     @Test
+    fun initialize_cancellationPropagates() = runTest {
+        val runtime = CryptoRuntime(
+            PlatformCryptoStack(
+                cipher = IdentityCipher(),
+                keyRotator = KeyRotator { throw kotlinx.coroutines.CancellationException("cancelled") },
+            ),
+        )
+        kotlin.test.assertFailsWith<kotlinx.coroutines.CancellationException> {
+            runtime.initialize()
+        }
+        // Cancel must not be mapped to Error.
+        assertEquals(CryptoRuntimeState.Initializing, runtime.state.value)
+    }
+
+    @Test
     fun defaultKryptoLog_isNoOp() = runTest {
         val runtime = CryptoRuntime(
             PlatformCryptoStack(

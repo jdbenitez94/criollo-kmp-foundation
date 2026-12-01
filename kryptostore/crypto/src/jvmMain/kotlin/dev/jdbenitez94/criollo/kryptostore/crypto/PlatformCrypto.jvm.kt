@@ -53,12 +53,10 @@ private fun loadOrCreateJvmKeyset(keysetFile: File, rotationFile: File, masterAe
     }
     val newHandle = KeysetHandle.generateNew(PredefinedAeadParameters.AES256_GCM)
     val encrypted = TinkProtoKeysetFormat.serializeEncryptedKeyset(newHandle, masterAead, associatedData)
-    keysetFile.writeBytes(encrypted)
-    sealPosixFile(keysetFile)
+    writeBytesAtomically(keysetFile, encrypted)
     // Stamp creation time so the first initialize() does not treat "never rotated" as overdue.
     val now = Clock.System.now().toEpochMilliseconds()
-    rotationFile.writeText(now.toString())
-    sealPosixFile(rotationFile)
+    writeTextAtomically(rotationFile, now.toString())
     return newHandle
 }
 
@@ -83,16 +81,13 @@ private class JvmTimeBasedKeyRotator(
         }
         if (isUnsetRotationStamp(lastRotation)) {
             // Existing install without a stamp: record now without rotating.
-            rotationFile.writeText(now.toString())
-            sealPosixFile(rotationFile)
+            writeTextAtomically(rotationFile, now.toString())
             return false
         }
         val newHandle = keysetHandle.withRotatedAes256GcmPrimary()
         val encrypted = newHandle.serializeEncryptedKeyset(masterAead, associatedData)
-        keysetFile.writeBytes(encrypted)
-        sealPosixFile(keysetFile)
-        rotationFile.writeText(now.toString())
-        sealPosixFile(rotationFile)
+        writeBytesAtomically(keysetFile, encrypted)
+        writeTextAtomically(rotationFile, now.toString())
         keysetHandle = newHandle
         aeadProvider.replaceKeyset(newHandle)
         return true
@@ -122,4 +117,15 @@ private fun sealPosixFile(file: File) {
     runCatching {
         Files.setPosixFilePermissions(file.toPath(), posixFilePermissions)
     }
+}
+
+private fun writeBytesAtomically(file: File, bytes: ByteArray) {
+    val tmp = File(file.parentFile, "${file.name}.tmp")
+    tmp.writeBytes(bytes)
+    AtomicFileIo.moveReplace(tmp, file)
+    sealPosixFile(file)
+}
+
+private fun writeTextAtomically(file: File, text: String) {
+    writeBytesAtomically(file, text.encodeToByteArray())
 }
