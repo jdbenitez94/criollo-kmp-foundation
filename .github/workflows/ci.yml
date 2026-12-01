@@ -244,6 +244,27 @@ jobs:
       - name: Ensure Android SDK platform 37
         uses: ./.github/actions/setup-android-sdk
 
+      # Cold runners sometimes fail to resolve included-build classpath (Kotlin 2.4.x /
+      # detekt) under Maven Central pressure before androidHostTest even starts.
+      - name: Resolve build-logic plugins (retry transient repo failures)
+        run: |
+          set -euo pipefail
+          attempt=1
+          max=4
+          while true; do
+            if ./gradlew help --no-configuration-cache; then
+              exit 0
+            fi
+            if [ "${attempt}" -ge "${max}" ]; then
+              echo "::error::Plugin resolve failed after ${max} attempts"
+              exit 1
+            fi
+            sleep_s=$((attempt * 25))
+            echo "::warning::Plugin resolve failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s"
+            sleep "${sleep_s}"
+            attempt=$((attempt + 1))
+          done
+
       - name: androidHostTest (crypto, serializers, android)
         run: |
           set -euo pipefail
