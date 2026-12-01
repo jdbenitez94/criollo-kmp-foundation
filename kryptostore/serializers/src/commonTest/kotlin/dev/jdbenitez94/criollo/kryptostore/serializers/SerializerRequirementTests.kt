@@ -114,6 +114,27 @@ class AssociatedDataFallbackTest {
         )
         assertEquals(Sample(enabled = true), primaryOnly.readFrom(Buffer().write(rewritten.readByteArray())))
     }
+
+    @Test
+    fun legacyAadEqualToPrimary_skipsDuplicateCandidate() = runTest {
+        val aad = "same-aad".encodeToByteArray()
+        var decryptAttempts = 0
+        val cipher = object : Cipher {
+            override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
+            override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
+                decryptAttempts++
+                return message
+            }
+        }
+        val plaintext = decryptWithAssociatedDataFallback(
+            cipher = cipher,
+            ciphertext = byteArrayOf(1, 2, 3),
+            associatedData = aad,
+            legacyAssociatedData = aad.copyOf(),
+        )
+        assertEquals(listOf<Byte>(1, 2, 3), plaintext.toList())
+        assertEquals(1, decryptAttempts)
+    }
 }
 
 /** REQ-SER-06 */

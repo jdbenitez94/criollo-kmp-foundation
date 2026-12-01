@@ -77,6 +77,27 @@ class CryptoCoverageTest {
     }
 
     @Test
+    fun versionedCipher_envelopeWithMissingKeyId_fallsBackToLegacyDecryptPath() = runTest {
+        val store = RecordingKeyStore()
+        val currentKey = ByteArray(32) { 21 }
+        val legacyKey = ByteArray(32) { 29 }
+        store.keys["missing-later"] = currentKey
+        store.legacy = legacyKey
+        store.activeId = "missing-later"
+        val cipher = VersionedAesGcmCipher(store)
+        val plaintext = "fallback".encodeToByteArray()
+        val aad = "aad".encodeToByteArray()
+
+        val enveloped = cipher.encrypt(plaintext, aad)
+        store.keys.remove("missing-later")
+        cipher.clearKeyCache()
+
+        // Header parses, but cachedKey throws → key == null → legacy AES-GCM on full blob fails.
+        assertFailsWith<Exception> { cipher.decrypt(enveloped, aad) }
+        assertTrue(store.legacyReads >= 1)
+    }
+
+    @Test
     fun secureStack_rotatesClearsCacheAndRemovesOldKeys() = runTest {
         val store = RecordingKeyStore().apply {
             activeId = "old"

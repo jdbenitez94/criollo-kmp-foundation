@@ -86,6 +86,14 @@ class LoadableTest {
     }
 
     @Test
+    fun progress_secondaryConstructor_nullFractionWhenTotalZero() {
+        val progress = LoadEvent.Progress(current = 10L, total = 0L)
+        expectThat(progress.fraction).isNull()
+        expectThat(progress.total).isEqualTo(0L)
+        expectThat(progress.current).isEqualTo(10L)
+    }
+
+    @Test
     fun toOutcome_mapsAllStatesAndDropsProgress() {
         val boom = IllegalStateException("boom")
         expectThat(Loadable.Loading(0.5f).toOutcome()).isEqualTo(Outcome.Loading)

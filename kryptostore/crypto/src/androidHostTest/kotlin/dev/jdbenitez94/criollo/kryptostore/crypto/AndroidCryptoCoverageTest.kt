@@ -14,6 +14,34 @@ import kotlin.time.Duration.Companion.milliseconds
 
 class AndroidCryptoCoverageTest {
     @Test
+    fun applicationContext_beforeInit_throws() {
+        val field = AndroidCryptoContextHolder::class.java.getDeclaredField("context").apply {
+            isAccessible = true
+        }
+        val previous = field.get(AndroidCryptoContextHolder)
+        try {
+            field.set(AndroidCryptoContextHolder, null)
+            kotlin.test.assertFailsWith<UninitializedPropertyAccessException> {
+                AndroidCryptoContextHolder.applicationContext
+            }
+        } finally {
+            if (previous != null) {
+                field.set(AndroidCryptoContextHolder, previous)
+            }
+        }
+    }
+
+    @Test
+    fun applicationContext_nullFallsBackToContext() {
+        val context = object : ContextWrapper(null) {
+            override fun getApplicationContext(): Context? = null
+            override fun getSharedPreferences(name: String, mode: Int) = MemoryContext().getSharedPreferences(name, mode)
+        }
+        AndroidCryptoContextHolder.init(context)
+        assertTrue(AndroidCryptoContextHolder.applicationContext === context)
+    }
+
+    @Test
     fun contextHolder_keepsApplicationContext() {
         val context = MemoryContext()
         AndroidCryptoContextHolder.init(context)

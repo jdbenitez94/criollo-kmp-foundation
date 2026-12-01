@@ -43,4 +43,26 @@ class LegacyAeadMigrationTest {
             LegacyAeadMigration.decryptUnenveloped(cipher, enveloped)
         }
     }
+
+    @Test
+    fun decryptUnenveloped_rejectsEmptyCiphertext() = runTest {
+        val cipher = object : Cipher {
+            override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
+            override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
+        }
+        expectThrows<IllegalArgumentException> {
+            LegacyAeadMigration.decryptUnenveloped(cipher, byteArrayOf())
+        }
+    }
+
+    @Test
+    fun decryptUnenveloped_allowsShorterThanMagicPrefix() = runTest {
+        val cipher = object : Cipher {
+            override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
+            override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
+        }
+        val shortBlob = byteArrayOf(0x01)
+        val recovered = LegacyAeadMigration.decryptUnenveloped(cipher, shortBlob)
+        expectThat(recovered.toList()).isEqualTo(shortBlob.toList())
+    }
 }

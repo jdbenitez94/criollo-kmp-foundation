@@ -45,6 +45,25 @@ class AndroidDelegateTest {
     }
 
     @Test
+    fun contextDataStoreSingleton_concurrentGet_createsOnce() {
+        val creates = java.util.concurrent.atomic.AtomicInteger(0)
+        val delegate = ContextDataStoreSingleton("concurrent-key") {
+            Thread.sleep(5)
+            creates.incrementAndGet()
+            FakeDataStore
+        }
+        val barrier = java.util.concurrent.CyclicBarrier(8)
+        val threads = (1..8).map {
+            Thread {
+                barrier.await()
+                delegate.getValue(FakeContext, TestProps::unused)
+            }.also { it.start() }
+        }
+        threads.forEach { it.join() }
+        expectThat(creates.get()).isEqualTo(1)
+    }
+
+    @Test
     fun encryptedPreferencesDataStore_usesPreferencesPbSuffix() {
         val delegate = encryptedPreferencesDataStore(
             name = "secure",

@@ -23,4 +23,23 @@ class AndroidDelegateSingletonTest {
         expectThat(first).isSameInstanceAs(second)
         expectThat(creates).isEqualTo(1)
     }
+
+    @Test
+    fun lazySingleton_concurrentGet_invokesFactoryOnce() {
+        val creates = java.util.concurrent.atomic.AtomicInteger(0)
+        val singleton = LazySingleton {
+            Thread.sleep(5)
+            creates.incrementAndGet()
+            Any()
+        }
+        val barrier = java.util.concurrent.CyclicBarrier(8)
+        val threads = (1..8).map {
+            Thread {
+                barrier.await()
+                singleton.get()
+            }.also { it.start() }
+        }
+        threads.forEach { it.join() }
+        expectThat(creates.get()).isEqualTo(1)
+    }
 }

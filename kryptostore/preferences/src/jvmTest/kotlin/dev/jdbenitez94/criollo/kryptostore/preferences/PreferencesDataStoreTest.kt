@@ -177,6 +177,29 @@ class EncryptedPreferencesDataStoreTest {
     }
 
     @Test
+    fun createEncrypted_producePath_respectsCustomCorruptionHandler() = runTest {
+        val dir = Files.createTempDirectory("kryptostore-prefs-custom-corrupt").toFile()
+        try {
+            val path = dir.resolve("secure.preferences_pb").absolutePath.toPath()
+            okio.FileSystem.SYSTEM.write(path) { writeUtf8("not-a-valid-prefs-envelope") }
+            val store = createEncryptedPreferencesDataStore(
+                cipher = PreferencesXorCipher(),
+                producePath = { path },
+                options = PrefsTestOptions().apply { storeName = "secure" },
+                corruptionHandler = androidx.datastore.core.handlers.ReplaceFileCorruptionHandler {
+                    androidx.datastore.preferences.core.emptyPreferences()
+                },
+            )
+            // Custom handler recovers instead of quarantining → left Elvis branch + no .corrupt.
+            store.data.first()
+            assertTrue(okio.FileSystem.SYSTEM.exists(path))
+            assertTrue(!okio.FileSystem.SYSTEM.exists("$path.corrupt".toPath()))
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
+    @Test
     fun encryptedPreferencesSerializer_omitsOptions() = runTest {
         val serializer = encryptedPreferencesSerializer(cipher = PreferencesXorCipher())
         val buffer = okio.Buffer()

@@ -31,4 +31,35 @@ class KryptostorePackagingAssertionsTest {
             )
         }
     }
+
+    @Test
+    fun assertJvmClasspathExcludesForbiddenArtifacts_tokensOnlyUsesDefaultClasspath() {
+        KryptostorePackagingAssertions.assertJvmClasspathExcludesForbiddenArtifacts(
+            tokens = listOf("security-crypto", "datastore-tink"),
+        )
+    }
+
+    @Test
+    fun assertJvmClasspathExcludesForbiddenArtifacts_rejectsDatastoreTink() {
+        assertThrows<AssertionError> {
+            KryptostorePackagingAssertions.assertJvmClasspathExcludesForbiddenArtifacts(
+                classpath = "/libs/datastore-tink-1.0.jar",
+            )
+        }
+    }
+
+    @Test
+    fun assertJvmClasspathExcludesForbiddenArtifacts_defaultClasspathWhenPropertyMissing() {
+        val key = "java.class.path"
+        val previous = System.getProperty(key)
+        try {
+            System.clearProperty(key)
+            KryptostorePackagingAssertions.assertJvmClasspathExcludesForbiddenArtifacts()
+        } finally {
+            when (previous) {
+                null -> System.clearProperty(key)
+                else -> System.setProperty(key, previous)
+            }
+        }
+    }
 }
