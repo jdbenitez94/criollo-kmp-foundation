@@ -1,6 +1,7 @@
 package dev.jdbenitez94.criollo.kryptostore.serializers
 
 import okio.Path.Companion.toPath
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
@@ -19,7 +20,7 @@ class KryptostorePathsAndroidHostTest {
 
     @Test
     fun resolveDataStoreFile_afterInstall() {
-        val dir = java.io.File.createTempFile("ks-ser-files", null).apply {
+        val dir = File.createTempFile("ks-ser-files", null).apply {
             delete()
             mkdirs()
         }
@@ -32,6 +33,11 @@ class KryptostorePathsAndroidHostTest {
             kryptostoreAndroidFilesDir = null
             dir.deleteRecursively()
         }
+    }
+
+    @Test
+    fun quarantineNamedWebStore_noOpOnAndroidHost() {
+        quarantineNamedWebStore("unused")
     }
 
     @Test

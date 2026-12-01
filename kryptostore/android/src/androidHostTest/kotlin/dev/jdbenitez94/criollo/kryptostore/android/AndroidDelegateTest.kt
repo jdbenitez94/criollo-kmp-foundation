@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dev.jdbenitez94.criollo.kryptostore.crypto.AndroidCryptoContextHolder
 import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher
+import dev.jdbenitez94.criollo.kryptostore.serializers.KryptostorePaths
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
@@ -16,6 +17,9 @@ import strikt.api.expectThat
 import strikt.assertions.contains
 import strikt.assertions.isEqualTo
 import strikt.assertions.isSameInstanceAs
+import java.io.File
+import java.util.concurrent.CyclicBarrier
+import java.util.concurrent.atomic.AtomicInteger
 
 /** REQ-AND-01..04 — Context delegate singleton semantics (androidHostTest). */
 class AndroidDelegateTest {
@@ -46,13 +50,13 @@ class AndroidDelegateTest {
 
     @Test
     fun contextDataStoreSingleton_concurrentGet_createsOnce() {
-        val creates = java.util.concurrent.atomic.AtomicInteger(0)
+        val creates = AtomicInteger(0)
         val delegate = ContextDataStoreSingleton("concurrent-key") {
             Thread.sleep(5)
             creates.incrementAndGet()
             FakeDataStore
         }
-        val barrier = java.util.concurrent.CyclicBarrier(8)
+        val barrier = CyclicBarrier(8)
         val threads = (1..8).map {
             Thread {
                 barrier.await()
@@ -80,25 +84,25 @@ class AndroidDelegateTest {
 
     @Test
     fun kryptostoreAndroid_initialize_enables_kryptostorePaths() {
-        val files = java.io.File.createTempFile("ks-files", null).apply {
+        val files = File.createTempFile("ks-files", null).apply {
             delete()
             mkdirs()
         }
         try {
             val ctx = object : ContextWrapper(null) {
                 override fun getApplicationContext(): Context = this
-                override fun getFilesDir(): java.io.File = files
+                override fun getFilesDir(): File = files
             }
             KryptostoreAndroid.initialize(ctx)
             expectThat(AndroidCryptoContextHolder.applicationContext).isSameInstanceAs(ctx)
-            val path = dev.jdbenitez94.criollo.kryptostore.serializers.KryptostorePaths.file(
+            val path = KryptostorePaths.file(
                 "settings.pb",
             )
             expectThat(path.name).isEqualTo("settings.pb")
             expectThat(path.toString()).contains("datastore")
             val nonAppCtx = object : ContextWrapper(null) {
                 override fun getApplicationContext(): Context? = null
-                override fun getFilesDir(): java.io.File = files
+                override fun getFilesDir(): File = files
             }
             KryptostoreAndroid.initialize(nonAppCtx)
             expectThat(AndroidCryptoContextHolder.applicationContext).isSameInstanceAs(nonAppCtx)
@@ -163,14 +167,14 @@ class AndroidDelegateTest {
 }
 
 private suspend fun withTempContext(block: suspend (Context) -> Unit) {
-    val files = java.io.File.createTempFile("ks-delegate", null).apply {
+    val files = File.createTempFile("ks-delegate", null).apply {
         delete()
         mkdirs()
     }
     try {
         val ctx = object : ContextWrapper(null) {
             override fun getApplicationContext(): Context = this
-            override fun getFilesDir(): java.io.File = files
+            override fun getFilesDir(): File = files
         }
         block(ctx)
     } finally {

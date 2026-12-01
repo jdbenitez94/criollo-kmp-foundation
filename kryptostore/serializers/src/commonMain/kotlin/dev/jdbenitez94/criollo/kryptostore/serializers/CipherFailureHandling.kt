@@ -41,7 +41,9 @@ internal fun ByteArray.startsWithEncryptedBlobMagic(): Boolean {
 internal fun rejectPlaintextPayload(): Nothing = throw CorruptionException("Encrypted store rejected plaintext payload (missing $ENCRYPTED_BLOB_MAGIC magic).")
 
 /**
- * Fail-closed corruption handler: quarantine the unreadable file as `*.corrupt` and rethrow.
+ * Fail-closed corruption handler: quarantine the unreadable payload, then rethrow.
+ *
+ * File-backed stores move data to `*.corrupt`. Web preferences copy `localStorage` to `{name}.corrupt`.
  * Defaults are never written automatically — recovery requires an explicit user action.
  */
 public fun <T> failClosedCorruptionHandler(producePath: () -> Path, fileSystem: () -> FileSystem? = { kryptostoreFileSystem }): ReplaceFileCorruptionHandler<T> =
@@ -51,7 +53,11 @@ public fun <T> failClosedCorruptionHandler(producePath: () -> Path, fileSystem: 
     }
 
 internal fun quarantineCorruptFile(path: Path, fileSystem: FileSystem? = kryptostoreFileSystem) {
-    if (fileSystem == null || !fileSystem.exists(path)) return
+    if (fileSystem == null) {
+        quarantineNamedWebStore(path.toString())
+        return
+    }
+    if (!fileSystem.exists(path)) return
     val corruptPath = "${path}$CORRUPT_SUFFIX".toPath()
     runCatching {
         if (fileSystem.exists(corruptPath)) {

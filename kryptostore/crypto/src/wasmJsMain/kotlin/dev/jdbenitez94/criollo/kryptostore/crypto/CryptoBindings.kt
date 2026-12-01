@@ -24,6 +24,9 @@ private external fun jsDecrypt(appId: String, ciphertextBase64: String, associat
 @JsFun("(appId, period, now) => globalThis.__kryptostore_crypto.rotateIfNeeded(appId, period, now)")
 private external fun jsRotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?>
 
+@JsFun("(appId) => globalThis.__kryptostore_crypto.commitRotationStamp(appId)")
+private external fun jsCommitRotationStamp(appId: String): Promise<JsAny?>
+
 @JsFun("(appId) => globalThis.__kryptostore_crypto.listKeyIds(appId)")
 private external fun jsListKeyIds(appId: String): Promise<JsAny?>
 
@@ -66,6 +69,11 @@ internal actual object CryptoBindings {
     public actual fun rotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?> {
         ensureInitialized()
         return jsRotateIfNeeded(appId, periodMs, nowMillis)
+    }
+
+    public actual fun commitRotationStamp(appId: String): Promise<JsAny?> {
+        ensureInitialized()
+        return jsCommitRotationStamp(appId)
     }
 
     public actual fun listKeyIds(appId: String): Promise<JsAny?> {

@@ -36,10 +36,13 @@ class StoreReEncryptTest {
         val runtime = CryptoRuntime(
             stack = PlatformCryptoStack(
                 cipher = PassthroughCipher(),
-                keyRotator = keyRotator {
-                    order += "rotate"
-                    true
-                },
+                keyRotator = trackingKeyRotator(
+                    onRotate = {
+                        order += "rotate"
+                        true
+                    },
+                    onCommit = { order += "commitStamp" },
+                ),
                 postRotationInit = { order += "postInit" },
                 postMigrationCleanup = { order += "cleanup" },
             ),
@@ -49,7 +52,55 @@ class StoreReEncryptTest {
         runtime.initialize()
 
         assertEquals(CryptoRuntimeState.Ready, runtime.state.value)
-        assertEquals(listOf("rotate", "postInit", "reEncrypt", "cleanup"), order)
+        assertEquals(listOf("rotate", "postInit", "reEncrypt", "commitStamp", "cleanup"), order)
+    }
+
+    @Test
+    fun initialize_failsBeforeCommitStamp_whenReEncryptFails() = runTest {
+        var stampCommitted = false
+        val runtime = CryptoRuntime(
+            stack = PlatformCryptoStack(
+                cipher = PassthroughCipher(),
+                keyRotator = object : KeyRotator {
+                    override suspend fun rotateKeyIfNeeded(): Boolean = true
+                    override suspend fun commitRotationStamp() {
+                        stampCommitted = true
+                    }
+                },
+            ),
+            storeRegistry = StoreRegistry().apply {
+                register(EncryptedStoreHandle { error("re-encrypt failed") })
+            },
+        )
+
+        runtime.initialize()
+
+        assertIs<CryptoRuntimeState.Error>(runtime.state.value)
+        assertFalse(stampCommitted)
+    }
+
+    @Test
+    fun initialize_commitsStampOnlyAfterSuccessfulReEncrypt() = runTest {
+        var stampCommitted = false
+        val runtime = CryptoRuntime(
+            stack = PlatformCryptoStack(
+                cipher = PassthroughCipher(),
+                keyRotator = object : KeyRotator {
+                    override suspend fun rotateKeyIfNeeded(): Boolean = true
+                    override suspend fun commitRotationStamp() {
+                        stampCommitted = true
+                    }
+                },
+            ),
+            storeRegistry = StoreRegistry().apply {
+                register(EncryptedStoreHandle {})
+            },
+        )
+
+        runtime.initialize()
+
+        assertEquals(CryptoRuntimeState.Ready, runtime.state.value)
+        assertTrue(stampCommitted)
     }
 
     @Test
@@ -122,4 +173,10 @@ private class PassthroughCipher : Cipher {
 
 private fun keyRotator(block: suspend () -> Boolean): KeyRotator = object : KeyRotator {
     override suspend fun rotateKeyIfNeeded(): Boolean = block()
+    override suspend fun commitRotationStamp() = Unit
+}
+
+private fun trackingKeyRotator(onRotate: suspend () -> Boolean, onCommit: suspend () -> Unit = {}): KeyRotator = object : KeyRotator {
+    override suspend fun rotateKeyIfNeeded(): Boolean = onRotate()
+    override suspend fun commitRotationStamp() = onCommit()
 }

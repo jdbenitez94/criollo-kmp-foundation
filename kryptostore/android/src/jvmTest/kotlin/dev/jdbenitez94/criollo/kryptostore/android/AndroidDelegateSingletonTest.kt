@@ -4,6 +4,8 @@ import org.junit.jupiter.api.Test
 import strikt.api.expectThat
 import strikt.assertions.isEqualTo
 import strikt.assertions.isSameInstanceAs
+import java.util.concurrent.CyclicBarrier
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * REQ-AND-01 — singleton identity for Context delegates (logic under [ContextDataStoreSingleton]).
@@ -26,13 +28,13 @@ class AndroidDelegateSingletonTest {
 
     @Test
     fun lazySingleton_concurrentGet_invokesFactoryOnce() {
-        val creates = java.util.concurrent.atomic.AtomicInteger(0)
+        val creates = AtomicInteger(0)
         val singleton = LazySingleton {
             Thread.sleep(5)
             creates.incrementAndGet()
             Any()
         }
-        val barrier = java.util.concurrent.CyclicBarrier(8)
+        val barrier = CyclicBarrier(8)
         val threads = (1..8).map {
             Thread {
                 barrier.await()

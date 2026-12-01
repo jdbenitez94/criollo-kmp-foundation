@@ -6,6 +6,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFails
+import kotlin.test.assertTrue
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher as WebPrefsCipher
@@ -54,13 +56,13 @@ class WebLocalStoragePreferencesTest {
 
     @Test
     fun producePath_encrypted_whenFileSystemNull_throws() {
-        val error = kotlin.test.assertFails {
+        val error = assertFails {
             createEncryptedPreferencesDataStore(
                 cipher = WebPrefsIdentityCipher(),
                 producePath = { error("unused") },
             )
         }
-        kotlin.test.assertTrue(error.message!!.contains("FileSystem is not available"))
+        assertTrue(error.message!!.contains("FileSystem is not available"))
     }
 }
 

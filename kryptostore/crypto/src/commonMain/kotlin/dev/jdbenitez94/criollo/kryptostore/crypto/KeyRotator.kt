@@ -11,4 +11,12 @@ public interface KeyRotator {
      * or `false` if no rotation occurred.
      */
     public suspend fun rotateKeyIfNeeded(): Boolean
+
+    /**
+     * Persists the rotation-completion timestamp after registered stores re-encrypt successfully (REQ-ROT-02).
+     *
+     * Invoked by [CryptoRuntime.initialize] only when [rotateKeyIfNeeded] returned `true` and
+     * [StoreRegistry.reEncryptAll] completed without error.
+     */
+    public suspend fun commitRotationStamp()
 }

@@ -5,6 +5,8 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.Serializable
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFails
+import kotlin.test.assertTrue
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher as IdbTestCipher
@@ -65,7 +67,7 @@ class IndexedDbStorageTest {
 
     @Test
     fun producePath_encrypted_whenFileSystemNull_throws() {
-        val error = kotlin.test.assertFails {
+        val error = assertFails {
             createEncryptedProtoDataStore(
                 cipher = IndexedDbRotateCipher(),
                 kSerializer = WebSample.serializer(),
@@ -73,19 +75,19 @@ class IndexedDbStorageTest {
                 producePath = { error("unused") },
             )
         }
-        kotlin.test.assertTrue(error.message!!.contains("FileSystem is not available"))
+        assertTrue(error.message!!.contains("FileSystem is not available"))
     }
 
     @Test
     fun producePath_plain_whenFileSystemNull_throws() {
-        val error = kotlin.test.assertFails {
+        val error = assertFails {
             createPlainProtoDataStore(
                 kSerializer = WebSample.serializer(),
                 defaultValue = WebSample(),
                 producePath = { error("unused") },
             )
         }
-        kotlin.test.assertTrue(error.message!!.contains("FileSystem is not available"))
+        assertTrue(error.message!!.contains("FileSystem is not available"))
     }
 }
 

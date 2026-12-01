@@ -15,6 +15,7 @@ public fun interface EncryptedStoreHandle {
  * Registry of encrypted stores to re-encrypt when [KeyRotator.rotateKeyIfNeeded] returns true.
  *
  * Register stores during app startup (before concurrent [CryptoRuntime.initialize]).
+ * Contended [register] / [unregister] fail fast instead of racing under rotation.
  * [reEncryptAll] runs handles sequentially so a failure fails closed (REQ-ROT-03).
  */
 public class StoreRegistry {

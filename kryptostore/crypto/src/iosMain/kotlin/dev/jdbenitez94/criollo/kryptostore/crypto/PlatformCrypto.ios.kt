@@ -15,11 +15,14 @@ private class IosSecureKeyStore(appId: String) : SecureKeyStore {
 
     public override suspend fun readKey(): ByteArray {
         val existing = keychain.read(LEGACY_KEY_ACCOUNT)
-        return if (existing != null && existing.length > 0u) {
-            existing.toByteArray()
-        } else {
-            randomPlatformAesKey().also { writeKey(it) }
+        check(existing != null && existing.length > 0u) {
+            "Legacy AES key is not initialized (fail-closed). Bootstrap via CryptoRuntime.initialize / readActiveKeyId."
         }
+        val key = existing.toByteArray()
+        require(key.size == 32) {
+            "Legacy AES key must be 32 bytes, got ${key.size}"
+        }
+        return key
     }
 
     public override suspend fun writeKey(key: ByteArray) {
@@ -74,6 +77,16 @@ private class IosSecureKeyStore(appId: String) : SecureKeyStore {
         keychain.write(ROTATION_ACCOUNT, value.toString().encodeToByteArray().toNSData())
     }
 
+    public override suspend fun readReencryptPendingMillis(): Long = keychain.read(REENCRYPT_PENDING_ACCOUNT)?.toByteArray()?.decodeToString()?.toLongOrNull() ?: 0L
+
+    public override suspend fun writeReencryptPendingMillis(value: Long) {
+        if (value == 0L) {
+            keychain.delete(REENCRYPT_PENDING_ACCOUNT)
+        } else {
+            keychain.write(REENCRYPT_PENDING_ACCOUNT, value.toString().encodeToByteArray().toNSData())
+        }
+    }
+
     private fun accountForKeyId(keyId: String): String = when (keyId) {
         VersionedAesGcmCipher.LEGACY_KEY_ID -> LEGACY_KEY_ACCOUNT
         else -> "$KEY_ACCOUNT_PREFIX.$keyId"
@@ -115,6 +128,7 @@ private class IosSecureKeyStore(appId: String) : SecureKeyStore {
         private const val ACTIVE_KEY_ID_ACCOUNT = "active_key_id"
         private const val KEYRING_INDEX_ACCOUNT = "keyring_index"
         private const val ROTATION_ACCOUNT = "last_rotation"
+        private const val REENCRYPT_PENDING_ACCOUNT = "reencrypt_pending"
         private const val KEYRING_SEPARATOR = ","
     }
 }

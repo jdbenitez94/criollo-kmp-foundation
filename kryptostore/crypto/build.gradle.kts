@@ -8,6 +8,8 @@ kotlin {
     @Suppress("UnstableApiUsage")
     android {
         withHostTest {}
+        @Suppress("UnstableApiUsage")
+        withDeviceTest {}
     }
     sourceSets {
         val jvmAndAndroidMain by creating {

@@ -1,7 +1,3 @@
-public final class dev/jdbenitez94/criollo/kryptostore/migrate/KryptostoreMigrateAndroid {
-	public static final field INSTANCE Ldev/jdbenitez94/criollo/kryptostore/migrate/KryptostoreMigrateAndroid;
-}
-
 public final class dev/jdbenitez94/criollo/kryptostore/migrate/LegacyAeadMigration {
 	public static final field INSTANCE Ldev/jdbenitez94/criollo/kryptostore/migrate/LegacyAeadMigration;
 	public final fun decryptUnenveloped (Ldev/jdbenitez94/criollo/kryptostore/crypto/Cipher;[B[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;

@@ -56,7 +56,7 @@ private fun loadOrCreateJvmKeyset(keysetFile: File, rotationFile: File, masterAe
     writeBytesAtomically(keysetFile, encrypted)
     // Stamp creation time so the first initialize() does not treat "never rotated" as overdue.
     val now = Clock.System.now().toEpochMilliseconds()
-    writeTextAtomically(rotationFile, now.toString())
+    writeJvmRotationStamp(rotationFile, lastRotationMs = now, reencryptPendingMs = 0L)
     return newHandle
 }
 
@@ -70,28 +70,47 @@ private class JvmTimeBasedKeyRotator(
     private val config: KeyRotationConfig = KeyRotationConfig.DEFAULT,
 ) : KeyRotator {
     public override suspend fun rotateKeyIfNeeded(): Boolean {
-        val lastRotation = if (rotationFile.exists()) {
-            rotationFile.readText().toLongOrNull() ?: 0L
-        } else {
-            0L
+        val state = readJvmRotationState(rotationFile)
+        if (state.reencryptPendingMs != 0L) {
+            return true
         }
+        val lastRotation = state.lastRotationMs
         val now = Clock.System.now().toEpochMilliseconds()
         if (isWithinRotationPeriod(lastRotation, now, config.rotationPeriod.inWholeMilliseconds)) {
             return false
         }
         if (isUnsetRotationStamp(lastRotation)) {
             // Existing install without a stamp: record now without rotating.
-            writeTextAtomically(rotationFile, now.toString())
+            writeJvmRotationStamp(rotationFile, lastRotationMs = now, reencryptPendingMs = 0L)
             return false
         }
         val newHandle = keysetHandle.withRotatedAes256GcmPrimary()
         val encrypted = newHandle.serializeEncryptedKeyset(masterAead, associatedData)
         writeBytesAtomically(keysetFile, encrypted)
-        writeTextAtomically(rotationFile, now.toString())
+        writeJvmRotationStamp(rotationFile, lastRotationMs = 0L, reencryptPendingMs = now)
         keysetHandle = newHandle
         aeadProvider.replaceKeyset(newHandle)
         return true
     }
+
+    public override suspend fun commitRotationStamp() {
+        val state = readJvmRotationState(rotationFile)
+        if (state.reencryptPendingMs == 0L) {
+            return
+        }
+        writeJvmRotationStamp(rotationFile, lastRotationMs = state.reencryptPendingMs, reencryptPendingMs = 0L)
+    }
+}
+
+private fun readJvmRotationState(rotationFile: File): JvmRotationState {
+    if (!rotationFile.exists()) {
+        return JvmRotationState(0L, 0L)
+    }
+    return parseJvmRotationFileText(rotationFile.readText())
+}
+
+private fun writeJvmRotationStamp(rotationFile: File, lastRotationMs: Long, reencryptPendingMs: Long) {
+    writeTextAtomically(rotationFile, formatJvmRotationFileText(lastRotationMs, reencryptPendingMs))
 }
 
 public actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRotationConfig): PlatformCryptoStack = createJvmTinkStack(appId, rotationConfig)

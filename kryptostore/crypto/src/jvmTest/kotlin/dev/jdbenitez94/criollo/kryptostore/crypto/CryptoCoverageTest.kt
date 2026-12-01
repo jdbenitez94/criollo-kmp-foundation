@@ -114,7 +114,10 @@ class CryptoCoverageTest {
 
         assertTrue(stack.keyRotator.rotateKeyIfNeeded())
         assertFalse(store.activeId == "old")
+        assertEquals(102, store.reencryptPending)
+        stack.keyRotator.commitRotationStamp()
         assertEquals(102, store.lastRotation)
+        assertEquals(0L, store.reencryptPending)
         stack.postMigrationCleanup()
         assertEquals(listOf(store.activeId), store.keyIds)
     }
@@ -144,6 +147,7 @@ class CryptoCoverageTest {
         val runtime = CryptoRuntime(
             keyRotator = object : KeyRotator {
                 override suspend fun rotateKeyIfNeeded() = false
+                override suspend fun commitRotationStamp() = Unit
             },
             postRotationInit = {},
             cipher = cipher,
@@ -156,6 +160,7 @@ class CryptoCoverageTest {
         val defaultsRuntime = CryptoRuntime(
             keyRotator = object : KeyRotator {
                 override suspend fun rotateKeyIfNeeded() = true
+                override suspend fun commitRotationStamp() = Unit
             },
             postRotationInit = {},
             cipher = cipher,
@@ -167,6 +172,7 @@ class CryptoCoverageTest {
             cipher = cipher,
             keyRotator = object : KeyRotator {
                 override suspend fun rotateKeyIfNeeded() = false
+                override suspend fun commitRotationStamp() = Unit
             },
         )
         stackDefaults.postMigrationCleanup()
@@ -189,6 +195,7 @@ private class RecordingKeyStore : SecureKeyStore {
     val keys = mutableMapOf<String, ByteArray>()
     val keyIds = mutableListOf<String>()
     var lastRotation = 0L
+    var reencryptPending = 0L
     var namedReads = 0
     var legacyReads = 0
 
@@ -229,5 +236,11 @@ private class RecordingKeyStore : SecureKeyStore {
 
     override suspend fun writeLastRotationMillis(value: Long) {
         lastRotation = value
+    }
+
+    override suspend fun readReencryptPendingMillis(): Long = reencryptPending
+
+    override suspend fun writeReencryptPendingMillis(value: Long) {
+        reencryptPending = value
     }
 }

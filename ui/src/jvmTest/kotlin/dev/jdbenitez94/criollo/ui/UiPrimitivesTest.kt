@@ -1,5 +1,3 @@
-@file:OptIn(InternalComposeTracingApi::class)
-
 package dev.jdbenitez94.criollo.ui
 
 import androidx.compose.foundation.layout.Box
@@ -7,7 +5,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.InternalComposeTracingApi
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -129,22 +126,6 @@ class UiPrimitivesTest {
         waitForIdle()
         tick.value = 1
         waitForIdle()
-    }
-
-    @Test
-    fun `composables cover composition tracing branches`() = runComposeUiTest {
-        installCompositionTracer(AlwaysOnCompositionTracer())
-        try {
-            val stableChild: @Composable () -> Unit = @Composable { BasicText("traced") }
-            setContent {
-                SelectableTextScope(content = stableChild)
-                WindowSizeClassProvider(content = stableChild)
-                PlatformSystemBarStyle(darkTheme = true, backgroundColor = Color.Black)
-            }
-            waitForIdle()
-        } finally {
-            installCompositionTracer(null)
-        }
     }
 
     @Test

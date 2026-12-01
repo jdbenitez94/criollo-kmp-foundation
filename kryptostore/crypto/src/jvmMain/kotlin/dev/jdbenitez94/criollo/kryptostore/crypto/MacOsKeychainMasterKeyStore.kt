@@ -17,13 +17,6 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
     private const val SERVICE = "dev.jdbenitez94.criollo.kryptostore"
     private const val MASTER_KEY_BYTES = 32
 
-    /**
-     * Test seam: when non-null, used instead of loading Security.framework.
-     * Must remain null in production so Linux CI never touches the native library.
-     */
-    @Volatile
-    internal var securityOverride: SecurityLibrary? = null
-
     // Lazy: referencing this object from JvmSecureMasterKeyStore.current() must not load
     // Security.framework on non-macOS JVMs (Linux CI).
     private val defaultSecurity by lazy {
@@ -35,7 +28,7 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
     }
 
     private val security: SecurityLibrary
-        get() = securityOverride ?: defaultSecurity
+        get() = JvmCryptoTestSeams.macOsKeychainSecurityOverride ?: defaultSecurity
 
     public override fun readOrCreate(account: String): ByteArray {
         read(account)?.let { return it }

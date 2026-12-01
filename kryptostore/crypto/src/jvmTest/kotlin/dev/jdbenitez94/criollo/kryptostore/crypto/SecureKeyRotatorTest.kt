@@ -23,7 +23,10 @@ class SecureKeyRotatorTest {
 
         now += 10.days.inWholeMilliseconds + 1
         assertTrue(rotator.rotateKeyIfNeeded())
+        assertTrue(rotator.rotateKeyIfNeeded()) // reencrypt pending — resume without rotating again
+        rotator.commitRotationStamp()
         assertFalse(rotator.rotateKeyIfNeeded()) // just rotated
+        rotator.commitRotationStamp() // no-op when not pending
     }
 }
 
@@ -32,6 +35,7 @@ private class InMemorySecureKeyStore : SecureKeyStore {
     private var activeKeyId: String = VersionedAesGcmCipher.LEGACY_KEY_ID
     private val keys = mutableMapOf<String, ByteArray>()
     private var lastRotation = 0L
+    private var reencryptPending = 0L
     private val index = mutableListOf<String>()
 
     override suspend fun readKey(): ByteArray = legacy ?: randomPlatformAesKey().also { writeKey(it) }
@@ -67,5 +71,11 @@ private class InMemorySecureKeyStore : SecureKeyStore {
 
     override suspend fun writeLastRotationMillis(value: Long) {
         lastRotation = value
+    }
+
+    override suspend fun readReencryptPendingMillis(): Long = reencryptPending
+
+    override suspend fun writeReencryptPendingMillis(value: Long) {
+        reencryptPending = value
     }
 }

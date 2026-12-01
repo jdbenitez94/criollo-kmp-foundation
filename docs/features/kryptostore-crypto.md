@@ -56,3 +56,10 @@ runtime.initialize() // Transitions state to Ready before encrypted DataStore ac
   registered store handles so existing encrypted payloads are re-wrapped under the new primary key.
 - **Master-key durability:** macOS create races re-read Keychain after write; Posix/JVM key material
   uses atomic replace; unexpected key lengths fail closed (no silent regenerate).
+- **Windows residual (P2):** on Windows the JVM file-backed master-key path does **not** apply Posix
+  ACL hardening and does **not** yet use DPAPI / Windows Credential Manager. Treat host-profile
+  key files as process-user-readable until a DPAPI-backed store ships; do not assume OS secret
+  isolation equivalent to macOS Keychain or Android Keystore. The JVM selector logs an explicit
+  `P2 TODO` when `os.name` contains `win` (no partial DPAPI scaffold in-tree).
+- **iOS legacy key (C-10):** `readKey()` is fail-closed; uninitialized legacy material is created only
+  via `readActiveKeyId()` during `CryptoRuntime.initialize`, matching versioned-key decrypt expectations.

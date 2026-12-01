@@ -63,6 +63,11 @@ private class WebCryptoKeyRotator(
         ).await()
         return result.toString().equals("true", ignoreCase = true)
     }
+
+    public override suspend fun commitRotationStamp() {
+        ensureWebCryptoHelpersInstalled()
+        CryptoBindings.commitRotationStamp(appId).await()
+    }
 }
 
 internal actual fun randomPlatformAesKey(): ByteArray = error("Raw WebCrypto key export is disabled for web targets.")

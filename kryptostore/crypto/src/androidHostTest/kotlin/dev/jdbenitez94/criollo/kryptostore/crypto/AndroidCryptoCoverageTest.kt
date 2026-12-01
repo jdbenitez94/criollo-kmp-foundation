@@ -8,6 +8,8 @@ import com.google.crypto.tink.subtle.AesGcmJce
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
@@ -21,7 +23,7 @@ class AndroidCryptoCoverageTest {
         val previous = field.get(AndroidCryptoContextHolder)
         try {
             field.set(AndroidCryptoContextHolder, null)
-            kotlin.test.assertFailsWith<UninitializedPropertyAccessException> {
+            assertFailsWith<UninitializedPropertyAccessException> {
                 AndroidCryptoContextHolder.applicationContext
             }
         } finally {
@@ -50,15 +52,20 @@ class AndroidCryptoCoverageTest {
         assertTrue(AndroidCryptoContextHolder.applicationContext === held)
     }
 
+    /**
+     * Host coverage for Tink keyset + EncryptedSharedPreferences persistence.
+     * [AndroidCryptoTestSeams.androidMasterAeadFactory] is swapped for an in-memory AEAD so this does not exercise
+     * Android Keystore (`AndroidKeystoreMasterAeadFactory`); real Keystore paths belong on device.
+     */
     @Test
-    fun keysetPersistence_roundTripsThroughProviders() = runTest {
+    fun tinkPrefsKeysetPersistence_roundTripsWithInjectedMasterAead() = runTest {
         AeadConfig.register()
         val context = MemoryContext()
         val master = AesGcmJce(ByteArray(32) { 6 })
         val associatedData = "alias".encodeToByteArray()
         AndroidCryptoContextHolder.init(context)
-        val deviceFactory = androidMasterAeadFactory
-        androidMasterAeadFactory = AndroidMasterAeadFactory { master }
+        val deviceFactory = AndroidCryptoTestSeams.androidMasterAeadFactory
+        AndroidCryptoTestSeams.androidMasterAeadFactory = AndroidMasterAeadFactory { master }
         try {
             val stack = createPlatformCryptoStack("platform")
             stack.postRotationInit()
@@ -66,7 +73,7 @@ class AndroidCryptoCoverageTest {
             assertContentEquals(bytes, stack.cipher.decrypt(stack.cipher.encrypt(bytes)))
             createAndroidTinkStack("direct").postRotationInit()
         } finally {
-            androidMasterAeadFactory = deviceFactory
+            AndroidCryptoTestSeams.androidMasterAeadFactory = deviceFactory
         }
         val first = loadOrCreateKeyset(context, "keys", "primary", master, associatedData)
         val loaded = loadOrCreateKeyset(context, "keys", "primary", master, associatedData)
@@ -102,11 +109,16 @@ class AndroidCryptoCoverageTest {
             "keys",
             KeyRotationConfig(rotationPeriod = (-1).milliseconds),
         )
+        rotator.commitRotationStamp()
         assertFalse(rotator.rotateKeyIfNeeded())
         assertTrue(rotator.rotateKeyIfNeeded())
+        assertTrue(rotationPrefs.getLong(TinkRotationStampKeys.REENCRYPT_PENDING_MS, 0) > 0)
+        assertTrue(rotator.rotateKeyIfNeeded())
+        rotator.commitRotationStamp()
+        rotator.commitRotationStamp()
         loadedProvider.initialize()
 
-        val current = rotationPrefs.getLong(AndroidTimeBasedKeyRotator.KEY_LAST_ROTATION, 0)
+        val current = rotationPrefs.getLong(TinkRotationStampKeys.LAST_ROTATION, 0)
         val withinPeriod = AndroidTimeBasedKeyRotator(
             context,
             loaded,
@@ -183,7 +195,7 @@ class AlgorithmProviderCoverageTest {
         val provider = object : AlgorithmProvider<String> {
             override suspend fun initialize() = Unit
         }
-        kotlin.test.assertFailsWith<IllegalStateException> {
+        assertFailsWith<IllegalStateException> {
             provider.algorithm
         }
     }

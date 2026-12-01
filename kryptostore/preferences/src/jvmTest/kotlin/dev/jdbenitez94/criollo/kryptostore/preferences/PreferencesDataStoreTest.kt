@@ -3,6 +3,7 @@ package dev.jdbenitez94.criollo.kryptostore.preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import dev.jdbenitez94.criollo.kryptostore.crypto.StoreRegistry
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import okio.Path.Companion.toPath
@@ -138,7 +139,7 @@ class EncryptedPreferencesDataStoreTest {
         val dir = Files.createTempDirectory("kryptostore-prefs-reg").toFile()
         try {
             val path = dir.resolve("secure.preferences_pb").absolutePath.toPath()
-            val registry = dev.jdbenitez94.criollo.kryptostore.crypto.StoreRegistry()
+            val registry = StoreRegistry()
             val store = createEncryptedPreferencesDataStore(
                 cipher = PreferencesXorCipher(),
                 producePath = { path },

@@ -1,11 +1,13 @@
 package dev.jdbenitez94.criollo.kryptostore.crypto
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
@@ -58,10 +60,10 @@ class CryptoRuntimeStateTest {
         val runtime = CryptoRuntime(
             PlatformCryptoStack(
                 cipher = IdentityCipher(),
-                keyRotator = KeyRotator { throw kotlinx.coroutines.CancellationException("cancelled") },
+                keyRotator = KeyRotator { throw CancellationException("cancelled") },
             ),
         )
-        kotlin.test.assertFailsWith<kotlinx.coroutines.CancellationException> {
+        assertFailsWith<CancellationException> {
             runtime.initialize()
         }
         // Cancel must not be mapped to Error.
@@ -89,4 +91,5 @@ private class IdentityCipher : Cipher {
 
 private fun KeyRotator(block: suspend () -> Boolean): KeyRotator = object : KeyRotator {
     override suspend fun rotateKeyIfNeeded(): Boolean = block()
+    override suspend fun commitRotationStamp() = Unit
 }

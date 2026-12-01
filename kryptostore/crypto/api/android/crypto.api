@@ -82,6 +82,7 @@ public final class dev/jdbenitez94/criollo/kryptostore/crypto/KeyRotationConfig$
 }
 
 public abstract interface class dev/jdbenitez94/criollo/kryptostore/crypto/KeyRotator {
+	public abstract fun commitRotationStamp (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun rotateKeyIfNeeded (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 

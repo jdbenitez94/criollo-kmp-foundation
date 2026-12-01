@@ -17,6 +17,8 @@ internal expect object CryptoBindings {
 
     public fun rotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?>
 
+    public fun commitRotationStamp(appId: String): Promise<JsAny?>
+
     public fun listKeyIds(appId: String): Promise<JsAny?>
 
     public fun deleteKey(appId: String, keyId: String): Promise<JsAny?>

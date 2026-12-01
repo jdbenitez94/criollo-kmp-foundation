@@ -39,3 +39,9 @@ Small settings should keep the default platform [Cipher].
 ## iOS Keychain (REQ-HRD-04)
 
 Master AES keys live in the iOS Keychain (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`). Sandbox-file master keys are not used.
+`readKey()` does not create-on-read (C-10); use `readActiveKeyId()` bootstrap during initialize.
+
+## JVM Windows master key (P2)
+
+Windows uses the same sealed-file fallback as Linux with an stderr `P2 TODO` for DPAPI / Credential Manager.
+Do not add a broken CryptoAPI stub — track full `CryptProtectData` integration separately.

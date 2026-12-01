@@ -32,6 +32,7 @@ abstract interface dev.jdbenitez94.criollo.kryptostore.crypto/Cipher { // dev.jd
 }
 
 abstract interface dev.jdbenitez94.criollo.kryptostore.crypto/KeyRotator { // dev.jdbenitez94.criollo.kryptostore.crypto/KeyRotator|null[0]
+    abstract suspend fun commitRotationStamp() // dev.jdbenitez94.criollo.kryptostore.crypto/KeyRotator.commitRotationStamp|commitRotationStamp(){}[0]
     abstract suspend fun rotateKeyIfNeeded(): kotlin/Boolean // dev.jdbenitez94.criollo.kryptostore.crypto/KeyRotator.rotateKeyIfNeeded|rotateKeyIfNeeded(){}[0]
 }
 

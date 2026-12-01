@@ -12,7 +12,8 @@ import kotlinx.coroutines.sync.withLock
  * [cipher] is only safe to use after [state] is [CryptoRuntimeState.Ready].
  *
  * On rotation the order is: rotate → postRotationInit → [StoreRegistry.reEncryptAll] →
- * postMigrationCleanup → Ready (REQ-ROT-02). Re-encrypt runs before cleanup so old key
+ * [KeyRotator.commitRotationStamp] → postMigrationCleanup → Ready (REQ-ROT-02). The rotation stamp
+ * is written only after re-encrypt succeeds. Re-encrypt runs before cleanup so old key
  * material can still decrypt existing ciphertext (notably iOS SecureKeyStore).
  */
 public class CryptoRuntime(private val stack: PlatformCryptoStack, private val storeRegistry: StoreRegistry = StoreRegistry(), private val log: KryptoLog = KryptoLog.NoOp) {
@@ -67,6 +68,7 @@ public class CryptoRuntime(private val stack: PlatformCryptoStack, private val s
                 stack.postRotationInit()
                 if (rotationOccurred) {
                     storeRegistry.reEncryptAll()
+                    stack.keyRotator.commitRotationStamp()
                     stack.postMigrationCleanup()
                 }
                 state.value = CryptoRuntimeState.Ready

@@ -12,6 +12,10 @@ internal class SecureKeyRotator(
     private val nowMillis: () -> Long = { Clock.System.now().toEpochMilliseconds() },
 ) : KeyRotator {
     public override suspend fun rotateKeyIfNeeded(): Boolean {
+        val pending = store.readReencryptPendingMillis()
+        if (pending != 0L) {
+            return true
+        }
         val lastRotation = store.readLastRotationMillis()
         val now = nowMillis()
         if (lastRotation == 0L) {
@@ -25,8 +29,17 @@ internal class SecureKeyRotator(
         val newKeyId = Uuid.random().toString()
         store.writeKey(newKeyId, randomPlatformAesKey())
         store.setActiveKeyId(newKeyId)
-        store.writeLastRotationMillis(now)
+        store.writeReencryptPendingMillis(now)
         return true
+    }
+
+    public override suspend fun commitRotationStamp() {
+        val pending = store.readReencryptPendingMillis()
+        if (pending == 0L) {
+            return
+        }
+        store.writeLastRotationMillis(pending)
+        store.writeReencryptPendingMillis(0L)
     }
 }
 
@@ -52,6 +65,10 @@ internal interface SecureKeyStore {
     public suspend fun readLastRotationMillis(): Long
 
     public suspend fun writeLastRotationMillis(value: Long)
+
+    public suspend fun readReencryptPendingMillis(): Long
+
+    public suspend fun writeReencryptPendingMillis(value: Long)
 }
 
 internal expect fun randomPlatformAesKey(): ByteArray
@@ -71,6 +88,10 @@ internal fun createAesPlatformStack(
                 val rotated = rotator.rotateKeyIfNeeded()
                 if (rotated) versionedCipher.clearKeyCache()
                 return rotated
+            }
+
+            override suspend fun commitRotationStamp() {
+                rotator.commitRotationStamp()
             }
         },
         postMigrationCleanup = {

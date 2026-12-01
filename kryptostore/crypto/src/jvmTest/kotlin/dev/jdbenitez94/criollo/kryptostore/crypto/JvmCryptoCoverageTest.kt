@@ -5,13 +5,24 @@ import com.google.crypto.tink.KeysetHandle
 import com.google.crypto.tink.aead.AeadConfig
 import com.google.crypto.tink.aead.PredefinedAeadParameters
 import com.google.crypto.tink.subtle.AesGcmJce
+import com.sun.jna.Memory
+import com.sun.jna.Pointer
+import com.sun.jna.ptr.IntByReference
+import com.sun.jna.ptr.PointerByReference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
+import org.junit.jupiter.api.condition.EnabledOnOs
+import org.junit.jupiter.api.condition.OS
+import java.io.File
 import java.nio.file.Files
+import java.util.concurrent.CyclicBarrier
+import kotlin.concurrent.thread
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
@@ -177,8 +188,8 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
+    @EnabledOnOs(OS.MAC)
     fun macKeychain_roundTripsOnMacOs() {
-        if (!System.getProperty("os.name").contains("Mac", ignoreCase = true)) return
         val account = "kryptostore-crypto-coverage-test"
         val first = MacOsKeychainMasterKeyStore.readOrCreate(account)
         assertEquals(32, first.size)
@@ -197,10 +208,10 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
+    @EnabledOnOs(OS.MAC)
     fun macKeychain_concurrentReadOrCreate_toleratesDuplicate() {
-        if (!System.getProperty("os.name").contains("Mac", ignoreCase = true)) return
         val account = "kryptostore-crypto-coverage-dup-${System.nanoTime()}"
-        val barrier = java.util.concurrent.CyclicBarrier(2)
+        val barrier = CyclicBarrier(2)
         val results = arrayOfNulls<ByteArray>(2)
         val errors = arrayOfNulls<Throwable>(2)
         val threads = (0..1).map { index ->
@@ -222,19 +233,19 @@ class JvmCryptoCoverageTest {
 
     @Test
     fun macKeychain_lookupBeforeWriteError_viaSecurityOverride() {
-        val previous = MacOsKeychainMasterKeyStore.securityOverride
+        val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
             var findCalls = 0
-            MacOsKeychainMasterKeyStore.securityOverride = object : SecurityLibrary {
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = object : SecurityLibrary {
                 override fun secKeychainFindGenericPassword(
-                    keychainOrArray: com.sun.jna.Pointer?,
+                    keychainOrArray: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
-                    passwordLength: com.sun.jna.ptr.IntByReference,
-                    passwordData: com.sun.jna.ptr.PointerByReference,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    passwordLength: IntByReference,
+                    passwordData: PointerByReference,
+                    itemRef: PointerByReference?,
                 ): Int {
                     findCalls++
                     // read() → NOT_FOUND so write() runs; write()'s find → other error (L60).
@@ -246,80 +257,78 @@ class JvmCryptoCoverageTest {
                 }
 
                 override fun secKeychainAddGenericPassword(
-                    keychain: com.sun.jna.Pointer?,
+                    keychain: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
                     passwordLength: Int,
                     passwordData: ByteArray,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: com.sun.jna.Pointer?, attrList: com.sun.jna.Pointer?, length: Int, data: ByteArray): Int =
-                    MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemFreeContent(attrList: com.sun.jna.Pointer?, data: com.sun.jna.Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun cfRelease(cf: com.sun.jna.Pointer?) = Unit
+                override fun cfRelease(cf: Pointer?) = Unit
             }
             assertFailsWith<IllegalStateException> {
                 MacOsKeychainMasterKeyStore.readOrCreate("override-lookup-error")
             }
         } finally {
-            MacOsKeychainMasterKeyStore.securityOverride = previous
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
         }
     }
 
     @Test
     fun macKeychain_duplicateAddStatus_isToleratedViaOverride() {
-        val previous = MacOsKeychainMasterKeyStore.securityOverride
+        val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         val stored = ByteArray(32) { 7 }
         try {
             var finds = 0
-            MacOsKeychainMasterKeyStore.securityOverride = object : SecurityLibrary {
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = object : SecurityLibrary {
                 override fun secKeychainFindGenericPassword(
-                    keychainOrArray: com.sun.jna.Pointer?,
+                    keychainOrArray: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
-                    passwordLength: com.sun.jna.ptr.IntByReference,
-                    passwordData: com.sun.jna.ptr.PointerByReference,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    passwordLength: IntByReference,
+                    passwordData: PointerByReference,
+                    itemRef: PointerByReference?,
                 ): Int {
                     finds++
                     // 1: initial read miss, 2: write lookup miss, 3+: re-read winner's key
                     if (finds <= 2) return MacOsKeychainMasterKeyStore.ERR_SEC_ITEM_NOT_FOUND
                     passwordLength.value = 32
-                    val mem = com.sun.jna.Memory(32)
+                    val mem = Memory(32)
                     mem.write(0, stored, 0, 32)
                     passwordData.value = mem
                     return MacOsKeychainMasterKeyStore.NO_ERR
                 }
 
                 override fun secKeychainAddGenericPassword(
-                    keychain: com.sun.jna.Pointer?,
+                    keychain: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
                     passwordLength: Int,
                     passwordData: ByteArray,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.ERR_SEC_DUPLICATE_ITEM
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: com.sun.jna.Pointer?, attrList: com.sun.jna.Pointer?, length: Int, data: ByteArray): Int =
-                    MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemFreeContent(attrList: com.sun.jna.Pointer?, data: com.sun.jna.Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun cfRelease(cf: com.sun.jna.Pointer?) = Unit
+                override fun cfRelease(cf: Pointer?) = Unit
             }
             val key = MacOsKeychainMasterKeyStore.readOrCreate("override-duplicate")
             assertContentEquals(stored, key)
         } finally {
-            MacOsKeychainMasterKeyStore.securityOverride = previous
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
         }
     }
 
@@ -341,6 +350,74 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
+    fun jvmRotation_pendingResumeCommit_andPropertiesFormat() = runTest {
+        withTemporaryHome("pending-rotation") {
+            val appId = "pending-rotation"
+            val stack = createJvmTinkStack(
+                appId,
+                KeyRotationConfig(rotationPeriod = 1.milliseconds),
+            )
+            stack.postRotationInit()
+            val rotation = resolve(".kryptostore/$appId/rotation.properties")
+            rotation.writeText("1")
+            assertTrue(stack.keyRotator.rotateKeyIfNeeded())
+            assertTrue(rotation.readText().contains("reencryptPending="))
+            assertTrue(stack.keyRotator.rotateKeyIfNeeded()) // resume while pending
+            stack.keyRotator.commitRotationStamp()
+            val committed = parseJvmRotationFileText(rotation.readText())
+            assertEquals(0L, committed.reencryptPendingMs)
+            assertTrue(committed.lastRotationMs > 0L)
+            stack.keyRotator.commitRotationStamp() // no-op when not pending
+            assertEquals(committed, parseJvmRotationFileText(rotation.readText()))
+        }
+    }
+
+    @Test
+    fun parseJvmRotationFileText_coversAllBranches() {
+        assertEquals(JvmRotationState(0L, 0L), parseJvmRotationFileText(""))
+        assertEquals(JvmRotationState(42L, 0L), parseJvmRotationFileText("42"))
+        assertEquals(JvmRotationState(0L, 0L), parseJvmRotationFileText("bad"))
+        assertEquals(
+            JvmRotationState(100L, 5L),
+            parseJvmRotationFileText("lastRotation=100\nreencryptPending=5"),
+        )
+        assertEquals(
+            JvmRotationState(0L, 8L),
+            parseJvmRotationFileText("lastRotation=bad\nreencryptPending=8"),
+        )
+        assertEquals(
+            JvmRotationState(7L, 0L),
+            parseJvmRotationFileText("lastRotation=7"),
+        )
+        assertEquals(
+            JvmRotationState(2L, 0L),
+            parseJvmRotationFileText("ignored line\n=novalue\nlastRotation=2\nreencryptPending=0"),
+        )
+    }
+
+    @Test
+    fun jvmRotation_propertiesFile_coversElvisBranches() = runTest {
+        withTemporaryHome("rotation-props") {
+            val appId = "rotation-props"
+            val stack = createJvmTinkStack(appId, KeyRotationConfig(rotationPeriod = 1.milliseconds))
+            stack.postRotationInit()
+            val rotation = resolve(".kryptostore/$appId/rotation.properties")
+            rotation.writeText(
+                """
+                lastRotation=not-a-number
+                reencryptPending=3
+                """.trimIndent(),
+            )
+            assertTrue(stack.keyRotator.rotateKeyIfNeeded())
+            rotation.writeText("lastRotation=1\n")
+            assertTrue(stack.keyRotator.rotateKeyIfNeeded())
+            rotation.writeText("lastRotation=123\nreencryptPending=456\n")
+            assertTrue(stack.keyRotator.rotateKeyIfNeeded())
+            stack.keyRotator.commitRotationStamp()
+        }
+    }
+
+    @Test
     fun jvmStack_invalidRotationStamp_defaultsToZero() = runTest {
         withTemporaryHome("bad-rotation") {
             val appId = "bad-rotation"
@@ -348,31 +425,31 @@ class JvmCryptoCoverageTest {
             stack.postRotationInit()
             val rotation = resolve(".kryptostore/$appId/rotation.properties")
             rotation.writeText("not-a-number")
-            // Elvis toLongOrNull() ?: 0L — treat as unset stamp, record now without rotating.
+            // Legacy/non-numeric stamp → unset; records properties-format stamp without rotating.
             assertFalse(stack.keyRotator.rotateKeyIfNeeded())
-            assertTrue(rotation.readText().toLongOrNull() != null)
+            assertTrue(rotation.readText().contains("lastRotation="))
         }
     }
 
     @Test
     fun tinkAeadProvider_innerDoubleCheck_underContention() = runTest {
-        com.google.crypto.tink.aead.AeadConfig.register()
-        val handle = com.google.crypto.tink.KeysetHandle.generateNew(
-            com.google.crypto.tink.aead.PredefinedAeadParameters.AES256_GCM,
+        AeadConfig.register()
+        val handle = KeysetHandle.generateNew(
+            PredefinedAeadParameters.AES256_GCM,
         )
         repeat(50) {
             val provider = TinkAeadProvider(handle)
             val threads = (1..64).map {
-                kotlin.concurrent.thread {
-                    kotlinx.coroutines.runBlocking { provider.initialize() }
+                thread {
+                    runBlocking { provider.initialize() }
                 }
             }
             threads.forEach { it.join() }
             provider.algorithm // must be initialized
             provider.replaceKeyset(handle.withRotatedAes256GcmPrimary())
             val threads2 = (1..64).map {
-                kotlin.concurrent.thread {
-                    kotlinx.coroutines.runBlocking { provider.initialize() }
+                thread {
+                    runBlocking { provider.initialize() }
                 }
             }
             threads2.forEach { it.join() }
@@ -381,27 +458,27 @@ class JvmCryptoCoverageTest {
 
     @Test
     fun macKeychain_readAndUpdate_releaseItemRefViaOverride() {
-        val previous = MacOsKeychainMasterKeyStore.securityOverride
-        val fakePtr = com.sun.jna.Pointer.createConstant(0xABC)
+        val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
+        val fakePtr = Pointer.createConstant(0xABC)
         try {
             var mode = "miss"
-            MacOsKeychainMasterKeyStore.securityOverride = object : SecurityLibrary {
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = object : SecurityLibrary {
                 override fun secKeychainFindGenericPassword(
-                    keychainOrArray: com.sun.jna.Pointer?,
+                    keychainOrArray: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
-                    passwordLength: com.sun.jna.ptr.IntByReference,
-                    passwordData: com.sun.jna.ptr.PointerByReference,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    passwordLength: IntByReference,
+                    passwordData: PointerByReference,
+                    itemRef: PointerByReference?,
                 ): Int = when (mode) {
                     "miss" -> MacOsKeychainMasterKeyStore.ERR_SEC_ITEM_NOT_FOUND
 
                     "hit", "update" -> {
                         passwordLength.value = 32
                         // Allocate native memory for password bytes
-                        val mem = com.sun.jna.Memory(32)
+                        val mem = Memory(32)
                         mem.write(0, ByteArray(32) { 9 }, 0, 32)
                         passwordData.value = mem
                         itemRef?.value = fakePtr
@@ -412,25 +489,24 @@ class JvmCryptoCoverageTest {
                 }
 
                 override fun secKeychainAddGenericPassword(
-                    keychain: com.sun.jna.Pointer?,
+                    keychain: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
                     passwordLength: Int,
                     passwordData: ByteArray,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    itemRef: PointerByReference?,
                 ): Int {
                     mode = "hit"
                     return MacOsKeychainMasterKeyStore.NO_ERR
                 }
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: com.sun.jna.Pointer?, attrList: com.sun.jna.Pointer?, length: Int, data: ByteArray): Int =
-                    MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemFreeContent(attrList: com.sun.jna.Pointer?, data: com.sun.jna.Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun cfRelease(cf: com.sun.jna.Pointer?) = Unit
+                override fun cfRelease(cf: Pointer?) = Unit
             }
 
             // First call: miss → add; second: hit with itemRef → cfRelease (L57)
@@ -438,6 +514,7 @@ class JvmCryptoCoverageTest {
             assertEquals(32, first.size)
             val second = MacOsKeychainMasterKeyStore.readOrCreate("override-itemref")
             assertEquals(32, second.size)
+            assertContentEquals(first, second)
 
             // Update path via reflective write with itemRef non-null (L64/L66)
             mode = "update"
@@ -447,25 +524,25 @@ class JvmCryptoCoverageTest {
                 invoke(MacOsKeychainMasterKeyStore, "override-itemref", ByteArray(32) { 3 })
             }
         } finally {
-            MacOsKeychainMasterKeyStore.securityOverride = previous
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
         }
     }
 
     @Test
     fun macKeychain_noErrWithNullItemRef_fallsThroughToAdd() {
-        val previous = MacOsKeychainMasterKeyStore.securityOverride
+        val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
             var added = false
-            MacOsKeychainMasterKeyStore.securityOverride = object : SecurityLibrary {
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = object : SecurityLibrary {
                 override fun secKeychainFindGenericPassword(
-                    keychainOrArray: com.sun.jna.Pointer?,
+                    keychainOrArray: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
-                    passwordLength: com.sun.jna.ptr.IntByReference,
-                    passwordData: com.sun.jna.ptr.PointerByReference,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    passwordLength: IntByReference,
+                    passwordData: PointerByReference,
+                    itemRef: PointerByReference?,
                 ): Int {
                     // NO_ERR but leave itemRef null → update condition fails, fall through to add
                     passwordLength.value = 0
@@ -473,25 +550,24 @@ class JvmCryptoCoverageTest {
                 }
 
                 override fun secKeychainAddGenericPassword(
-                    keychain: com.sun.jna.Pointer?,
+                    keychain: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
                     passwordLength: Int,
                     passwordData: ByteArray,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    itemRef: PointerByReference?,
                 ): Int {
                     added = true
                     return MacOsKeychainMasterKeyStore.NO_ERR
                 }
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: com.sun.jna.Pointer?, attrList: com.sun.jna.Pointer?, length: Int, data: ByteArray): Int =
-                    error("should not update")
+                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = error("should not update")
 
-                override fun secKeychainItemFreeContent(attrList: com.sun.jna.Pointer?, data: com.sun.jna.Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun cfRelease(cf: com.sun.jna.Pointer?) = Unit
+                override fun cfRelease(cf: Pointer?) = Unit
             }
             // Invoke write directly: find returns NO_ERR with null itemRef → skip update, add.
             MacOsKeychainMasterKeyStore::class.java
@@ -500,26 +576,26 @@ class JvmCryptoCoverageTest {
                 .invoke(MacOsKeychainMasterKeyStore, "null-itemref", ByteArray(32) { 1 })
             assertTrue(added)
         } finally {
-            MacOsKeychainMasterKeyStore.securityOverride = previous
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
         }
     }
 
     @Test
     fun macKeychain_readThrows_stillReleasesItemRef() {
-        val previous = MacOsKeychainMasterKeyStore.securityOverride
-        val fakePtr = com.sun.jna.Pointer.createConstant(0xDEF)
+        val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
+        val fakePtr = Pointer.createConstant(0xDEF)
         var released = false
         try {
-            MacOsKeychainMasterKeyStore.securityOverride = object : SecurityLibrary {
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = object : SecurityLibrary {
                 override fun secKeychainFindGenericPassword(
-                    keychainOrArray: com.sun.jna.Pointer?,
+                    keychainOrArray: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
-                    passwordLength: com.sun.jna.ptr.IntByReference,
-                    passwordData: com.sun.jna.ptr.PointerByReference,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    passwordLength: IntByReference,
+                    passwordData: PointerByReference,
+                    itemRef: PointerByReference?,
                 ): Int {
                     // NO_ERR with itemRef set but null passwordData → IllegalStateException → finally releases
                     passwordLength.value = 32
@@ -529,22 +605,21 @@ class JvmCryptoCoverageTest {
                 }
 
                 override fun secKeychainAddGenericPassword(
-                    keychain: com.sun.jna.Pointer?,
+                    keychain: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
                     passwordLength: Int,
                     passwordData: ByteArray,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: com.sun.jna.Pointer?, attrList: com.sun.jna.Pointer?, length: Int, data: ByteArray): Int =
-                    MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemFreeContent(attrList: com.sun.jna.Pointer?, data: com.sun.jna.Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun cfRelease(cf: com.sun.jna.Pointer?) {
+                override fun cfRelease(cf: Pointer?) {
                     released = true
                 }
             }
@@ -553,24 +628,24 @@ class JvmCryptoCoverageTest {
             }
             assertTrue(released)
         } finally {
-            MacOsKeychainMasterKeyStore.securityOverride = previous
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
         }
     }
 
     @Test
     fun macKeychain_readThrows_withNullItemRef() {
-        val previous = MacOsKeychainMasterKeyStore.securityOverride
+        val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
-            MacOsKeychainMasterKeyStore.securityOverride = object : SecurityLibrary {
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = object : SecurityLibrary {
                 override fun secKeychainFindGenericPassword(
-                    keychainOrArray: com.sun.jna.Pointer?,
+                    keychainOrArray: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
-                    passwordLength: com.sun.jna.ptr.IntByReference,
-                    passwordData: com.sun.jna.ptr.PointerByReference,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    passwordLength: IntByReference,
+                    passwordData: PointerByReference,
+                    itemRef: PointerByReference?,
                 ): Int {
                     passwordLength.value = 32
                     passwordData.value = null
@@ -579,94 +654,92 @@ class JvmCryptoCoverageTest {
                 }
 
                 override fun secKeychainAddGenericPassword(
-                    keychain: com.sun.jna.Pointer?,
+                    keychain: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
                     passwordLength: Int,
                     passwordData: ByteArray,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: com.sun.jna.Pointer?, attrList: com.sun.jna.Pointer?, length: Int, data: ByteArray): Int =
-                    MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemFreeContent(attrList: com.sun.jna.Pointer?, data: com.sun.jna.Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun cfRelease(cf: com.sun.jna.Pointer?) = Unit
+                override fun cfRelease(cf: Pointer?) = Unit
             }
             assertFailsWith<IllegalStateException> {
                 MacOsKeychainMasterKeyStore.readOrCreate("throw-read-null-ref")
             }
         } finally {
-            MacOsKeychainMasterKeyStore.securityOverride = previous
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
         }
     }
 
     @Test
     fun macKeychain_rejectsWrongPasswordLength() {
-        val previous = MacOsKeychainMasterKeyStore.securityOverride
+        val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
-            MacOsKeychainMasterKeyStore.securityOverride = object : SecurityLibrary {
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = object : SecurityLibrary {
                 override fun secKeychainFindGenericPassword(
-                    keychainOrArray: com.sun.jna.Pointer?,
+                    keychainOrArray: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
-                    passwordLength: com.sun.jna.ptr.IntByReference,
-                    passwordData: com.sun.jna.ptr.PointerByReference,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    passwordLength: IntByReference,
+                    passwordData: PointerByReference,
+                    itemRef: PointerByReference?,
                 ): Int {
                     passwordLength.value = 16
-                    val mem = com.sun.jna.Memory(16)
+                    val mem = Memory(16)
                     mem.write(0, ByteArray(16) { 1 }, 0, 16)
                     passwordData.value = mem
                     return MacOsKeychainMasterKeyStore.NO_ERR
                 }
 
                 override fun secKeychainAddGenericPassword(
-                    keychain: com.sun.jna.Pointer?,
+                    keychain: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
                     passwordLength: Int,
                     passwordData: ByteArray,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: com.sun.jna.Pointer?, attrList: com.sun.jna.Pointer?, length: Int, data: ByteArray): Int =
-                    MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemFreeContent(attrList: com.sun.jna.Pointer?, data: com.sun.jna.Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun cfRelease(cf: com.sun.jna.Pointer?) = Unit
+                override fun cfRelease(cf: Pointer?) = Unit
             }
             assertFailsWith<IllegalArgumentException> {
                 MacOsKeychainMasterKeyStore.readOrCreate("bad-length")
             }
         } finally {
-            MacOsKeychainMasterKeyStore.securityOverride = previous
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
         }
     }
 
     @Test
     fun macKeychain_unreadableAfterWrite_errors() {
-        val previous = MacOsKeychainMasterKeyStore.securityOverride
+        val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
             var finds = 0
-            MacOsKeychainMasterKeyStore.securityOverride = object : SecurityLibrary {
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = object : SecurityLibrary {
                 override fun secKeychainFindGenericPassword(
-                    keychainOrArray: com.sun.jna.Pointer?,
+                    keychainOrArray: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
-                    passwordLength: com.sun.jna.ptr.IntByReference,
-                    passwordData: com.sun.jna.ptr.PointerByReference,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    passwordLength: IntByReference,
+                    passwordData: PointerByReference,
+                    itemRef: PointerByReference?,
                 ): Int {
                     finds++
                     // Initial read + write lookup + post-write re-read all miss → unreadable error.
@@ -674,29 +747,28 @@ class JvmCryptoCoverageTest {
                 }
 
                 override fun secKeychainAddGenericPassword(
-                    keychain: com.sun.jna.Pointer?,
+                    keychain: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
                     passwordLength: Int,
                     passwordData: ByteArray,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: com.sun.jna.Pointer?, attrList: com.sun.jna.Pointer?, length: Int, data: ByteArray): Int =
-                    MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemFreeContent(attrList: com.sun.jna.Pointer?, data: com.sun.jna.Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun cfRelease(cf: com.sun.jna.Pointer?) = Unit
+                override fun cfRelease(cf: Pointer?) = Unit
             }
             assertFailsWith<IllegalStateException> {
                 MacOsKeychainMasterKeyStore.readOrCreate("unreadable-after-write")
             }
             assertTrue(finds >= 3)
         } finally {
-            MacOsKeychainMasterKeyStore.securityOverride = previous
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
         }
     }
 
@@ -734,25 +806,25 @@ class JvmCryptoCoverageTest {
 
     @Test
     fun macKeychain_successfulRead_withNullItemRef() {
-        val previous = MacOsKeychainMasterKeyStore.securityOverride
+        val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
             var mode = "miss"
-            MacOsKeychainMasterKeyStore.securityOverride = object : SecurityLibrary {
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = object : SecurityLibrary {
                 override fun secKeychainFindGenericPassword(
-                    keychainOrArray: com.sun.jna.Pointer?,
+                    keychainOrArray: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
-                    passwordLength: com.sun.jna.ptr.IntByReference,
-                    passwordData: com.sun.jna.ptr.PointerByReference,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    passwordLength: IntByReference,
+                    passwordData: PointerByReference,
+                    itemRef: PointerByReference?,
                 ): Int = when (mode) {
                     "miss" -> MacOsKeychainMasterKeyStore.ERR_SEC_ITEM_NOT_FOUND
 
                     else -> {
                         passwordLength.value = 32
-                        val mem = com.sun.jna.Memory(32)
+                        val mem = Memory(32)
                         mem.write(0, ByteArray(32) { 4 }, 0, 32)
                         passwordData.value = mem
                         // Intentionally leave itemRef null on successful read
@@ -761,37 +833,39 @@ class JvmCryptoCoverageTest {
                 }
 
                 override fun secKeychainAddGenericPassword(
-                    keychain: com.sun.jna.Pointer?,
+                    keychain: Pointer?,
                     serviceNameLength: Int,
                     serviceName: ByteArray,
                     accountNameLength: Int,
                     accountName: ByteArray,
                     passwordLength: Int,
                     passwordData: ByteArray,
-                    itemRef: com.sun.jna.ptr.PointerByReference?,
+                    itemRef: PointerByReference?,
                 ): Int {
                     mode = "hit"
                     return MacOsKeychainMasterKeyStore.NO_ERR
                 }
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: com.sun.jna.Pointer?, attrList: com.sun.jna.Pointer?, length: Int, data: ByteArray): Int =
-                    MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemFreeContent(attrList: com.sun.jna.Pointer?, data: com.sun.jna.Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun cfRelease(cf: com.sun.jna.Pointer?) = error("should not cfRelease null-ref read")
+                override fun cfRelease(cf: Pointer?) = error("should not cfRelease null-ref read")
             }
+            val expected = ByteArray(32) { 4 }
             val first = MacOsKeychainMasterKeyStore.readOrCreate("success-null-ref")
             assertEquals(32, first.size)
+            assertContentEquals(expected, first)
             val second = MacOsKeychainMasterKeyStore.readOrCreate("success-null-ref")
             assertEquals(32, second.size)
+            assertContentEquals(first, second)
         } finally {
-            MacOsKeychainMasterKeyStore.securityOverride = previous
+            JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
         }
     }
 }
 
-private suspend inline fun withTemporaryHome(label: String, crossinline block: suspend java.io.File.() -> Unit) {
+private suspend inline fun withTemporaryHome(label: String, crossinline block: suspend File.() -> Unit) {
     val directory = Files.createTempDirectory("crypto-$label").toFile()
     val previous = System.getProperty("user.home")
     System.setProperty("user.home", directory.absolutePath)
@@ -806,16 +880,16 @@ private suspend inline fun withTemporaryHome(label: String, crossinline block: s
 internal class JsonStringArrayCoverageTest {
     @Test
     fun parseJsonStringArray_rejectsNonStringElement() {
-        org.junit.jupiter.api.assertThrows<IllegalArgumentException> { parseJsonStringArray("[123]") }
+        assertThrows<IllegalArgumentException> { parseJsonStringArray("[123]") }
     }
 
     @Test
     fun parseJsonStringArray_rejectsUnquotedToken() {
-        org.junit.jupiter.api.assertThrows<IllegalArgumentException> { parseJsonStringArray("[a]") }
+        assertThrows<IllegalArgumentException> { parseJsonStringArray("[a]") }
     }
 
     @Test
     fun parseJsonStringArray_rejectsUnclosedQuote() {
-        org.junit.jupiter.api.assertThrows<IllegalArgumentException> { parseJsonStringArray("""["x]""") }
+        assertThrows<IllegalArgumentException> { parseJsonStringArray("""["x]""") }
     }
 }
