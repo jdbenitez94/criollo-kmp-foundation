@@ -891,5 +891,6 @@ internal class JsonStringArrayCoverageTest {
     @Test
     fun parseJsonStringArray_rejectsUnclosedQuote() {
         assertThrows<IllegalArgumentException> { parseJsonStringArray("""["x]""") }
+        assertThrows<IllegalArgumentException> { parseJsonStringArray("""[1"]""") }
     }
 }

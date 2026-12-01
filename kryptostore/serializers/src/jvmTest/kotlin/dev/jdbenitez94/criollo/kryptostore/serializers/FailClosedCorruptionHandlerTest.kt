@@ -77,4 +77,15 @@ class FailClosedCorruptionHandlerTest {
         assertFalse(fakeFileSystem.exists(path))
         assertTrue(fakeFileSystem.exists("/tmp/settings.pb.corrupt".toPath()))
     }
+
+    @Test
+    fun swallowsAtomicMoveFailure() {
+        fakeFileSystem.createDirectories(path.parent!!)
+        fakeFileSystem.write(path) { writeUtf8("corrupt-bytes") }
+        val failingMoveFs = object : okio.ForwardingFileSystem(fakeFileSystem) {
+            override fun atomicMove(source: okio.Path, target: okio.Path): Unit = throw okio.IOException("atomicMove failed")
+        }
+        quarantineCorruptFile(path, failingMoveFs)
+        assertTrue(fakeFileSystem.exists(path))
+    }
 }

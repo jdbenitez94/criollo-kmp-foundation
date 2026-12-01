@@ -187,6 +187,25 @@ class CryptoCoverageTest {
         val typed: AlgorithmProvider<String> = provider
         assertFailsWith<IllegalStateException> { typed.algorithm }
     }
+
+    @Test
+    fun versionedCipher_fallsBackToLegacyWhenParsedKeyIdMissing() = runTest {
+        val store = RecordingKeyStore()
+        val legacyKey = ByteArray(32) { 21 }
+        store.legacy = legacyKey
+        val cipher = VersionedAesGcmCipher(store)
+        val plaintext = "fallback-legacy".encodeToByteArray()
+        val unknownKeyId = "missing"
+        val envelopeHeader = byteArrayOf(unknownKeyId.length.toByte()) + unknownKeyId.encodeToByteArray()
+        val legacyCiphertext = aesGcmEncrypt(legacyKey, plaintext, null)
+
+        // When parsed != null and cachedKey(unknownKeyId) throws, decrypt falls back to legacyKey.
+        assertFailsWith<java.security.GeneralSecurityException> {
+            cipher.decrypt(envelopeHeader + legacyCiphertext, null)
+        }
+        assertEquals(1, store.namedReads)
+        assertEquals(1, store.legacyReads)
+    }
 }
 
 private class RecordingKeyStore : SecureKeyStore {
