@@ -61,7 +61,12 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
         extensions.configure<KotlinMultiplatformExtension> {
             explicitApi()
             @OptIn(ExperimentalAbiValidation::class)
-            abiValidation()
+            abiValidation {
+                // When Apple targets cannot be compiled on this host (cinterop / cross-compilation
+                // disabled), retain their declarations from the committed .klib.api reference dump
+                // so Linux `checkKotlinAbi` does not drop iosArm64/iosSimulatorArm64 from Targets.
+                keepLocallyUnsupportedTargets.set(true)
+            }
             applyDefaultHierarchyTemplate()
 
             targets.withType<KotlinMultiplatformAndroidLibraryTarget>().configureEach {
@@ -74,8 +79,12 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
                 }
             }
 
-            // Apple targets need Xcode (klibs). Linux CI skips them; Maven publish must
-            // run on macOS with -Pcriollo.requireAppleTargets=true so Central gets iOS.
+            // Always declare Apple targets so klib ABI dumps include iosArm64/iosSimulatorArm64.
+            // Linux CI cross-compiles Apple klibs (`kotlin.native.enableKlibsCrossCompilation`
+            // defaults to true). Skipping registration made Ubuntu `checkKotlinAbi` emit
+            // Targets: [js, wasmJs] and fail against Mac-authored dumps.
+            // Publish still requires macOS + Xcode when -Pcriollo.requireAppleTargets=true
+            // (cinterop / final Apple binaries / Central must never silently omit iOS).
             val requireAppleTargets = readCriolloBooleanProperty("criollo.requireAppleTargets", default = false)
             val xcodeAvailable = isXcodeAvailable()
             if (requireAppleTargets && !xcodeAvailable) {
@@ -84,10 +93,8 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
                         "Publish Apple klibs from a macOS runner (see docs/publishing.md).",
                 )
             }
-            if (requireAppleTargets || xcodeAvailable) {
-                iosArm64()
-                iosSimulatorArm64()
-            }
+            iosArm64()
+            iosSimulatorArm64()
 
             jvm {
                 compilerOptions {

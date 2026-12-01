@@ -33,7 +33,7 @@ All **12** KMP library modules (`:coroutines*`, `:result`, `:runtime`, `:kryptos
 - `jvm` (Java 21 toolchain, `-jvm-default=no-compatibility`)
 - `js` (Browser / Karma Chrome Headless)
 - `wasmJs` (Browser)
-- `iosArm64` & `iosSimulatorArm64` (built and verified on macOS runners with `-Pcriollo.requireAppleTargets=true`)
+- `iosArm64` & `iosSimulatorArm64` (always declared; Ubuntu Quality cross-compiles Apple klibs for `apiCheck`; publish/link on macOS with `-Pcriollo.requireAppleTargets=true`)
 
 ## Compiler, ABI & Coverage Guarantees
 
