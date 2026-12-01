@@ -31,8 +31,9 @@
 
 - [ ] Detekt passes (`./gradlew detekt`)
 - [ ] KtLint passes (`./gradlew ktlintCheck`)
-- [ ] Kover threshold met (`./gradlew koverVerify`) when library code changed
+- [ ] Kover **100% LINE + BRANCH** met (`./gradlew koverVerify`) when library code changed
 - [ ] KMP source sets considered (commonMain, platform expect/actual as applicable)
+- [ ] Docs updated if public behavior / Maven coordinates / CI claims changed (see `docs/guides/contributing.md`)
 
 ### Documentation
 

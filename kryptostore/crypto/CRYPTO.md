@@ -2,17 +2,21 @@
 
 Platform crypto for encrypted DataStore (Tink / Android Keystore / WebCrypto / iOS Keychain).
 
+Consumer-facing overview: [KryptoStore Crypto](../../docs/features/kryptostore-crypto.md).
+
 ## Rotation
 
 | Target | Behavior |
 | -------- | ---------- |
-| Android / JVM | Time-based Tink keyset rotation via [KeyRotationConfig] (default 90 days) |
+| Android / JVM | Time-based Tink keyset rotation via [KeyRotationConfig] (default 90 days); Android uses `SharedPreferences.commit()`; JVM keyset writes are atomic |
 | iOS | Time-based AES-GCM key rotation; master keys in **Keychain** (not sandbox files) |
 | Web (JS/Wasm) | Multi-key WebCrypto keyring in IndexedDB (`extractable: false`); `KeyRotationConfig` honored; re-encrypts stores then cleans inactive keys (REQ-ROT-05) |
+| JVM master key | macOS Keychain (re-read after create races; length must be 32) or Posix owner-only sealed file (fail closed on bad length) |
 
 After a successful rotation, [CryptoRuntime.initialize] runs `postRotationInit`,
 calls [StoreRegistry.reEncryptAll], and then runs `postMigrationCleanup` before
 transitioning to `Ready`. Initialization failures surface [CryptoRuntimeState.Error].
+`CancellationException` during initialize propagates (it is not mapped to `Error`).
 
 Register stores with `registry.register(dataStore.asEncryptedStoreHandle())` or pass `registry=` to encrypted factories.
 

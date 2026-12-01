@@ -1,5 +1,14 @@
 # Project Conventions
 
-Gradle plugins (`dev.jdbenitez94.criollo.project-conventions` and `dev.jdbenitez94.criollo.testing-conventions`) for `.editorconfig`, Detekt v1/v2, and JUnit 5 `@Tag` filtering.
+Gradle plugins under `dev.jdbenitez94.criollo`:
 
-See [Project Conventions](../docs/features/project-conventions.md).
+| Plugin id | Role |
+| :--- | :--- |
+| `dev.jdbenitez94.criollo.project-conventions` | Shared `.editorconfig`, Detekt policy sync |
+| `dev.jdbenitez94.criollo.testing-conventions` | JUnit 5 `@Tag` filtering helpers |
+
+## Docs
+
+- [Project Conventions](../docs/features/project-conventions.md)
+- [ADR 0003: JUnit 5 Test Tags & Project Conventions](../docs/adr/0003-junit5-test-tags-and-project-conventions.md)
+- [Contributing](../docs/guides/contributing.md)

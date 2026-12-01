@@ -7,7 +7,7 @@ tags:
   - "testing"
   - "conventions"
   - "junit5"
-updated: "2026-11-27"
+updated: "2026-12-01"
 ---
 
 # ADR 0003: JUnit 5 Test Tags and Project Conventions
@@ -21,7 +21,7 @@ between fast JVM unit tests, sequential Robolectric tests, integration tests, an
 
 ## Decision
 
-- Publish `:testing` with `TestTags` (`unit`, `robolectric`, `integration`, `slow`, `docker`)
+- Publish `:testing` with `TestTags` (`robolectric`, `integration`, `slow`, `docker`)
   and meta-annotations (`@RobolectricTest`, `@IntegrationTest`, `@SlowTest`, `@DockerTest`).
 - Publish `dev.jdbenitez94.criollo.testing-conventions` (`TestingConventionsPlugin`) alongside `dev.jdbenitez94.criollo.project-conventions` (`ProjectConventionsPlugin`).
 - Standardize `.editorconfig` at `max_line_length = 180` and enforce `MatchingDeclarationName: true` (excluding `*.*.kt` KMP expect/actual files) in Detekt v1/v2.

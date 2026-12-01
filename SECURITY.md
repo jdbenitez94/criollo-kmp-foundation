@@ -6,7 +6,8 @@ Security fixes are published for the latest SemVer release line on Maven Central
 
 | Version | Supported |
 | ------- | --------- |
-| 0.1.x | :white_check_mark: |
+| 0.2.x | :white_check_mark: |
+| 0.1.x | :x: (superseded) |
 | < 0.1 | :x: (unreleased / pre-Central) |
 
 While the project is on `0.y.z`, breaking changes may land in minor bumps. Security
@@ -61,5 +62,6 @@ denial-of-service against GitHub or Maven Central infrastructure.
 Releases are signed for Maven Central, CI runs static analysis and dependency scanning,
 and version tags are produced through the documented release process. Prefer consuming
 artifacts from Maven Central (or the Bill of Materials (BOM)) rather than untrusted
-forks. Official Central Portal SNAPSHOTs from this repo's `dev` branch are for early
-integration only—not production.
+forks. Official Central Portal SNAPSHOTs are published from `*_snapshot` branches via
+`publish-snapshots.yml` for early integration only—not production. Do not treat `dev`
+pushes as automatic SNAPSHOT publishes.

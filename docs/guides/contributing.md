@@ -7,7 +7,7 @@ tags:
   - "contributing"
   - "git-hooks"
   - "quality"
-updated: "2026-11-28"
+updated: "2026-12-01"
 ---
 
 # Contributing
@@ -20,6 +20,7 @@ Thank you for contributing to Criollo KMP Foundation. Every pull request is vali
 - **Android SDK:** Configure `sdk.dir` in gitignored `local.properties` (see `local.properties.example`) or set `ANDROID_HOME`.
 - **Node.js 24 & Yarn 1.22.22:** Required for JS/Wasm targets and `localCloudParity` (`markdownlint-cli2` / `jscpd`).
 - **Xcode (macOS only):** Required when building/testing `iosArm64` and `iosSimulatorArm64` targets.
+- **Codacy CLI (optional):** Repo ships `.codacy/cli.sh` + `.codacy/codacy.yaml` so local analysis matches contributor tooling. Config only — no committed baseline.
 
 ## Local Git Hooks
 

@@ -6,12 +6,14 @@ tags:
   - "reference"
   - "artifacts"
   - "maven"
-updated: "2026-11-27"
+updated: "2026-12-01"
 ---
 
 # Artifact Matrix
 
 Group: **`dev.jdbenitez94.criollo`**
+
+Kover column means the published library enforces **100% LINE and BRANCH** (`koverVerify`). Host/CI caveats: [Testing Inventory](../architecture/testing-inventory.md).
 
 | Artifact ID | Gradle Path | Targets | ABI | Kover |
 | :--- | :--- | :--- | :---: | :---: |

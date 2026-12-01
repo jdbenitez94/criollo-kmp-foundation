@@ -6,13 +6,18 @@ tags:
   - "guides"
   - "publishing"
   - "maven-central"
-updated: "2026-11-27"
+updated: "2026-12-01"
 ---
 
 # Publishing
 
-Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal.
+Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal under the
+**Apache License 2.0** (POM + `META-INF/LICENSE.txt` / `NOTICE.txt` in jars; parity with `saveable`).
 
 - **Local unsigned publish:** `./gradlew publishToMavenLocal -Psigning.required=false`
 - **Local bundle assertion:** `./scripts/maven-central/assert-local-bundle.sh`
 - **Apple targets:** CI enforces `-Pcriollo.requireAppleTargets=true` on macOS runners so `iosArm64` and `iosSimulatorArm64` variants are never omitted.
+- **Releases:** `release-please` on `main` → tag `vX.Y.Z` → `publish-maven-central.yml` on macOS.
+- **SNAPSHOTs:** `publish-snapshots.yml` on `*_snapshot` branches (not automatic from every `dev` push). Early integration only — not production.
+
+See also [`.github/workflows/README.md`](../../.github/workflows/README.md) and [SECURITY.md](../../SECURITY.md).

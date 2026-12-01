@@ -7,7 +7,7 @@ tags:
   - "diataxis"
   - "obsidian"
   - "mermaid"
-updated: "2026-11-27"
+updated: "2026-12-01"
 ---
 
 # Documentation Standard

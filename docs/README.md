@@ -6,7 +6,7 @@ tags:
   - "criollo"
   - "kmp"
   - "moc"
-updated: "2026-11-27"
+updated: "2026-12-01"
 ---
 
 # Criollo KMP Foundation Knowledge Base
@@ -31,8 +31,8 @@ flowchart TD
 
 - [Core Architecture](architecture/core.md) — 4 monorepo planes, KMP targets, `explicitApi()`, ABI validation, KLIB defense
 - [KryptoStore Architecture](architecture/kryptostore-architecture.md) — 6-module encrypted storage stack, envelope format, corruption policy
-- [Testing Architecture](architecture/testing.md) — JUnit 5 `@Tag` routing, `TestingConventionsPlugin`, 100% Kover gate
-- [Testing Inventory](architecture/testing-inventory.md) — Module × Platform verification matrix
+- [Testing Architecture](architecture/testing.md) — JUnit 5 `@Tag` routing, `TestingConventionsPlugin`, 100% LINE+BRANCH Kover gate
+- [Testing Inventory](architecture/testing-inventory.md) — Local module × platform matrix **and** default PR CI coverage
 - [Repository Structure](architecture/repository-structure.md) — Generated directory tree snapshot
 
 ## Features
@@ -41,7 +41,7 @@ flowchart TD
 - [Outcome & Loadable](features/outcome-and-loadable.md) — `Outcome<T>`, `asOutcome()`, `kotlin.Result.toOutcome()`, `Loadable<T>`
 - [Runtime & Retry](features/runtime-retry.md) — `retryWithBackoff`, `RetryPolicy`, `runCatchingCancellable`
 - [KryptoStore Crypto](features/kryptostore-crypto.md) — Tink, Android Keystore, iOS Keychain, WebCrypto, key rotation
-- [KryptoStore Migration](features/kryptostore-migration.md) — Migrating plaintext, ESP, `osipxd`, and unenveloped AEAD stores
+- [KryptoStore Migration](features/kryptostore-migration.md) — Plaintext opt-in + `LegacyAeadMigration` (ESP/`osipxd` are app-owned)
 - [UI Utilities](features/ui-color-utilities.md) — Color CSS/ARGB helpers, `WindowSizeClass`, system bars, theme/splash bootstrap
 - [Testing Utilities](features/testing-utilities.md) — `MainTestDispatcherExtension`, `TestTags`, packaging assertions
 - [Project Conventions](features/project-conventions.md) — `ProjectConventionsPlugin` and `TestingConventionsPlugin`
@@ -67,3 +67,19 @@ flowchart TD
 - [ADR 0002: KryptoStore Envelope Encryption & Key Rotation](adr/0002-kryptostore-envelope-encryption-and-key-rotation.md)
 - [ADR 0003: JUnit 5 Test Tags & Project Conventions](adr/0003-junit5-test-tags-and-project-conventions.md)
 - [RFC 0001: KryptoStore Multiplatform Storage](rfc/0001-kryptostore-multiplatform-storage.md)
+
+## Reading order
+
+### Library consumers
+
+1. [Quick Start](guides/quick-start.md)
+2. Feature deep-dives under [features/](features/) for the modules you depend on
+3. [Artifact Matrix](reference/artifact-matrix.md) + [API Reference](reference/api-reference.md)
+
+### Contributors
+
+1. [Contributing](guides/contributing.md) + root [AGENTS.md](../AGENTS.md)
+2. [Testing Architecture](architecture/testing.md) + [Testing Inventory](architecture/testing-inventory.md)
+3. [Adding a Module](guides/adding-a-module.md) + [Documentation Standard](standards/documentation-standard.md)
+4. ADRs / RFCs before changing contracts
+

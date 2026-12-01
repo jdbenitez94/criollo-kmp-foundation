@@ -36,12 +36,12 @@ cache; after release squash, `main` also writes a cache line.
 | ---------- | --------- | ------ |
 | [`release-please.yml`](release-please.yml) | push to `main` | Conventional-commit release PR; on merge → tag `vX.Y.Z` + GitHub Release + Maven publish |
 | [`release.yml`](release.yml) | push tag `v*` | Manual tag escape hatch → Maven publish (+ GitHub Release if missing) |
-| [`publish-snapshots.yml`](publish-snapshots.yml) | push to `dev` / `workflow_dispatch` | Next-patch `-SNAPSHOT` → Central Portal snapshots (no tag / no finalize) |
+| [`publish-snapshots.yml`](publish-snapshots.yml) | push to `*_snapshot` / `workflow_dispatch` | Next-patch `-SNAPSHOT` → Central Portal snapshots (no tag / no finalize) |
 | [`publish-maven-central.yml`](publish-maven-central.yml) | `workflow_call` on **macos-15** | Shared quality + publish incl. **iOS klibs** (`-Pcriollo.requireAppleTargets=true`; + Portal finalize for releases) |
 | [`sync-dev-to-main.yml`](sync-dev-to-main.yml) | push to `main` | Force `origin/dev` to the same tip as `main` (misma punta) |
 
-`dev` never tags releases; it **does** publish SNAPSHOTs. After each `main` push, `dev` is
-reset to that SHA. Version sources for releases:
+`dev` never tags releases and does **not** auto-publish SNAPSHOTs (use `*_snapshot` branches).
+After each `main` push, `dev` is reset to that SHA. Version sources for releases:
 `version.txt`, `ProjectConfig.version` (`x-release-please-version`), `.release-please-manifest.json`,
 and the install snippet BOM version in `README.md` (`x-release-please-version`).
 SNAPSHOT override: `-Pcriollo.version` / next patch from `ProjectConfig.version`.
@@ -87,7 +87,7 @@ Third-party actions use immutable commit SHAs with a version comment for humans,
 
 | Variable | Description |
 | ---------- | ------------- |
-| `MAVEN_CENTRAL_NAMESPACE` | Portal namespace for finalize step (e.g. `io.github.jdbenitez94`) |
+| `MAVEN_CENTRAL_NAMESPACE` | Portal namespace for finalize step (e.g. `dev.jdbenitez94`) |
 
 Publish URL is the Portal OSSRH staging API
 (`ossrh-staging-api.central.sonatype.com`) for **snapshots only**. Releases publish to a

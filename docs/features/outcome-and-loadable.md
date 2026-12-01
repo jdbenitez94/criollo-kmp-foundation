@@ -7,7 +7,7 @@ tags:
   - "outcome"
   - "loadable"
   - "flow"
-updated: "2026-11-28"
+updated: "2026-12-01"
 ---
 
 # Outcome and Loadable

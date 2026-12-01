@@ -7,13 +7,17 @@ tags:
   - "testing"
   - "junit5"
   - "kover"
-updated: "2026-11-27"
+updated: "2026-12-01"
 ---
 
 # Testing Architecture
 
 - **`commonTest`:** Uses `kotlin.test` across KMP targets (JVM, JS, Wasm, Apple, Android).
 - **`jvmTest` / `androidHostTest`:** Uses JUnit Jupiter (`org.junit.jupiter`) with `@Nested` suites and `Strikt` assertions.
+
+> [!IMPORTANT]
+> Default PR CI is Ubuntu JVM-centric. See [Testing Inventory](testing-inventory.md) for local vs CI columns —
+> `androidHostTest`, macOS Keychain, and heavy JS/OWASP are not all on every PR.
 
 ```mermaid
 flowchart LR

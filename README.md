@@ -52,7 +52,7 @@ flowchart TD
 | Core (KryptoStore) | `kryptostore` | `:kryptostore` | Encrypted typed DataStore factories + IndexedDB storage |
 | Preferences (KryptoStore) | `kryptostore-preferences` | `:kryptostore:preferences` | Encrypted + plain Preferences DataStore factories |
 | Android DX (KryptoStore) | `kryptostore-android-delegates` | `:kryptostore:android` | `Context` property delegates for encrypted/plain stores |
-| Migrate Android (KryptoStore) | `kryptostore-migrate-android` | `:kryptostore:migrate-android` | Legacy AEAD / ESP / plaintext migration helpers |
+| Migrate Android (KryptoStore) | `kryptostore-migrate-android` | `:kryptostore:migrate-android` | `LegacyAeadMigration.decryptUnenveloped` + plaintext opt-in via serializers (ESP/osipxd are app-owned) |
 | UI | `ui` | `:ui` | Compose Multiplatform `Color` CSS/ARGB utilities, `WindowSizeClassProvider`, `PlatformSystemBarStyle`, `SelectableTextScope`, platform input/autofill |
 | Testing | `testing` | `:testing` | `MainTestDispatcherExtension`, `TestTags`, meta-annotations |
 
@@ -132,7 +132,7 @@ Site (MkDocs + Dokka API HTML): [criollo-kmp-foundation.jdbenitez94.dev](https:/
 
 ## License
 
-[MIT](LICENSE)
+[Apache License 2.0](LICENSE)
 
 [ci-badge]: https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml/badge.svg?branch=main&event=push
 [ci-url]: https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml
@@ -146,5 +146,5 @@ Site (MkDocs + Dokka API HTML): [criollo-kmp-foundation.jdbenitez94.dev](https:/
 [codecov-url]: https://codecov.io/gh/jdbenitez94/criollo-kmp-foundation
 [docs-badge]: https://img.shields.io/github/deployments/jdbenitez94/criollo-kmp-foundation/github-pages?label=docs
 [docs-url]: https://criollo-kmp-foundation.jdbenitez94.dev/
-[license-badge]: https://img.shields.io/badge/License-MIT-blue.svg
-[license-url]: https://opensource.org/licenses/MIT
+[license-badge]: https://img.shields.io/badge/License-Apache_2.0-blue.svg
+[license-url]: https://www.apache.org/licenses/LICENSE-2.0

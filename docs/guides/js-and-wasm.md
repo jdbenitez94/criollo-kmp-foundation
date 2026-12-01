@@ -7,7 +7,7 @@ tags:
   - "js"
   - "wasm"
   - "webcrypto"
-updated: "2026-11-27"
+updated: "2026-12-01"
 ---
 
 # JS and Wasm

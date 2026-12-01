@@ -6,7 +6,7 @@ tags:
   - "architecture"
   - "kryptostore"
   - "crypto"
-updated: "2026-11-28"
+updated: "2026-12-01"
 ---
 
 # KryptoStore Architecture
@@ -31,6 +31,8 @@ flowchart TD
 - **Wire Format:** `ENCRYPTED_BLOB_MAGIC` + version byte (`1`) + AEAD ciphertext. Frozen compatibility fixtures in `:kryptostore:serializers` guard against accidental format regressions.
 - **Store-Derived AAD:** Associated Data is derived per store name (`deriveStoreAssociatedData(storeName)`), preventing ciphertext transplantation between stores.
 - **Fail-Closed Corruption Handling:** Unencrypted or tampered payloads throw `CorruptionException` unless `allowPlaintextRead = true` is explicitly enabled for migration.
+- **Options snapshot:** Live serializers copy `EncryptedStoreOptions` at construction (`FrozenEncryptedStoreOptions`); later mutation of the builder does not weaken fail-closed / AAD bindings.
+- **Migrate module:** Ships `LegacyAeadMigration.decryptUnenveloped` only. ESP / `osipxd` migrations are app-owned (see [Migration](../features/kryptostore-migration.md)).
 - **Shared Envelope Helpers:** `EncryptedProtoSerializer` and `EncryptedPreferencesSerializer` share
   `writeEncryptedEnvelope` / `readEncryptedEnvelope` so Proto and Preferences stores enforce identical invariants.
 - **Unified Locator (`StoreLocator`):** `StoreLocator.platform(producePath, name)` resolves Okio files on Android/iOS/JVM via `KryptostorePaths` and IndexedDB/localStorage on JS/Wasm.

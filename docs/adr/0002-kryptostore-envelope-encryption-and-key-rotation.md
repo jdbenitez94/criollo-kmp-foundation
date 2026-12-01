@@ -7,7 +7,7 @@ tags:
   - "kryptostore"
   - "security"
   - "encryption"
-updated: "2026-11-27"
+updated: "2026-12-01"
 ---
 
 # ADR 0002: KryptoStore Envelope Encryption and Key Rotation

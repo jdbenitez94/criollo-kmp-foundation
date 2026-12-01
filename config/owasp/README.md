@@ -5,7 +5,8 @@
 
 ## CI invocation
 
-`ci.yml` (`security` job) caches the NVD database under `OWASP_NVD_DIR` using `NVD_API_KEY` and runs:
+The `security` job is a **heavy** check (typically `main` / heavy flag — not every PR).
+It caches the NVD database under `OWASP_NVD_DIR` using `NVD_API_KEY` and runs:
 
 ```bash
 ./gradlew dependencyCheckAnalyze --no-configuration-cache -PdependencyCheck.failBuildOnCVSS=7.0

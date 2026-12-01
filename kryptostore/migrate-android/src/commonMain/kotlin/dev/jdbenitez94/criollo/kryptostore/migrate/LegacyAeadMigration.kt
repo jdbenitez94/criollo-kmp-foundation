@@ -6,9 +6,9 @@ import dev.jdbenitez94.criollo.kryptostore.crypto.ENCRYPTED_BLOB_MAGIC
 /**
  * Best-effort helpers for migrating onto KryptoStore envelopes (REQ-MIG-02).
  *
- * Prefer docs/kryptostore-migration.md for osipxd / EncryptedSharedPreferences guidance
- * (REQ-MIG-03, REQ-MIG-04). Automatic decrypt of security-crypto formats is out of scope
- * without forbidden dependencies.
+ * Prefer docs/features/kryptostore-migration.md for plaintext / unenveloped AEAD guidance
+ * (REQ-MIG-03, REQ-MIG-04). Automatic decrypt of security-crypto / osipxd formats is out of
+ * scope without forbidden dependencies.
  */
 public object LegacyAeadMigration {
     /**

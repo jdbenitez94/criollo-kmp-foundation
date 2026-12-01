@@ -7,7 +7,7 @@ tags:
   - "crypto"
   - "tink"
   - "webcrypto"
-updated: "2026-11-28"
+updated: "2026-12-01"
 ---
 
 # KryptoStore Crypto
@@ -34,7 +34,7 @@ implementation("dev.jdbenitez94.criollo:kryptostore-crypto")
 | Target | Key Storage | Cipher Backend |
 | :--- | :--- | :--- |
 | **Android** | Android Keystore master key + encrypted keyset | Google Tink AEAD / StreamingAEAD |
-| **JVM** | Local keyset file | Google Tink AEAD / StreamingAEAD |
+| **JVM** | macOS Keychain master key, else owner-only sealed file under `~/.kryptostore/<appId>/` + encrypted keyset | Google Tink AEAD / StreamingAEAD |
 | **iOS** | Apple Keychain | Native iOS crypto |
 | **JS / Wasm** | IndexedDB (`app-crypto` object store) | Browser WebCrypto API (`AES-GCM`) |
 
@@ -51,5 +51,8 @@ runtime.initialize() // Transitions state to Ready before encrypted DataStore ac
 
 - **State Machine:** `CryptoRuntime` tracks initialization state (`Uninitialized` → `Ready` or `Error`),
   surfacing initialization failures cleanly instead of silently falling back to plaintext.
+- **Cancellation:** `CancellationException` during `initialize()` propagates (not mapped to `Error`).
 - **Key Rotation:** `KeyRotator` coordinates multi-key rotation and calls `reEncryptAll()` across
   registered store handles so existing encrypted payloads are re-wrapped under the new primary key.
+- **Master-key durability:** macOS create races re-read Keychain after write; Posix/JVM key material
+  uses atomic replace; unexpected key lengths fail closed (no silent regenerate).

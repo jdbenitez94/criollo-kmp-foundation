@@ -6,7 +6,7 @@ tags:
   - "criollo"
   - "kmp"
   - "home"
-updated: "2026-11-27"
+updated: "2026-12-01"
 ---
 
 # Criollo KMP Foundation

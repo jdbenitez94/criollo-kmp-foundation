@@ -6,7 +6,7 @@ tags:
   - "guides"
   - "modules"
   - "build-logic"
-updated: "2026-11-27"
+updated: "2026-12-01"
 ---
 
 # Adding a Module
@@ -15,4 +15,6 @@ updated: "2026-11-27"
 2. Register `include(":<module>")` in `settings.gradle.kts`.
 3. Add `Artifacts.*` and `Namespaces.*` entries in `ProjectConfig.kt`.
 4. Add the module to `bom/build.gradle.kts`, `CriolloKoverPolicy.kt`, `RootPlugin.kt` (`dokka`, `jvmLibraryTests`, `publishToMavenLocal`), and `scripts/maven-central/expected-release-artifacts.txt`.
-5. Run `./gradlew apiDump qualityCheck jvmLibraryTests koverVerify verifyKlibMetadata`.
+5. Run `./gradlew apiDump qualityCheck jvmLibraryTests koverVerify verifyKlibMetadata` — libraries must hit **100% LINE + BRANCH**.
+6. Update [Artifact Matrix](../reference/artifact-matrix.md), [Testing Inventory](../architecture/testing-inventory.md), and the root README artifacts table.
+7. Follow the [Documentation Standard](../standards/documentation-standard.md) (frontmatter + Diátaxis home for the feature).

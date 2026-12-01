@@ -6,7 +6,7 @@ tags:
   - "reference"
   - "dokka"
   - "api"
-updated: "2026-11-27"
+updated: "2026-12-01"
 ---
 
 # API Reference

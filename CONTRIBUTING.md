@@ -2,5 +2,11 @@
 
 Thank you for your interest in contributing!
 
-- Read the [Contributing Guide](docs/guides/contributing.md) for local setup, Git hooks, quality gates, and Conventional Commits.
-- Run `./gradlew qualityCheck jvmLibraryTests apiCheck koverVerify verifyKlibMetadata` before opening a PR.
+1. Read the [Contributing Guide](docs/guides/contributing.md) for local setup, Git hooks, quality gates, Codacy CLI config, and Conventional Commits.
+2. Follow [AGENTS.md](AGENTS.md) for commit format, `explicitApi()`, ABI dumps, and **100% LINE+BRANCH** Kover.
+3. Prefer the [docs reading order](docs/README.md#reading-order) before changing public contracts.
+4. Run before opening a PR:
+
+```bash
+./gradlew qualityCheck jvmLibraryTests apiCheck koverVerify verifyKlibMetadata
+```

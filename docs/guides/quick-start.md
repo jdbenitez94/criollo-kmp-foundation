@@ -7,7 +7,7 @@ tags:
   - "quickstart"
   - "bom"
   - "kmp"
-updated: "2026-11-28"
+updated: "2026-12-01"
 ---
 
 # Quick Start
@@ -16,12 +16,13 @@ All Criollo KMP Foundation artifacts live under **`dev.jdbenitez94.criollo`** an
 
 > [!TIP]
 > Add `implementation(platform("dev.jdbenitez94.criollo:bom:<version>"))` once and omit versions on all individual Criollo module dependencies.
+> Keep the catalog version aligned with `ProjectConfig.version` / the root README install snippet (currently **0.2.1**).
 
 ## 1. Version Catalog (`gradle/libs.versions.toml`)
 
 ```toml
 [versions]
-criollo = "0.3.0"
+criollo = "0.2.1" # match ProjectConfig.version / README BOM snippet
 
 [libraries]
 criollo-bom = { module = "dev.jdbenitez94.criollo:bom", version.ref = "criollo" }
