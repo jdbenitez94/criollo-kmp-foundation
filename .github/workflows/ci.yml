@@ -345,13 +345,33 @@ jobs:
       - name: Ensure Android SDK platform 37
         uses: ./.github/actions/setup-android-sdk
 
+      # Warm plugins before UTP/device-test resolve; avoids competing cold-configure with SBOM/OWASP.
+      - name: Resolve build-logic plugins (retry transient repo failures)
+        run: |
+          set -euo pipefail
+          attempt=1
+          max=5
+          while true; do
+            if ./gradlew help --no-configuration-cache; then
+              exit 0
+            fi
+            if [ "${attempt}" -ge "${max}" ]; then
+              echo "::error::Emulator plugin resolve failed after ${max} attempts"
+              exit 1
+            fi
+            sleep_s=$((attempt * 25))
+            echo "::warning::Plugin resolve failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s (Maven 429 / transient)"
+            sleep "${sleep_s}"
+            attempt=$((attempt + 1))
+          done
+
       # AGP UTP pulls junit-platform-* from Maven Central; PR runners under load hit 429s.
       # Warm the device-test configuration before paying for emulator boot.
       - name: Resolve connectedAndroidDeviceTest classpath (retry Maven 429s)
         run: |
           set -euo pipefail
           attempt=1
-          max=4
+          max=6
           while true; do
             # --dry-run still configures and resolves AGP UTP / device-test classpaths.
             if ./gradlew :kryptostore:crypto:connectedAndroidDeviceTest --dry-run --no-configuration-cache; then
@@ -361,7 +381,7 @@ jobs:
               echo "::error::connectedAndroidDeviceTest classpath resolve failed after ${max} attempts"
               exit 1
             fi
-            sleep_s=$((attempt * 25))
+            sleep_s=$((attempt * 30))
             echo "::warning::Classpath resolve failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s (Maven 429 / transient)"
             sleep "${sleep_s}"
             attempt=$((attempt + 1))
