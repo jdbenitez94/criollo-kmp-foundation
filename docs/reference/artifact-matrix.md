@@ -1,6 +1,6 @@
 ---
 title: "Artifact Matrix"
-description: "All 14 Maven coordinates under dev.jdbenitez94.criollo, Gradle paths, KMP targets, ABI, and Kover status."
+description: "All 15 Maven coordinates under dev.jdbenitez94.criollo, Gradle paths, KMP targets, ABI, and Kover status."
 category: "reference"
 tags:
   - "reference"
@@ -27,5 +27,6 @@ Group: **`dev.jdbenitez94.criollo`**
 | `kryptostore-preferences` | `:kryptostore:preferences` | KMP | ✅ | 100% |
 | `kryptostore-android-delegates` | `:kryptostore:android` | KMP | ✅ | 100% |
 | `kryptostore-migrate-android` | `:kryptostore:migrate-android` | KMP | ✅ | 100% |
+| `ui` | `:ui` | KMP | ✅ | 100% |
 | `testing` | `:testing` | JVM | ✅ | 100% |
 | `project-conventions` | `:project-conventions` | Gradle Plugin (JVM) | ✅ | — |

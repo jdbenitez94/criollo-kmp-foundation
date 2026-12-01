@@ -42,6 +42,7 @@ flowchart TD
 - [Runtime & Retry](features/runtime-retry.md) — `retryWithBackoff`, `RetryPolicy`, `runCatchingCancellable`
 - [KryptoStore Crypto](features/kryptostore-crypto.md) — Tink, Android Keystore, iOS Keychain, WebCrypto, key rotation
 - [KryptoStore Migration](features/kryptostore-migration.md) — Migrating plaintext, ESP, `osipxd`, and unenveloped AEAD stores
+- [UI Utilities](features/ui-color-utilities.md) — Color CSS/ARGB helpers, `WindowSizeClass`, system bars, theme/splash bootstrap
 - [Testing Utilities](features/testing-utilities.md) — `MainTestDispatcherExtension`, `TestTags`, packaging assertions
 - [Project Conventions](features/project-conventions.md) — `ProjectConventionsPlugin` and `TestingConventionsPlugin`
 
@@ -56,7 +57,7 @@ flowchart TD
 
 ## Reference
 
-- [Artifact Matrix](reference/artifact-matrix.md) — All 14 Maven coordinates under `dev.jdbenitez94.criollo`
+- [Artifact Matrix](reference/artifact-matrix.md) — All 15 Maven coordinates under `dev.jdbenitez94.criollo`
 - [API Reference](reference/api-reference.md) — Branded Dokka v2 HTML documentation
 - [KryptoStore Spec](reference/kryptostore-spec.md) — Distilled SDD+TDD specification and G1–G10 checklist
 

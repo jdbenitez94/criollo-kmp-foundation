@@ -19,6 +19,7 @@ root kryptostore-serializers
 root kryptostore-preferences
 root kryptostore-android-delegates
 root kryptostore-migrate-android
+root ui
 root testing
 root project-conventions
 plugin dev.jdbenitez94.criollo.project-conventions.gradle.plugin
@@ -100,3 +101,10 @@ platform kryptostore-migrate-android js
 platform kryptostore-migrate-android wasmJs
 platform kryptostore-migrate-android iosArm64
 platform kryptostore-migrate-android iosSimulatorArm64
+
+platform ui android
+platform ui jvm
+platform ui js
+platform ui wasmJs
+platform ui iosArm64
+platform ui iosSimulatorArm64

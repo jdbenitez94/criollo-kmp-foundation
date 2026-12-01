@@ -39,6 +39,7 @@ nav:
       - Runtime & Retry: features/runtime-retry.md
       - KryptoStore Crypto: features/kryptostore-crypto.md
       - KryptoStore Migration: features/kryptostore-migration.md
+      - UI Color Utilities: features/ui-color-utilities.md
       - Testing Utilities: features/testing-utilities.md
       - Project Conventions: features/project-conventions.md
   - Guides:

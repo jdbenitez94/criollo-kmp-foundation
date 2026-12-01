@@ -22,6 +22,7 @@ object ProjectConfig {
         const val kryptostorePreferences = "kryptostore-preferences"
         const val kryptostoreAndroid = "kryptostore-android-delegates"
         const val kryptostoreMigrateAndroid = "kryptostore-migrate-android"
+        const val ui = "ui"
         const val testing = "testing"
         const val projectConventions = "project-conventions"
     }
@@ -70,5 +71,6 @@ object ProjectConfig {
         const val kryptostorePreferences = "$group.kryptostore.preferences"
         const val kryptostoreAndroid = "$group.kryptostore.android"
         const val kryptostoreMigrateAndroid = "$group.kryptostore.migrate"
+        const val ui = "$group.ui"
     }
 }

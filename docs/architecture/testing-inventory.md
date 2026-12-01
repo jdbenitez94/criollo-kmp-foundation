@@ -24,5 +24,6 @@ updated: "2026-11-27"
 | `:kryptostore:preferences` | ✅ | — | ✅ | ✅ | ✅ |
 | `:kryptostore:android` | ✅ | ✅ | — | — | — |
 | `:kryptostore:migrate-android` | ✅ | ✅ | — | — | — |
+| `:ui` | ✅ | — | ✅ | ✅ | ✅ |
 | `:testing` | ✅ | — | — | — | — |
 | `:project-conventions` | ✅ | — | — | — | — |

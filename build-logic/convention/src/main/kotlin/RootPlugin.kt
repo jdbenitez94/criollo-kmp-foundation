@@ -103,6 +103,7 @@ class RootPlugin : Plugin<Project> {
             ":kryptostore:preferences",
             ":kryptostore:android",
             ":kryptostore:migrate-android",
+            ":ui",
             ":testing",
         ).forEach { path ->
             dokkaDeps.add("dokka", dokkaDeps.project(mapOf("path" to path)))
@@ -367,6 +368,7 @@ class RootPlugin : Plugin<Project> {
                 ":kryptostore:preferences:jvmTest",
                 ":kryptostore:android:jvmTest",
                 ":kryptostore:migrate-android:jvmTest",
+                ":ui:jvmTest",
                 ":testing:test",
                 "verifyKlibMetadata",
             )
@@ -398,6 +400,7 @@ class RootPlugin : Plugin<Project> {
                 ":kryptostore:serializers:publishToMavenLocal",
                 ":kryptostore:preferences:publishToMavenLocal",
                 ":kryptostore:android:publishToMavenLocal",
+                ":ui:publishToMavenLocal",
                 ":kryptostore:migrate-android:publishToMavenLocal",
                 ":testing:publishToMavenLocal",
                 ":project-conventions:publishToMavenLocal",

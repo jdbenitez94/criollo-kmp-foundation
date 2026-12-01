@@ -13,6 +13,7 @@ val CRIOLLO_KOVER_PUBLISHED_LIBRARY_MODULES = listOf(
     ":kryptostore:preferences",
     ":kryptostore:android",
     ":kryptostore:migrate-android",
+    ":ui",
     ":testing",
 )
 

@@ -115,6 +115,7 @@ include(":kryptostore:serializers")
 include(":kryptostore:preferences")
 include(":kryptostore:android")
 include(":kryptostore:migrate-android")
+include(":ui")
 include(":testing")
 include(":project-conventions")
 

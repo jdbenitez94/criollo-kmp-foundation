@@ -23,6 +23,7 @@ dependencies {
         api(project(":kryptostore:preferences"))
         api(project(":kryptostore:android"))
         api(project(":kryptostore:migrate-android"))
+        api(project(":ui"))
         api(project(":testing"))
         api(project(":project-conventions"))
 

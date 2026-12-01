@@ -7,7 +7,7 @@ tags:
   - "architecture"
   - "repository"
   - "structure"
-updated: "2026-11-28"
+updated: "2026-11-30"
 ---
 
 # Project tree (depth=5)

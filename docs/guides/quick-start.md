@@ -32,6 +32,7 @@ criollo-result = { module = "dev.jdbenitez94.criollo:result" }
 criollo-runtime = { module = "dev.jdbenitez94.criollo:runtime" }
 criollo-kryptostore = { module = "dev.jdbenitez94.criollo:kryptostore" }
 criollo-kryptostore-preferences = { module = "dev.jdbenitez94.criollo:kryptostore-preferences" }
+criollo-ui = { module = "dev.jdbenitez94.criollo:ui" }
 criollo-testing = { module = "dev.jdbenitez94.criollo:testing" }
 
 [plugins]
@@ -108,4 +109,4 @@ val settingsStore = createEncryptedProtoDataStore(
 
 - Explore [Managed Tasks (`TaskScope`)](../features/managed-tasks.md)
 - Read [Outcome & Loadable](../features/outcome-and-loadable.md)
-- Review [Artifact Matrix](../reference/artifact-matrix.md) for all 14 Maven coordinates
+- Review [Artifact Matrix](../reference/artifact-matrix.md) for all 15 Maven coordinates

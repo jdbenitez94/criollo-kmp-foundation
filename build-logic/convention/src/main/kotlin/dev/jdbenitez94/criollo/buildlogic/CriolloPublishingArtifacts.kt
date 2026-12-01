@@ -12,6 +12,7 @@ private val CANONICAL_IDS = mapOf(
     ":kryptostore:preferences" to ProjectConfig.Artifacts.kryptostorePreferences,
     ":kryptostore:android" to ProjectConfig.Artifacts.kryptostoreAndroid,
     ":kryptostore:migrate-android" to ProjectConfig.Artifacts.kryptostoreMigrateAndroid,
+    ":ui" to ProjectConfig.Artifacts.ui,
     ":bom" to ProjectConfig.Artifacts.bom,
     ":testing" to ProjectConfig.Artifacts.testing,
     ":project-conventions" to ProjectConfig.Artifacts.projectConventions,
@@ -45,6 +46,8 @@ private val POM_DESCRIPTIONS = mapOf(
         "Android Context property delegates for KryptoStore (artifact kryptostore-android-delegates).",
     ProjectConfig.Artifacts.kryptostoreMigrateAndroid to
         "Optional Android migration helpers onto KryptoStore envelopes (unenveloped AEAD, guides).",
+    ProjectConfig.Artifacts.ui to
+        "Compose Multiplatform UI utilities (Color CSS/ARGB hex and RGBA formatting).",
     ProjectConfig.Artifacts.testing to
         "JUnit 5 helpers for Criollo KMP Foundation consumers (Main dispatcher test extension).",
     ProjectConfig.Artifacts.projectConventions to

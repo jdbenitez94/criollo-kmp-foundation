@@ -51,6 +51,7 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
             ":kryptostore:preferences" -> ProjectConfig.Namespaces.kryptostorePreferences
             ":kryptostore:android" -> ProjectConfig.Namespaces.kryptostoreAndroid
             ":kryptostore:migrate-android" -> ProjectConfig.Namespaces.kryptostoreMigrateAndroid
+            ":ui" -> ProjectConfig.Namespaces.ui
             else -> error("criollo.kmp-library applies only to known library modules (got $path)")
         }
 
