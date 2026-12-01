@@ -3,11 +3,13 @@
    <configuration>
       <verify-metadata>true</verify-metadata>
       <verify-signatures>false</verify-signatures>
-      <!-- Plugin Portal and Maven Central publish different bytes for the same detekt
-           plugin-marker POM. Pinning repos alone still races on cold CI; trust the marker
-           file so either origin passes verification. The real plugin JAR stays checksummed. -->
       <trusted-artifacts>
+         <!-- Plugin Portal vs Maven Central publish different detekt marker POM bytes. -->
          <trust group="dev.detekt" name="dev.detekt.gradle.plugin" version="2.0.0-alpha.6" file="dev.detekt.gradle.plugin-2.0.0-alpha.6.pom"/>
+         <!-- IDE sync (Android Studio / IntelliJ) downloads *-sources.jar / *-javadoc.jar;
+              checksumming every sources artifact breaks local sync without improving CI. -->
+         <trust file=".*-sources[.]jar" regex="true"/>
+         <trust file=".*-javadoc[.]jar" regex="true"/>
       </trusted-artifacts>
    </configuration>
    <components>
