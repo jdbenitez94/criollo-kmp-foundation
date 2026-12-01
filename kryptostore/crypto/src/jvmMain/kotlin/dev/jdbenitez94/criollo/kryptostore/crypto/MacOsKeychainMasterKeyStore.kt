@@ -11,20 +11,30 @@ import java.lang.reflect.Method
 import java.security.SecureRandom
 
 internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
-    private const val NO_ERR = 0
-    private const val ERR_SEC_ITEM_NOT_FOUND = -25300
-    private const val ERR_SEC_DUPLICATE_ITEM = -25299
+    internal const val NO_ERR = 0
+    internal const val ERR_SEC_ITEM_NOT_FOUND = -25300
+    internal const val ERR_SEC_DUPLICATE_ITEM = -25299
     private const val SERVICE = "dev.jdbenitez94.criollo.kryptostore"
+
+    /**
+     * Test seam: when non-null, used instead of loading Security.framework.
+     * Must remain null in production so Linux CI never touches the native library.
+     */
+    @Volatile
+    internal var securityOverride: SecurityLibrary? = null
 
     // Lazy: referencing this object from JvmSecureMasterKeyStore.current() must not load
     // Security.framework on non-macOS JVMs (Linux CI).
-    private val security by lazy {
+    private val defaultSecurity by lazy {
         Native.load(
             "Security",
             SecurityLibrary::class.java,
             mapOf(Library.OPTION_FUNCTION_MAPPER to SecurityFunctionMapper),
         )
     }
+
+    private val security: SecurityLibrary
+        get() = securityOverride ?: defaultSecurity
 
     public override fun readOrCreate(account: String): ByteArray {
         read(account)?.let { return it.copyOf(32) }
@@ -40,20 +50,24 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
         val status = find(account, passwordLength, passwordData, itemRef)
         if (status == ERR_SEC_ITEM_NOT_FOUND) return null
         checkStatus(status, "read")
+        val ref = itemRef.value
         return try {
             passwordData.value.getByteArray(0, passwordLength.value)
         } finally {
             security.secKeychainItemFreeContent(null, passwordData.value)
-            itemRef.value?.let(security::cfRelease)
+            if (ref != null) {
+                security.cfRelease(ref)
+            }
         }
     }
 
     private fun write(account: String, value: ByteArray) {
         val itemRef = PointerByReference()
         val findStatus = find(account, IntByReference(), PointerByReference(), itemRef)
-        if (findStatus == NO_ERR && itemRef.value != null) {
-            val updateStatus = security.secKeychainItemModifyAttributesAndData(itemRef.value, null, value.size, value)
-            itemRef.value?.let(security::cfRelease)
+        val existing = itemRef.value
+        if (findStatus == NO_ERR && existing != null) {
+            val updateStatus = security.secKeychainItemModifyAttributesAndData(existing, null, value.size, value)
+            security.cfRelease(existing)
             checkStatus(updateStatus, "update")
             return
         }
@@ -107,7 +121,8 @@ private object SecurityFunctionMapper : FunctionMapper {
     public override fun getFunctionName(library: NativeLibrary, method: Method): String = names.getValue(method.name)
 }
 
-private interface SecurityLibrary : Library {
+/** JNA bridge to macOS Security.framework — package-visible for test fakes. */
+internal interface SecurityLibrary : Library {
     public fun secKeychainFindGenericPassword(
         keychainOrArray: Pointer?,
         serviceNameLength: Int,

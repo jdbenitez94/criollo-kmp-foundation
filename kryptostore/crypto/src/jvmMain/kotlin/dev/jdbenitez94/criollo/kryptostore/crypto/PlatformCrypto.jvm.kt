@@ -72,7 +72,11 @@ private class JvmTimeBasedKeyRotator(
     private val config: KeyRotationConfig = KeyRotationConfig.DEFAULT,
 ) : KeyRotator {
     public override suspend fun rotateKeyIfNeeded(): Boolean {
-        val lastRotation = rotationFile.takeIf { it.exists() }?.readText()?.toLongOrNull() ?: 0L
+        val lastRotation = if (rotationFile.exists()) {
+            rotationFile.readText().toLongOrNull() ?: 0L
+        } else {
+            0L
+        }
         val now = Clock.System.now().toEpochMilliseconds()
         if (isWithinRotationPeriod(lastRotation, now, config.rotationPeriod.inWholeMilliseconds)) {
             return false
