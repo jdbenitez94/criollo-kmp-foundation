@@ -1,6 +1,6 @@
 ---
 title: "Testing Architecture"
-description: "JUnit 5 @Tag routing, TestingConventionsPlugin, and 100% Kover line coverage enforcement."
+description: "JUnit 5 @Tag routing, TestingConventionsPlugin, and 100% Kover line and branch coverage enforcement."
 category: "architecture"
 tags:
   - "architecture"
@@ -25,4 +25,4 @@ flowchart LR
 
 ## Coverage Gate
 
-All 12 published library modules enforce **100% Kover line coverage** (`minBound(100)`), verified via `./gradlew koverVerify`.
+All 13 published library modules enforce **100% Kover line and branch coverage** (`CoverageUnit.LINE` + `CoverageUnit.BRANCH`), verified via `./gradlew koverVerify`.

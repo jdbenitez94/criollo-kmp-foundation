@@ -1,6 +1,7 @@
 import dev.jdbenitez94.criollo.buildlogic.CRIOLLO_KOVER_MERGED_MODULE_PATHS
 import dev.jdbenitez94.criollo.buildlogic.KoverExcludes.applyLibraryExcludes
 import kotlinx.kover.gradle.plugin.KoverGradlePlugin
+import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
 import kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -33,7 +34,10 @@ class KoverLibraryConventionPlugin : Plugin<Project> {
                     total {
                         verify {
                             rule("library-line-coverage") {
-                                minBound(100)
+                                minBound(100, coverageUnits = CoverageUnit.LINE)
+                            }
+                            rule("library-branch-coverage") {
+                                minBound(100, coverageUnits = CoverageUnit.BRANCH)
                             }
                         }
                     }

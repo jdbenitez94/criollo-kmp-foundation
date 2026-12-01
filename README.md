@@ -29,7 +29,7 @@ flowchart TD
 
 | Gate | Standard |
 | :--- | :--- |
-| **Line Coverage** | **100%** Kover (`minBound(100)`) across all 13 published library modules |
+| **Line + Branch Coverage** | **100%** Kover (`CoverageUnit.LINE` + `CoverageUnit.BRANCH`) across all 13 published library modules |
 | **Binary Compatibility** | Kotlin 2.x `abiValidation()` (`.api` + `.klib.api` dumps) |
 | **API Surface** | `explicitApi()` enforced on all KMP & JVM libraries |
 | **Static Analysis** | Detekt 2 + KtLint (180-col `.editorconfig`) |
