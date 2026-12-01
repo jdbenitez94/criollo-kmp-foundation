@@ -77,16 +77,13 @@ jobs:
           attempt=1
           max=4
           while true; do
-            # Compile JVM + Android library classes CodeQL can extract; skip tests.
+            # KMP modules expose compileKotlinJvm / compileAndroidMain, not `classes`.
+            # JVM-only modules (:testing, :project-conventions) use compileKotlin.
             if ./gradlew \
-              :testing:classes \
-              :result:classes \
-              :runtime:classes \
-              :coroutines:classes \
-              :kryptostore:classes \
-              :kryptostore:crypto:compileKotlinJvm \
-              :kryptostore:crypto:compileAndroidMain \
-              :project-conventions:classes \
+              compileKotlinJvm \
+              compileAndroidMain \
+              :testing:compileKotlin \
+              :project-conventions:compileKotlin \
               --no-daemon \
               --no-configuration-cache \
               -Dorg.gradle.dependency.verification=off; then
