@@ -21,7 +21,22 @@ Implementation: [`KoverLibraryConventionPlugin.kt`](../../build-logic/convention
   — minimum **100%** line coverage (`*-line-coverage`) and **100%** branch coverage (`*-branch-coverage`).
 - `:bom` and `:project-conventions` are outside the merged Kover gate (platform BOM / Gradle plugin).
 - **Exclusions (`KoverExcludes.kt`):** empty module markers (`KryptostoreAndroidMarker`, `KryptostoreMigrateMarker`,
-  `KryptostoreMigrateAndroid`) and Android-framework-only `KeyStore` wrappers (`PlatformCrypto_androidKt*`, `AndroidKeystoreMasterAeadFactory*`).
+  internal `KryptostoreMigrateAndroid`) and Android-framework-only `KeyStore` wrappers (`PlatformCrypto_androidKt*`, `AndroidKeystoreMasterAeadFactory*`).
+- **Annotation toolkit (`:testing`):** `@CoverageExclude(why)`, `@CoverageExclude.Lines(why)`,
+  `@CoverageExclude.Branches(why)` — `why` is required. Wired via `annotatedBy` in Kover filters.
+  Kover 0.9 excludes the whole declaration (LINE+BRANCH); `.Lines` / `.Branches` encode intent for
+  reviewers and future metric-scoped filters.
+
+### Exclusion tiers
+
+| Tier | Allowed | Examples |
+| --- | --- | --- |
+| A – platform / generated | Yes | expect/actual stubs, `*_Generated*`, companions already filtered |
+| B – compiler IR | Thin Compose impl + tests first; function-level annotation only for residual unreachable edges | Compose `$changed` / restart / skip leftovers |
+| C – product logic | No | business / library API that tests can invoke |
+
+Compose guidance: thin implementation → behavioral tests → function-level `@CoverageExclude` last.
+Do **not** file-level exclude Compose facades. Do **not** adopt JaCoCo as the default KMP engine.
 
 ## Commands
 

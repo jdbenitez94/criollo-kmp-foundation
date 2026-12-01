@@ -11,7 +11,8 @@ updated: "2026-12-01"
 
 # Testing Utilities
 
-`dev.jdbenitez94.criollo:testing` provides JUnit 5 extensions, `@Tag` constants, meta-annotations, and packaging assertions.
+`dev.jdbenitez94.criollo:testing` provides JUnit 5 extensions, `@Tag` constants, meta-annotations,
+packaging assertions, and the `@CoverageExclude` toolkit for Kover.
 
 ## Dependency
 
@@ -52,6 +53,20 @@ class SignInViewModelTest {
 | `@IntegrationTest` | `TestTags.INTEGRATION` (`"integration"`) | Targeted by `integrationTest` |
 | `@SlowTest` | `TestTags.SLOW` (`"slow"`) | Long-running tests |
 | `@DockerTest` | `TestTags.DOCKER` (`"docker"`) | Containerized tests |
+
+## `@CoverageExclude`
+
+Surgical Kover exclusions with a required `why` justification (see [`config/kover/README.md`](../../config/kover/README.md)):
+
+```kotlin
+@CoverageExclude(why = "compose-ir residual after thin syncWith")
+fun ComposeFacade(...) { ... }
+
+@CoverageExclude.Lines(why = "platform expect stub")
+@CoverageExclude.Branches(why = "compose restart-group edges")
+```
+
+Prefer thinning Compose APIs and behavioral tests before annotating. Never exclude product/business logic (tier C).
 
 ## `KryptostorePackagingAssertions`
 
