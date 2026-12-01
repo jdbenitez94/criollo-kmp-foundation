@@ -82,11 +82,17 @@ jobs:
               - 'kryptostore/**'
               - 'build-logic/**'
               - 'gradle/libs.versions.toml'
+              - 'gradle/verification-metadata.xml'
+              - '.github/workflows/ci.yml'
               - '.github/actions/setup-android-sdk/**'
+              - '.github/actions/setup-gradle-ci/**'
             kryptostore-crypto:
               - 'kryptostore/crypto/**'
               - 'build-logic/**'
               - 'gradle/libs.versions.toml'
+              - 'gradle/verification-metadata.xml'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/setup-gradle-ci/**'
 
   # Independent of OWASP: a 60-minute NVD timeout must not skip tests.
   build:
@@ -317,13 +323,52 @@ jobs:
       - name: Ensure Android SDK platform 37
         uses: ./.github/actions/setup-android-sdk
 
+      # AGP UTP pulls junit-platform-* from Maven Central; PR runners under load hit 429s.
+      # Warm the device-test configuration before paying for emulator boot.
+      - name: Resolve connectedAndroidDeviceTest classpath (retry Maven 429s)
+        run: |
+          set -euo pipefail
+          attempt=1
+          max=4
+          while true; do
+            # --dry-run still configures and resolves AGP UTP / device-test classpaths.
+            if ./gradlew :kryptostore:crypto:connectedAndroidDeviceTest --dry-run --no-configuration-cache; then
+              exit 0
+            fi
+            if [ "${attempt}" -ge "${max}" ]; then
+              echo "::error::connectedAndroidDeviceTest classpath resolve failed after ${max} attempts"
+              exit 1
+            fi
+            sleep_s=$((attempt * 25))
+            echo "::warning::Classpath resolve failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s (Maven 429 / transient)"
+            sleep "${sleep_s}"
+            attempt=$((attempt + 1))
+          done
+
       - name: connectedAndroidDeviceTest (real Keystore)
         uses: reactivecircus/android-emulator-runner@1dcd0090116d15e7c562f8db72807de5e036a4ed # v2.34.0
         with:
           api-level: 30
           arch: x86_64
           target: google_apis
-          script: ./gradlew :kryptostore:crypto:connectedAndroidDeviceTest --no-configuration-cache
+          # Keep a short retry inside the booted emulator for residual 429s.
+          script: |
+            set -euo pipefail
+            attempt=1
+            max=3
+            while true; do
+              if ./gradlew :kryptostore:crypto:connectedAndroidDeviceTest --no-configuration-cache; then
+                exit 0
+              fi
+              if [ "${attempt}" -ge "${max}" ]; then
+                echo "::error::connectedAndroidDeviceTest failed after ${max} attempts"
+                exit 1
+              fi
+              sleep_s=$((attempt * 20))
+              echo "::warning::connectedAndroidDeviceTest failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s"
+              sleep "${sleep_s}"
+              attempt=$((attempt + 1))
+            done
 
   sbom:
     name: CycloneDX SBOM
