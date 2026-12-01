@@ -93,6 +93,7 @@ jobs:
               - 'gradle/verification-metadata.xml'
               - '.github/workflows/ci.yml'
               - '.github/actions/setup-gradle-ci/**'
+              - 'scripts/ci-connected-android-device-test.sh'
 
   # Independent of OWASP: a 60-minute NVD timeout must not skip tests.
   build:
@@ -351,24 +352,13 @@ jobs:
           api-level: 30
           arch: x86_64
           target: google_apis
-          # Keep a short retry inside the booted emulator for residual 429s.
-          script: |
-            set -euo pipefail
-            attempt=1
-            max=3
-            while true; do
-              if ./gradlew :kryptostore:crypto:connectedAndroidDeviceTest --no-configuration-cache; then
-                exit 0
-              fi
-              if [ "${attempt}" -ge "${max}" ]; then
-                echo "::error::connectedAndroidDeviceTest failed after ${max} attempts"
-                exit 1
-              fi
-              sleep_s=$((attempt * 20))
-              echo "::warning::connectedAndroidDeviceTest failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s"
-              sleep "${sleep_s}"
-              attempt=$((attempt + 1))
-            done
+          # Prefer a known-good Google API image; keep HW accel auto for ubuntu KVM.
+          force-avd-creation: true
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          # android-emulator-runner runs `script` under /usr/bin/sh (dash). Invoke bash
+          # explicitly so retries + pipefail work; do not inline `set -o pipefail` here.
+          script: bash scripts/ci-connected-android-device-test.sh
 
   sbom:
     name: CycloneDX SBOM
