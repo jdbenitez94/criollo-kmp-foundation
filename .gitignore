@@ -93,3 +93,6 @@ site/
 .playwright-mcp/
 .harper-dictionary.txt
 .ssh/
+
+# Third-party Obsidian plugins (local vault only)
+.vault/.obsidian/plugins/

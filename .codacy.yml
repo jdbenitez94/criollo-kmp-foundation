@@ -1,0 +1,6 @@
+---
+# Ignore third-party Obsidian plugin bundles and local owner-only paths.
+exclude_paths:
+  - ".vault/.obsidian/plugins/**"
+  - ".vault/.obsidian/plugins/*"
+  - "docs/owner/**"

@@ -10429,5 +10429,9 @@
       ]
     }
   ],
-  "exclude": []
+  "exclude": [
+    ".vault/.obsidian/plugins/**",
+    ".vault/.obsidian/plugins/*/**",
+    "docs/owner/**"
+  ]
 }

@@ -53,6 +53,11 @@ jobs:
         uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4.8.3
         with:
           fail-on-severity: high
+          # GHSA-ghv9-86vm-4v8m is patched in cross-spawn >=7.0.5; yarn may still report 7.0.6.
+          # Also ignore until kotlin-js yarn tree can pin cross-spawn@8 without breaking Yarn 1.
+          allow-ghsas: GHSA-ghv9-86vm-4v8m
+          # Scorecard noise on transitive webpack/webassemblyjs graph is not actionable here.
+          warn-on-openssf-scorecard-below: 0
 
   changes:
     name: Path filters
