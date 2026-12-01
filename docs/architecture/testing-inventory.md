@@ -38,7 +38,8 @@ Notes:
 
 - `:kryptostore:migrate-android` has **`jvmTest` only** (`LegacyAeadMigrationTest`). There is no `androidHostTest` source set.
 - macOS Keychain paths in `:kryptostore:crypto` need a macOS host (or the `securityOverride` test seam).
-- Real Android Keystore is exercised via instrumentation / device paths; `androidHostTest` swaps `androidMasterAeadFactory` to cover Tink + EncryptedSharedPreferences keyset I/O without Keystore.
+- Real Android Keystore is exercised via instrumentation / device paths; `androidHostTest` swaps
+  `androidMasterAeadFactory` to cover Tink + EncryptedSharedPreferences keyset I/O without Keystore.
 
 ## PR CI (`ci.yml`)
 

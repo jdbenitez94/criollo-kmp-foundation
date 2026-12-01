@@ -82,4 +82,3 @@ flowchart TD
 2. [Testing Architecture](architecture/testing.md) + [Testing Inventory](architecture/testing-inventory.md)
 3. [Adding a Module](guides/adding-a-module.md) + [Documentation Standard](standards/documentation-standard.md)
 4. ADRs / RFCs before changing contracts
-

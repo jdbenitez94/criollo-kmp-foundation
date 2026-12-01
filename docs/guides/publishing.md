@@ -30,7 +30,11 @@ Release and snapshot publishes run through reusable [`publish-maven-central.yml`
 | `snapshots` | `*_snapshot` branches and snapshot `workflow_dispatch` |
 | `github-pages` | Docs deploy from `main` ([`docs.yml`](../../.github/workflows/docs.yml)) |
 
-Repository Environments **`maven-central`** and **`snapshots`** must exist (Settings → Environments). Configure **required reviewers** on those environments so publish jobs wait for approval before signing credentials are used. Prefer short-lived Central Portal user tokens for `OSSRH_USERNAME` / `OSSRH_PASSWORD`; map signing and Portal secrets at **repository** or **environment** scope consistent with your rotation policy.
+Repository Environments **`maven-central`** and **`snapshots`** must exist
+(Settings → Environments). Configure **required reviewers** on those environments so publish jobs
+wait for approval before signing credentials are used. Prefer short-lived Central Portal user tokens
+for `OSSRH_USERNAME` / `OSSRH_PASSWORD`; map signing and Portal secrets at **repository** or
+**environment** scope consistent with your rotation policy.
 
 Publish workflows do **not** read maintainer playbook files under `docs/owner/` (local-only).
 

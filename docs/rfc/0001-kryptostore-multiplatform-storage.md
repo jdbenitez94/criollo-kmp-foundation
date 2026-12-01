@@ -23,6 +23,7 @@ iOS, JVM, JS, and WasmJs without exposing platform-specific storage or crypto AP
 3. `:kryptostore` — `createEncryptedProtoDataStore` and `createPlainProtoDataStore` factories + `IndexedDbStorage` for Web.
 4. `:kryptostore:preferences` — `createEncryptedPreferencesDataStore` and `createPlainPreferencesDataStore`.
 5. `:kryptostore:android` — `Context` property delegates (`encryptedProtoDataStore`, `encryptedPreferencesDataStore`).
-6. `:kryptostore:migrate-android` — `LegacyAeadMigration.decryptUnenveloped` for raw AEAD blobs; plaintext via `allowPlaintextRead`. ESP / `osipxd` remain app-owned (forbidden classpath deps).
+6. `:kryptostore:migrate-android` — `LegacyAeadMigration.decryptUnenveloped` for raw AEAD blobs;
+   plaintext via `allowPlaintextRead`. ESP / `osipxd` remain app-owned (forbidden classpath deps).
 
 For the full specification and G1–G10 checklist, see [KryptoStore Spec](../reference/kryptostore-spec.md).

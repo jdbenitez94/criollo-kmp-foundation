@@ -26,11 +26,11 @@ implementation("dev.jdbenitez94.criollo:ui")
 
 All helpers live in `dev.jdbenitez94.criollo.ui` and use pure Kotlin Multiplatform APIs (no JVM-only `String.format`).
 
-| Function                               | Output format                                               | `Color.Unspecified` fallback |
-|:---------------------------------------|:------------------------------------------------------------|:-----------------------------|
-| `Color.toCssHex(includeAlpha = false)` | `#RRGGBB` or `#RRGGBBAA` (uppercase)                        | `#000000` or `#00000000`     |
-| `Color.toArgbHex()`                    | `AARRGGBB` (uppercase, no `#`)                              | `00000000`                   |
-| `Color.toCssRgba()`                    | `rgba(r, g, b, a)` (`r,g,b` in `0..255`, `a` in `0.0..1.0`) | `rgba(0, 0, 0, 0.0)`         |
+| Function | Output format | `Color.Unspecified` fallback |
+| :--- | :--- | :--- |
+| `Color.toCssHex(includeAlpha = false)` | `#RRGGBB` or `#RRGGBBAA` (uppercase) | `#000000` or `#00000000` |
+| `Color.toArgbHex()` | `AARRGGBB` (uppercase, no `#`) | `00000000` |
+| `Color.toCssRgba()` | `rgba(r, g, b, a)` (`r,g,b` in `0..255`, `a` in `0.0..1.0`) | `rgba(0, 0, 0, 0.0)` |
 
 ```kotlin
 import androidx.compose.ui.graphics.Color
