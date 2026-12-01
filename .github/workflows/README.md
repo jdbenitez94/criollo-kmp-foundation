@@ -7,7 +7,7 @@ CI for the Criollo KMP Foundation monorepo.
 | Job | Purpose |
 | ----- | --------- |
 | `changes` | Path filters (`dorny/paths-filter`) for optional Kryptostore jobs. |
-| `build` | `qualityCheck` + `jvmLibraryTests` + `koverXmlReport`; required Codecov coverage + Test Analytics; best-effort Codacy coverage. Runs **in parallel** with security so an NVD timeout cannot skip tests. Static analysis on Codacy is the GitHub App check, not a CLI upload. |
+| `build` | `qualityCheck` + `jvmLibraryTests` + `koverXmlReport`; required Codecov + Codacy coverage uploads (`fetch-depth: 0` for Codacy git path matching). Runs **in parallel** with security so an NVD timeout cannot skip tests. Static analysis on Codacy is the GitHub App check (`Codacy Static Code Analysis`); Diff Coverage / Variation are **not** required status checks (Codacy never posts them on this repo). |
 | `kryptostore-android-host-test` | `testAndroidHostTest` for crypto / serializers / android when `kryptostore/**` (or shared build deps) changes. |
 | `kryptostore-crypto-macos-jvm-test` | `:kryptostore:crypto:jvmTest` on **macos-15** when `kryptostore/crypto/**` (or shared build deps) changes. |
 | `dependency-review` | GitHub **Dependency Review** on pull requests (`fail-on-severity: high`); complements OWASP without a CycloneDX SBOM job. |

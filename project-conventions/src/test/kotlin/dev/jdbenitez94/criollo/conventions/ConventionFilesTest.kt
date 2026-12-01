@@ -22,6 +22,8 @@ class ConventionFilesTest {
         assertContains(v2, "*Saver")
         assertContains(v1, "MatchingDeclarationName:")
         assertContains(v2, "MatchingDeclarationName:")
+        assertContains(v1, "**/*.*.kt")
+        assertContains(v2, "**/*.*.kt")
         assertTrue(v1.contains("active: true"))
         assertTrue(v2.contains("active: true"))
     }
