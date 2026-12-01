@@ -83,6 +83,28 @@ jobs:
           cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
+      # Cold Docs runners hit the same transient detekt plugin resolve flake as Security.
+      # Warm + retry here; dokkaGenerateHtml itself runs once afterward.
+      - name: Resolve build-logic plugins (retry transient repo failures)
+        if: steps.gradle.outputs.present == 'true'
+        run: |
+          set -euo pipefail
+          attempt=1
+          max=4
+          while true; do
+            if ./gradlew :build-logic:convention:jar --no-configuration-cache; then
+              exit 0
+            fi
+            if [ "${attempt}" -ge "${max}" ]; then
+              echo "::error::Failed to resolve/build build-logic plugins after ${max} attempts"
+              exit 1
+            fi
+            sleep_s=$((attempt * 25))
+            echo "::warning::Plugin resolve failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s"
+            sleep "${sleep_s}"
+            attempt=$((attempt + 1))
+          done
+
       - name: Generate Dokka HTML
         if: steps.gradle.outputs.present == 'true'
         run: ./gradlew dokkaGenerateHtml --configuration-cache --configuration-cache-problems=fail
