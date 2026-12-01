@@ -10430,8 +10430,11 @@
     }
   ],
   "exclude": [
+    ".vault/.obsidian/**",
     ".vault/.obsidian/plugins/**",
     ".vault/.obsidian/plugins/*/**",
+    ".vault/.obsidian/snippets/**",
+    ".vault/.obsidian/themes/**",
     "docs/owner/**"
   ]
 }

@@ -94,5 +94,6 @@ site/
 .harper-dictionary.txt
 .ssh/
 
-# Third-party Obsidian plugins (local vault only)
+# Third-party Obsidian plugins/themes (local vault only)
 .vault/.obsidian/plugins/
+.vault/.obsidian/themes/

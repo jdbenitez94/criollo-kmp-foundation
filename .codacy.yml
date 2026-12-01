@@ -1,6 +1,10 @@
 ---
-# Ignore third-party Obsidian plugin bundles and local owner-only paths.
+# Ignore third-party Obsidian vault chrome and local owner-only paths.
+# Stylelint/Biome otherwise floods PR checks with theme/snippet CSS noise.
 exclude_paths:
+  - ".vault/.obsidian/**"
   - ".vault/.obsidian/plugins/**"
   - ".vault/.obsidian/plugins/*"
+  - ".vault/.obsidian/snippets/**"
+  - ".vault/.obsidian/themes/**"
   - "docs/owner/**"
