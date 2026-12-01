@@ -3,6 +3,12 @@
    <configuration>
       <verify-metadata>true</verify-metadata>
       <verify-signatures>false</verify-signatures>
+      <!-- Plugin Portal and Maven Central publish different bytes for the same detekt
+           plugin-marker POM. Pinning repos alone still races on cold CI; trust the marker
+           file so either origin passes verification. The real plugin JAR stays checksummed. -->
+      <trusted-artifacts>
+         <trust group="dev.detekt" name="dev.detekt.gradle.plugin" version="2.0.0-alpha.6" file="dev.detekt.gradle.plugin-2.0.0-alpha.6.pom"/>
+      </trusted-artifacts>
    </configuration>
    <components>
       <component group="androidx.activity" name="activity" version="1.7.0">
