@@ -85,6 +85,19 @@ runs:
 
         "${sedi[@]}" "s/org.gradle.workers.max=[0-9]*/org.gradle.workers.max=2/" gradle.properties
 
+        # Soften cold-CI Maven Central / Plugin Portal 429s (androidHostTest + Security).
+        # Idempotent: drop prior injections then append once.
+        "${sedi[@]}" '/^systemProp\.org\.gradle\.internal\.repository\.max\.retries=/d' gradle.properties
+        "${sedi[@]}" '/^systemProp\.org\.gradle\.internal\.repository\.initial\.backoff=/d' gradle.properties
+        "${sedi[@]}" '/^systemProp\.org\.gradle\.internal\.http\.connectionTimeout=/d' gradle.properties
+        "${sedi[@]}" '/^systemProp\.org\.gradle\.internal\.http\.socketTimeout=/d' gradle.properties
+        {
+          echo "systemProp.org.gradle.internal.repository.max.retries=6"
+          echo "systemProp.org.gradle.internal.repository.initial.backoff=2000"
+          echo "systemProp.org.gradle.internal.http.connectionTimeout=120000"
+          echo "systemProp.org.gradle.internal.http.socketTimeout=120000"
+        } >> gradle.properties
+
         GRADLE_OPTS="-Dorg.gradle.console=plain -Dfile.encoding=UTF-8"
         echo "GRADLE_OPTS=${GRADLE_OPTS}" >> $GITHUB_ENV
         echo "gradle-opts=${GRADLE_OPTS}" >> $GITHUB_OUTPUT
