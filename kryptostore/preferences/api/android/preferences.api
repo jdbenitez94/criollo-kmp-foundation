@@ -1,0 +1,20 @@
+public final class dev/jdbenitez94/criollo/kryptostore/preferences/PreferencesDataStoreKt {
+	public static final fun createEncryptedPreferencesDataStore (Landroidx/datastore/core/Storage;Ljava/util/List;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Ldev/jdbenitez94/criollo/kryptostore/crypto/StoreRegistry;)Landroidx/datastore/core/DataStore;
+	public static final fun createEncryptedPreferencesDataStore (Ldev/jdbenitez94/criollo/kryptostore/crypto/Cipher;Ldev/jdbenitez94/criollo/kryptostore/serializers/StoreLocator;Ldev/jdbenitez94/criollo/kryptostore/serializers/EncryptedStoreOptions;Ljava/util/List;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Ldev/jdbenitez94/criollo/kryptostore/crypto/StoreRegistry;)Landroidx/datastore/core/DataStore;
+	public static final fun createEncryptedPreferencesDataStore (Ldev/jdbenitez94/criollo/kryptostore/crypto/Cipher;Lkotlin/jvm/functions/Function0;Ldev/jdbenitez94/criollo/kryptostore/serializers/EncryptedStoreOptions;Ljava/util/List;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Ldev/jdbenitez94/criollo/kryptostore/crypto/StoreRegistry;)Landroidx/datastore/core/DataStore;
+	public static synthetic fun createEncryptedPreferencesDataStore$default (Landroidx/datastore/core/Storage;Ljava/util/List;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Ldev/jdbenitez94/criollo/kryptostore/crypto/StoreRegistry;ILjava/lang/Object;)Landroidx/datastore/core/DataStore;
+	public static synthetic fun createEncryptedPreferencesDataStore$default (Ldev/jdbenitez94/criollo/kryptostore/crypto/Cipher;Ldev/jdbenitez94/criollo/kryptostore/serializers/StoreLocator;Ldev/jdbenitez94/criollo/kryptostore/serializers/EncryptedStoreOptions;Ljava/util/List;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Ldev/jdbenitez94/criollo/kryptostore/crypto/StoreRegistry;ILjava/lang/Object;)Landroidx/datastore/core/DataStore;
+	public static synthetic fun createEncryptedPreferencesDataStore$default (Ldev/jdbenitez94/criollo/kryptostore/crypto/Cipher;Lkotlin/jvm/functions/Function0;Ldev/jdbenitez94/criollo/kryptostore/serializers/EncryptedStoreOptions;Ljava/util/List;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;Ldev/jdbenitez94/criollo/kryptostore/crypto/StoreRegistry;ILjava/lang/Object;)Landroidx/datastore/core/DataStore;
+	public static final fun createPlainPreferencesDataStore (Ldev/jdbenitez94/criollo/kryptostore/serializers/StoreLocator;Ljava/util/List;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;)Landroidx/datastore/core/DataStore;
+	public static final fun createPlainPreferencesDataStore (Lkotlin/jvm/functions/Function0;Ljava/util/List;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;)Landroidx/datastore/core/DataStore;
+	public static synthetic fun createPlainPreferencesDataStore$default (Ldev/jdbenitez94/criollo/kryptostore/serializers/StoreLocator;Ljava/util/List;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;ILjava/lang/Object;)Landroidx/datastore/core/DataStore;
+	public static synthetic fun createPlainPreferencesDataStore$default (Lkotlin/jvm/functions/Function0;Ljava/util/List;Landroidx/datastore/core/handlers/ReplaceFileCorruptionHandler;ILjava/lang/Object;)Landroidx/datastore/core/DataStore;
+	public static final fun encryptedPreferencesSerializer (Ldev/jdbenitez94/criollo/kryptostore/crypto/Cipher;Ldev/jdbenitez94/criollo/kryptostore/serializers/EncryptedStoreOptions;)Ldev/jdbenitez94/criollo/kryptostore/serializers/EncryptedPreferencesSerializer;
+	public static synthetic fun encryptedPreferencesSerializer$default (Ldev/jdbenitez94/criollo/kryptostore/crypto/Cipher;Ldev/jdbenitez94/criollo/kryptostore/serializers/EncryptedStoreOptions;ILjava/lang/Object;)Ldev/jdbenitez94/criollo/kryptostore/serializers/EncryptedPreferencesSerializer;
+}
+
+public final class dev/jdbenitez94/criollo/kryptostore/preferences/PreferencesPathKt {
+	public static final field PREFERENCES_PB_EXTENSION Ljava/lang/String;
+	public static final fun requirePreferencesPbExtension (Lokio/Path;)Lokio/Path;
+}
+

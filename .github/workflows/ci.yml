@@ -23,29 +23,101 @@ concurrency:
 
 permissions:
   contents: read
+  pull-requests: read
   security-events: write
 
 env:
   JDK_VERSION: '21'
   JDK_DISTRIBUTION: temurin
   GRADLE_MEMORY: 3072M
-  # Write Gradle User Home cache only on long-lived branches (main/dev), like Saveable.
-  # PRs and feature/* (etc.) are read-only and restore from the PR base branch and/or
-  # the repo default branch (GitHub Actions cache scoping).
-  GRADLE_CACHE_READ_ONLY: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' }}
+  # Write Gradle User Home cache on main/dev pushes and on PRs targeting those branches.
+  # Cold PR runners were failing transient Maven/Plugin Portal resolves ("Could not find"
+  # artifacts that exist) under cache-read-only; feature branches stay read-only.
+  GRADLE_CACHE_READ_ONLY: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' && github.base_ref != 'main' && github.base_ref != 'dev' }}
   OWASP_NVD_DIR: ${{ github.workspace }}/.owasp-nvd
   # Secrets are available on same-repo maintainer PRs and pushes, not Dependabot/forks.
   HAS_REPO_SECRETS: ${{ github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]') }}
+  RUN_HEAVY_JOBS: ${{ github.ref == 'refs/heads/main' || github.base_ref == 'main' }}
 
 jobs:
+  dependency-review:
+    name: Dependency review (PR)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Dependency Review
+        uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4.8.3
+        with:
+          fail-on-severity: high
+          # Transitive yarn pins may still surface advisories until Kotlin/JS re-resolves cleanly.
+          # cross-spawn: GHSA-ghv9-86vm-4v8m (patched >=7.0.5); serialize-javascript: GHSA-5c6j-r48x-rmvq (patched >=7.0.3).
+          allow-ghsas: GHSA-ghv9-86vm-4v8m, GHSA-5c6j-r48x-rmvq
+          # Scorecard noise on transitive webpack/webassemblyjs graph is not actionable here.
+          # Valid input name for dependency-review-action v4.8.3 (was incorrectly *-below).
+          warn-on-openssf-scorecard-level: 0
+
+  changes:
+    name: Path filters
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      kryptostore-android: ${{ steps.filter.outputs.kryptostore-android }}
+      kryptostore-crypto: ${{ steps.filter.outputs.kryptostore-crypto }}
+      supply: ${{ steps.filter.outputs.supply }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed paths
+        uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3.0.2
+        id: filter
+        with:
+          filters: |
+            kryptostore-android:
+              - 'kryptostore/**'
+              - 'build-logic/**'
+              - 'gradle/libs.versions.toml'
+              - 'gradle/verification-metadata.xml'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/setup-android-sdk/**'
+              - '.github/actions/setup-gradle-ci/**'
+              - 'scripts/ci-resolve-build-logic-plugins.sh'
+            kryptostore-crypto:
+              - 'kryptostore/crypto/**'
+              - 'build-logic/**'
+              - 'gradle/libs.versions.toml'
+              - 'gradle/verification-metadata.xml'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/setup-gradle-ci/**'
+              - 'scripts/ci-connected-android-device-test.sh'
+              - 'scripts/ci-resolve-build-logic-plugins.sh'
+            supply:
+              - 'build-logic/**'
+              - 'gradle/**'
+              - '**/build.gradle.kts'
+              - 'settings.gradle.kts'
+              - '.github/workflows/**'
+              - 'scripts/ci-resolve-build-logic-plugins.sh'
+
+  # Gate layer: quality + coverage before platform/supply spend.
   # Independent of OWASP: a 60-minute NVD timeout must not skip tests.
   build:
-    name: Quality, tests, and coverage
+    name: Gate — quality, tests, and coverage
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history so Codacy coverage-reporter can match Jacoco paths to git files
+          # (shallow clones trip JGit and leave Diff Coverage / Variation pending forever).
+          fetch-depth: 0
 
       - name: Require coverage credentials
         if: env.HAS_REPO_SECRETS == 'true'
@@ -55,11 +127,11 @@ jobs:
           CODACY_PROJECT_TOKEN: ${{ secrets.CODACY_PROJECT_TOKEN }}
         run: |
           if [ -z "${CODECOV_TOKEN}" ]; then
-            echo "::error::CODECOV_TOKEN secret is required (see BADGES-SETUP.md)."
+            echo "::error::CODECOV_TOKEN secret is required."
             exit 1
           fi
           if [ -z "${CODACY_API_TOKEN}" ] && [ -z "${CODACY_PROJECT_TOKEN}" ]; then
-            echo "::error::Set GitHub secret CODACY_API_TOKEN or CODACY_PROJECT_TOKEN (see BADGES-SETUP.md)."
+            echo "::error::Set GitHub secret CODACY_API_TOKEN or CODACY_PROJECT_TOKEN."
             exit 1
           fi
 
@@ -75,11 +147,33 @@ jobs:
       - name: Ensure Android SDK platform 37
         uses: ./.github/actions/setup-android-sdk
 
+      # Quality shares the runner storm with SBOM/Security/device jobs; cold resolve of
+      # build-logic plugins (esp. detekt) fails as "plugin was not found" under 429s.
+      - name: Resolve build-logic plugins (retry transient repo failures)
+        id: plugin-resolve
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 6 help
+
       - name: Quality checks and JVM tests
+        id: quality
         run: |
-          ./gradlew qualityCheck jvmLibraryTests koverXmlReport \
-            --configuration-cache \
-            --configuration-cache-problems=fail
+          set -euo pipefail
+          attempt=1
+          max=4
+          while true; do
+            if ./gradlew qualityCheck jvmLibraryTests apiCheck koverVerify koverXmlReport verifyKlibMetadata \
+              --configuration-cache \
+              --configuration-cache-problems=fail; then
+              exit 0
+            fi
+            if [ "${attempt}" -ge "${max}" ]; then
+              echo "::error::Quality Gradle tasks failed after ${max} attempts"
+              exit 1
+            fi
+            sleep_s=$((attempt * 25))
+            echo "::warning::Quality Gradle failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s (transient repo resolve)"
+            sleep "${sleep_s}"
+            attempt=$((attempt + 1))
+          done
 
       - name: Setup Node.js (host Node/Yarn for Kotlin/JS; Gradle download disabled)
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -91,7 +185,11 @@ jobs:
           corepack enable
           corepack prepare yarn@1.22.22 --activate
 
+      - name: Check Kotlin yarn locks
+        run: ./gradlew checkKotlinYarnLocks --no-configuration-cache
+
       - name: Kryptostore JS browser tests (IndexedDB / localStorage)
+        if: env.RUN_HEAVY_JOBS == 'true'
         env:
           CHROME_BIN: /usr/bin/google-chrome
         run: |
@@ -101,8 +199,10 @@ jobs:
             --configuration-cache \
             --configuration-cache-problems=fail
 
+      # Skip when quality never ran (e.g. plugin-resolve flake) so missing reports
+      # do not cascade into Codecov/Codacy failures on top of the root cause.
       - name: Collect JUnit reports
-        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' }}
+        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' && steps.quality.conclusion != 'skipped' }}
         run: |
           set -euo pipefail
           mkdir -p build/reports/junit
@@ -118,7 +218,7 @@ jobs:
           fi
 
       - name: Upload coverage to Codecov
-        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' }}
+        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' && steps.quality.conclusion != 'skipped' }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -128,7 +228,7 @@ jobs:
           fail_ci_if_error: true
 
       - name: Upload test results to Codecov
-        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' }}
+        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' && steps.quality.conclusion != 'skipped' }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -138,8 +238,7 @@ jobs:
           fail_ci_if_error: true
 
       - name: Upload coverage to Codacy
-        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' }}
-        continue-on-error: true
+        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' && steps.quality.conclusion != 'skipped' }}
         uses: codacy/codacy-coverage-reporter-action@89d6c85cfafaec52c72b6c5e8b2878d33104c699 # v1.3.0
         with:
           # Prefer account API token; project-token wins inside the action if both are set.
@@ -150,9 +249,219 @@ jobs:
           language: Kotlin
           force-coverage-parser: jacoco
 
+  kryptostore-android-host-test:
+    name: Kryptostore androidHostTest
+    needs: [changes, build]
+    if: needs.changes.outputs.kryptostore-android == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Gradle for CI
+        uses: ./.github/actions/setup-gradle-ci
+        with:
+          jdk-version: ${{ env.JDK_VERSION }}
+          jdk-distribution: ${{ env.JDK_DISTRIBUTION }}
+          gradle-memory: ${{ env.GRADLE_MEMORY }}
+          cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: Ensure Android SDK platform 37
+        uses: ./.github/actions/setup-android-sdk
+
+      # Cold runners sometimes fail to resolve included-build classpath (Kotlin 2.4.x /
+      # detekt) under Maven Central pressure before androidHostTest even starts.
+      - name: Resolve build-logic plugins (retry transient repo failures)
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 5 help
+
+      - name: androidHostTest (crypto, serializers, android)
+        run: |
+          set -euo pipefail
+          attempt=1
+          max=4
+          while true; do
+            if ./gradlew \
+              :kryptostore:crypto:testAndroidHostTest \
+              :kryptostore:serializers:testAndroidHostTest \
+              :kryptostore:android:testAndroidHostTest \
+              --configuration-cache \
+              --configuration-cache-problems=fail; then
+              exit 0
+            fi
+            if [ "${attempt}" -ge "${max}" ]; then
+              echo "::error::androidHostTest failed after ${max} attempts"
+              exit 1
+            fi
+            sleep_s=$((attempt * 25))
+            echo "::warning::androidHostTest failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s (transient repo resolve)"
+            sleep "${sleep_s}"
+            attempt=$((attempt + 1))
+          done
+
+  kryptostore-crypto-android-device-test:
+    name: Kryptostore crypto Android Keystore (emulator)
+    needs: [changes, build]
+    if: needs.changes.outputs.kryptostore-crypto == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Setup Gradle for CI
+        uses: ./.github/actions/setup-gradle-ci
+        with:
+          jdk-version: ${{ env.JDK_VERSION }}
+          jdk-distribution: ${{ env.JDK_DISTRIBUTION }}
+          gradle-memory: ${{ env.GRADLE_MEMORY }}
+          cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: Ensure Android SDK platform 37
+        uses: ./.github/actions/setup-android-sdk
+
+      # Warm plugins before UTP/device-test resolve; avoids competing cold-configure with SBOM/OWASP.
+      - name: Resolve build-logic plugins (retry transient repo failures)
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 5 help
+
+      # AGP UTP pulls junit-platform-* from Maven Central; PR runners under load hit 429s.
+      # Warm the device-test configuration before paying for emulator boot.
+      - name: Resolve connectedAndroidDeviceTest classpath (retry Maven 429s)
+        run: |
+          set -euo pipefail
+          attempt=1
+          max=6
+          while true; do
+            # --dry-run still configures and resolves AGP UTP / device-test classpaths.
+            if ./gradlew :kryptostore:crypto:connectedAndroidDeviceTest --dry-run --no-configuration-cache; then
+              exit 0
+            fi
+            if [ "${attempt}" -ge "${max}" ]; then
+              echo "::error::connectedAndroidDeviceTest classpath resolve failed after ${max} attempts"
+              exit 1
+            fi
+            sleep_s=$((attempt * 30))
+            echo "::warning::Classpath resolve failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s (Maven 429 / transient)"
+            sleep "${sleep_s}"
+            attempt=$((attempt + 1))
+          done
+
+      - name: connectedAndroidDeviceTest (real Keystore)
+        uses: reactivecircus/android-emulator-runner@1dcd0090116d15e7c562f8db72807de5e036a4ed # v2.34.0
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          # Prefer a known-good Google API image; keep HW accel auto for ubuntu KVM.
+          force-avd-creation: true
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          # android-emulator-runner runs `script` under /usr/bin/sh (dash). Invoke bash
+          # explicitly so retries + pipefail work; do not inline `set -o pipefail` here.
+          script: bash scripts/ci-connected-android-device-test.sh
+
+  sbom:
+    name: CycloneDX SBOM
+    needs: [changes, build]
+    # Push main/dev always; PRs only when supply paths change or base is main.
+    if: |
+      (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')) ||
+      (github.event_name == 'pull_request' && (github.base_ref == 'main' || needs.changes.outputs.supply == 'true'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Gradle for CI
+        uses: ./.github/actions/setup-gradle-ci
+        with:
+          jdk-version: ${{ env.JDK_VERSION }}
+          jdk-distribution: ${{ env.JDK_DISTRIBUTION }}
+          gradle-memory: ${{ env.GRADLE_MEMORY }}
+          cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: Generate CycloneDX BOM
+        # --no-parallel: CycloneDX 2.x + Gradle 9 multi-project config resolution needs an exclusive lock.
+        run: ./gradlew cyclonedxBom --no-configuration-cache --no-parallel
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cyclonedx-sbom
+          path: build/reports/sbom/**
+          if-no-files-found: error
+
+  kryptostore-crypto-macos-jvm-test:
+    name: Kryptostore crypto JVM (macOS Keychain)
+    needs: [changes, build]
+    if: needs.changes.outputs.kryptostore-crypto == 'true'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Gradle for CI
+        uses: ./.github/actions/setup-gradle-ci
+        with:
+          jdk-version: ${{ env.JDK_VERSION }}
+          jdk-distribution: ${{ env.JDK_DISTRIBUTION }}
+          gradle-memory: ${{ env.GRADLE_MEMORY }}
+          cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: JVM tests (@EnabledOnOs MAC Keychain)
+        run: |
+          ./gradlew :kryptostore:crypto:jvmTest \
+            --configuration-cache \
+            --configuration-cache-problems=fail
+
+  kryptostore-crypto-windows-jvm-test:
+    name: Kryptostore crypto JVM (Windows DPAPI)
+    needs: [changes, build]
+    if: needs.changes.outputs.kryptostore-crypto == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Gradle for CI
+        uses: ./.github/actions/setup-gradle-ci
+        with:
+          jdk-version: ${{ env.JDK_VERSION }}
+          jdk-distribution: ${{ env.JDK_DISTRIBUTION }}
+          gradle-memory: ${{ env.GRADLE_MEMORY }}
+          cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: JVM tests (DPAPI master-key path)
+        shell: bash
+        run: |
+          ./gradlew :kryptostore:crypto:jvmTest \
+            --no-configuration-cache
+
   security:
     name: Security scan
-    if: github.event_name == 'push' || (github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository)
+    needs: [changes, build]
+    # Push main/dev always; PR to main always (same-repo); PR to dev only on supply paths.
+    # Skipped on Dependabot and fork PRs (no secrets).
+    if: |
+      (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')) ||
+      (github.event_name == 'pull_request' &&
+       github.actor != 'dependabot[bot]' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       (github.base_ref == 'main' || needs.changes.outputs.supply == 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -164,7 +473,7 @@ jobs:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
           if [ -z "${NVD_API_KEY}" ]; then
-            echo "::error::NVD_API_KEY secret is required for OWASP Dependency Check (see BADGES-SETUP.md). Without it, NVD updates are heavily rate-limited."
+            echo "::error::NVD_API_KEY secret is required for OWASP Dependency Check. Without it, NVD updates are heavily rate-limited."
             exit 1
           fi
 
@@ -189,6 +498,12 @@ jobs:
           gradle-memory: ${{ env.GRADLE_MEMORY }}
           cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      # Cold runners occasionally fail to resolve included-build plugins (dev.detekt)
+      # under Maven Central / Plugin Portal pressure. Warm + retry here only — do not
+      # retry dependencyCheckAnalyze itself so real CVSS>=7 findings still fail once.
+      - name: Resolve build-logic plugins (retry transient repo failures)
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 5 :build-logic:convention:jar
 
       - name: OWASP Dependency Check
         env:

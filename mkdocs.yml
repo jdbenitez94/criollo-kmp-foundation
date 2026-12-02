@@ -1,12 +1,27 @@
 site_name: Criollo KMP Foundation
 site_description: Kotlin Multiplatform foundation libraries — keyed TaskScope and shared infrastructure.
-site_url: https://jdbenitez94.github.io/criollo-kmp-foundation/
+site_url: https://criollo-kmp-foundation.jdbenitez94.dev/
 repo_url: https://github.com/jdbenitez94/criollo-kmp-foundation
 repo_name: jdbenitez94/criollo-kmp-foundation
 
 theme:
   name: material
   language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
   features:
     - navigation.sections
     - navigation.top
@@ -14,32 +29,65 @@ theme:
     - content.code.copy
 
 nav:
-  - Home: index.md
+  - Getting Started:
+      - Home: index.md
+      - Quick Start: guides/quick-start.md
+      - Knowledge Base MOC: README.md
+  - Features:
+      - Managed Tasks (TaskScope): features/managed-tasks.md
+      - Outcome & Loadable: features/outcome-and-loadable.md
+      - Runtime & Retry: features/runtime-retry.md
+      - KryptoStore Crypto: features/kryptostore-crypto.md
+      - KryptoStore Migration: features/kryptostore-migration.md
+      - UI Color Utilities: features/ui-color-utilities.md
+      - Testing Utilities: features/testing-utilities.md
+      - Project Conventions: features/project-conventions.md
   - Guides:
-      - Managed tasks: managed-tasks.md
-      - Flow Result: result.md
-      - Runtime retry: runtime.md
-      - Testing: testing.md
-      - Project conventions: project-conventions.md
-      - JS / Wasm: js-wasm.md
-      - Adding a module: adding-a-module.md
-      - Publishing: publishing.md
-      - KryptoStore crypto: kryptostore-crypto.md
-      - KryptoStore migration: kryptostore-migration.md
-      - KryptoStore completion: kryptostore-complete.md
-      - KryptoStore dogfood: kryptostore-dogfood-saveable.md
-      - KryptoStore spec: spec-final-kryptostore.md
-  - Contributing:
-      - Contributing: contributing.md
-      - Commit conventions: commit-conventions.md
-  - API reference: api.md
+      - JS & Wasm: guides/js-and-wasm.md
+      - Adding a Module: guides/adding-a-module.md
+      - Contributing: guides/contributing.md
+      - Scripts & Tooling: guides/scripts-and-tooling.md
+  - Reference:
+      - Artifact Matrix: reference/artifact-matrix.md
+      - API Reference: reference/api-reference.md
+      - KryptoStore Spec: reference/kryptostore-spec.md
+  - Architecture:
+      - Core Internals: architecture/core.md
+      - KryptoStore Architecture: architecture/kryptostore-architecture.md
+      - Testing Strategy: architecture/testing.md
+      - Testing Inventory: architecture/testing-inventory.md
+      - Repository Structure: architecture/repository-structure.md
+  - ADRs & RFCs:
+      - "ADR 0001 · Domain & Outcome": adr/0001-domain-migration-and-outcome-rename.md
+      - "ADR 0002 · KryptoStore Envelope": adr/0002-kryptostore-envelope-encryption-and-key-rotation.md
+      - "ADR 0003 · Test Tags & Conventions": adr/0003-junit5-test-tags-and-project-conventions.md
+      - "RFC 0001 · KryptoStore Storage": rfc/0001-kryptostore-multiplatform-storage.md
+  - Standards:
+      - Documentation Standard: standards/documentation-standard.md
 
 markdown_extensions:
   - admonition
   - tables
   - toc:
       permalink: true
-  - pymdownx.superfences
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
 
 plugins:
   - search
+
+copyright: Created by Joaquín Daniel Benítez
+
+extra:
+  social:
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/jdbenitez94
+      name: Joaquín Daniel Benítez on LinkedIn

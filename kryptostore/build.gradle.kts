@@ -11,6 +11,9 @@ kotlin {
             api(libs.androidx.datastore.core.okio)
             implementation(libs.org.jetbrains.kotlinx.serialization.protobuf)
         }
+        jvmTest {
+            resources.srcDir("src/webMain/resources")
+        }
         jvmTest.dependencies {
             implementation(libs.com.squareup.okio.fakefilesystem)
         }

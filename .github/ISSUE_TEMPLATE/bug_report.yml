@@ -1,0 +1,33 @@
+name: Bug Report
+description: Report a bug in Criollo KMP Foundation
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: Clear and concise description of what went wrong.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Criollo version
+      placeholder: "e.g. 0.2.1"
+    validations:
+      required: true
+  - type: input
+    id: targets
+    attributes:
+      label: Affected KMP targets
+      placeholder: "e.g. Android, iOS, JVM, JS, Wasm"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Code snippet or steps to reproduce.
+    validations:
+      required: true
