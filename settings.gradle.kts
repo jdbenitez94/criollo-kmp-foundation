@@ -21,7 +21,7 @@ gradle.beforeProject {
             gradlePluginPortal()
         }
         dependencies {
-            classpath("io.github.jdbenitez94.criollo.kmp.foundation.buildlogic:convention")
+            classpath("dev.jdbenitez94.criollo.buildlogic:convention")
         }
     }
 }
@@ -115,6 +115,7 @@ include(":kryptostore:serializers")
 include(":kryptostore:preferences")
 include(":kryptostore:android")
 include(":kryptostore:migrate-android")
+include(":ui")
 include(":testing")
 include(":project-conventions")
 

@@ -1,0 +1,39 @@
+## Copy to local.properties and adjust paths for your machine.
+# cp local.properties.example local.properties
+#
+## This file must *NOT* be checked into Version Control Systems.
+#
+# ==============================================================================
+# BUILD PERFORMANCE (optional)
+# ==============================================================================
+# criollo.ios.parallelNativeLinks=true
+#   Disables serialized iOS link tasks (RootPlugin). Use on 24GB+ RAM machines only.
+
+# ==============================================================================
+# ANDROID SDK
+# ==============================================================================
+sdk.dir=/Users/yourUser/Library/Android/sdk
+
+# ==============================================================================
+# Maven Central Sonatype Credentials
+# ==============================================================================
+mavenCentralUsername=your-username
+mavenCentralPassword=your-password
+
+# ==============================================================================
+# GPG Signing Credentials
+# ==============================================================================
+signing.required=false
+signing.enable=false
+# signing.keyId=your-key-id
+# signing.password=your-password
+# signing.secretKeyRingFile=config/secret-key-ring.gpg
+
+# ==============================================================================
+# CI / Coverage / Security
+# ==============================================================================
+# codecovRepositoryToken=
+# codacyProjectToken=
+# codacyApiToken=
+# nvdApiKey=
+# gradleEncryptionKey=

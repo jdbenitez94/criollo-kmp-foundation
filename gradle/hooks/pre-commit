@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -e
+set -eo pipefail
 
 echo "=========================================="
 echo "criollo-kmp-foundation pre-commit quality checks"
@@ -13,13 +13,13 @@ cd "$REPO_DIR" || exit 1
 LOG_DIR="$REPO_DIR/build/hooks/logs"
 mkdir -p "$LOG_DIR"
 
-echo "Step 1/3: Running ktlintFormat..."
+echo "Step 1/4: Running ktlintFormat..."
 STAGED_KOTLIN_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.kts?$' || true)
 
 KTLINT_FORMAT_EXIT_CODE=0
 # Do not override org.gradle.jvmargs here — a tiny MaxMetaspaceSize OOMs KMP/iOS
 # compiles pulled in by formatting tasks. Use gradle.properties instead.
-./gradlew ktlintFormat --no-daemon >"$LOG_DIR/ktlint-format.log" 2>&1 || KTLINT_FORMAT_EXIT_CODE=$?
+./gradlew ktlintFormat 2>&1 | tee "$LOG_DIR/ktlint-format.log" || KTLINT_FORMAT_EXIT_CODE=$?
 
 if [ $KTLINT_FORMAT_EXIT_CODE -ne 0 ]; then
   if grep -qE "(error|Error|FAILED|failed)" "$LOG_DIR/ktlint-format.log"; then
@@ -52,22 +52,34 @@ if [ -n "$STAGED_KOTLIN_FILES" ]; then
   fi
 fi
 
-echo "Step 2/3: Running ktlintCheck..."
-if ! ./gradlew ktlintCheck --no-daemon >"$LOG_DIR/ktlint-check.log" 2>&1; then
+echo "Step 2/4: Running ktlintCheck..."
+if ! ./gradlew ktlintCheck 2>&1 | tee "$LOG_DIR/ktlint-check.log"; then
   echo "ERROR: ktlintCheck failed"
   echo "See: $LOG_DIR/ktlint-check.log"
   echo "Fix: ./gradlew ktlintFormat"
   exit 1
 fi
 
-echo "Step 3/3: Running detekt (non-blocking baseline)..."
+echo "Step 3/4: Running detekt (non-blocking baseline)..."
 DETEKT_EXIT_CODE=0
-./gradlew detekt --no-daemon >"$LOG_DIR/detekt.log" 2>&1 || DETEKT_EXIT_CODE=$?
+./gradlew detekt 2>&1 | tee "$LOG_DIR/detekt.log" || DETEKT_EXIT_CODE=$?
 if [ $DETEKT_EXIT_CODE -ne 0 ]; then
   echo "WARN: detekt reported issues (non-blocking)"
   echo "See: $LOG_DIR/detekt.log"
 else
   echo "OK: detekt passed"
+fi
+
+echo "Step 4/4: Syncing Obsidian docs filter (when Markdown is staged)..."
+STAGED_MD_FILES=$(git diff --cached --name-only --diff-filter=ACMDR | grep -E '\.md$' || true)
+if [ -n "$STAGED_MD_FILES" ]; then
+  if ./gradlew syncObsidianDocsFilter 2>&1 | tee "$LOG_DIR/obsidian-sync.log"; then
+    echo "OK: Obsidian vault (.vault/) and docs filter synced"
+  else
+    echo "WARN: syncObsidianDocsFilter failed (see $LOG_DIR/obsidian-sync.log)"
+  fi
+else
+  echo "OK: no staged Markdown changes; skipping Obsidian docs filter sync"
 fi
 
 echo ""

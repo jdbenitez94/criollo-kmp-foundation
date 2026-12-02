@@ -2,7 +2,7 @@
 #
 # Hard ruleset protects `main` + `dev`. Sync authenticates as the write Deploy Key
 # `dev-tip-sync`, which has ruleset DeployKey bypass (Actions app cannot).
-# Secret: DEV_SYNC_SSH_KEY (private key). See docs/contributing.md.
+# Secret: DEV_SYNC_SSH_KEY (private key). See docs/guides/contributing.md.
 name: Sync `dev` to `main` tip
 
 on:
@@ -28,7 +28,7 @@ jobs:
           DEV_SYNC_SSH_KEY: ${{ secrets.DEV_SYNC_SSH_KEY }}
         run: |
           if [ -z "${DEV_SYNC_SSH_KEY}" ]; then
-            echo "::error::Secret DEV_SYNC_SSH_KEY is required (private half of write Deploy Key with ruleset bypass). See docs/contributing.md."
+            echo "::error::Secret DEV_SYNC_SSH_KEY is required (private half of write Deploy Key with ruleset bypass). See docs/guides/contributing.md."
             exit 1
           fi
 

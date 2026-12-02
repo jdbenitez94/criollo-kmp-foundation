@@ -1,0 +1,11 @@
+{
+  "nodes": [
+    { "id": "taskscope", "type": "text", "text": "**TaskScope**\nSkipIfActive / ReplaceActive / Debounce", "x": -220, "y": 0, "width": 260, "height": 90 },
+    { "id": "outcome", "type": "text", "text": "**Outcome<T> & Loadable<T>**\nasOutcome() / toOutcome() / asLoadable()", "x": 120, "y": 0, "width": 280, "height": 90 },
+    { "id": "runtime", "type": "text", "text": "**Runtime**\nretryWithBackoff / runCatchingCancellable", "x": -40, "y": 150, "width": 280, "height": 90 }
+  ],
+  "edges": [
+    { "id": "e1", "fromNode": "taskscope", "fromSide": "bottom", "toNode": "runtime", "toSide": "top" },
+    { "id": "e2", "fromNode": "outcome", "fromSide": "bottom", "toNode": "runtime", "toSide": "top" }
+  ]
+}

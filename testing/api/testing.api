@@ -1,0 +1,51 @@
+public abstract interface annotation class dev/jdbenitez94/criollo/testing/CoverageExclude : java/lang/annotation/Annotation {
+	public abstract fun why ()Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/jdbenitez94/criollo/testing/CoverageExclude$Branches : java/lang/annotation/Annotation {
+	public abstract fun why ()Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/jdbenitez94/criollo/testing/CoverageExclude$Lines : java/lang/annotation/Annotation {
+	public abstract fun why ()Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/jdbenitez94/criollo/testing/DockerTest : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class dev/jdbenitez94/criollo/testing/IntegrationTest : java/lang/annotation/Annotation {
+}
+
+public final class dev/jdbenitez94/criollo/testing/KryptostorePackagingAssertions {
+	public static final field INSTANCE Ldev/jdbenitez94/criollo/testing/KryptostorePackagingAssertions;
+	public final fun assertFoundationKryptostorePackage (Ljava/lang/String;)V
+	public final fun assertJvmClasspathExcludesForbiddenArtifacts (Ljava/lang/String;Ljava/util/List;)V
+	public static synthetic fun assertJvmClasspathExcludesForbiddenArtifacts$default (Ldev/jdbenitez94/criollo/testing/KryptostorePackagingAssertions;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)V
+}
+
+public abstract interface annotation class dev/jdbenitez94/criollo/testing/MainTestDispatcher : java/lang/annotation/Annotation {
+}
+
+public final class dev/jdbenitez94/criollo/testing/MainTestDispatcherExtension : org/junit/jupiter/api/extension/AfterEachCallback, org/junit/jupiter/api/extension/BeforeEachCallback {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun afterEach (Lorg/junit/jupiter/api/extension/ExtensionContext;)V
+	public fun beforeEach (Lorg/junit/jupiter/api/extension/ExtensionContext;)V
+	public final fun getDispatcher ()Lkotlinx/coroutines/test/TestDispatcher;
+}
+
+public abstract interface annotation class dev/jdbenitez94/criollo/testing/RobolectricTest : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class dev/jdbenitez94/criollo/testing/SlowTest : java/lang/annotation/Annotation {
+}
+
+public final class dev/jdbenitez94/criollo/testing/TestTags {
+	public static final field DOCKER Ljava/lang/String;
+	public static final field INSTANCE Ldev/jdbenitez94/criollo/testing/TestTags;
+	public static final field INTEGRATION Ljava/lang/String;
+	public static final field ROBOLECTRIC Ljava/lang/String;
+	public static final field SLOW Ljava/lang/String;
+}
+
