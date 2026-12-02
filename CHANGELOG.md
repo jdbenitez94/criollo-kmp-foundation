@@ -14,6 +14,13 @@
 * **kryptostore:** keep `ByteArray` pinned across `SecRandomCopyBytes` and reject unknown non-legacy key IDs on iOS
 * **kryptostore:** deduplicate concurrent `ensureKeyring` calls per `appId` in the WebCrypto worker
 
+## [0.2.2](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.1...v0.2.2) (2026-12-02)
+
+
+### Features
+
+* coverage toolkit, crypto hardening, and CI polish ([4384882](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/43848829a88f6bb4d7295cdf3200390a9309d31c))
+
 ## [0.2.1](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.0...v0.2.1) (2026-11-12)
 
 ### Bug Fixes
