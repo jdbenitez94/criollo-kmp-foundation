@@ -79,6 +79,8 @@ jobs:
           while true; do
             # KMP modules expose compileKotlinJvm / compileAndroidMain, not `classes`.
             # JVM-only modules (:testing, :project-conventions) use compileKotlin.
+            # --rerun-tasks --no-build-cache: warm Actions Gradle caches otherwise yield
+            # FROM-CACHE compiles and CodeQL reports "could not process any Java/Kotlin".
             if ./gradlew \
               compileKotlinJvm \
               compileAndroidMain \
@@ -86,6 +88,8 @@ jobs:
               :project-conventions:compileKotlin \
               --no-daemon \
               --no-configuration-cache \
+              --no-build-cache \
+              --rerun-tasks \
               -Dorg.gradle.dependency.verification=off; then
               exit 0
             fi
