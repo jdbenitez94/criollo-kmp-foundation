@@ -1,4 +1,4 @@
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.libsVersion
+import dev.jdbenitez94.criollo.buildlogic.libsVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure

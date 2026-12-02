@@ -14,7 +14,7 @@ build-logic/
     ├── build.gradle.kts     # kotlin-dsl + gradlePlugin { ... }
     └── src/main/kotlin/
         ├── *Plugin.kt       # convention plugins (default package, stable implementationClass names)
-        └── io/github/jdbenitez94/criollo/kmp/foundation/buildlogic/
+        └── dev/jdbenitez94/criollo/buildlogic/
             ├── BuildLogicExtensions.kt   # libs + libsVersion()
             ├── SemVer.kt                 # validateSemVer()
             ├── ProjectConfig.kt          # identity, artifacts, publishing metadata
@@ -63,9 +63,9 @@ Catalog aliases in [`gradle/libs.versions.toml`](../gradle/libs.versions.toml) u
 - **`validateSemVer(version)`** — fail-fast SemVer check (used by `RootPlugin` on `ProjectConfig.version`).
 
 ```kotlin
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.ProjectConfig
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.libsVersion
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.validateSemVer
+import dev.jdbenitez94.criollo.buildlogic.ProjectConfig
+import dev.jdbenitez94.criollo.buildlogic.libsVersion
+import dev.jdbenitez94.criollo.buildlogic.validateSemVer
 ```
 
 ## Detekt dual-stack (v1 + v2)

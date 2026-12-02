@@ -1,5 +1,5 @@
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.ProjectConfig
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.criolloResolvedVersion
+import dev.jdbenitez94.criollo.buildlogic.ProjectConfig
+import dev.jdbenitez94.criollo.buildlogic.criolloResolvedVersion
 import org.gradle.api.publish.maven.MavenPublication
 
 plugins {
@@ -23,6 +23,7 @@ dependencies {
         api(project(":kryptostore:preferences"))
         api(project(":kryptostore:android"))
         api(project(":kryptostore:migrate-android"))
+        api(project(":ui"))
         api(project(":testing"))
         api(project(":project-conventions"))
 

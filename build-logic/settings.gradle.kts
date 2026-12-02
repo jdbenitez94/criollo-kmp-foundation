@@ -2,6 +2,8 @@
 
 pluginManagement {
     repositories {
+        // Maven Central first: Plugin Portal republishes a different detekt plugin-marker POM.
+        // verification-metadata trusts that marker file so either origin still verifies.
         mavenCentral()
         google()
         gradlePluginPortal()
@@ -11,9 +13,9 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        gradlePluginPortal()
         mavenCentral()
         google()
+        gradlePluginPortal()
     }
     versionCatalogs {
         create("libs") {

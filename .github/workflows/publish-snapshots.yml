@@ -1,11 +1,12 @@
-# Publish next-patch -SNAPSHOT artifacts from `dev` to Central Portal snapshots.
+# Publish next-patch -SNAPSHOT artifacts from `*_snapshot` branches to Central Portal snapshots.
 # Does not tag or create GitHub Releases. Consumers need the snapshots repository.
 name: Publish snapshots
 
 on:
   push:
     branches:
-      - dev
+      - '*_snapshot'
+      - '**/*_snapshot'
     paths-ignore:
       - 'docs/**'
       - '**/*.md'

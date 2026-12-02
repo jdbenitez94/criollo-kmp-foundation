@@ -8,7 +8,7 @@ plugins {
 }
 
 // Must match ProjectConfig.BuildLogic.group
-group = "io.github.jdbenitez94.criollo.kmp.foundation.buildlogic"
+group = "dev.jdbenitez94.criollo.buildlogic"
 version = "0.1.0"
 
 java {

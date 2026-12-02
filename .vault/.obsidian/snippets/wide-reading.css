@@ -1,0 +1,4 @@
+/* Wider readable line width for tables and code blocks in Obsidian. */
+body {
+  --file-line-width: 980px;
+}
