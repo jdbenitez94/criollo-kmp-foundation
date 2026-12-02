@@ -14,6 +14,13 @@ updated: "2026-12-01"
 
 Thank you for contributing to Criollo KMP Foundation. Every pull request is validated against strict compiler, ABI, coverage, and static-analysis gates.
 
+## Licensing & Contributions
+
+Criollo KMP Foundation is licensed under the **Apache License, Version 2.0** (see `LICENSE` and `NOTICE` in the repository root).
+
+- **Inbound = Outbound (Apache 2.0 Section 5):** Any contribution intentionally submitted for inclusion is licensed under the Apache License, Version 2.0, without any additional terms or conditions.
+- **Developer Certificate of Origin (DCO 1.1):** By submitting a pull request, you certify that you have the right to submit the code under the Apache License 2.0. Sign off every commit with `git commit -s` (adds `Signed-off-by: Your Name <you@example.com>`). The repository enables `web_commit_signoff_required` on GitHub.
+
 ## Prerequisites
 
 - **JDK 21 (Temurin):** Required for Gradle JVM (`-XX:+UseZGC`) and Kotlin/JVM toolchains.

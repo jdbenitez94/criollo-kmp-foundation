@@ -9,11 +9,16 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+/** Idle vs running state for a [TaskKey] registered in a [TaskScope]. */
 public enum class TaskJobState {
+    /** No active job is registered for the key. */
     Idle,
+
+    /** A job for the key is currently running. */
     Running,
 }
 
+/** Observes Idle/Running updates for [key] in this [TaskScope]. */
 public fun TaskScope.taskState(key: TaskKey): StateFlow<TaskJobState> {
     if (this is StatefulTaskScope) return taskState(key)
     error("taskState requires TaskScope created via TaskScope(coroutineScope)")
