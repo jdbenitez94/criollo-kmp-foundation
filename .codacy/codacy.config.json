@@ -10440,6 +10440,7 @@
     "kotlin-js-store/**",
     "config/dokka/**",
     "**/yarn.lock",
+    "scripts/suggest-squash-message.py",
     "**/jvmTest/**",
     "**/androidHostTest/**",
     "coroutines/src/jsMain/**",

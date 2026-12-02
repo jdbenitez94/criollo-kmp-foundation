@@ -12,6 +12,8 @@ exclude_paths:
   - "kotlin-js-store/**"
   - "config/dokka/**"
   - "**/yarn.lock"
+  # Advisory Actions helper (must invoke gh/git/HTTPS); not product library source.
+  - "scripts/suggest-squash-message.py"
   - "**/jvmTest/**"
   - "**/androidHostTest/**"
   - "**/androidDeviceTest/**"

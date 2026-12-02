@@ -1,8 +1,13 @@
 # Pull Request
 
+## Summary
+
+<!-- Required. For PRs into main, title + this body become the squash commit (PR_TITLE / PR_BODY).
+     Use a Conventional Commits title (feat/fix if a Central release is intended). -->
+
 ## Description
 
-<!-- What does this PR change and why? -->
+<!-- Extra context if needed beyond Summary. -->
 
 ## Type of change
 
@@ -42,3 +47,5 @@
 ## Notes for reviewers
 
 <!-- Optional focus areas -->
+
+<!-- When SUGGEST_SQUASH_ENABLED=true + GEMINI_API_KEY: /suggest-squash then /accept-squash-message -->

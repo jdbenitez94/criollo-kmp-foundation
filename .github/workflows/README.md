@@ -4,17 +4,20 @@ CI for the Criollo KMP Foundation monorepo.
 
 ## Workflow: `ci.yml`
 
-| Job | Purpose |
-| ----- | --------- |
-| `changes` | Path filters (`dorny/paths-filter`) for optional Kryptostore jobs. |
-| `build` | `qualityCheck` + `jvmLibraryTests` + `koverXmlReport`; required Codecov + Codacy coverage uploads (`fetch-depth: 0` for Codacy git path matching). Runs **in parallel** with security so an NVD timeout cannot skip tests. Static analysis on Codacy is the GitHub App check (`Codacy Static Code Analysis`); Diff Coverage / Variation are **not** required status checks (Codacy never posts them on this repo). |
-| `kryptostore-android-host-test` | `testAndroidHostTest` for crypto / serializers / android when `kryptostore/**` (or shared build deps) changes. |
-| `kryptostore-crypto-android-device-test` | Emulator `connectedAndroidDeviceTest` for real Android Keystore when `kryptostore/crypto/**` changes. |
-| `kryptostore-crypto-macos-jvm-test` | `:kryptostore:crypto:jvmTest` on **macos-15** when `kryptostore/crypto/**` (or shared build deps) changes. |
-| `kryptostore-crypto-windows-jvm-test` | `:kryptostore:crypto:jvmTest` on **windows-2025** (real DPAPI) when `kryptostore/crypto/**` changes. |
-| `sbom` | CycloneDX JSON BOM (`./gradlew cyclonedxBom`) uploaded as `cyclonedx-sbom` artifact. |
-| `dependency-review` | GitHub **Dependency Review** on pull requests (`fail-on-severity: high`); complements OWASP + CycloneDX SBOM. |
-| `security` | OWASP `dependencyCheckAnalyze` (`failBuildOnCVSS=7.0`) on **`main` and `dev`**. Dedicated Actions cache for the NVD DB (`OWASP_NVD_DIR`); skipped on Dependabot and fork PRs (no secrets). |
+Three layers: **gate → platform → supply**. Platform and supply jobs `needs` the gate (`build`) so
+quality fails fast before emulator/macOS/Windows/SBOM/OWASP spend.
+
+| Job | Layer | Purpose |
+| ----- | ----- | --------- |
+| `changes` | — | Path filters (`dorny/paths-filter`) for Kryptostore + `supply` paths. |
+| `build` | Gate | `qualityCheck` + `jvmLibraryTests` + `koverXmlReport`; required Codecov + Codacy coverage uploads (`fetch-depth: 0` for Codacy git path matching). Static analysis on Codacy is the GitHub App check (`Codacy Static Code Analysis`); Diff Coverage / Variation are **not** required status checks. |
+| `kryptostore-android-host-test` | Platform | `testAndroidHostTest` when `kryptostore/**` (or shared build deps) changes; waits for gate. |
+| `kryptostore-crypto-android-device-test` | Platform | Emulator Keystore when `kryptostore/crypto/**` changes; waits for gate. |
+| `kryptostore-crypto-macos-jvm-test` | Platform | `:kryptostore:crypto:jvmTest` on **macos-15**; waits for gate. |
+| `kryptostore-crypto-windows-jvm-test` | Platform | `:kryptostore:crypto:jvmTest` on **windows-2025** (DPAPI); waits for gate. |
+| `sbom` | Supply | CycloneDX BOM on push `main`/`dev`; on PRs when `supply` paths change or base is `main`. |
+| `dependency-review` | — | GitHub **Dependency Review** on PRs (`fail-on-severity: high`). |
+| `security` | Supply | OWASP `dependencyCheckAnalyze` (`failBuildOnCVSS=7.0`); same cadence as SBOM; skipped Dependabot/forks. |
 
 Required secrets: `CODECOV_TOKEN`, `CODACY_API_TOKEN` (or `CODACY_PROJECT_TOKEN`),
 `GRADLE_ENCRYPTION_KEY`, `NVD_API_KEY`.
@@ -88,6 +91,7 @@ Third-party actions use immutable commit SHAs with a version comment for humans,
 | `CODACY_PROJECT_TOKEN` | Codacy project token (fallback if `CODACY_API_TOKEN` is unset) |
 | `GRADLE_ENCRYPTION_KEY` | Encrypts Gradle configuration-cache entries in Actions cache (required for warm CC) |
 | `NVD_API_KEY` | NIST NVD API key for OWASP Dependency Check (required; avoids multi-minute rate limits) |
+| `GEMINI_API_KEY` | Google AI Studio key for `suggest-squash-message.yml` (only when `SUGGEST_SQUASH_ENABLED=true`) |
 | `DEV_SYNC_SSH_KEY` | Private half of write Deploy Key `dev-tip-sync` (ruleset DeployKey bypass) to force-align `dev` → `main` tip |
 
 ### Deploy Key scope (`dev-tip-sync`)
@@ -97,13 +101,31 @@ Third-party actions use immutable commit SHAs with a version comment for humans,
 - **Ruleset:** deploy key is allow-listed for Deploy Key bypass on the branch protection ruleset protecting `dev`.
 - **Rotation:** revoke the key under repo Settings → Deploy keys, generate a new pair, update `DEV_SYNC_SSH_KEY`. See [Contributing](../../docs/guides/contributing.md#dev-tip-sync-maintainers).
 
-Publish jobs use GitHub Environments **`maven-central`** (releases) and **`snapshots`** (SNAPSHOT branches); configure required reviewers in repo Settings → Environments. See [Publishing](../../docs/guides/publishing.md#github-environments-maintainers).
+Publish jobs use GitHub Environments **`maven-central`** (releases) and **`snapshots`** (SNAPSHOT branches).
+**`maven-central`** has Required reviewers: after release-please creates the tag/Release, the publish job
+waits for **Approve deployment**. `snapshots` stays unattended. See [Publishing](../../docs/guides/publishing.md#github-environments-maintainers).
+
+## Workflow: `suggest-squash-message.yml`
+
+Advisory (never required). Proposes a Conventional Commits squash title/body via Gemini
+(Google AI Studio) and can apply it with `/accept-squash-message`.
+
+| Gate | Value |
+| ---- | ----- |
+| Variable `SUGGEST_SQUASH_ENABLED` | Must be exact `true` (shipped `false`) |
+| Secret `GEMINI_API_KEY` | Google AI Studio API key (only needed when enabled) |
+
+Commands on PRs targeting `main`/`dev`: `/suggest-squash`, `/accept-squash-message`.
+Auto-suggest on large PRs into `main` (≥15 commits) when enabled.
+
+Squash merge uses **PR title + PR body** (`PR_TITLE` / `PR_BODY`). See [Contributing — Merging to main](../../docs/guides/contributing.md#merging-to-main).
 
 ## Variables (release)
 
 | Variable | Description |
 | ---------- | ------------- |
 | `MAVEN_CENTRAL_NAMESPACE` | Portal namespace for finalize step (e.g. `dev.jdbenitez94`) |
+| `SUGGEST_SQUASH_ENABLED` | `true` to enable suggest-squash workflow; otherwise off |
 
 Publish URL is the Portal OSSRH staging API
 (`ossrh-staging-api.central.sonatype.com`) for **snapshots only**. Releases publish to a

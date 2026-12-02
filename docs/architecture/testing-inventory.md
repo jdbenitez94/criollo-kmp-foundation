@@ -41,16 +41,23 @@ Notes:
 - Real Android Keystore is exercised via instrumentation / device paths; `androidHostTest` swaps
   `androidMasterAeadFactory` to cover Tink + EncryptedSharedPreferences keyset I/O without Keystore.
 
-## PR CI (`ci.yml`)
+## PR CI (`ci.yml`) — gate → platform → supply
 
-| Suite | When it runs |
-| :--- | :---: |
-| `qualityCheck` + `jvmLibraryTests` + `apiCheck` + `koverVerify` (Ubuntu) | Always |
-| `testAndroidHostTest` (crypto / serializers / android) | Path-filter: `kryptostore/**`, shared `build-logic/**`, `gradle/libs.versions.toml`, Android SDK action |
-| `:kryptostore:crypto:jvmTest` on **macos-15** (`@EnabledOnOs(OS.MAC)` Keychain) | Path-filter: `kryptostore/crypto/**`, shared `build-logic/**`, `gradle/libs.versions.toml` |
-| `kryptostoreJsBrowserTests` | `main` only (`RUN_HEAVY_JOBS`) |
-| OWASP Dependency-Check | `main` and `dev` (skipped on Dependabot / fork PRs) |
-| Apple simulator / full device matrix | Not in default CI |
+| Layer | Suite | When it runs |
+| :--- | :--- | :---: |
+| Gate | `build`: `qualityCheck` + `jvmLibraryTests` + `apiCheck` + `koverVerify` (+ Codecov/Codacy) | Always (after path filters job) |
+| Platform | `kryptostore-android-host-test` | Path-filter `kryptostore-android`; **`needs` gate** |
+| Platform | `kryptostore-crypto-android-device-test` (emulator Keystore) | Path-filter `kryptostore-crypto`; **`needs` gate** |
+| Platform | `kryptostore-crypto-macos-jvm-test` (Keychain) | Path-filter `kryptostore-crypto`; **`needs` gate** |
+| Platform | `kryptostore-crypto-windows-jvm-test` (DPAPI) | Path-filter `kryptostore-crypto`; **`needs` gate** |
+| Gate | `kryptostoreJsBrowserTests` | `main` only (`RUN_HEAVY_JOBS`), inside `build` |
+| Supply | CycloneDX `sbom` | Push `main`/`dev`; PRs when `supply` paths or base `main`; **`needs` gate** |
+| Supply | OWASP `security` | Same cadence as SBOM; skipped Dependabot/forks; **`needs` gate** |
+| — | Apple simulator / full device matrix | Not in default CI |
+
+`supply` path filter: `build-logic/**`, `gradle/**`, `**/build.gradle.kts`, `settings.gradle.kts`,
+`.github/workflows/**`. Docs-only / `*.md`-only changes are skipped via `paths-ignore` on `ci.yml`
+(covered by [`docs.yml`](../../.github/workflows/docs.yml) instead).
 
 Treat a green PR as **Ubuntu JVM + shared KMP compile gates**, plus the path-filtered Kryptostore jobs above—not a full multi-platform proof.
 See [Testing Architecture](testing.md) for tags, Robolectric, and the 100% LINE+BRANCH Kover gate.
