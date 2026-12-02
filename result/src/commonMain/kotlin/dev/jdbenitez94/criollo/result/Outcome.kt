@@ -10,10 +10,13 @@ import kotlin.coroutines.cancellation.CancellationException
  * Async triad for UI / presentation layers: loading → success or error.
  */
 public sealed interface Outcome<out T> {
+    /** Successful value. */
     public data class Success<T>(val data: T) : Outcome<T>
 
+    /** Failed load with [exception]. */
     public data class Error(val exception: Throwable) : Outcome<Nothing>
 
+    /** In-flight load without progress detail. */
     public data object Loading : Outcome<Nothing>
 }
 
