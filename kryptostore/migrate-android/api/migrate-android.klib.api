@@ -1,0 +1,11 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <criollo_kryptostore_migrate_android>
+final object dev.jdbenitez94.criollo.kryptostore.migrate/LegacyAeadMigration { // dev.jdbenitez94.criollo.kryptostore.migrate/LegacyAeadMigration|null[0]
+    final suspend fun decryptUnenveloped(dev.jdbenitez94.criollo.kryptostore.crypto/Cipher, kotlin/ByteArray, kotlin/ByteArray? = ...): kotlin/ByteArray // dev.jdbenitez94.criollo.kryptostore.migrate/LegacyAeadMigration.decryptUnenveloped|decryptUnenveloped(dev.jdbenitez94.criollo.kryptostore.crypto.Cipher;kotlin.ByteArray;kotlin.ByteArray?){}[0]
+}

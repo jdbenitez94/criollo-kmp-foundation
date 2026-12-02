@@ -64,15 +64,27 @@ abstract class LocalCloudParityTask @Inject constructor(private val execOperatio
         uploadCodacyCoverage(logger, execOperations, rootDir, report, props)
     }
 
-    private fun runMarkdownlint(rootDir: ProjectRootDir) {
-        logger.lifecycle("Running markdownlint-cli2…")
+    private fun queryTrackedMarkdownFiles(rootDir: ProjectRootDir): List<String> {
+        val stdout = java.io.ByteArrayOutputStream()
         val result = execOperations.exec {
             workingDir = rootDir
             isIgnoreExitValue = true
-            commandLine(
-                "npx",
-                "--yes",
-                "markdownlint-cli2",
+            commandLine("git", "ls-files", "--cached", "--", "*.md")
+            standardOutput = stdout
+        }
+        if (result.exitValue != 0) return emptyList()
+        return stdout.toString(Charsets.UTF_8)
+            .lineSequence()
+            .map { it.trim() }
+            .filter { it.isNotEmpty() && rootDir.resolve(it).isFile }
+            .toList()
+    }
+
+    private fun runMarkdownlint(rootDir: ProjectRootDir) {
+        logger.lifecycle("Running markdownlint-cli2…")
+        val trackedMd = queryTrackedMarkdownFiles(rootDir)
+        val patterns = trackedMd.ifEmpty {
+            listOf(
                 "**/*.md",
                 "#node_modules",
                 "#site",
@@ -81,6 +93,11 @@ abstract class LocalCloudParityTask @Inject constructor(private val execOperatio
                 "#.venv",
                 "#iosApp",
             )
+        }
+        val result = execOperations.exec {
+            workingDir = rootDir
+            isIgnoreExitValue = true
+            commandLine(listOf("npx", "--yes", "markdownlint-cli2") + patterns)
         }
         if (result.exitValue != 0) {
             if (failOnMarkdownlint.get()) {

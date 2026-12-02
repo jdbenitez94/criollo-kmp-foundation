@@ -8,6 +8,10 @@ kotlin {
     @Suppress("UnstableApiUsage")
     android {
         withHostTest {}
+        @Suppress("UnstableApiUsage")
+        withDeviceTest {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
     }
     sourceSets {
         val jvmAndAndroidMain by creating {
@@ -36,6 +40,14 @@ kotlin {
             implementation(libs.dev.whyoleg.cryptography.core)
             implementation(libs.dev.whyoleg.cryptography.provider.apple)
         }
+        // Device tests are Android-instrumented (JUnit4); Jupiter is not dex-compatible here.
+        named("androidDeviceTest") {
+            dependencies {
+                implementation(libs.junit)
+                implementation(libs.androidx.test.ext.junit)
+                implementation(libs.androidx.test.runner)
+            }
+        }
     }
 }
 
@@ -46,11 +58,11 @@ extensions.configure<KoverProjectExtension> {
                 // AndroidKeyStore is unavailable in JVM host tests; all surrounding Android orchestration
                 // is covered through an injected in-memory master AEAD.
                 classes(
-                    "io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto." +
+                    "dev.jdbenitez94.criollo.kryptostore.crypto." +
                         "AndroidKeystoreMasterAeadFactory",
                     // Kotlin emits this uncallable JVM bridge; '?' matches the '$' that Kover
                     // otherwise treats as an end-anchor in class-name filters.
-                    "io.github.jdbenitez94.criollo.kmp.foundation.kryptostore.crypto." +
+                    "dev.jdbenitez94.criollo.kryptostore.crypto." +
                         "AlgorithmProvider?DefaultImpls",
                 )
             }

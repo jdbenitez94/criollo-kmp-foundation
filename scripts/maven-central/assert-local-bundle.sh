@@ -6,7 +6,7 @@
 #   RELEASE_VERSION
 # Optional env:
 #   BUNDLE_DIR (default $PWD/build/central-bundle)
-#   GROUP_PATH (default io/github/jdbenitez94/criollo/kmp/foundation)
+#   GROUP_PATH (default dev/jdbenitez94/criollo)
 #   EXPECTED_ARTIFACTS_FILE (default beside this script)
 set -euo pipefail
 
@@ -14,7 +14,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUNDLE_DIR="${BUNDLE_DIR:-$PWD/build/central-bundle}"
-GROUP_PATH="${GROUP_PATH:-io/github/jdbenitez94/criollo/kmp/foundation}"
+GROUP_PATH="${GROUP_PATH:-dev/jdbenitez94/criollo}"
 EXPECTED_ARTIFACTS_FILE="${EXPECTED_ARTIFACTS_FILE:-${SCRIPT_DIR}/expected-release-artifacts.txt}"
 
 if [ ! -d "$BUNDLE_DIR" ]; then

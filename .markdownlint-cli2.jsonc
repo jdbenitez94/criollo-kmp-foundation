@@ -1,0 +1,40 @@
+{
+  "config": {
+    "MD013": false,
+    "MD024": {
+      "siblings_only": true
+    },
+    "MD025": false,
+    "MD028": false,
+    "MD031": false,
+    "MD032": false,
+    "MD033": false,
+    "MD040": false,
+    "MD022": false,
+    "MD012": false,
+    "MD009": false,
+    "MD036": false,
+    "MD030": false,
+    "MD041": false,
+    "MD034": false,
+    "MD004": false,
+    "MD007": false,
+    "MD003": false,
+    "MD047": false,
+    "MD060": false
+  },
+  "ignores": [
+    "**/node_modules/**",
+    "site/**",
+    "**/build/**",
+    ".gradle/**",
+    ".venv/**",
+    ".cursor/**",
+    ".antigravitycli/**",
+    ".claude/**",
+    ".vault/**",
+    "local-extra/**",
+    "PROPOSAL_JUNIT5_TEST_TAGS.md",
+    "QUALITY_PARITY_SEED.md"
+  ]
+}

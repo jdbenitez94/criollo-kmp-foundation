@@ -1,0 +1,31 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": true,
+  "showAttachments": true,
+  "hideUnresolved": false,
+  "showOrphans": false,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    { "query": "path:docs/adr", "color": { "a": 1, "rgb": 14701138 } },
+    { "query": "path:docs/rfc", "color": { "a": 1, "rgb": 15835964 } },
+    { "query": "path:docs/architecture", "color": { "a": 1, "rgb": 5470944 } },
+    { "query": "path:docs/features", "color": { "a": 1, "rgb": 5431423 } },
+    { "query": "path:docs/guides", "color": { "a": 1, "rgb": 10179552 } },
+    { "query": "path:docs/reference", "color": { "a": 1, "rgb": 3986417 } },
+    { "query": "path:docs/standards", "color": { "a": 1, "rgb": 14701511 } },
+    { "query": "path:docs/canvas", "color": { "a": 1, "rgb": 16170804 } }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": false,
+  "centerStrength": 0.5187,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 0.8007088240796868,
+  "close": false
+}

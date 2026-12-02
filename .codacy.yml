@@ -1,0 +1,35 @@
+---
+# Ignore third-party / generated / agent-policy noise that is not product source.
+# Codacy PR gate fails on any new minor+ finding; keep analysis on library code.
+exclude_paths:
+  - ".vault/.obsidian/**"
+  - ".vault/.obsidian/plugins/**"
+  - ".vault/.obsidian/plugins/*"
+  - ".vault/.obsidian/snippets/**"
+  - ".vault/.obsidian/themes/**"
+  - "docs/owner/**"
+  - "AGENTS.md"
+  - "kotlin-js-store/**"
+  - "config/dokka/**"
+  - "**/yarn.lock"
+  # Advisory Actions helper (must invoke gh/git/HTTPS); not product library source.
+  - "scripts/suggest-squash-message.py"
+  - "**/jvmTest/**"
+  - "**/androidHostTest/**"
+  - "**/androidDeviceTest/**"
+  - "coroutines/src/jsMain/**"
+  - "coroutines/src/wasmJsMain/**"
+  # Inherent KMP forks / convention boilerplate (also ignored by local jscpd).
+  - "**/*.web.kt"
+  - "**/*.nonWeb.kt"
+  - "**/webMain/**"
+  - "**/nonWebMain/**"
+  - "**/PlatformCrypto.android.kt"
+  - "**/PlatformCrypto.jvm.kt"
+  - "**/ThemeMode.android.kt"
+  - "**/ThemeMode.ios.kt"
+  - "**/TinkKeysetRotation.kt"
+  - "**/KoverAggregationConventionPlugin.kt"
+  - "**/KoverLibraryConventionPlugin.kt"
+  - "**/TestingConventionsPlugin.kt"
+  - "**/Junit5ConventionPlugin.kt"
