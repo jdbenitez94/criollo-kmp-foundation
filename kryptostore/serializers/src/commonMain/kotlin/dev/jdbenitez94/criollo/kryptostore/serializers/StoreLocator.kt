@@ -35,6 +35,7 @@ public sealed interface StoreLocator {
         }
     }
 
+    /** Factories for [StoreLocator] variants. */
     public companion object {
         /** Dual identity — preferred for shared commonMain factories. */
         public fun platform(producePath: () -> Path, name: String): StoreLocator = Platform(producePath, name)

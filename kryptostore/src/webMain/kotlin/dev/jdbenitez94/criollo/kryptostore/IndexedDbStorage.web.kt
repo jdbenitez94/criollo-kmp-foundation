@@ -12,6 +12,7 @@ import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 import kotlin.js.ExperimentalWasmJsInterop
 
+/** DataStore [Storage] backed by IndexedDB for JS/Wasm browser targets. */
 public class IndexedDbStorage<T : Any>(private val serializer: OkioSerializer<T>, private val name: String) : Storage<T> {
     public override fun createConnection(): StorageConnection<T> = IndexedDbStorageConnection(serializer, name)
 }

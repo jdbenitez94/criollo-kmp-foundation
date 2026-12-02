@@ -8,6 +8,7 @@ import kotlinx.coroutines.sync.withLock
  * after key rotation (REQ-ROT-01).
  */
 public fun interface EncryptedStoreHandle {
+    /** Rewrites this store's ciphertext under the current cipher/key material. */
     public suspend fun reEncryptInPlace()
 }
 

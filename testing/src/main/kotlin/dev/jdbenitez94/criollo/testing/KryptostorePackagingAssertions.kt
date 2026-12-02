@@ -13,6 +13,7 @@ public object KryptostorePackagingAssertions {
         "datastore-tink",
     )
 
+    /** Asserts [packageName] is under the foundation KryptoStore namespace. */
     public fun assertFoundationKryptostorePackage(packageName: String) {
         assertTrue(
             packageName.startsWith("dev.jdbenitez94.criollo.kryptostore"),
@@ -21,6 +22,7 @@ public object KryptostorePackagingAssertions {
         assertFalse(packageName.contains("composeApp"), "Unexpected composeApp in $packageName")
     }
 
+    /** Asserts [classpath] does not contain forbidden artifact [tokens]. */
     public fun assertJvmClasspathExcludesForbiddenArtifacts(classpath: String = System.getProperty("java.class.path").orEmpty(), tokens: List<String> = forbiddenClasspathTokens) {
         tokens.forEach { token ->
             assertFalse(

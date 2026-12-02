@@ -39,8 +39,10 @@ public class ProtoOkioSerializer<T : Any>(private val kSerializer: KSerializer<T
         sink.write(ProtoBuf.encodeToByteArray(kSerializer, t))
     }
 
+    /** Encodes [value] to protobuf bytes without touching disk. */
     public fun encodeBytes(value: T): ByteArray = ProtoBuf.encodeToByteArray(kSerializer, value)
 
+    /** Decodes protobuf [bytes] into [T]. */
     public fun decodeBytes(bytes: ByteArray): T = ProtoBuf.decodeFromByteArray(kSerializer, bytes)
 }
 

@@ -11,6 +11,7 @@ object ProjectConfig {
 
     object Artifacts {
         const val bom = "bom"
+        const val annotations = "annotations"
         const val coroutines = "coroutines"
         const val coroutinesCompose = "coroutines-compose"
         const val coroutinesViewmodel = "coroutines-viewmodel"
