@@ -3,7 +3,7 @@
 
 [versions]
 # Toolchain
-agp = "9.5.1"
+agp = "9.5.3"
 androidx-core = "1.19.1"
 androidx-test-ext-junit = "1.2.1"
 androidx-test-runner = "1.6.2"
@@ -26,7 +26,7 @@ dokka = "2.3.0"
 jackson = "2.22.2"
 kover = "0.9.11"
 dependencycheck = "13.0.0"
-cyclonedx = "2.3.1"
+cyclonedx = "3.6.1"
 strikt = "0.35.1"
 junit-jupiter = "6.1.3"
 tink = "1.24.0"
