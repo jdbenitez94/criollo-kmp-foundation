@@ -20,7 +20,9 @@ Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal
 - **Releases:** `release-please` on `main` → tag `vX.Y.Z` + GitHub Release → `publish-maven-central.yml`
   on macOS enters **Waiting** until a maintainer **Approves** the `maven-central` Environment
   deployment, then Portal upload + verify run.
-- **SNAPSHOTs:** `publish-snapshots.yml` on `*_snapshot` branches (not automatic from every `dev` push). Early integration only — not production. Snapshot publishes are **not** gated by required reviewers.
+- **SNAPSHOTs:** `publish-snapshots.yml` on `*_snapshot` branches (not automatic from
+  every `dev` push). Early integration only — not production. Snapshot publishes are
+  **not** gated by required reviewers.
 
 ## GitHub Environments (maintainers)
 

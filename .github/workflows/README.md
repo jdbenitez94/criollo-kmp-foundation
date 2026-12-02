@@ -115,8 +115,8 @@ Advisory (never required). Proposes a Conventional Commits squash title/body via
 | Variable `SUGGEST_SQUASH_ENABLED` | Must be exact `true` (shipped `false`) |
 | Secret `GEMINI_API_KEY` | Google AI Studio API key (only needed when enabled) |
 
-Commands on PRs targeting `main`/`dev`: `/suggest-squash`, `/accept-squash-message`. Also
-`workflow_dispatch` with `pr_number`. Auto-suggest on large PRs into `main` (≥15 commits) when enabled.
+Commands on PRs targeting `main`/`dev`: `/suggest-squash`, `/accept-squash-message`.
+Auto-suggest on large PRs into `main` (≥15 commits) when enabled.
 
 Squash merge uses **PR title + PR body** (`PR_TITLE` / `PR_BODY`). See [Contributing — Merging to main](../../docs/guides/contributing.md#merging-to-main).
 
