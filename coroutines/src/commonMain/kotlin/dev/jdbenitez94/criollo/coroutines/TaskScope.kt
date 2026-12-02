@@ -13,12 +13,18 @@ import kotlinx.coroutines.Job
  * [launch]/[cancel]/ and completion callbacks are safe from any thread.
  */
 public interface TaskScope {
+    /**
+     * Starts [block] under [key] using [policy], or skips/replaces an existing active job.
+     */
     public fun launch(key: TaskKey, policy: TaskPolicy = TaskPolicy.SkipIfActive, block: suspend CoroutineScope.() -> Unit): TaskLaunchResult
 
+    /** Cancels the active job for [key], if any, and marks it Idle. */
     public fun cancel(key: TaskKey)
 
+    /** Cancels every registered job and resets all keys to Idle. */
     public fun cancelAll()
 
+    /** Returns true when [key] currently has an active job. */
     public fun isActive(key: TaskKey): Boolean
 }
 

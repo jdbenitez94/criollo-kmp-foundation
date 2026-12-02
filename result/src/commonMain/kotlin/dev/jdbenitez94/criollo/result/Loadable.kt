@@ -32,8 +32,10 @@ public sealed interface Loadable<out T> {
         }
     }
 
+    /** Successful value. */
     public data class Success<T>(val data: T) : Loadable<T>
 
+    /** Failed load with [exception]. */
     public data class Error(val exception: Throwable) : Loadable<Nothing>
 }
 

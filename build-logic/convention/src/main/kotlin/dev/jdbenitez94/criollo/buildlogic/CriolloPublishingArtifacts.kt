@@ -1,6 +1,7 @@
 package dev.jdbenitez94.criollo.buildlogic
 
 private val CANONICAL_IDS = mapOf(
+    ":annotations" to ProjectConfig.Artifacts.annotations,
     ":coroutines" to ProjectConfig.Artifacts.coroutines,
     ":coroutines:compose" to ProjectConfig.Artifacts.coroutinesCompose,
     ":coroutines:viewmodel" to ProjectConfig.Artifacts.coroutinesViewmodel,
@@ -24,6 +25,8 @@ internal fun canonicalArtifactId(projectPath: String, projectName: String): Stri
 private val POM_DESCRIPTIONS = mapOf(
     ProjectConfig.Artifacts.bom to
         "Bill of Materials for Criollo KMP Foundation artifacts.",
+    ProjectConfig.Artifacts.annotations to
+        "Opt-in annotations for Criollo internal APIs (@InternalCriolloApi).",
     ProjectConfig.Artifacts.coroutines to
         "Keyed TaskScope coroutine registry for Kotlin Multiplatform.",
     ProjectConfig.Artifacts.coroutinesCompose to
