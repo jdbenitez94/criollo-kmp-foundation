@@ -67,6 +67,7 @@ jobs:
     outputs:
       kryptostore-android: ${{ steps.filter.outputs.kryptostore-android }}
       kryptostore-crypto: ${{ steps.filter.outputs.kryptostore-crypto }}
+      supply: ${{ steps.filter.outputs.supply }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -94,10 +95,17 @@ jobs:
               - '.github/workflows/ci.yml'
               - '.github/actions/setup-gradle-ci/**'
               - 'scripts/ci-connected-android-device-test.sh'
+            supply:
+              - 'build-logic/**'
+              - 'gradle/**'
+              - '**/build.gradle.kts'
+              - 'settings.gradle.kts'
+              - '.github/workflows/**'
 
+  # Gate layer: quality + coverage before platform/supply spend.
   # Independent of OWASP: a 60-minute NVD timeout must not skip tests.
   build:
-    name: Quality, tests, and coverage
+    name: Gate — quality, tests, and coverage
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -252,7 +260,7 @@ jobs:
 
   kryptostore-android-host-test:
     name: Kryptostore androidHostTest
-    needs: changes
+    needs: [changes, build]
     if: needs.changes.outputs.kryptostore-android == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -319,7 +327,7 @@ jobs:
 
   kryptostore-crypto-android-device-test:
     name: Kryptostore crypto Android Keystore (emulator)
-    needs: changes
+    needs: [changes, build]
     if: needs.changes.outputs.kryptostore-crypto == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -403,6 +411,11 @@ jobs:
 
   sbom:
     name: CycloneDX SBOM
+    needs: [changes, build]
+    # Push main/dev always; PRs only when supply paths change or base is main.
+    if: |
+      (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')) ||
+      (github.event_name == 'pull_request' && (github.base_ref == 'main' || needs.changes.outputs.supply == 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -431,7 +444,7 @@ jobs:
 
   kryptostore-crypto-macos-jvm-test:
     name: Kryptostore crypto JVM (macOS Keychain)
-    needs: changes
+    needs: [changes, build]
     if: needs.changes.outputs.kryptostore-crypto == 'true'
     runs-on: macos-15
     timeout-minutes: 30
@@ -456,7 +469,7 @@ jobs:
 
   kryptostore-crypto-windows-jvm-test:
     name: Kryptostore crypto JVM (Windows DPAPI)
-    needs: changes
+    needs: [changes, build]
     if: needs.changes.outputs.kryptostore-crypto == 'true'
     runs-on: windows-2025
     timeout-minutes: 40
@@ -481,7 +494,15 @@ jobs:
 
   security:
     name: Security scan
-    if: ${{ (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.base_ref == 'main' || github.base_ref == 'dev') && (github.event_name == 'push' || (github.actor != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository)) }}
+    needs: [changes, build]
+    # Push main/dev always; PR to main always (same-repo); PR to dev only on supply paths.
+    # Skipped on Dependabot and fork PRs (no secrets).
+    if: |
+      (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')) ||
+      (github.event_name == 'pull_request' &&
+       github.actor != 'dependabot[bot]' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       (github.base_ref == 'main' || needs.changes.outputs.supply == 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:

@@ -91,3 +91,18 @@ All commits must follow **Conventional Commits** with imperative, present-tense 
 | `chore(scope): ...` | Maintenance tasks |
 
 Keep the subject line under **100 characters**.
+
+## Merging to `main`
+
+PRs into `main` are **squash-only**. The squash commit uses the **PR title** as the subject and
+the **PR body** as the commit message (`PR_TITLE` / `PR_BODY` repo settings). That squash commit is
+what [release-please](../../.github/workflows/release-please.yml) scans on `main`.
+
+- Prefer a Conventional Commits title (`feat` / `fix` when a Maven Central release is intended;
+  bare `chore:` will not open a release under the current release-please config).
+- Keep a curated `## Summary` in the PR body (product/platform impact, not CI retry noise).
+- To force a version, add a `Release-As: x.y.z` footer in the PR body / squash message when needed.
+- Optional AI assist (off by default): when repository variable `SUGGEST_SQUASH_ENABLED=true` and
+  secret `GEMINI_API_KEY` (Google AI Studio) are set, comment **`/suggest-squash`** on the PR for a
+  proposed title/body, then **`/accept-squash-message`** to apply them. See
+  [`.github/workflows/README.md`](../../.github/workflows/README.md).

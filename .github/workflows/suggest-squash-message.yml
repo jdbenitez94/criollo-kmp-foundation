@@ -1,0 +1,145 @@
+name: Suggest squash message
+
+# Advisory only — never a required status. Gated by repo variable SUGGEST_SQUASH_ENABLED.
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request:
+    types: [opened, synchronize]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number
+        required: true
+        type: string
+      model:
+        description: Gemini model id
+        required: false
+        default: gemini-2.5-flash
+        type: string
+      action:
+        description: suggest or accept
+        required: false
+        default: suggest
+        type: choice
+        options:
+          - suggest
+          - accept
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: suggest-squash-${{ github.event.issue.number || github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: true
+
+jobs:
+  suggest:
+    name: Suggest / accept squash message
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    if: |
+      (github.event_name == 'workflow_dispatch') ||
+      (github.event_name == 'issue_comment' &&
+       github.event.issue.pull_request &&
+       (contains(github.event.comment.body, '/suggest-squash') ||
+        contains(github.event.comment.body, '/accept-squash-message'))) ||
+      (github.event_name == 'pull_request' &&
+       github.actor != 'dependabot[bot]')
+    steps:
+      - name: Resolve PR context
+        id: ctx
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENT_BODY: ${{ github.event.comment.body || '' }}
+        run: |
+          set -euo pipefail
+          OWNER="${{ github.repository_owner }}"
+          REPO="${{ github.event.repository.name }}"
+          ACTION="suggest"
+          PR=""
+          BASE=""
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            PR="${{ inputs.pr_number }}"
+            ACTION="${{ inputs.action }}"
+            BASE=$(gh pr view "$PR" --repo "$OWNER/$REPO" --json baseRefName -q .baseRefName)
+          elif [ "${{ github.event_name }}" = "issue_comment" ]; then
+            PR="${{ github.event.issue.number }}"
+            BASE=$(gh pr view "$PR" --repo "$OWNER/$REPO" --json baseRefName -q .baseRefName)
+            if printf '%s\n' "$COMMENT_BODY" | grep -Eq '(^|[[:space:]])\/accept-squash-message([[:space:]]|$)'; then
+              ACTION="accept"
+            elif printf '%s\n' "$COMMENT_BODY" | grep -Eq '(^|[[:space:]])\/suggest-squash([[:space:]]|$)'; then
+              ACTION="suggest"
+            else
+              echo "No command match; skipping"
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          else
+            PR="${{ github.event.pull_request.number }}"
+            BASE="${{ github.event.pull_request.base.ref }}"
+            ACTION="suggest"
+            COUNT=$(gh api "repos/$OWNER/$REPO/pulls/$PR" --jq '.commits')
+            if [ "${COUNT:-0}" -lt 15 ]; then
+              echo "PR has ${COUNT} commits (<15); skip auto-suggest"
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
+          if [ "$BASE" != "main" ] && [ "$BASE" != "dev" ]; then
+            echo "PR base is $BASE (not main/dev); skip"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "pr=$PR" >> "$GITHUB_OUTPUT"
+          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
+          echo "owner=$OWNER" >> "$GITHUB_OUTPUT"
+          echo "repo=$REPO" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout
+        if: steps.ctx.outputs.skip != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Feature flag + run
+        if: steps.ctx.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUGGEST_SQUASH_ENABLED: ${{ vars.SUGGEST_SQUASH_ENABLED }}
+          MODEL: ${{ inputs.model || 'gemini-2.5-flash' }}
+        run: |
+          set -euo pipefail
+          chmod +x scripts/suggest-squash-message.py
+          OWNER="${{ steps.ctx.outputs.owner }}"
+          REPO="${{ steps.ctx.outputs.repo }}"
+          PR="${{ steps.ctx.outputs.pr }}"
+          ACTION="${{ steps.ctx.outputs.action }}"
+
+          if [ "${SUGGEST_SQUASH_ENABLED}" != "true" ]; then
+            # Only comment on explicit human commands / dispatch, not every PR sync.
+            if [ "${{ github.event_name }}" = "pull_request" ]; then
+              echo "Feature disabled; skipping auto PR trigger quietly"
+              exit 0
+            fi
+            python3 scripts/suggest-squash-message.py \
+              --owner "$OWNER" --repo "$REPO" --pr "$PR" disabled
+            exit 0
+          fi
+
+          if [ "$ACTION" = "accept" ]; then
+            python3 scripts/suggest-squash-message.py \
+              --owner "$OWNER" --repo "$REPO" --pr "$PR" accept
+          else
+            python3 scripts/suggest-squash-message.py \
+              --owner "$OWNER" --repo "$REPO" --pr "$PR" suggest --model "$MODEL"
+          fi
