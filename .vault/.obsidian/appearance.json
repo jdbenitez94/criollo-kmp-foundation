@@ -1,0 +1,13 @@
+{
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "wide-reading",
+    "mermaid-center"
+  ],
+  "cssTheme": "Tokyo Night",
+  "nativeMenus": true,
+  "theme": "system",
+  "translucency": false,
+  "accentColor": "",
+  "baseFontSizeAction": true
+}

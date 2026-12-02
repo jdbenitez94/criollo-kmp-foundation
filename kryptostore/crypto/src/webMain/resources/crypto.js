@@ -110,6 +110,10 @@ function rotateIfNeeded(appId, periodMs, nowMillis) {
     }).then(Boolean);
 }
 
+function commitRotationStamp(appId) {
+    return postToWorker({ type: 'commitRotationStamp', appId }).then(Boolean);
+}
+
 function listKeyIds(appId) {
     return postToWorker({ type: 'listKeyIds', appId }).then(String);
 }
@@ -128,6 +132,7 @@ module.exports = {
     encrypt,
     decrypt,
     rotateIfNeeded,
+    commitRotationStamp,
     listKeyIds,
     deleteKey,
     getActiveKeyId,

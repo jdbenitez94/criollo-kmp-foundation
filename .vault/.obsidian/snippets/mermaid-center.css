@@ -1,0 +1,30 @@
+.markdown-rendered .el-pre:has(.mermaid),
+.markdown-rendered .block-language-mermaid,
+.markdown-rendered .mermaid,
+.markdown-preview-sizer .mermaid,
+.markdown-source-view .cm-preview-code-block.cm-lang-mermaid,
+.markdown-source-view .cm-embed-block:has(.mermaid),
+.markdown-source-view .mermaid,
+.mermaid {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  margin-inline: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+}
+
+.markdown-rendered .mermaid > svg,
+.markdown-source-view .mermaid > svg,
+.block-language-mermaid svg,
+.mermaid > svg {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  margin-inline: auto !important;
+}

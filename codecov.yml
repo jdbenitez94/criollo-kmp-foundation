@@ -11,19 +11,19 @@ codecov:
 coverage:
   precision: 2
   round: down
-  # UI color range (green when above Kover gate).
+  # UI color range (green when at 100% Kover gate).
   range: 70..100
   status:
     project:
       default:
-        # Align with Kover `minBound(70)` on published libraries.
-        target: 70%
-        threshold: 1%
+        # Align with Kover `minBound(100)` on published libraries.
+        target: 100%
+        threshold: 0%
         if_ci_failed: error
     patch:
       default:
-        target: 70%
-        threshold: 1%
+        target: 100%
+        threshold: 0%
         if_ci_failed: error
 
 # Paths outside the Kover merge (or not product code). Patterns are regex/glob.

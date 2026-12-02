@@ -33,6 +33,32 @@ outputs:
 runs:
   using: 'composite'
   steps:
+    - name: Verify Gradle wrapper checksums
+      shell: bash
+      run: |
+        set -euo pipefail
+        expected_dist="$(grep -E '^distributionSha256Sum=' gradle/wrapper/gradle-wrapper.properties | cut -d= -f2-)"
+        if [ -z "${expected_dist}" ]; then
+          echo "::error::distributionSha256Sum missing from gradle/wrapper/gradle-wrapper.properties"
+          exit 1
+        fi
+        expected_jar="$(tr -d '[:space:]' < gradle/wrapper/gradle-wrapper.jar.sha256)"
+        # Windows runners often lack `shasum`; prefer sha256sum / openssl fallbacks.
+        if command -v sha256sum >/dev/null 2>&1; then
+          actual_jar="$(sha256sum gradle/wrapper/gradle-wrapper.jar | awk '{print $1}')"
+        elif command -v shasum >/dev/null 2>&1; then
+          actual_jar="$(shasum -a 256 gradle/wrapper/gradle-wrapper.jar | awk '{print $1}')"
+        elif command -v openssl >/dev/null 2>&1; then
+          actual_jar="$(openssl dgst -sha256 -r gradle/wrapper/gradle-wrapper.jar | awk '{print $1}')"
+        else
+          echo "::error::No SHA-256 tool found (need sha256sum, shasum, or openssl)"
+          exit 1
+        fi
+        if [ "${expected_jar}" != "${actual_jar}" ]; then
+          echo "::error::gradle-wrapper.jar SHA-256 mismatch (expected ${expected_jar}, got ${actual_jar})"
+          exit 1
+        fi
+
     - name: Set up JDK
       uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
       with:
@@ -68,6 +94,19 @@ runs:
         "${sedi[@]}" "s/org.gradle.vfs.watch=true/org.gradle.vfs.watch=false/" gradle.properties
 
         "${sedi[@]}" "s/org.gradle.workers.max=[0-9]*/org.gradle.workers.max=2/" gradle.properties
+
+        # Soften cold-CI Maven Central / Plugin Portal 429s (androidHostTest + Security).
+        # Idempotent: drop prior injections then append once.
+        "${sedi[@]}" '/^systemProp\.org\.gradle\.internal\.repository\.max\.retries=/d' gradle.properties
+        "${sedi[@]}" '/^systemProp\.org\.gradle\.internal\.repository\.initial\.backoff=/d' gradle.properties
+        "${sedi[@]}" '/^systemProp\.org\.gradle\.internal\.http\.connectionTimeout=/d' gradle.properties
+        "${sedi[@]}" '/^systemProp\.org\.gradle\.internal\.http\.socketTimeout=/d' gradle.properties
+        {
+          echo "systemProp.org.gradle.internal.repository.max.retries=10"
+          echo "systemProp.org.gradle.internal.repository.initial.backoff=4000"
+          echo "systemProp.org.gradle.internal.http.connectionTimeout=120000"
+          echo "systemProp.org.gradle.internal.http.socketTimeout=120000"
+        } >> gradle.properties
 
         GRADLE_OPTS="-Dorg.gradle.console=plain -Dfile.encoding=UTF-8"
         echo "GRADLE_OPTS=${GRADLE_OPTS}" >> $GITHUB_ENV
