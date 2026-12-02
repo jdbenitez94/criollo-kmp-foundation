@@ -87,6 +87,7 @@ jobs:
               - '.github/workflows/ci.yml'
               - '.github/actions/setup-android-sdk/**'
               - '.github/actions/setup-gradle-ci/**'
+              - 'scripts/ci-resolve-build-logic-plugins.sh'
             kryptostore-crypto:
               - 'kryptostore/crypto/**'
               - 'build-logic/**'
@@ -95,12 +96,14 @@ jobs:
               - '.github/workflows/ci.yml'
               - '.github/actions/setup-gradle-ci/**'
               - 'scripts/ci-connected-android-device-test.sh'
+              - 'scripts/ci-resolve-build-logic-plugins.sh'
             supply:
               - 'build-logic/**'
               - 'gradle/**'
               - '**/build.gradle.kts'
               - 'settings.gradle.kts'
               - '.github/workflows/**'
+              - 'scripts/ci-resolve-build-logic-plugins.sh'
 
   # Gate layer: quality + coverage before platform/supply spend.
   # Independent of OWASP: a 60-minute NVD timeout must not skip tests.
@@ -147,25 +150,11 @@ jobs:
       # Quality shares the runner storm with SBOM/Security/device jobs; cold resolve of
       # build-logic plugins (esp. detekt) fails as "plugin was not found" under 429s.
       - name: Resolve build-logic plugins (retry transient repo failures)
-        run: |
-          set -euo pipefail
-          attempt=1
-          max=5
-          while true; do
-            if ./gradlew help --no-configuration-cache; then
-              exit 0
-            fi
-            if [ "${attempt}" -ge "${max}" ]; then
-              echo "::error::Plugin resolve failed after ${max} attempts"
-              exit 1
-            fi
-            sleep_s=$((attempt * 30))
-            echo "::warning::Plugin resolve failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s"
-            sleep "${sleep_s}"
-            attempt=$((attempt + 1))
-          done
+        id: plugin-resolve
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 6 help
 
       - name: Quality checks and JVM tests
+        id: quality
         run: |
           set -euo pipefail
           attempt=1
@@ -210,8 +199,10 @@ jobs:
             --configuration-cache \
             --configuration-cache-problems=fail
 
+      # Skip when quality never ran (e.g. plugin-resolve flake) so missing reports
+      # do not cascade into Codecov/Codacy failures on top of the root cause.
       - name: Collect JUnit reports
-        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' }}
+        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' && steps.quality.conclusion != 'skipped' }}
         run: |
           set -euo pipefail
           mkdir -p build/reports/junit
@@ -227,7 +218,7 @@ jobs:
           fi
 
       - name: Upload coverage to Codecov
-        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' }}
+        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' && steps.quality.conclusion != 'skipped' }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -237,7 +228,7 @@ jobs:
           fail_ci_if_error: true
 
       - name: Upload test results to Codecov
-        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' }}
+        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' && steps.quality.conclusion != 'skipped' }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -247,7 +238,7 @@ jobs:
           fail_ci_if_error: true
 
       - name: Upload coverage to Codacy
-        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' }}
+        if: ${{ !cancelled() && env.HAS_REPO_SECRETS == 'true' && steps.quality.conclusion != 'skipped' }}
         uses: codacy/codacy-coverage-reporter-action@89d6c85cfafaec52c72b6c5e8b2878d33104c699 # v1.3.0
         with:
           # Prefer account API token; project-token wins inside the action if both are set.
@@ -283,23 +274,7 @@ jobs:
       # Cold runners sometimes fail to resolve included-build classpath (Kotlin 2.4.x /
       # detekt) under Maven Central pressure before androidHostTest even starts.
       - name: Resolve build-logic plugins (retry transient repo failures)
-        run: |
-          set -euo pipefail
-          attempt=1
-          max=4
-          while true; do
-            if ./gradlew help --no-configuration-cache; then
-              exit 0
-            fi
-            if [ "${attempt}" -ge "${max}" ]; then
-              echo "::error::Plugin resolve failed after ${max} attempts"
-              exit 1
-            fi
-            sleep_s=$((attempt * 25))
-            echo "::warning::Plugin resolve failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s"
-            sleep "${sleep_s}"
-            attempt=$((attempt + 1))
-          done
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 5 help
 
       - name: androidHostTest (crypto, serializers, android)
         run: |
@@ -355,23 +330,7 @@ jobs:
 
       # Warm plugins before UTP/device-test resolve; avoids competing cold-configure with SBOM/OWASP.
       - name: Resolve build-logic plugins (retry transient repo failures)
-        run: |
-          set -euo pipefail
-          attempt=1
-          max=5
-          while true; do
-            if ./gradlew help --no-configuration-cache; then
-              exit 0
-            fi
-            if [ "${attempt}" -ge "${max}" ]; then
-              echo "::error::Emulator plugin resolve failed after ${max} attempts"
-              exit 1
-            fi
-            sleep_s=$((attempt * 25))
-            echo "::warning::Plugin resolve failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s (Maven 429 / transient)"
-            sleep "${sleep_s}"
-            attempt=$((attempt + 1))
-          done
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 5 help
 
       # AGP UTP pulls junit-platform-* from Maven Central; PR runners under load hit 429s.
       # Warm the device-test configuration before paying for emulator boot.
@@ -544,23 +503,7 @@ jobs:
       # under Maven Central / Plugin Portal pressure. Warm + retry here only — do not
       # retry dependencyCheckAnalyze itself so real CVSS>=7 findings still fail once.
       - name: Resolve build-logic plugins (retry transient repo failures)
-        run: |
-          set -euo pipefail
-          attempt=1
-          max=4
-          while true; do
-            if ./gradlew :build-logic:convention:jar --no-configuration-cache; then
-              exit 0
-            fi
-            if [ "${attempt}" -ge "${max}" ]; then
-              echo "::error::Failed to resolve/build build-logic plugins after ${max} attempts"
-              exit 1
-            fi
-            sleep_s=$((attempt * 25))
-            echo "::warning::Plugin resolve failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s"
-            sleep "${sleep_s}"
-            attempt=$((attempt + 1))
-          done
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 5 :build-logic:convention:jar
 
       - name: OWASP Dependency Check
         env:

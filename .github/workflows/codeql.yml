@@ -50,26 +50,10 @@ jobs:
           build-mode: manual
 
       - name: Resolve build-logic plugins (retry transient repo failures)
-        run: |
-          set -euo pipefail
-          attempt=1
-          max=5
-          while true; do
-            if ./gradlew help \
-              --no-daemon \
-              --no-configuration-cache \
-              -Dorg.gradle.dependency.verification=off; then
-              exit 0
-            fi
-            if [ "${attempt}" -ge "${max}" ]; then
-              echo "::error::CodeQL plugin resolve failed after ${max} attempts"
-              exit 1
-            fi
-            sleep_s=$((attempt * 30))
-            echo "::warning::Plugin resolve failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s"
-            sleep "${sleep_s}"
-            attempt=$((attempt + 1))
-          done
+        run: >
+          bash scripts/ci-resolve-build-logic-plugins.sh 5 help
+          --no-daemon
+          -Dorg.gradle.dependency.verification=off
 
       - name: Build for CodeQL
         run: |
