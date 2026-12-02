@@ -1,8 +1,13 @@
 # Pull Request
 
+## Summary
+
+<!-- Required. For PRs into main, title + this body become the squash commit (PR_TITLE / PR_BODY).
+     Use a Conventional Commits title (feat/fix if a Central release is intended). -->
+
 ## Description
 
-<!-- What does this PR change and why? -->
+<!-- Extra context if needed beyond Summary. -->
 
 ## Type of change
 
@@ -31,8 +36,9 @@
 
 - [ ] Detekt passes (`./gradlew detekt`)
 - [ ] KtLint passes (`./gradlew ktlintCheck`)
-- [ ] Kover threshold met (`./gradlew koverVerify`) when library code changed
+- [ ] Kover **100% LINE + BRANCH** met (`./gradlew koverVerify`) when library code changed
 - [ ] KMP source sets considered (commonMain, platform expect/actual as applicable)
+- [ ] Docs updated if public behavior / Maven coordinates / CI claims changed (see `docs/guides/contributing.md`)
 
 ### Documentation
 
@@ -41,3 +47,5 @@
 ## Notes for reviewers
 
 <!-- Optional focus areas -->
+
+<!-- When SUGGEST_SQUASH_ENABLED=true + GEMINI_API_KEY: /suggest-squash then /accept-squash-message -->

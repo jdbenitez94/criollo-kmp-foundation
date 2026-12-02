@@ -1,4 +1,4 @@
-import io.github.jdbenitez94.criollo.kmp.foundation.buildlogic.libs
+import dev.jdbenitez94.criollo.buildlogic.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalog
@@ -48,13 +48,31 @@ class Junit5ConventionPlugin : Plugin<Project> {
             }
         }
 
+        val cliIncludeTags = parseTagList(target.providers.gradleProperty("includeTags").orNull)
+        val cliExcludeTags = parseTagList(target.providers.gradleProperty("excludeTags").orNull)
+        val effectiveExcludes = (setOf(DEFAULT_EXCLUDED_TAG) - cliIncludeTags) + cliExcludeTags
+
         target.tasks.withType<Test>().configureEach {
-            useJUnitPlatform()
+            useJUnitPlatform {
+                if (cliIncludeTags.isNotEmpty()) {
+                    includeTags(*cliIncludeTags.toTypedArray())
+                }
+                if (effectiveExcludes.isNotEmpty()) {
+                    excludeTags(*effectiveExcludes.toTypedArray())
+                }
+            }
             testLogging {
                 events("passed", "skipped", "failed")
             }
         }
     }
+
+    private fun parseTagList(raw: String?): Set<String> = raw
+        ?.split(",")
+        ?.map { it.trim() }
+        ?.filter { it.isNotEmpty() }
+        ?.toSet()
+        .orEmpty()
 
     private fun Project.addJunitPlatformLauncher(catalog: VersionCatalog, configurationName: String) {
         val configuration = configurations.findByName(configurationName) ?: return
@@ -62,5 +80,9 @@ class Junit5ConventionPlugin : Plugin<Project> {
             configuration.name,
             catalog.findLibrary("org-junit-platform-launcher").get(),
         )
+    }
+
+    private companion object {
+        const val DEFAULT_EXCLUDED_TAG = "robolectric"
     }
 }

@@ -1,0 +1,6 @@
+public final class dev/jdbenitez94/criollo/kryptostore/migrate/LegacyAeadMigration {
+	public static final field INSTANCE Ldev/jdbenitez94/criollo/kryptostore/migrate/LegacyAeadMigration;
+	public final fun decryptUnenveloped (Ldev/jdbenitez94/criollo/kryptostore/crypto/Cipher;[B[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun decryptUnenveloped$default (Ldev/jdbenitez94/criollo/kryptostore/migrate/LegacyAeadMigration;Ldev/jdbenitez94/criollo/kryptostore/crypto/Cipher;[B[BLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+

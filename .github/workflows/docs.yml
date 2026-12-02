@@ -23,7 +23,7 @@ env:
   JDK_VERSION: '21'
   JDK_DISTRIBUTION: temurin
   GRADLE_MEMORY: 3072M
-  GRADLE_CACHE_READ_ONLY: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' }}
+  GRADLE_CACHE_READ_ONLY: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' && github.base_ref != 'main' && github.base_ref != 'dev' }}
 
 jobs:
   docs:
@@ -42,6 +42,10 @@ jobs:
             --offline
             --no-progress
             README.md
+            CONTRIBUTING.md
+            kryptostore/README.md
+            testing/README.md
+            project-conventions/README.md
             'docs/**/*.md'
             'config/**/*.md'
 
@@ -79,9 +83,28 @@ jobs:
           cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
+      # Cold Docs runners hit transient Maven Central / Plugin Portal resolve flakes
+      # (kotlin-stdlib / KGP "Could not find" while artifacts exist). Retry the full Dokka
+      # invocation so warm + generate share one backoff loop.
       - name: Generate Dokka HTML
         if: steps.gradle.outputs.present == 'true'
-        run: ./gradlew dokkaGenerateHtml --configuration-cache --configuration-cache-problems=fail
+        run: |
+          set -euo pipefail
+          attempt=1
+          max=5
+          while true; do
+            if ./gradlew dokkaGenerateHtml --configuration-cache --configuration-cache-problems=fail; then
+              exit 0
+            fi
+            if [ "${attempt}" -ge "${max}" ]; then
+              echo "::error::dokkaGenerateHtml failed after ${max} attempts"
+              exit 1
+            fi
+            sleep_s=$((attempt * 30))
+            echo "::warning::Dokka failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s (transient repo resolve)"
+            sleep "${sleep_s}"
+            attempt=$((attempt + 1))
+          done
 
       - name: Assemble Pages artifact
         run: |

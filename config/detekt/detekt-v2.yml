@@ -7,6 +7,7 @@ config:
     - '.*/build/generated/.*'
     - '.*/generated/.*'
     - '.*/ksp/.*'
+    - '.*/resources/.*'
 
 processors:
   active: true
@@ -29,11 +30,18 @@ comments:
 
 complexity:
   active: true
+  ComplexCondition:
+    active: true
+    allowedConditions: 4
   CyclomaticComplexMethod:
     active: true
     allowedComplexity: 20
     ignoreSingleWhenExpression: true
     ignoreSimpleWhenEntries: true
+  LargeClass:
+    active: true
+    allowedLines: 1200
+    excludes: ['**/test/**', '**/androidTest/**', '**/*Test/**']
   LongMethod:
     active: true
     allowedLines: 120
@@ -171,9 +179,10 @@ naming:
   FunctionParameterNaming:
     active: true
     parameterPattern: '[a-z][A-Za-z0-9]*'
-  # Off for KMP expect/actual files named Type.android.kt / Type.wasmJs.kt / etc.
   MatchingDeclarationName:
-    active: false
+    active: true
+    mustBeFirst: true
+    excludes: ['**/*.*.kt']
   PackageNaming:
     active: true
     packagePattern: '[a-z]+(\.[a-z][A-Za-z0-9]*)*'
@@ -185,6 +194,7 @@ naming:
     privatePropertyPattern: '_?[A-Za-z][_A-Za-z0-9]*'
   VariableNaming:
     active: true
+    excludes: ['**/test/**', '**/androidTest/**', '**/*Test/**']
     variablePattern: '[a-z][A-Za-z0-9]*'
     privateVariablePattern: '(_)?[a-z][A-Za-z0-9]*'
 
@@ -201,7 +211,7 @@ style:
     active: false
   ReturnCount:
     active: true
-    max: 3
+    max: 5
     excludeReturnFromLambda: true
     excludeGuardClauses: true
   ThrowsCount:

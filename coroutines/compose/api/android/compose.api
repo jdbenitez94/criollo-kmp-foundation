@@ -1,0 +1,4 @@
+public final class dev/jdbenitez94/criollo/coroutines/compose/RememberTaskScopeKt {
+	public static final fun rememberTaskScope (Landroidx/compose/runtime/Composer;I)Ldev/jdbenitez94/criollo/coroutines/TaskScope;
+}
+

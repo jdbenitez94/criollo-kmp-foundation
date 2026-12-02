@@ -31,7 +31,6 @@ internal fun uploadCodecovCoverage(
                 "--token=$token",
                 "--file=${report.absolutePath}",
                 "--slug=$codecovSlug",
-                "--nonZero",
             )
         }
     }

@@ -1,0 +1,59 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <criollo_ui>
+final enum class dev.jdbenitez94.criollo.ui/AuthFieldAutofill : kotlin/Enum<dev.jdbenitez94.criollo.ui/AuthFieldAutofill> { // dev.jdbenitez94.criollo.ui/AuthFieldAutofill|null[0]
+    enum entry Email // dev.jdbenitez94.criollo.ui/AuthFieldAutofill.Email|null[0]
+    enum entry None // dev.jdbenitez94.criollo.ui/AuthFieldAutofill.None|null[0]
+    enum entry Password // dev.jdbenitez94.criollo.ui/AuthFieldAutofill.Password|null[0]
+
+    final val entries // dev.jdbenitez94.criollo.ui/AuthFieldAutofill.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.jdbenitez94.criollo.ui/AuthFieldAutofill> // dev.jdbenitez94.criollo.ui/AuthFieldAutofill.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.jdbenitez94.criollo.ui/AuthFieldAutofill // dev.jdbenitez94.criollo.ui/AuthFieldAutofill.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.jdbenitez94.criollo.ui/AuthFieldAutofill> // dev.jdbenitez94.criollo.ui/AuthFieldAutofill.values|values#static(){}[0]
+}
+
+final enum class dev.jdbenitez94.criollo.ui/ThemeMode : kotlin/Enum<dev.jdbenitez94.criollo.ui/ThemeMode> { // dev.jdbenitez94.criollo.ui/ThemeMode|null[0]
+    enum entry Dark // dev.jdbenitez94.criollo.ui/ThemeMode.Dark|null[0]
+    enum entry Light // dev.jdbenitez94.criollo.ui/ThemeMode.Light|null[0]
+    enum entry System // dev.jdbenitez94.criollo.ui/ThemeMode.System|null[0]
+
+    final val entries // dev.jdbenitez94.criollo.ui/ThemeMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.jdbenitez94.criollo.ui/ThemeMode> // dev.jdbenitez94.criollo.ui/ThemeMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.jdbenitez94.criollo.ui/ThemeMode // dev.jdbenitez94.criollo.ui/ThemeMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.jdbenitez94.criollo.ui/ThemeMode> // dev.jdbenitez94.criollo.ui/ThemeMode.values|values#static(){}[0]
+}
+
+final enum class dev.jdbenitez94.criollo.ui/WindowWidthSizeClass : kotlin/Enum<dev.jdbenitez94.criollo.ui/WindowWidthSizeClass> { // dev.jdbenitez94.criollo.ui/WindowWidthSizeClass|null[0]
+    enum entry Compact // dev.jdbenitez94.criollo.ui/WindowWidthSizeClass.Compact|null[0]
+    enum entry Expanded // dev.jdbenitez94.criollo.ui/WindowWidthSizeClass.Expanded|null[0]
+    enum entry Medium // dev.jdbenitez94.criollo.ui/WindowWidthSizeClass.Medium|null[0]
+
+    final val entries // dev.jdbenitez94.criollo.ui/WindowWidthSizeClass.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.jdbenitez94.criollo.ui/WindowWidthSizeClass> // dev.jdbenitez94.criollo.ui/WindowWidthSizeClass.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.jdbenitez94.criollo.ui/WindowWidthSizeClass // dev.jdbenitez94.criollo.ui/WindowWidthSizeClass.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.jdbenitez94.criollo.ui/WindowWidthSizeClass> // dev.jdbenitez94.criollo.ui/WindowWidthSizeClass.values|values#static(){}[0]
+}
+
+final val dev.jdbenitez94.criollo.ui/LocalWindowWidthSizeClass // dev.jdbenitez94.criollo.ui/LocalWindowWidthSizeClass|{}LocalWindowWidthSizeClass[0]
+    final fun <get-LocalWindowWidthSizeClass>(): androidx.compose.runtime/ProvidableCompositionLocal<dev.jdbenitez94.criollo.ui/WindowWidthSizeClass> // dev.jdbenitez94.criollo.ui/LocalWindowWidthSizeClass.<get-LocalWindowWidthSizeClass>|<get-LocalWindowWidthSizeClass>(){}[0]
+
+final fun (androidx.compose.foundation.text/KeyboardOptions).dev.jdbenitez94.criollo.ui/withNativeTextInput(): androidx.compose.foundation.text/KeyboardOptions // dev.jdbenitez94.criollo.ui/withNativeTextInput|withNativeTextInput@androidx.compose.foundation.text.KeyboardOptions(){}[0]
+final fun (androidx.compose.ui.graphics/Color).dev.jdbenitez94.criollo.ui/toArgbHex(): kotlin/String // dev.jdbenitez94.criollo.ui/toArgbHex|toArgbHex@androidx.compose.ui.graphics.Color(){}[0]
+final fun (androidx.compose.ui.graphics/Color).dev.jdbenitez94.criollo.ui/toCssHex(kotlin/Boolean = ...): kotlin/String // dev.jdbenitez94.criollo.ui/toCssHex|toCssHex@androidx.compose.ui.graphics.Color(kotlin.Boolean){}[0]
+final fun (androidx.compose.ui.graphics/Color).dev.jdbenitez94.criollo.ui/toCssRgba(): kotlin/String // dev.jdbenitez94.criollo.ui/toCssRgba|toCssRgba@androidx.compose.ui.graphics.Color(){}[0]
+final fun (androidx.compose.ui/Modifier).dev.jdbenitez94.criollo.ui/authFieldAutofill(dev.jdbenitez94.criollo.ui/AuthFieldAutofill): androidx.compose.ui/Modifier // dev.jdbenitez94.criollo.ui/authFieldAutofill|authFieldAutofill@androidx.compose.ui.Modifier(dev.jdbenitez94.criollo.ui.AuthFieldAutofill){}[0]
+final fun dev.jdbenitez94.criollo.ui/PlatformSystemBarStyle(kotlin/Boolean, androidx.compose.ui.graphics/Color, kotlin/String?, kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.jdbenitez94.criollo.ui/PlatformSystemBarStyle|PlatformSystemBarStyle(kotlin.Boolean;androidx.compose.ui.graphics.Color;kotlin.String?;kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.jdbenitez94.criollo.ui/SelectableTextScope(kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // dev.jdbenitez94.criollo.ui/SelectableTextScope|SelectableTextScope(kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun dev.jdbenitez94.criollo.ui/WindowSizeClassProvider(kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // dev.jdbenitez94.criollo.ui/WindowSizeClassProvider|WindowSizeClassProvider(kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun dev.jdbenitez94.criollo.ui/markWebSplashComposeReady() // dev.jdbenitez94.criollo.ui/markWebSplashComposeReady|markWebSplashComposeReady(){}[0]
+final fun dev.jdbenitez94.criollo.ui/rememberIsBootstrapWebInDarkTheme(kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): kotlin/Boolean // dev.jdbenitez94.criollo.ui/rememberIsBootstrapWebInDarkTheme|rememberIsBootstrapWebInDarkTheme(kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.jdbenitez94.criollo.ui/rememberIsSystemInDarkTheme(dev.jdbenitez94.criollo.ui/ThemeMode, kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): kotlin/Boolean // dev.jdbenitez94.criollo.ui/rememberIsSystemInDarkTheme|rememberIsSystemInDarkTheme(dev.jdbenitez94.criollo.ui.ThemeMode;kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.jdbenitez94.criollo.ui/windowWidthSizeClassFromWidth(kotlin/Int): dev.jdbenitez94.criollo.ui/WindowWidthSizeClass // dev.jdbenitez94.criollo.ui/windowWidthSizeClassFromWidth|windowWidthSizeClassFromWidth(kotlin.Int){}[0]

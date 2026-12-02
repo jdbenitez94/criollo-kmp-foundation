@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    { "id": "bom", "type": "text", "text": "**`:bom`**\ndev.jdbenitez94.criollo:bom", "x": 0, "y": -200, "width": 260, "height": 80 },
+    { "id": "coroutines", "type": "text", "text": "**Coroutines Plane**\n`:coroutines`, `:compose`, `:viewmodel`", "x": -340, "y": 0, "width": 260, "height": 100 },
+    { "id": "result-runtime", "type": "text", "text": "**Outcome & Runtime**\n`:result` (`Outcome`, `Loadable`), `:runtime`", "x": -40, "y": 0, "width": 260, "height": 100 },
+    { "id": "kryptostore", "type": "text", "text": "**KryptoStore Plane**\n6 encrypted DataStore modules", "x": 260, "y": 0, "width": 260, "height": 100 },
+    { "id": "tooling", "type": "text", "text": "**Tooling Plane**\n`:testing`, `:project-conventions`", "x": 0, "y": 180, "width": 260, "height": 90 }
+  ],
+  "edges": [
+    { "id": "e1", "fromNode": "bom", "fromSide": "bottom", "toNode": "coroutines", "toSide": "top" },
+    { "id": "e2", "fromNode": "bom", "fromSide": "bottom", "toNode": "result-runtime", "toSide": "top" },
+    { "id": "e3", "fromNode": "bom", "fromSide": "bottom", "toNode": "kryptostore", "toSide": "top" },
+    { "id": "e4", "fromNode": "bom", "fromSide": "bottom", "toNode": "tooling", "toSide": "top" }
+  ]
+}
