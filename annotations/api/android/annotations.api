@@ -1,0 +1,15 @@
+public abstract interface annotation class dev/jdbenitez94/criollo/annotations/CoverageExclude : java/lang/annotation/Annotation {
+	public abstract fun why ()Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/jdbenitez94/criollo/annotations/CoverageExclude$Branches : java/lang/annotation/Annotation {
+	public abstract fun why ()Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/jdbenitez94/criollo/annotations/CoverageExclude$Lines : java/lang/annotation/Annotation {
+	public abstract fun why ()Ljava/lang/String;
+}
+
+public abstract interface annotation class dev/jdbenitez94/criollo/annotations/InternalCriolloApi : java/lang/annotation/Annotation {
+}
+

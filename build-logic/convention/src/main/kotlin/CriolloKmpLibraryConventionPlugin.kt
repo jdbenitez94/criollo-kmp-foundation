@@ -52,6 +52,7 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
             ":kryptostore:android" -> ProjectConfig.Namespaces.kryptostoreAndroid
             ":kryptostore:migrate-android" -> ProjectConfig.Namespaces.kryptostoreMigrateAndroid
             ":ui" -> ProjectConfig.Namespaces.ui
+            ":annotations" -> ProjectConfig.Namespaces.annotations
             else -> error("criollo.kmp-library applies only to known library modules (got $path)")
         }
 
@@ -71,7 +72,11 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
 
             targets.withType<KotlinMultiplatformAndroidLibraryTarget>().configureEach {
                 this.namespace = androidNamespace
-                compileSdk = ProjectConfig.Android.compileSdk
+                compileSdk {
+                    version = release(ProjectConfig.Android.compileSdk) {
+                        minorApiLevel = ProjectConfig.Android.compileSdkMinor
+                    }
+                }
                 minSdk = ProjectConfig.Android.minSdk
                 compilerOptions {
                     jvmTarget.set(JvmTarget.JVM_11)
