@@ -26,7 +26,7 @@ private val POM_DESCRIPTIONS = mapOf(
     ProjectConfig.Artifacts.bom to
         "Bill of Materials for Criollo KMP Foundation artifacts.",
     ProjectConfig.Artifacts.annotations to
-        "Opt-in annotations for Criollo internal APIs (@InternalCriolloApi).",
+        "Kotlin Multiplatform marker and coverage-exclusion annotations (@InternalCriolloApi, @CoverageExclude).",
     ProjectConfig.Artifacts.coroutines to
         "Keyed TaskScope coroutine registry for Kotlin Multiplatform.",
     ProjectConfig.Artifacts.coroutinesCompose to

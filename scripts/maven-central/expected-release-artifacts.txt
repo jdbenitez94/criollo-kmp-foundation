@@ -20,6 +20,7 @@ root kryptostore-preferences
 root kryptostore-android-delegates
 root kryptostore-migrate-android
 root ui
+root annotations
 root testing
 root project-conventions
 plugin dev.jdbenitez94.criollo.project-conventions.gradle.plugin
@@ -108,3 +109,10 @@ platform ui js
 platform ui wasmJs
 platform ui iosArm64
 platform ui iosSimulatorArm64
+
+platform annotations android
+platform annotations jvm
+platform annotations js
+platform annotations wasmJs
+platform annotations iosArm64
+platform annotations iosSimulatorArm64

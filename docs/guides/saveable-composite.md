@@ -15,8 +15,8 @@ To dogfood `@CoverageExclude` / other unpublished Criollo APIs **before** Maven 
 ./gradlew :ktx:compileKotlinJvm   # or the module that migrates CoverageExclude
 ```
 
-Published coords include `:testing` (`dev.jdbenitez94.criollo:testing`) which ships
-`dev.jdbenitez94.criollo.testing.CoverageExclude(why)`.
+Published coords include `:annotations` (`dev.jdbenitez94.criollo:annotations`) which ships
+`dev.jdbenitez94.criollo.annotations.CoverageExclude(why)` (multiplatform, no JUnit dependency).
 
 ## Option B — composite `includeBuild`
 
@@ -29,7 +29,7 @@ val criolloPath = providers.gradleProperty("criollo.composite.path")
 if (criolloPath != null) {
     includeBuild(criolloPath) {
         dependencySubstitution {
-            substitute(module("dev.jdbenitez94.criollo:testing")).using(project(":testing"))
+            substitute(module("dev.jdbenitez94.criollo:annotations")).using(project(":annotations"))
             // add other modules as needed
         }
     }
@@ -41,5 +41,6 @@ Run Saveable with `-Pcriollo.composite.path=/absolute/path/to/criollo-kmp-founda
 ## Migration note
 
 Saveable’s `dev.jdbenitez94.saveable.core.annotations.CoverageExclude` has **no** `why`
-parameter. Criollo’s annotation **requires** `why`. Prefer migrating call sites to
-`@CoverageExclude(why = "…")` and wiring Kover `annotatedBy` to the Criollo FQN.
+parameter. Criollo’s annotation **requires** `why`. KMP modules should depend on `:annotations`
+(not `:testing`), migrate call sites to `@CoverageExclude(why = "…")`, and wire Kover
+`annotatedBy` to `dev.jdbenitez94.criollo.annotations.CoverageExclude` (+ `$Lines` / `$Branches`).
