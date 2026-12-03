@@ -33,7 +33,6 @@ kotlin {
 }
 
 dependencies {
-    api(project(":annotations"))
     api(libs.org.jetbrains.kotlinx.coroutines.test)
     implementation(libs.org.jetbrains.kotlin.test)
     compileOnly(platform(libs.org.junit.jupiter.bom))
