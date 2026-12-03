@@ -16,7 +16,6 @@
 
 ## [0.2.2](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.1...v0.2.2) (2026-12-03)
 
-
 ### Features
 
 * coverage toolkit, crypto hardening, and CI polish ([327118c](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/327118cf872135fa0a6578995ce2e8caf20d6011))
