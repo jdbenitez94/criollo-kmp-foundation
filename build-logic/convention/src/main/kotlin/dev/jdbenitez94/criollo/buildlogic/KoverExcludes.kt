@@ -33,10 +33,6 @@ internal object KoverExcludes {
             "dev.jdbenitez94.criollo.annotations.CoverageExclude",
             "dev.jdbenitez94.criollo.annotations.CoverageExclude\$Lines",
             "dev.jdbenitez94.criollo.annotations.CoverageExclude\$Branches",
-            // Transition compatibility for consumers still importing criollo.testing.CoverageExclude
-            "dev.jdbenitez94.criollo.testing.CoverageExclude",
-            "dev.jdbenitez94.criollo.testing.CoverageExclude\$Lines",
-            "dev.jdbenitez94.criollo.testing.CoverageExclude\$Branches",
         )
     }
 }
