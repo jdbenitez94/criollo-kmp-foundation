@@ -29,4 +29,4 @@ flowchart LR
 
 ## Coverage Gate
 
-All 13 published library modules enforce **100% Kover line and branch coverage** (`CoverageUnit.LINE` + `CoverageUnit.BRANCH`), verified via `./gradlew koverVerify`.
+All 14 published library modules enforce **100% Kover line and branch coverage** (`CoverageUnit.LINE` + `CoverageUnit.BRANCH`), verified via `./gradlew koverVerify`.

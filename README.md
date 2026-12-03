@@ -22,6 +22,7 @@ flowchart TD
     BOM --> RUN["runtime (retryWithBackoff + runCatchingCancellable)"]
     BOM --> KS["kryptostore (crypto, serializers, preferences, android, migrate)"]
     BOM --> UI["ui (Color CSS/ARGB + platform primitives)"]
+    BOM --> ANN["annotations (@CoverageExclude)"]
     BOM --> TOOL["testing + project-conventions"]
 ```
 
@@ -29,7 +30,7 @@ flowchart TD
 
 | Gate | Standard |
 | :--- | :--- |
-| **Line + Branch Coverage** | **100%** Kover (`CoverageUnit.LINE` + `CoverageUnit.BRANCH`) across all 13 published library modules |
+| **Line + Branch Coverage** | **100%** Kover (`CoverageUnit.LINE` + `CoverageUnit.BRANCH`) across all 14 published library modules |
 | **Binary Compatibility** | Kotlin 2.x `abiValidation()` (`.api` + `.klib.api` dumps) |
 | **API Surface** | `explicitApi()` enforced on all KMP & JVM libraries |
 | **Static Analysis** | Detekt 2 + KtLint (180-col `.editorconfig`) |
@@ -54,6 +55,7 @@ flowchart TD
 | Android DX (KryptoStore) | `kryptostore-android-delegates` | `:kryptostore:android` | `Context` property delegates for encrypted/plain stores |
 | Migrate Android (KryptoStore) | `kryptostore-migrate-android` | `:kryptostore:migrate-android` | `LegacyAeadMigration.decryptUnenveloped` + plaintext opt-in via serializers (ESP/third-party are app-owned) |
 | UI | `ui` | `:ui` | Compose Multiplatform `Color` CSS/ARGB utilities, `WindowSizeClassProvider`, `PlatformSystemBarStyle`, `SelectableTextScope`, platform input/autofill |
+| Annotations | `annotations` | `:annotations` | Multiplatform `@CoverageExclude` (`Lines` / `Branches`) for Kover gates |
 | Testing | `testing` | `:testing` | `MainTestDispatcherExtension`, `TestTags`, meta-annotations |
 
 ## Install

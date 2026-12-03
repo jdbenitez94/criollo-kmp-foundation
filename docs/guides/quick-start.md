@@ -110,4 +110,4 @@ val settingsStore = createEncryptedProtoDataStore(
 
 - Explore [Managed Tasks (`TaskScope`)](../features/managed-tasks.md)
 - Read [Outcome & Loadable](../features/outcome-and-loadable.md)
-- Review [Artifact Matrix](../reference/artifact-matrix.md) for all 15 Maven coordinates
+- Review [Artifact Matrix](../reference/artifact-matrix.md) for all 16 Maven coordinates
