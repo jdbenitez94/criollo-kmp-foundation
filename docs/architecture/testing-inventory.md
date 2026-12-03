@@ -31,6 +31,7 @@ Two different questions: what **can** run locally on a given OS, and what **`ci.
 | `:kryptostore:android` | ✅ | ✅ | — | — | — |
 | `:kryptostore:migrate-android` | ✅ | — | — | — | — |
 | `:ui` | ✅ | — | ✅ | ✅ | ✅ |
+| `:annotations` | ✅ | — | ✅ | ✅ | ✅ |
 | `:testing` | ✅ | — | — | — | — |
 | `:project-conventions` | ✅ | — | — | — | — |
 

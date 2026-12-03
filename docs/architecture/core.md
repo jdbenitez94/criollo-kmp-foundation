@@ -29,7 +29,7 @@ flowchart TD
 
 All **12** KMP library modules (`:coroutines*`, `:result`, `:runtime`, `:kryptostore*`, `:ui`) target:
 
-- `android` (AGP KMP library, `minSdk = 24`, `compileSdk = 37`)
+- `android` (AGP KMP library, `minSdk = 24`, `compileSdk = 37.2`)
 - `jvm` (Java 21 toolchain, `-jvm-default=no-compatibility`)
 - `js` (Browser / Karma Chrome Headless)
 - `wasmJs` (Browser)

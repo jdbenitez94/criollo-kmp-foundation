@@ -57,7 +57,7 @@ flowchart TD
 
 ## Reference
 
-- [Artifact Matrix](reference/artifact-matrix.md) — All 15 Maven coordinates under `dev.jdbenitez94.criollo`
+- [Artifact Matrix](reference/artifact-matrix.md) — All 16 Maven coordinates under `dev.jdbenitez94.criollo`
 - [API Reference](reference/api-reference.md) — Branded Dokka v2 HTML documentation
 - [KryptoStore Spec](reference/kryptostore-spec.md) — Distilled SDD+TDD specification and G1–G10 checklist
 

@@ -1,6 +1,6 @@
 ---
 title: "Artifact Matrix"
-description: "All 15 Maven coordinates under dev.jdbenitez94.criollo, Gradle paths, KMP targets, ABI, and Kover status."
+description: "All 16 Maven coordinates under dev.jdbenitez94.criollo, Gradle paths, KMP targets, ABI, and Kover status."
 category: "reference"
 tags:
   - "reference"
@@ -30,5 +30,6 @@ Kover column means the published library enforces **100% LINE and BRANCH** (`kov
 | `kryptostore-android-delegates` | `:kryptostore:android` | KMP | ✅ | 100% |
 | `kryptostore-migrate-android` | `:kryptostore:migrate-android` | KMP | ✅ | 100% |
 | `ui` | `:ui` | KMP | ✅ | 100% |
+| `annotations` | `:annotations` | KMP (Android, JVM, JS, Wasm, iOS) | ✅ | 100% |
 | `testing` | `:testing` | JVM | ✅ | 100% |
 | `project-conventions` | `:project-conventions` | Gradle Plugin (JVM) | ✅ | — |
