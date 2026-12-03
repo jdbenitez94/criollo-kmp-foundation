@@ -43,4 +43,4 @@ Run Consumer with `-Pcriollo.composite.path=/absolute/path/to/criollo-kmp-founda
 Consumer’s `dev.jdbenitez94.consumer.core.annotations.CoverageExclude` has **no** `why`
 parameter. Criollo’s annotation **requires** `why`. KMP modules should depend on `:annotations`
 (not `:testing`), migrate call sites to `@CoverageExclude(why = "…")`, and wire Kover
-`annotatedBy` to `dev.jdbenitez94.criollo.annotations.CoverageExclude` (+ `$Lines` / `$Branches`).
+`annotatedBy` to `dev.jdbenitez94.criollo.annotations.CoverageExclude`.

@@ -30,7 +30,7 @@ flowchart TD
 
 | Gate | Standard |
 | :--- | :--- |
-| **Line + Branch Coverage** | **100%** Kover (`CoverageUnit.LINE` + `CoverageUnit.BRANCH`) across all 14 published library modules |
+| **Line + Branch + Instruction Coverage** | **100%** Kover (`LINE` + `BRANCH` + `INSTRUCTION`) across all 14 published library modules |
 | **Binary Compatibility** | Kotlin 2.x `abiValidation()` (`.api` + `.klib.api` dumps) |
 | **API Surface** | `explicitApi()` enforced on all KMP & JVM libraries |
 | **Static Analysis** | Detekt 2 + KtLint (180-col `.editorconfig`) |
@@ -55,7 +55,7 @@ flowchart TD
 | Android DX (KryptoStore) | `kryptostore-android-delegates` | `:kryptostore:android` | `Context` property delegates for encrypted/plain stores |
 | Migrate Android (KryptoStore) | `kryptostore-migrate-android` | `:kryptostore:migrate-android` | `LegacyAeadMigration.decryptUnenveloped` + plaintext opt-in via serializers (ESP/third-party are app-owned) |
 | UI | `ui` | `:ui` | Compose Multiplatform `Color` CSS/ARGB utilities, `WindowSizeClassProvider`, `PlatformSystemBarStyle`, `SelectableTextScope`, platform input/autofill |
-| Annotations | `annotations` | `:annotations` | Multiplatform `@CoverageExclude` (`Lines` / `Branches`) for Kover gates |
+| Annotations | `annotations` | `:annotations` | Multiplatform `@CoverageExclude(why, vararg metrics)` (`CoverageMetric`) and `@InternalCriolloApi` |
 | Testing | `testing` | `:testing` | `MainTestDispatcherExtension`, `TestTags`, meta-annotations |
 
 ## Install

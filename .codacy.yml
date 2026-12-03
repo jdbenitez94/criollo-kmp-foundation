@@ -8,7 +8,6 @@ exclude_paths:
   - ".vault/.obsidian/snippets/**"
   - ".vault/.obsidian/themes/**"
   - "docs/owner/**"
-  - "AGENTS.md"
   - "kotlin-js-store/**"
   - "config/dokka/**"
   - "**/yarn.lock"
