@@ -44,6 +44,9 @@ class KoverAggregationConventionPlugin : Plugin<Project> {
                         rule("published-library-branch-coverage") {
                             minBound(100, coverageUnits = CoverageUnit.BRANCH)
                         }
+                        rule("published-library-instruction-coverage") {
+                            minBound(100, coverageUnits = CoverageUnit.INSTRUCTION)
+                        }
                     }
                 }
             }

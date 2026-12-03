@@ -1,41 +1,54 @@
 package dev.jdbenitez94.criollo.annotations
 
-import org.junit.jupiter.api.Test
-import strikt.api.expectThat
-import strikt.assertions.isEqualTo
-import strikt.assertions.isFalse
-import strikt.assertions.isNotBlank
-import strikt.assertions.isTrue
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 
 class CoverageExcludeTest {
     @Test
-    fun coverageExclude_requiresNonBlankWhy() {
+    fun defaults_include_all_five_metrics() {
         val annotation = CoverageExclude(why = "platform-stub")
-        expectThat(annotation.why).isEqualTo("platform-stub")
-        expectThat(annotation.why.isNotBlank()).isTrue()
-        expectThat("".isNotBlank()).isFalse()
+        assertEquals("platform-stub", annotation.why)
+        assertEquals(
+            listOf(
+                CoverageMetric.CLASS,
+                CoverageMetric.METHOD,
+                CoverageMetric.LINE,
+                CoverageMetric.BRANCH,
+                CoverageMetric.INSTRUCTION,
+            ),
+            annotation.metrics.toList(),
+        )
     }
 
     @Test
-    fun coverageExcludeLines_carriesWhy() {
-        val annotation = CoverageExclude.Lines(why = "compose-ir-lines")
-        expectThat(annotation.why).isEqualTo("compose-ir-lines")
-        expectThat(annotation.why).isNotBlank()
+    fun supports_single_and_combined_metrics() {
+        val single = CoverageExclude(why = "compose-ir-branches", CoverageMetric.BRANCH)
+        assertEquals(listOf(CoverageMetric.BRANCH), single.metrics.toList())
+
+        val combined = CoverageExclude(
+            why = "synthetic-edges",
+            CoverageMetric.BRANCH,
+            CoverageMetric.INSTRUCTION,
+        )
+        assertEquals(
+            listOf(CoverageMetric.BRANCH, CoverageMetric.INSTRUCTION),
+            combined.metrics.toList(),
+        )
     }
 
     @Test
-    fun coverageExcludeBranches_carriesWhy() {
-        val annotation = CoverageExclude.Branches(why = "compose-ir-branches")
-        expectThat(annotation.why).isEqualTo("compose-ir-branches")
-        expectThat(annotation.why).isNotBlank()
+    fun runtime_retention_exposes_annotation_and_metrics() {
+        val annotation = SampleAnnotated::class.java.getAnnotation(CoverageExclude::class.java)
+        assertNotNull(annotation)
+        assertEquals("marker-class", annotation.why)
+        assertEquals(
+            listOf(CoverageMetric.CLASS, CoverageMetric.METHOD),
+            annotation.metrics.toList(),
+        )
+        assertEquals(5, CoverageMetric.entries.size)
     }
 
-    @Test
-    fun annotatedSample_exposesRuntimeAnnotation() {
-        val annotation = SampleBoth::class.java.getAnnotation(CoverageExclude::class.java)
-        expectThat(annotation.why).isEqualTo("platform-stub")
-    }
-
-    @CoverageExclude(why = "platform-stub")
-    private class SampleBoth
+    @CoverageExclude(why = "marker-class", CoverageMetric.CLASS, CoverageMetric.METHOD)
+    private class SampleAnnotated
 }

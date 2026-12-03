@@ -7,26 +7,21 @@ package dev.jdbenitez94.criollo.annotations
  * Prefer thinning implementation and behavioral tests before annotating; never use this
  * for product/business logic that tests can invoke (tier C).
  *
- * Kover 0.9 excludes the annotated declaration from **both** LINE and BRANCH counters.
- * [Lines] and [Branches] encode intent for reviewers and future metric-scoped filters;
- * they are wired to the same `annotatedBy` exclude today.
+ * [metrics] encodes which coverage counters are justified (defaults to all 5:
+ * [CoverageMetric.CLASS], [CoverageMetric.METHOD], [CoverageMetric.LINE],
+ * [CoverageMetric.BRANCH], [CoverageMetric.INSTRUCTION]). Kover 0.9 `annotatedBy`
+ * excludes the annotated declaration across all counters; [metrics] documents exact intent
+ * for reviewers, Konsist rules, and future metric-scoped filters.
  */
 @Target(AnnotationTarget.CLASS, AnnotationTarget.FILE, AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.RUNTIME)
-public annotation class CoverageExclude(val why: String) {
-    /**
-     * Intent: justify missing **line** coverage on this declaration.
-     * Still excludes the whole declaration from Kover 0.9 reports (LINE+BRANCH).
-     */
-    @Target(AnnotationTarget.CLASS, AnnotationTarget.FILE, AnnotationTarget.FUNCTION)
-    @Retention(AnnotationRetention.RUNTIME)
-    public annotation class Lines(val why: String)
-
-    /**
-     * Intent: justify missing **branch** coverage on this declaration.
-     * Still excludes the whole declaration from Kover 0.9 reports (LINE+BRANCH).
-     */
-    @Target(AnnotationTarget.CLASS, AnnotationTarget.FILE, AnnotationTarget.FUNCTION)
-    @Retention(AnnotationRetention.RUNTIME)
-    public annotation class Branches(val why: String)
-}
+public annotation class CoverageExclude(
+    val why: String,
+    vararg val metrics: CoverageMetric = [
+        CoverageMetric.CLASS,
+        CoverageMetric.METHOD,
+        CoverageMetric.LINE,
+        CoverageMetric.BRANCH,
+        CoverageMetric.INSTRUCTION,
+    ],
+)
