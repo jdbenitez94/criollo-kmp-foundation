@@ -1,13 +1,17 @@
 public abstract interface annotation class dev/jdbenitez94/criollo/annotations/CoverageExclude : java/lang/annotation/Annotation {
+	public abstract fun metrics ()[Ldev/jdbenitez94/criollo/annotations/CoverageMetric;
 	public abstract fun why ()Ljava/lang/String;
 }
 
-public abstract interface annotation class dev/jdbenitez94/criollo/annotations/CoverageExclude$Branches : java/lang/annotation/Annotation {
-	public abstract fun why ()Ljava/lang/String;
-}
-
-public abstract interface annotation class dev/jdbenitez94/criollo/annotations/CoverageExclude$Lines : java/lang/annotation/Annotation {
-	public abstract fun why ()Ljava/lang/String;
+public final class dev/jdbenitez94/criollo/annotations/CoverageMetric : java/lang/Enum {
+	public static final field BRANCH Ldev/jdbenitez94/criollo/annotations/CoverageMetric;
+	public static final field CLASS Ldev/jdbenitez94/criollo/annotations/CoverageMetric;
+	public static final field INSTRUCTION Ldev/jdbenitez94/criollo/annotations/CoverageMetric;
+	public static final field LINE Ldev/jdbenitez94/criollo/annotations/CoverageMetric;
+	public static final field METHOD Ldev/jdbenitez94/criollo/annotations/CoverageMetric;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/jdbenitez94/criollo/annotations/CoverageMetric;
+	public static fun values ()[Ldev/jdbenitez94/criollo/annotations/CoverageMetric;
 }
 
 public abstract interface annotation class dev/jdbenitez94/criollo/annotations/InternalCriolloApi : java/lang/annotation/Annotation {

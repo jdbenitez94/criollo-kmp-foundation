@@ -71,9 +71,9 @@ public fun <R> StoreLocator.resolve(usesFileStorage: Boolean, onFile: (producePa
  * across file and web targets when [EncryptedStoreOptions.storeName] is left at its default.
  */
 public fun StoreLocator.applyDefaultStoreNameTo(options: EncryptedStoreOptions) {
-    when (this) {
-        is StoreLocator.Platform -> options.applyDefaultStoreName(name)
-        is StoreLocator.Named -> options.applyDefaultStoreName(name)
-        is StoreLocator.File -> Unit
+    if (this is StoreLocator.Platform) {
+        options.applyDefaultStoreName(name)
+    } else if (this is StoreLocator.Named) {
+        options.applyDefaultStoreName(name)
     }
 }
