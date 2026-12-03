@@ -351,7 +351,7 @@ class RootPlugin : Plugin<Project> {
             group = "verification"
             description = "Runs JVM unit tests for all library modules."
             dependsOn(
-                ":annotations:test",
+                ":annotations:jvmTest",
                 ":coroutines:jvmTest",
                 ":coroutines:compose:jvmTest",
                 ":coroutines:viewmodel:jvmTest",

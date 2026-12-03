@@ -1,0 +1,32 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <criollo_annotations>
+open annotation class dev.jdbenitez94.criollo.annotations/CoverageExclude : kotlin/Annotation { // dev.jdbenitez94.criollo.annotations/CoverageExclude|null[0]
+    constructor <init>(kotlin/String) // dev.jdbenitez94.criollo.annotations/CoverageExclude.<init>|<init>(kotlin.String){}[0]
+
+    final val why // dev.jdbenitez94.criollo.annotations/CoverageExclude.why|{}why[0]
+        final fun <get-why>(): kotlin/String // dev.jdbenitez94.criollo.annotations/CoverageExclude.why.<get-why>|<get-why>(){}[0]
+
+    open annotation class Branches : kotlin/Annotation { // dev.jdbenitez94.criollo.annotations/CoverageExclude.Branches|null[0]
+        constructor <init>(kotlin/String) // dev.jdbenitez94.criollo.annotations/CoverageExclude.Branches.<init>|<init>(kotlin.String){}[0]
+
+        final val why // dev.jdbenitez94.criollo.annotations/CoverageExclude.Branches.why|{}why[0]
+            final fun <get-why>(): kotlin/String // dev.jdbenitez94.criollo.annotations/CoverageExclude.Branches.why.<get-why>|<get-why>(){}[0]
+    }
+
+    open annotation class Lines : kotlin/Annotation { // dev.jdbenitez94.criollo.annotations/CoverageExclude.Lines|null[0]
+        constructor <init>(kotlin/String) // dev.jdbenitez94.criollo.annotations/CoverageExclude.Lines.<init>|<init>(kotlin.String){}[0]
+
+        final val why // dev.jdbenitez94.criollo.annotations/CoverageExclude.Lines.why|{}why[0]
+            final fun <get-why>(): kotlin/String // dev.jdbenitez94.criollo.annotations/CoverageExclude.Lines.why.<get-why>|<get-why>(){}[0]
+    }
+}
+
+open annotation class dev.jdbenitez94.criollo.annotations/InternalCriolloApi : kotlin/Annotation { // dev.jdbenitez94.criollo.annotations/InternalCriolloApi|null[0]
+    constructor <init>() // dev.jdbenitez94.criollo.annotations/InternalCriolloApi.<init>|<init>(){}[0]
+}

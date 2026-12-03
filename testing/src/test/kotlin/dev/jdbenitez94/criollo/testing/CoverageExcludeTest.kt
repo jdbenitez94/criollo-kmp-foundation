@@ -18,14 +18,14 @@ class CoverageExcludeTest {
 
     @Test
     fun coverageExcludeLines_carriesWhy() {
-        val annotation = CoverageExclude.Lines(why = "compose-ir-lines")
+        val annotation = CoverageExcludeLines(why = "compose-ir-lines")
         expectThat(annotation.why).isEqualTo("compose-ir-lines")
         expectThat(annotation.why).isNotBlank()
     }
 
     @Test
     fun coverageExcludeBranches_carriesWhy() {
-        val annotation = CoverageExclude.Branches(why = "compose-ir-branches")
+        val annotation = CoverageExcludeBranches(why = "compose-ir-branches")
         expectThat(annotation.why).isEqualTo("compose-ir-branches")
         expectThat(annotation.why).isNotBlank()
     }

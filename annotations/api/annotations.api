@@ -1,3 +1,0 @@
-public abstract interface annotation class dev/jdbenitez94/criollo/annotations/InternalCriolloApi : java/lang/annotation/Annotation {
-}
-
