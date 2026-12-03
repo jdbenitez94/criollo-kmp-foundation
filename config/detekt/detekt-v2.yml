@@ -9,10 +9,6 @@ config:
     - '.*/ksp/.*'
     - '.*/resources/.*'
 
-processors:
-  active: true
-  exclude:
-
 console-reports:
   active: true
   exclude:

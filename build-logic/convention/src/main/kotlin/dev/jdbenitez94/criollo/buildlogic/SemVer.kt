@@ -11,7 +11,7 @@ import org.gradle.api.Project
  * @throws GradleException if the format is invalid.
  */
 fun validateSemVer(version: String) {
-    val semverPattern = Regex("^\\d+\\.\\d+\\.\\d+(-[\\w\\-.]+)?(\\+[\\w\\-.]+)?$")
+    val semverPattern = Regex("""^\d+\.\d+\.\d+(-[\w\-.]+)?(\+[\w\-.]+)?$""")
     if (!semverPattern.matches(version)) {
         throw GradleException(
             "Invalid SemVer format: $version. Expected format: MAJOR.MINOR.PATCH[-prerelease][+build]",

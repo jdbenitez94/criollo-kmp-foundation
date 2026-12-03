@@ -51,18 +51,16 @@ internal class DefaultTaskScope(private val parentScope: CoroutineScope) : State
         val started = lock.withLock {
             val activeJob = jobs[key]
             if (activeJob != null && activeJob.isActive) {
-                when (policy) {
-                    TaskPolicy.SkipIfActive -> return@withLock null
-                    TaskPolicy.ReplaceActive -> activeJob.cancel()
-                    is TaskPolicy.Debounce -> activeJob.cancel()
+                if (policy == TaskPolicy.SkipIfActive) {
+                    return@withLock null
                 }
+                activeJob.cancel()
             }
 
             val state = jobStates.getOrPut(key) { MutableStateFlow(TaskJobState.Idle) }
             val job = parentScope.launch(start = CoroutineStart.LAZY) {
-                when (policy) {
-                    TaskPolicy.SkipIfActive, TaskPolicy.ReplaceActive -> Unit
-                    is TaskPolicy.Debounce -> delay(policy.delay)
+                if (policy is TaskPolicy.Debounce) {
+                    delay(policy.delay)
                 }
                 state.value = TaskJobState.Running
                 block()

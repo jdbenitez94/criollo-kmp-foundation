@@ -3,30 +3,27 @@
 
 [versions]
 # Toolchain
-agp = "9.5.1"
+agp = "9.5.3"
 androidx-core = "1.19.1"
-androidx-test-ext-junit = "1.2.1"
-androidx-test-runner = "1.6.2"
+androidx-test-ext-junit = "1.3.0"
+androidx-test-runner = "1.7.0"
 junit4 = "4.13.2"
-kotlin = "2.4.21"
-compose-multiplatform = "1.12.2"
+kotlin = "2.5.0"
+compose-multiplatform = "1.13.0"
 androidx-lifecycle-kmp = "2.11.0"
 coroutines = "1.11.0"
 
 # Quality & publishing
 detekt = "1.23.8"
 # alpha.4+ detekt-test requests unpublished detekt-api test-fixtures (detekt/detekt#9543)
-detekt2 = "2.0.0-alpha.6"
+detekt2 = "2.0.0-alpha.7"
 ktlint-engine = "1.8.0"
 ktlint-engine-legacy = "1.5.0"
 klint = "14.2.0"
 dokka = "2.3.0"
-# Forced onto Dokka classpaths (except jackson-annotations, which is 2.22).
-# Dokka 2.2.0 still ships jackson-databind 2.15.3 (CVE-2026-54512/54513).
-jackson = "2.22.2"
 kover = "0.9.11"
 dependencycheck = "13.0.0"
-cyclonedx = "2.3.1"
+cyclonedx = "3.6.1"
 strikt = "0.35.1"
 konsist = "0.18.1"
 junit-jupiter = "6.1.3"

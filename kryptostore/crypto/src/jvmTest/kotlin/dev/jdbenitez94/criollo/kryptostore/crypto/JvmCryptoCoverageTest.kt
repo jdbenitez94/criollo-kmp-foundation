@@ -577,7 +577,14 @@ class JvmCryptoCoverageTest {
         )
         assertEquals(
             JvmRotationState(2L, 0L),
-            parseJvmRotationFileText("ignored line\n=novalue\nlastRotation=2\nreencryptPending=0"),
+            parseJvmRotationFileText(
+                """
+                ignored line
+                =novalue
+                lastRotation=2
+                reencryptPending=0
+                """.trimIndent(),
+            ),
         )
     }
 
