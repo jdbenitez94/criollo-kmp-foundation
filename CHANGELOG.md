@@ -1,19 +1,5 @@
 # Changelog
 
-## Unreleased
-
-### Features
-
-* **kryptostore:** add `StoreLocator` (`Platform`, `File`, `Named`), `KryptostorePaths`, and Web multi-key keyring rotation (#48)
-* **kryptostore:** unify `KryptostoreAndroid.initialize(context)` to register both `AndroidCryptoContextHolder` and `KryptostorePaths`
-* **kryptostore:** apply `StoreLocator.Platform` default store name consistently across file and web targets
-
-### Bug Fixes
-
-* **kryptostore:** scope `WebIndexedDbLockRegistry` reentrancy to the current coroutine context instead of a shared counter
-* **kryptostore:** keep `ByteArray` pinned across `SecRandomCopyBytes` and reject unknown non-legacy key IDs on iOS
-* **kryptostore:** deduplicate concurrent `ensureKeyring` calls per `appId` in the WebCrypto worker
-
 ## [0.2.1](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.0...v0.2.1) (2026-11-12)
 
 ### Bug Fixes

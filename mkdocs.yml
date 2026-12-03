@@ -40,11 +40,14 @@ nav:
       - KryptoStore Crypto: features/kryptostore-crypto.md
       - KryptoStore Migration: features/kryptostore-migration.md
       - UI Color Utilities: features/ui-color-utilities.md
+      - Annotations: features/annotations.md
+      - Quality Rules (Konsist): features/quality-rules.md
       - Testing Utilities: features/testing-utilities.md
       - Project Conventions: features/project-conventions.md
   - Guides:
       - JS & Wasm: guides/js-and-wasm.md
       - Adding a Module: guides/adding-a-module.md
+      - Publishing: guides/publishing.md
       - Contributing: guides/contributing.md
       - Scripts & Tooling: guides/scripts-and-tooling.md
   - Reference:

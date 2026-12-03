@@ -22,8 +22,8 @@ Implementation: [`KoverLibraryConventionPlugin.kt`](../../build-logic/convention
 - `:bom` and `:project-conventions` are outside the merged Kover gate (platform BOM / Gradle plugin).
 - **Exclusions (`KoverExcludes.kt`):** empty module markers (`KryptostoreAndroidMarker`, `KryptostoreMigrateMarker`,
   internal `KryptostoreMigrateAndroid`) and Android-framework-only `KeyStore` wrappers (`PlatformCrypto_androidKt*`, `AndroidKeystoreMasterAeadFactory*`).
-- **Annotation toolkit (`:testing`):** `@CoverageExclude(why)`, `@CoverageExclude.Lines(why)`,
-  `@CoverageExclude.Branches(why)` — `why` is required. Wired via `annotatedBy` in Kover filters.
+- **Annotation toolkit (`:annotations`):** `@CoverageExclude(why, vararg metrics)` (`CoverageMetric`:
+  `CLASS`, `METHOD`, `LINE`, `BRANCH`, `INSTRUCTION`) — `why` is required. Wired via `annotatedBy` in Kover filters.
   Kover 0.9 excludes the whole declaration (LINE+BRANCH); `.Lines` / `.Branches` encode intent for
   reviewers and future metric-scoped filters.
 

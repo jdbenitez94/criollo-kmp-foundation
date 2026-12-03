@@ -62,9 +62,11 @@ Surgical Kover exclusions with a required `why` justification (see [`config/kove
 @CoverageExclude(why = "compose-ir residual after thin syncWith")
 fun ComposeFacade(...) { ... }
 
-@CoverageExclude.Lines(why = "platform expect stub")
-@CoverageExclude.Branches(why = "compose restart-group edges")
+@CoverageExclude(why = "platform expect stub", CoverageMetric.LINE)
+@CoverageExclude(why = "compose restart-group edges", CoverageMetric.BRANCH, CoverageMetric.INSTRUCTION)
 ```
+
+See [Annotations](annotations.md) for the full `CoverageMetric` API (`CLASS`, `METHOD`, `LINE`, `BRANCH`, `INSTRUCTION`).
 
 Prefer thinning Compose APIs and behavioral tests before annotating. Never exclude product/business logic (tier C).
 
