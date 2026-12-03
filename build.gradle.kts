@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.org.jlleitschuh.gradle.ktlint) apply false
     alias(libs.plugins.io.gitlab.arturbosch.detekt) apply false
     alias(libs.plugins.dev.detekt) apply false
-    // Declared here for version alignment; applied only from gradle/{cyclonedx,owasp}.gradle
+    // Declared here for version alignment; applied lazily via convention.{cyclonedx,owasp}
     // when those tasks (or enable properties) are requested — keeps parallel CI jobs off their
     // heavy Maven Central classpaths (emulator/Quality were losing races to "Could not find").
     alias(libs.plugins.org.owasp.dependencycheck) apply false
@@ -25,8 +25,8 @@ val enableCyclonedx =
         providers.gradleProperty("criollo.enableCyclonedx").orNull == "true"
 
 if (enableCyclonedx) {
-    apply(from = "gradle/cyclonedx.gradle")
+    pluginManager.apply("convention.cyclonedx")
 }
 if (enableOwasp) {
-    apply(from = "gradle/owasp.gradle")
+    pluginManager.apply("convention.owasp")
 }

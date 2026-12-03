@@ -70,6 +70,8 @@ io-gitlab-arturbosch-detekt-formatting = { group = "io.gitlab.arturbosch.detekt"
 dev-detekt-gradle-plugin = { group = "dev.detekt", name = "detekt-gradle-plugin", version.ref = "detekt2" }
 org-jlleitschuh-gradle-ktlint-gradle-plugin = { group = "org.jlleitschuh.gradle.ktlint", name = "org.jlleitschuh.gradle.ktlint.gradle.plugin", version.ref = "klint" }
 org-jetbrains-dokka-gradle-plugin = { group = "org.jetbrains.dokka", name = "dokka-gradle-plugin", version.ref = "dokka" }
+org-cyclonedx-bom-gradle-plugin = { group = "org.cyclonedx", name = "cyclonedx-gradle-plugin", version.ref = "cyclonedx" }
+org-owasp-dependencycheck-gradle-plugin = { group = "org.owasp", name = "dependency-check-gradle", version.ref = "dependencycheck" }
 
 org-jetbrains-kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
 org-jetbrains-kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
