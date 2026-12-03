@@ -12,7 +12,7 @@ class KryptostorePathsTest {
         val path = KryptostorePaths.file("settings.pb")
         assertTrue(
             path.toString().endsWith("/.kryptostore/datastore/settings.pb") ||
-                path.toString().endsWith("\\.kryptostore\\datastore\\settings.pb"),
+                path.toString().endsWith("""\.kryptostore\datastore\settings.pb"""),
         )
         assertEquals("settings.pb", path.name)
     }
