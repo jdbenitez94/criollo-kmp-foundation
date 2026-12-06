@@ -26,6 +26,10 @@ class AndroidCryptoCoverageTest {
             assertFailsWith<IllegalStateException> {
                 AndroidCryptoContextHolder.applicationContext
             }
+            field.set(AndroidCryptoContextHolder, java.lang.ref.WeakReference<Context>(null))
+            assertFailsWith<IllegalStateException> {
+                AndroidCryptoContextHolder.applicationContext
+            }
         } finally {
             if (previous != null) {
                 field.set(AndroidCryptoContextHolder, previous)

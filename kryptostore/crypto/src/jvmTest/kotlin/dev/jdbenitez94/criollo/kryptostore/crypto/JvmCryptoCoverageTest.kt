@@ -161,42 +161,44 @@ class JvmCryptoCoverageTest {
         val keyFile = File(System.getProperty("user.home"), ".kryptostore/$appId/crypto/$account.dpapi")
         keyFile.parentFile?.deleteRecursively()
         try {
-            JvmCryptoTestSeams.windowsCrypt32Override = @Suppress("TestFunctionName") object : WindowsCrypt32Library {
-                override fun CryptProtectData(
-                    pDataIn: WinCrypt.DATA_BLOB,
-                    szDataDescr: String?,
-                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: WinCrypt.DATA_BLOB,
-                ): Boolean {
-                    val plain = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
-                    val sealed = byteArrayOf(0x44, 0x50) + plain // "DP" + plaintext (test-only)
-                    val memory = Memory(sealed.size.toLong()).also { it.write(0, sealed, 0, sealed.size) }
-                    pDataOut.cbData = sealed.size
-                    pDataOut.pbData = memory
-                    return true
-                }
+            JvmCryptoTestSeams.windowsCrypt32Override =
+                @Suppress("TestFunctionName")
+                object : WindowsCrypt32Library {
+                    override fun CryptProtectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        szDataDescr: String?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean {
+                        val plain = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
+                        val sealed = byteArrayOf(0x44, 0x50) + plain // "DP" + plaintext (test-only)
+                        val memory = Memory(sealed.size.toLong()).also { it.write(0, sealed, 0, sealed.size) }
+                        pDataOut.cbData = sealed.size
+                        pDataOut.pbData = memory
+                        return true
+                    }
 
-                override fun CryptUnprotectData(
-                    pDataIn: WinCrypt.DATA_BLOB,
-                    ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: WinCrypt.DATA_BLOB,
-                ): Boolean {
-                    val sealed = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
-                    require(sealed.size >= 2 && sealed[0] == 0x44.toByte() && sealed[1] == 0x50.toByte())
-                    val plain = sealed.copyOfRange(2, sealed.size)
-                    val memory = Memory(plain.size.toLong()).also { it.write(0, plain, 0, plain.size) }
-                    pDataOut.cbData = plain.size
-                    pDataOut.pbData = memory
-                    return true
+                    override fun CryptUnprotectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        ppszDataDescr: PointerByReference?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean {
+                        val sealed = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
+                        require(sealed.size >= 2 && sealed[0] == 0x44.toByte() && sealed[1] == 0x50.toByte())
+                        val plain = sealed.copyOfRange(2, sealed.size)
+                        val memory = Memory(plain.size.toLong()).also { it.write(0, plain, 0, plain.size) }
+                        pDataOut.cbData = plain.size
+                        pDataOut.pbData = memory
+                        return true
+                    }
                 }
-            }
             val store = WindowsDpapiMasterKeyStore(appId)
             val first = store.readOrCreate(account)
             assertEquals(32, first.size)
@@ -217,27 +219,29 @@ class JvmCryptoCoverageTest {
         val keyDir = File(System.getProperty("user.home"), ".kryptostore/$appId")
         keyDir.deleteRecursively()
         try {
-            JvmCryptoTestSeams.windowsCrypt32Override = @Suppress("TestFunctionName") object : WindowsCrypt32Library {
-                override fun CryptProtectData(
-                    pDataIn: WinCrypt.DATA_BLOB,
-                    szDataDescr: String?,
-                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: WinCrypt.DATA_BLOB,
-                ): Boolean = false
+            JvmCryptoTestSeams.windowsCrypt32Override =
+                @Suppress("TestFunctionName")
+                object : WindowsCrypt32Library {
+                    override fun CryptProtectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        szDataDescr: String?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean = false
 
-                override fun CryptUnprotectData(
-                    pDataIn: WinCrypt.DATA_BLOB,
-                    ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: WinCrypt.DATA_BLOB,
-                ): Boolean = error("unused")
-            }
+                    override fun CryptUnprotectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        ppszDataDescr: PointerByReference?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean = error("unused")
+                }
             val error = assertFailsWith<IllegalArgumentException> {
                 WindowsDpapiMasterKeyStore(appId).readOrCreate(account)
             }
@@ -257,59 +261,63 @@ class JvmCryptoCoverageTest {
         keyFile.parentFile.mkdirs()
         keyFile.writeBytes(byteArrayOf(1, 2, 3))
         try {
-            JvmCryptoTestSeams.windowsCrypt32Override = @Suppress("TestFunctionName") object : WindowsCrypt32Library {
-                override fun CryptProtectData(
-                    pDataIn: WinCrypt.DATA_BLOB,
-                    szDataDescr: String?,
-                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: WinCrypt.DATA_BLOB,
-                ): Boolean = error("unused")
+            JvmCryptoTestSeams.windowsCrypt32Override =
+                @Suppress("TestFunctionName")
+                object : WindowsCrypt32Library {
+                    override fun CryptProtectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        szDataDescr: String?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean = error("unused")
 
-                override fun CryptUnprotectData(
-                    pDataIn: WinCrypt.DATA_BLOB,
-                    ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: WinCrypt.DATA_BLOB,
-                ): Boolean = false
-            }
+                    override fun CryptUnprotectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        ppszDataDescr: PointerByReference?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean = false
+                }
             val unprotectError = assertFailsWith<IllegalArgumentException> {
                 WindowsDpapiMasterKeyStore(appId).readOrCreate(account)
             }
             assertTrue(unprotectError.message!!.contains("CryptUnprotectData failed"))
 
-            JvmCryptoTestSeams.windowsCrypt32Override = @Suppress("TestFunctionName") object : WindowsCrypt32Library {
-                override fun CryptProtectData(
-                    pDataIn: WinCrypt.DATA_BLOB,
-                    szDataDescr: String?,
-                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: WinCrypt.DATA_BLOB,
-                ): Boolean = error("unused")
+            JvmCryptoTestSeams.windowsCrypt32Override =
+                @Suppress("TestFunctionName")
+                object : WindowsCrypt32Library {
+                    override fun CryptProtectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        szDataDescr: String?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean = error("unused")
 
-                override fun CryptUnprotectData(
-                    pDataIn: WinCrypt.DATA_BLOB,
-                    ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: WinCrypt.DATA_BLOB,
-                ): Boolean {
-                    val plain = byteArrayOf(9)
-                    val memory = Memory(1).also { it.write(0, plain, 0, 1) }
-                    pDataOut.cbData = 1
-                    pDataOut.pbData = memory
-                    return true
+                    override fun CryptUnprotectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        ppszDataDescr: PointerByReference?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean {
+                        val plain = byteArrayOf(9)
+                        val memory = Memory(1).also { it.write(0, plain, 0, 1) }
+                        pDataOut.cbData = 1
+                        pDataOut.pbData = memory
+                        return true
+                    }
                 }
-            }
             val lengthError = assertFailsWith<IllegalArgumentException> {
                 WindowsDpapiMasterKeyStore(appId).readOrCreate(account)
             }

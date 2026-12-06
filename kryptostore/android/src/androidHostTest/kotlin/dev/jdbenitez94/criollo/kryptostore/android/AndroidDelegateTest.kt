@@ -169,10 +169,7 @@ class AndroidDelegateTest {
     }
 }
 
-private suspend fun withTempContext(
-    ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    block: suspend (Context) -> Unit,
-) {
+private suspend fun withTempContext(ioDispatcher: CoroutineDispatcher = Dispatchers.IO, block: suspend (Context) -> Unit) {
     val files = withContext(ioDispatcher) {
         File.createTempFile("ks-delegate", null).apply {
             delete()

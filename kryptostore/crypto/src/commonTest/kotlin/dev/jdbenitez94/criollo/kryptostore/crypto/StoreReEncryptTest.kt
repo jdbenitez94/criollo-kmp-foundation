@@ -145,7 +145,7 @@ class StoreReEncryptTest {
     fun keyIdEnvelope_roundTripsAndRejectsInvalidHeaders() {
         val header = KeyIdEnvelope.encode("active-key")
         val message = header + byteArrayOf(1, 2, 3)
-        val [keyId, payload] = KeyIdEnvelope.decode(message)
+        val (keyId, payload) = KeyIdEnvelope.decode(message)
         assertEquals("active-key", keyId)
         assertBytesEqual(byteArrayOf(1, 2, 3), payload)
 

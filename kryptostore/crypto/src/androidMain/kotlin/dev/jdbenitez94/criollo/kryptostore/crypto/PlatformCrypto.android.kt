@@ -36,6 +36,7 @@ internal fun createAndroidTinkStack(appId: String, rotationConfig: KeyRotationCo
 
     val keysetHandle = loadOrCreateKeyset(context, preferenceFile, keysetName, masterAead, associatedData)
     val aeadProvider = TinkAeadProvider(keysetHandle)
+
     @Suppress("InjectDispatcher")
     val cipher = TinkCipher(aeadProvider, Dispatchers.Default)
     val keyRotator = AndroidTimeBasedKeyRotator(
@@ -77,12 +78,12 @@ internal fun loadOrCreateKeyset(
         serialized.parseEncryptedKeyset(masterAead, associatedData)
     } else {
         val newHandle = KeysetHandle.newBuilder()
-        .addEntry(
-            KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
-                .withRandomId()
-                .makePrimary(),
-        )
-        .build()
+            .addEntry(
+                KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
+                    .withRandomId()
+                    .makePrimary(),
+            )
+            .build()
         val encryptedKeyset = newHandle.serializeEncryptedKeyset(masterAead, associatedData)
         prefs.editCommit { putString(keysetName, Hex.encode(encryptedKeyset)) }
         val now = Clock.System.now().toEpochMilliseconds()

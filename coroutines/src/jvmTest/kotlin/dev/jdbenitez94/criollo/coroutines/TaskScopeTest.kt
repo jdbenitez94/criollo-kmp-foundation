@@ -331,7 +331,7 @@ class TaskScopeTest {
 
         @Test
         fun isActive_falseWhenJobCancelledViaHandleBeforeCompletionCallback() = runTest {
-            val [scope, started] = startLongSkipIfActiveJob()
+            val (scope, started) = startLongSkipIfActiveJob()
             expectThat(scope.isActive(testKey)).isTrue()
             started.handle.cancel()
             // Completion has not been drained, so the canceled Job is still registered.
@@ -391,7 +391,7 @@ class TaskScopeTest {
 
         @Test
         fun taskHandle_exposesJobLifecycle() = runTest {
-            val [_, started] = startLongSkipIfActiveJob()
+            val (_, started) = startLongSkipIfActiveJob()
             expectThat(started.handle.isActive).isTrue()
             started.handle.cancel()
             runCurrent()
