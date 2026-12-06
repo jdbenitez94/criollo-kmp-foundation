@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# RFC 0001: KryptoStore Multiplatform Storage
+## RFC 0001: KryptoStore Multiplatform Storage
 
 ## Summary
 

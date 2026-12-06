@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Quick Start
+## Quick Start
 
 All Criollo KMP Foundation artifacts live under **`dev.jdbenitez94.criollo`** and are aligned by a single Bill of Materials (`bom`).
 

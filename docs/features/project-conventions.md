@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Project Conventions Plugin
+## Project Conventions Plugin
 
 `dev.jdbenitez94.criollo:project-conventions` publishes two Gradle plugins for consumer repositories.
 

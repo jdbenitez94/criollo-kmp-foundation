@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Managed Tasks (`TaskScope`)
+## Managed Tasks (`TaskScope`)
 
 `TaskScope` provides keyed coroutine job management for ViewModels, Compose UIs, and domain coordinators without fire-and-forget `launch` calls.
 

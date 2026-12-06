@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# KryptoStore Crypto
+## KryptoStore Crypto
 
 `dev.jdbenitez94.criollo.kryptostore.crypto` provides `CryptoRuntime`, `Cipher`, and `KeyRotator` across all KMP targets.
 

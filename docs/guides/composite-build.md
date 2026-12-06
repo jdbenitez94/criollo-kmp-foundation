@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-06"
 ---
 
-# Consuming Criollo via Composite Build
+## Consuming Criollo via Composite Build
 
 To dogfood unpublished Criollo APIs **before** a Maven Central release:
 

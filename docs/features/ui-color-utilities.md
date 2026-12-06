@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# UI Color Utilities
+## UI Color Utilities
 
 The `:ui` module (`dev.jdbenitez94.criollo:ui`) provides Compose Multiplatform UI utilities: `Color`
 formatting helpers in `commonMain`, plus platform primitives for window size class, system bars,

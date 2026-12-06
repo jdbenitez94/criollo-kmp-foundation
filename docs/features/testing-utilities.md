@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Testing Utilities
+## Testing Utilities
 
 `dev.jdbenitez94.criollo:testing` provides JUnit 5 extensions, `@Tag` constants, meta-annotations,
 packaging assertions, and the `@CoverageExclude` toolkit for Kover.

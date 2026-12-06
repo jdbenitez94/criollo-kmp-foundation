@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# ADR 0003: JUnit 5 Test Tags and Project Conventions
+## ADR 0003: JUnit 5 Test Tags and Project Conventions
 
 **Status:** Accepted
 

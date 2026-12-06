@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-03"
 ---
 
-# Quality Rules (Konsist)
+## Quality Rules (Konsist)
 
 The `:quality:rules` module enforces architectural invariants across the monorepo using
 [Konsist](https://docs.konsist.lemonappdev.com/).

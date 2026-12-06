@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Contributing
+## Contributing
 
 Thank you for contributing to Criollo KMP Foundation. Every pull request is validated against strict compiler, ABI, coverage, and static-analysis gates.
 

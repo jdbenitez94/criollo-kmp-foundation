@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# KryptoStore Specification
+## KryptoStore Specification
 
 KryptoStore implements multiplatform encrypted DataStore persistence across Android, iOS, JVM, JS, and WasmJs.
 

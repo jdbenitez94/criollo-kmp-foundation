@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Runtime & Retry
+## Runtime & Retry
 
 `dev.jdbenitez94.criollo.runtime` provides cancellation-safe `Result` wrappers and configurable exponential backoff retries.
 

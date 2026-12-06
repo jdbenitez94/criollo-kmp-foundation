@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Criollo KMP Foundation Knowledge Base
+## Criollo KMP Foundation Knowledge Base
 
 > [!NOTE]
 > Central Map of Content (MOC) for `dev.jdbenitez94.criollo`. All documentation follows the [Documentation Standard](standards/documentation-standard.md).

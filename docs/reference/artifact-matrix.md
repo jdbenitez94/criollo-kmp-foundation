@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Artifact Matrix
+## Artifact Matrix
 
 Group: **`dev.jdbenitez94.criollo`**
 

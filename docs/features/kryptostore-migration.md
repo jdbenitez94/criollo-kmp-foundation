@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# KryptoStore Migration
+## KryptoStore Migration
 
 This page describes the **actual** migration surface in `dev.jdbenitez94.criollo:kryptostore-migrate-android`
 and `EncryptedStoreOptions`. Automatic migration from `EncryptedSharedPreferences` or third-party encrypted DataStore wrappers is

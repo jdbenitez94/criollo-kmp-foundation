@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Testing Inventory
+## Testing Inventory
 
 Two different questions: what **can** run locally on a given OS, and what **`ci.yml`**
 (ubuntu-24.04 + path-filtered jobs) runs on pushes and PRs to `main` / `dev`.

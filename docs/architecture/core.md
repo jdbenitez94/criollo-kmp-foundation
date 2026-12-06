@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Core Architecture
+## Core Architecture
 
 Criollo KMP Foundation is organized into four independent planes under **`dev.jdbenitez94.criollo`**:
 

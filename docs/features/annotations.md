@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-03"
 ---
 
-# Annotations
+## Annotations
 
 The `:annotations` module (`dev.jdbenitez94.criollo:annotations`) ships lightweight Kotlin Multiplatform
 annotations with zero JUnit or test-framework dependencies, safe to depend on from `commonMain`.

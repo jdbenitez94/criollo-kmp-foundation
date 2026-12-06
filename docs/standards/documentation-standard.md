@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Documentation Standard
+## Documentation Standard
 
 All documentation in `docs/` follows the **Diátaxis** taxonomy and Obsidian-compatible Markdown rules.
 

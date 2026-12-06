@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# ADR 0001: Domain Migration and `Outcome` Rename
+## ADR 0001: Domain Migration and `Outcome` Rename
 
 **Status:** Accepted (Phase 2)
 

@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# KryptoStore Architecture
+## KryptoStore Architecture
 
 KryptoStore splits crypto primitives, envelope serialization, DataStore factories, Android delegates, and legacy migration into six focused modules:
 

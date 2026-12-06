@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Publishing
+## Publishing
 
 Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal under the
 **Apache License 2.0** (POM + `META-INF/LICENSE.txt` / `NOTICE.txt` in jars).

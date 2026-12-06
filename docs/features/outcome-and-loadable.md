@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Outcome and Loadable
+## Outcome and Loadable
 
 `dev.jdbenitez94.criollo.result` provides `Outcome<out T>` (**Loading → Success / Error**) without colliding with
 `kotlin.Result`, plus `Loadable<out T>` for long-running loads that report progress.
