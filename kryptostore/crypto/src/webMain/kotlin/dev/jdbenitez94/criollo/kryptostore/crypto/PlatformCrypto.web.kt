@@ -2,6 +2,7 @@
 
 package dev.jdbenitez94.criollo.kryptostore.crypto
 
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.await
 import kotlin.io.encoding.Base64
 import kotlin.js.ExperimentalWasmJsInterop
@@ -74,12 +75,14 @@ internal actual suspend fun aesGcmEncrypt(
     key: ByteArray,
     plaintext: ByteArray,
     associatedData: ByteArray?,
+    dispatcher: CoroutineDispatcher,
 ): ByteArray = error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
 
 internal actual suspend fun aesGcmDecrypt(
     key: ByteArray,
     ciphertext: ByteArray,
     associatedData: ByteArray?,
+    dispatcher: CoroutineDispatcher,
 ): ByteArray = error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
 
 private suspend fun ensureWebCryptoKeyring(appId: String) {
