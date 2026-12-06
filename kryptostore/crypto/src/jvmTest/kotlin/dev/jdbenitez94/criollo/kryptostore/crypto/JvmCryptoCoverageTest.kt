@@ -663,23 +663,24 @@ class JvmCryptoCoverageTest {
                     .makePrimary(),
             )
             .build()
-        repeat(50) {
-            val provider = TinkAeadProvider(handle)
-            val threads = (1..64).map {
-                thread {
-                    runBlocking { provider.initialize() }
-                }
-            }
-            threads.forEach { thread -> thread.join() }
-            provider.algorithm // must be initialized
-            provider.replaceKeyset(handle.withRotatedAes256GcmPrimary())
-            val threads2 = (1..64).map {
-                thread {
-                    runBlocking { provider.initialize() }
-                }
-            }
-            threads2.forEach { thread -> thread.join() }
-        }
+        val provider = TinkAeadProvider(handle)
+        val mutexField = TinkAeadProvider::class.java.getDeclaredField("mutex").apply { isAccessible = true }
+        val initializedField = TinkAeadProvider::class.java.getDeclaredField("initialized").apply { isAccessible = true }
+        val mutex = mutexField.get(provider) as Mutex
+
+        // Deterministic inner double-check: hold mutex while a caller passes the outer check,
+        // mark initialized = true, then release so the caller hits `if (initialized) return` inside lock.
+        mutex.lock()
+        val waiter = async { provider.initialize() }
+        testScheduler.runCurrent()
+        initializedField.setBoolean(provider, true)
+        mutex.unlock()
+        waiter.await()
+
+        // Reset and exercise real initialization + rotation.
+        provider.replaceKeyset(handle.withRotatedAes256GcmPrimary())
+        provider.initialize()
+        assertTrue(provider.algorithm.encrypt(byteArrayOf(1), byteArrayOf()).isNotEmpty())
     }
 
     @Test
