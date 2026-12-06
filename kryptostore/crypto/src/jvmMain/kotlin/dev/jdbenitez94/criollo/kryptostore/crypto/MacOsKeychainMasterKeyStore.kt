@@ -30,7 +30,7 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
     private val security: SecurityLibrary
         get() = JvmCryptoTestSeams.macOsKeychainSecurityOverride ?: defaultSecurity
 
-    public override fun readOrCreate(account: String): ByteArray {
+    override fun readOrCreate(account: String): ByteArray {
         read(account)?.let { return it }
         val generated = ByteArray(MASTER_KEY_BYTES).also { SecureRandom().nextBytes(it) }
         // Create-only: never overwrite a winner's key if another thread/process raced us.
@@ -64,12 +64,11 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
         }
     }
 
-    /** Explicit overwrite path (also targeted by reflective coverage tests). */
-    private fun write(account: String, value: ByteArray) {
-        write(account, value, overwriteIfExists = true)
-    }
-
-    private fun write(account: String, value: ByteArray, overwriteIfExists: Boolean) {
+    private fun write(
+        account: String,
+        value: ByteArray,
+        overwriteIfExists: Boolean,
+    ) {
         val itemRef = PointerByReference()
         val findStatus = find(account, IntByReference(), PointerByReference(), itemRef)
         val existing = itemRef.value
@@ -99,7 +98,12 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
         if (status != ERR_SEC_DUPLICATE_ITEM) checkStatus(status, "add")
     }
 
-    private fun find(account: String, passwordLength: IntByReference, passwordData: PointerByReference, itemRef: PointerByReference): Int {
+    private fun find(
+        account: String,
+        passwordLength: IntByReference,
+        passwordData: PointerByReference,
+        itemRef: PointerByReference,
+    ): Int {
         val service = SERVICE.encodeToByteArray()
         val accountBytes = account.encodeToByteArray()
         return security.secKeychainFindGenericPassword(
@@ -116,7 +120,7 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
 
     private fun checkStatus(status: Int, operation: String) {
         if (status != NO_ERR) {
-            throw IllegalStateException("macOS Keychain $operation failed with OSStatus=$status")
+            error { "macOS Keychain $operation failed with OSStatus=$status" }
         }
     }
 }
@@ -130,12 +134,12 @@ private object SecurityFunctionMapper : FunctionMapper {
         "cfRelease" to "CFRelease",
     )
 
-    public override fun getFunctionName(library: NativeLibrary, method: Method): String = names.getValue(method.name)
+    override fun getFunctionName(library: NativeLibrary, method: Method): String = names.getValue(method.name)
 }
 
 /** JNA bridge to macOS Security.framework — package-visible for test fakes. */
 internal interface SecurityLibrary : Library {
-    public fun secKeychainFindGenericPassword(
+    fun secKeychainFindGenericPassword(
         keychainOrArray: Pointer?,
         serviceNameLength: Int,
         serviceName: ByteArray,
@@ -146,7 +150,7 @@ internal interface SecurityLibrary : Library {
         itemRef: PointerByReference?,
     ): Int
 
-    public fun secKeychainAddGenericPassword(
+    fun secKeychainAddGenericPassword(
         keychain: Pointer?,
         serviceNameLength: Int,
         serviceName: ByteArray,
@@ -157,9 +161,14 @@ internal interface SecurityLibrary : Library {
         itemRef: PointerByReference?,
     ): Int
 
-    public fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int
+    fun secKeychainItemModifyAttributesAndData(
+        itemRef: Pointer?,
+        attrList: Pointer?,
+        length: Int,
+        data: ByteArray,
+    ): Int
 
-    public fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int
+    fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int
 
-    public fun cfRelease(cf: Pointer?)
+    fun cfRelease(cf: Pointer?)
 }

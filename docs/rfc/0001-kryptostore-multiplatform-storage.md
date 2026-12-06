@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# RFC 0001: KryptoStore Multiplatform Storage
+## RFC 0001: KryptoStore Multiplatform Storage
 
 ## Summary
 
@@ -24,6 +24,6 @@ iOS, JVM, JS, and WasmJs without exposing platform-specific storage or crypto AP
 4. `:kryptostore:preferences` — `createEncryptedPreferencesDataStore` and `createPlainPreferencesDataStore`.
 5. `:kryptostore:android` — `Context` property delegates (`encryptedProtoDataStore`, `encryptedPreferencesDataStore`).
 6. `:kryptostore:migrate-android` — `LegacyAeadMigration.decryptUnenveloped` for raw AEAD blobs;
-   plaintext via `allowPlaintextRead`. ESP / `third-party` remain app-owned (forbidden classpath deps).
+   plaintext via `allowPlaintextRead`. `EncryptedSharedPreferences` and third-party encrypted DataStore wrappers remain app-owned (forbidden classpath deps).
 
 For the full specification and G1–G10 checklist, see [KryptoStore Spec](../reference/kryptostore-spec.md).

@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# KryptoStore Architecture
+## KryptoStore Architecture
 
 KryptoStore splits crypto primitives, envelope serialization, DataStore factories, Android delegates, and legacy migration into six focused modules:
 
@@ -33,7 +33,7 @@ flowchart TD
 - **Fail-Closed Corruption Handling:** Unencrypted or tampered payloads throw `CorruptionException` unless `allowPlaintextRead = true` is explicitly enabled for migration.
 - **Options snapshot:** Live serializers copy `EncryptedStoreOptions` at construction
   (`FrozenEncryptedStoreOptions`); later mutation of the builder does not weaken fail-closed / AAD bindings.
-- **Migrate module:** Ships `LegacyAeadMigration.decryptUnenveloped` only. ESP / `third-party` migrations are app-owned (see [Migration](../features/kryptostore-migration.md)).
+- **Migrate module:** Ships `LegacyAeadMigration.decryptUnenveloped` only. `EncryptedSharedPreferences` and third-party store migrations are app-owned (see [Migration](../features/kryptostore-migration.md)).
 - **Shared Envelope Helpers:** `EncryptedProtoSerializer` and `EncryptedPreferencesSerializer` share
   `writeEncryptedEnvelope` / `readEncryptedEnvelope` so Proto and Preferences stores enforce identical invariants.
 - **Unified Locator (`StoreLocator`):** `StoreLocator.platform(producePath, name)` resolves Okio files on Android/iOS/JVM via `KryptostorePaths` and IndexedDB/localStorage on JS/Wasm.
@@ -41,7 +41,7 @@ flowchart TD
 ## Assurance (P2)
 
 | Area | Behavior |
-| :--- | :--- |
+| :--------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **File quarantine** | `failClosedCorruptionHandler` moves unreadable Okio files to `*.corrupt` and rethrows (no silent defaults). |
 | **Web preferences (A-05)** | On JS/Wasm, the same handler copies the `localStorage` entry to `{name}.corrupt` and removes the live key before rethrowing. |
 | **Web typed proto (A-04)** | IndexedDB payloads cannot be quarantined synchronously inside the DataStore corruption callback (async storage). Corruption still **fails closed** (rethrow); recovery is explicit (manual export/delete or a custom handler). |

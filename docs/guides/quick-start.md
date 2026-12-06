@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Quick Start
+## Quick Start
 
 All Criollo KMP Foundation artifacts live under **`dev.jdbenitez94.criollo`** and are aligned by a single Bill of Materials (`bom`).
 
@@ -110,4 +110,4 @@ val settingsStore = createEncryptedProtoDataStore(
 
 - Explore [Managed Tasks (`TaskScope`)](../features/managed-tasks.md)
 - Read [Outcome & Loadable](../features/outcome-and-loadable.md)
-- Review [Artifact Matrix](../reference/artifact-matrix.md) for all 15 Maven coordinates
+- Review [Artifact Matrix](../reference/artifact-matrix.md) for all 16 Maven coordinates

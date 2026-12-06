@@ -8,22 +8,26 @@ import com.google.crypto.tink.subtle.AesGcmJce
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertContentEquals
-import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
 class AndroidCryptoCoverageTest {
     @Test
     fun applicationContext_beforeInit_throws() {
-        val field = AndroidCryptoContextHolder::class.java.getDeclaredField("context").apply {
+        val field = AndroidCryptoContextHolder::class.java.getDeclaredField("contextRef").apply {
             isAccessible = true
         }
         val previous = field.get(AndroidCryptoContextHolder)
         try {
             field.set(AndroidCryptoContextHolder, null)
-            assertFailsWith<UninitializedPropertyAccessException> {
+            assertFailsWith<IllegalStateException> {
+                AndroidCryptoContextHolder.applicationContext
+            }
+            field.set(AndroidCryptoContextHolder, java.lang.ref.WeakReference<Context>(null))
+            assertFailsWith<IllegalStateException> {
                 AndroidCryptoContextHolder.applicationContext
             }
         } finally {
@@ -40,7 +44,7 @@ class AndroidCryptoCoverageTest {
             override fun getSharedPreferences(name: String, mode: Int) = MemoryContext().getSharedPreferences(name, mode)
         }
         AndroidCryptoContextHolder.init(context)
-        assertTrue(AndroidCryptoContextHolder.applicationContext === context)
+        assertSame(AndroidCryptoContextHolder.applicationContext, context)
     }
 
     @Test
@@ -48,8 +52,8 @@ class AndroidCryptoCoverageTest {
         val context = MemoryContext()
         AndroidCryptoContextHolder.init(context)
         val held = AndroidCryptoContextHolder.applicationContext
-        assertTrue(held === context)
-        assertTrue(AndroidCryptoContextHolder.applicationContext === held)
+        assertSame(held, context)
+        assertSame(AndroidCryptoContextHolder.applicationContext, held)
     }
 
     /**

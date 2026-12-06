@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Criollo KMP Foundation Knowledge Base
+## Criollo KMP Foundation Knowledge Base
 
 > [!NOTE]
 > Central Map of Content (MOC) for `dev.jdbenitez94.criollo`. All documentation follows the [Documentation Standard](standards/documentation-standard.md).
@@ -41,7 +41,7 @@ flowchart TD
 - [Outcome & Loadable](features/outcome-and-loadable.md) — `Outcome<T>`, `asOutcome()`, `kotlin.Result.toOutcome()`, `Loadable<T>`
 - [Runtime & Retry](features/runtime-retry.md) — `retryWithBackoff`, `RetryPolicy`, `runCatchingCancellable`
 - [KryptoStore Crypto](features/kryptostore-crypto.md) — Tink, Android Keystore, iOS Keychain, WebCrypto, key rotation
-- [KryptoStore Migration](features/kryptostore-migration.md) — Plaintext opt-in + `LegacyAeadMigration` (ESP/`third-party` are app-owned)
+- [KryptoStore Migration](features/kryptostore-migration.md) — Plaintext opt-in + `LegacyAeadMigration` (ESP and third-party stores are app-owned)
 - [UI Utilities](features/ui-color-utilities.md) — Color CSS/ARGB helpers, `WindowSizeClass`, system bars, theme/splash bootstrap
 - [Testing Utilities](features/testing-utilities.md) — `MainTestDispatcherExtension`, `TestTags`, packaging assertions
 - [Project Conventions](features/project-conventions.md) — `ProjectConventionsPlugin` and `TestingConventionsPlugin`
@@ -57,7 +57,7 @@ flowchart TD
 
 ## Reference
 
-- [Artifact Matrix](reference/artifact-matrix.md) — All 15 Maven coordinates under `dev.jdbenitez94.criollo`
+- [Artifact Matrix](reference/artifact-matrix.md) — All 16 Maven coordinates under `dev.jdbenitez94.criollo`
 - [API Reference](reference/api-reference.md) — Branded Dokka v2 HTML documentation
 - [KryptoStore Spec](reference/kryptostore-spec.md) — Distilled SDD+TDD specification and G1–G10 checklist
 
@@ -78,7 +78,7 @@ flowchart TD
 
 ### Contributors
 
-1. [Contributing](guides/contributing.md) + root [AGENTS.md](../AGENTS.md)
+1. [Contributing](guides/contributing.md)
 2. [Testing Architecture](architecture/testing.md) + [Testing Inventory](architecture/testing-inventory.md)
 3. [Adding a Module](guides/adding-a-module.md) + [Documentation Standard](standards/documentation-standard.md)
 4. ADRs / RFCs before changing contracts

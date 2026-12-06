@@ -5,8 +5,11 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.core.okio.OkioStorage
 import dev.jdbenitez94.criollo.kryptostore.crypto.StoreRegistry
 import dev.jdbenitez94.criollo.kryptostore.serializers.EncryptedProtoSerializer
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import okio.Buffer
 import okio.FileSystem
@@ -174,8 +177,14 @@ private suspend fun roundTripSerializer(serializer: EncryptedProtoSerializer<Sam
     assertEquals(value, serializer.readFrom(Buffer().write(out.readByteArray())))
 }
 
-private suspend fun withTempPb(label: String, block: suspend (Path) -> Unit) {
-    val dir = Files.createTempDirectory(label).toFile()
+private suspend fun withTempPb(
+    label: String,
+    ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    block: suspend (Path) -> Unit,
+) {
+    val dir = withContext(ioDispatcher) {
+        Files.createTempDirectory(label)
+    }.toFile()
     try {
         block(dir.resolve("settings.pb").absolutePath.toPath())
     } finally {

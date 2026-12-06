@@ -3,7 +3,7 @@
 Gradle plugins under `dev.jdbenitez94.criollo`:
 
 | Plugin id | Role |
-| :--- | :--- |
+| :---------------------------------------------- | :------------------------------------------- |
 | `dev.jdbenitez94.criollo.project-conventions` | Shared `.editorconfig`, Detekt policy sync |
 | `dev.jdbenitez94.criollo.testing-conventions` | JUnit 5 `@Tag` filtering helpers |
 

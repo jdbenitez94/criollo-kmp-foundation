@@ -16,47 +16,47 @@ internal actual object IndexedDbBindings {
         }
     }
 
-    @Suppress("UnusedParameter")
+    @Suppress("unused")
     private fun evalScript(script: String) {
         js("eval(script)")
     }
 
-    public actual fun install() {
+    actual fun install() {
         ensureInitialized()
         js("globalThis.__kryptostore_idb.install()")
     }
 
-    public actual fun read(name: String): Promise<JsAny?> {
+    actual fun read(name: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_idb.read(name)")
     }
 
-    public actual fun write(name: String, payloadBase64: String): Promise<JsAny?> {
+    actual fun write(name: String, payloadBase64: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_idb.write(name, payloadBase64)")
     }
 
-    public actual fun version(name: String): Promise<JsAny?> {
+    actual fun version(name: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_idb.version(name)")
     }
 
-    public actual fun incrementVersion(name: String): Promise<JsAny?> {
+    actual fun incrementVersion(name: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_idb.incrementVersion(name)")
     }
 
-    public actual fun lock(name: String): Promise<JsAny?> {
+    actual fun lock(name: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_idb.lock(name)")
     }
 
-    public actual fun tryLock(name: String): Promise<JsAny?> {
+    actual fun tryLock(name: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_idb.tryLock(name)")
     }
 
-    public actual fun unlock(name: String): Promise<JsAny?> {
+    actual fun unlock(name: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_idb.unlock(name)")
     }

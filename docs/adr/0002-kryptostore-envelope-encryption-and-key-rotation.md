@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# ADR 0002: KryptoStore Envelope Encryption and Key Rotation
+## ADR 0002: KryptoStore Envelope Encryption and Key Rotation
 
 **Status:** Accepted
 

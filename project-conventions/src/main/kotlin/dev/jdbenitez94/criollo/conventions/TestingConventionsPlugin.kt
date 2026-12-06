@@ -83,7 +83,12 @@ public class TestingConventionsPlugin : Plugin<Project> {
         }
     }
 
-    private fun applyTagFilters(options: JUnitPlatformOptions, includeTags: Set<String>, excludeTags: Set<String>) {
+    @Suppress("SpreadOperator")
+    private fun applyTagFilters(
+        options: JUnitPlatformOptions,
+        includeTags: Set<String>,
+        excludeTags: Set<String>,
+    ) {
         if (includeTags.isNotEmpty()) {
             options.includeTags(*includeTags.toTypedArray())
         }

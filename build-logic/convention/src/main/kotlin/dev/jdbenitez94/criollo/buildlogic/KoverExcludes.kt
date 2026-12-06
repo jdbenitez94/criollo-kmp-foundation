@@ -29,11 +29,8 @@ internal object KoverExcludes {
             "dev.jdbenitez94.criollo.ui.WebSplash_androidKt*",
         )
         annotatedBy(
-            // Criollo coverage toolkit (Kover 0.9: declaration-level exclude for both counters)
-            "dev.jdbenitez94.criollo.testing.CoverageExclude",
-            // Nested annotations are `$Lines` / `$Branches` in the class file (see testing.api)
-            "dev.jdbenitez94.criollo.testing.CoverageExclude\$Lines",
-            "dev.jdbenitez94.criollo.testing.CoverageExclude\$Branches",
+            // Criollo coverage toolkit (Kover 0.9: declaration-level exclude across all counters)
+            "dev.jdbenitez94.criollo.annotations.CoverageExclude",
         )
     }
 }

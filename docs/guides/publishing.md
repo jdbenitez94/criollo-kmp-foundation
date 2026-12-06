@@ -9,10 +9,10 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Publishing
+## Publishing
 
 Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal under the
-**Apache License 2.0** (POM + `META-INF/LICENSE.txt` / `NOTICE.txt` in jars; parity with `consumer`).
+**Apache License 2.0** (POM + `META-INF/LICENSE.txt` / `NOTICE.txt` in jars).
 
 - **Local unsigned publish:** `./gradlew publishToMavenLocal -Psigning.required=false`
 - **Local bundle assertion:** `./scripts/maven-central/assert-local-bundle.sh`
@@ -29,7 +29,7 @@ Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal
 Release and snapshot publishes run through reusable [`publish-maven-central.yml`](../../.github/workflows/publish-maven-central.yml), which targets GitHub Environments:
 
 | Environment | When |
-| :--- | :--- |
+| :---------------- | :------------------------------------------------------------------------------------------------ |
 | `maven-central` | Release tags / release-please (`snapshot: false`) — **Required reviewers** (Approve deployment) |
 | `snapshots` | `*_snapshot` branches and snapshot `workflow_dispatch` — unattended |
 | `github-pages` | Docs deploy from `main` ([`docs.yml`](../../.github/workflows/docs.yml)) |
@@ -41,6 +41,6 @@ an explicit **Approve** (or Reject) after the tag/Release exists. Do **not** put
 map signing and Portal secrets at **repository** or **environment** scope consistent with your
 rotation policy. Reject cancels that publish attempt; retry via re-run or the tag/`release.yml` path.
 
-Publish workflows do **not** read maintainer playbook files under `docs/owner/` (local-only).
+Publish workflows run self-contained from repository scripts and CI secrets.
 
 See also [`.github/workflows/README.md`](../../.github/workflows/README.md) and [SECURITY.md](../../SECURITY.md).

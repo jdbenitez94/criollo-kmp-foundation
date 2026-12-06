@@ -52,6 +52,8 @@ dependencies {
     implementation(libs.dev.detekt.gradle.plugin)
     compileOnly(libs.org.jlleitschuh.gradle.ktlint.gradle.plugin)
     compileOnly(libs.org.jetbrains.dokka.gradle.plugin)
+    compileOnly(libs.org.cyclonedx.bom.gradle.plugin)
+    compileOnly(libs.org.owasp.dependencycheck.gradle.plugin)
 }
 
 gradlePlugin {
@@ -91,6 +93,14 @@ gradlePlugin {
         register("koverAggregation") {
             id = "convention.kover.aggregation"
             implementationClass = "KoverAggregationConventionPlugin"
+        }
+        register("cyclonedx") {
+            id = "convention.cyclonedx"
+            implementationClass = "CycloneDxConventionPlugin"
+        }
+        register("owasp") {
+            id = "convention.owasp"
+            implementationClass = "OwaspConventionPlugin"
         }
     }
 }

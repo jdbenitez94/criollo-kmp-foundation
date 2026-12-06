@@ -29,12 +29,6 @@
     "**/build/**",
     ".gradle/**",
     ".venv/**",
-    ".cursor/**",
-    ".antigravitycli/**",
-    ".claude/**",
-    ".vault/**",
-    "local-extra/**",
-    "PROPOSAL_JUNIT5_TEST_TAGS.md",
-    "QUALITY_PARITY_SEED.md"
+    ".vault/**"
   ]
 }

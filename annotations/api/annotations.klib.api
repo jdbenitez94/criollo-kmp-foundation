@@ -1,0 +1,34 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <criollo_annotations>
+open annotation class dev.jdbenitez94.criollo.annotations/CoverageExclude : kotlin/Annotation { // dev.jdbenitez94.criollo.annotations/CoverageExclude|null[0]
+    constructor <init>(kotlin/String, kotlin/Array<out dev.jdbenitez94.criollo.annotations/CoverageMetric>... = ...) // dev.jdbenitez94.criollo.annotations/CoverageExclude.<init>|<init>(kotlin.String;kotlin.Array<out|dev.jdbenitez94.criollo.annotations.CoverageMetric>...){}[0]
+
+    final val metrics // dev.jdbenitez94.criollo.annotations/CoverageExclude.metrics|{}metrics[0]
+        final fun <get-metrics>(): kotlin/Array<out dev.jdbenitez94.criollo.annotations/CoverageMetric> // dev.jdbenitez94.criollo.annotations/CoverageExclude.metrics.<get-metrics>|<get-metrics>(){}[0]
+    final val why // dev.jdbenitez94.criollo.annotations/CoverageExclude.why|{}why[0]
+        final fun <get-why>(): kotlin/String // dev.jdbenitez94.criollo.annotations/CoverageExclude.why.<get-why>|<get-why>(){}[0]
+}
+
+open annotation class dev.jdbenitez94.criollo.annotations/InternalCriolloApi : kotlin/Annotation { // dev.jdbenitez94.criollo.annotations/InternalCriolloApi|null[0]
+    constructor <init>() // dev.jdbenitez94.criollo.annotations/InternalCriolloApi.<init>|<init>(){}[0]
+}
+
+final enum class dev.jdbenitez94.criollo.annotations/CoverageMetric : kotlin/Enum<dev.jdbenitez94.criollo.annotations/CoverageMetric> { // dev.jdbenitez94.criollo.annotations/CoverageMetric|null[0]
+    enum entry BRANCH // dev.jdbenitez94.criollo.annotations/CoverageMetric.BRANCH|null[0]
+    enum entry CLASS // dev.jdbenitez94.criollo.annotations/CoverageMetric.CLASS|null[0]
+    enum entry INSTRUCTION // dev.jdbenitez94.criollo.annotations/CoverageMetric.INSTRUCTION|null[0]
+    enum entry LINE // dev.jdbenitez94.criollo.annotations/CoverageMetric.LINE|null[0]
+    enum entry METHOD // dev.jdbenitez94.criollo.annotations/CoverageMetric.METHOD|null[0]
+
+    final val entries // dev.jdbenitez94.criollo.annotations/CoverageMetric.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<dev.jdbenitez94.criollo.annotations/CoverageMetric> // dev.jdbenitez94.criollo.annotations/CoverageMetric.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): dev.jdbenitez94.criollo.annotations/CoverageMetric // dev.jdbenitez94.criollo.annotations/CoverageMetric.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<dev.jdbenitez94.criollo.annotations/CoverageMetric> // dev.jdbenitez94.criollo.annotations/CoverageMetric.values|values#static(){}[0]
+}

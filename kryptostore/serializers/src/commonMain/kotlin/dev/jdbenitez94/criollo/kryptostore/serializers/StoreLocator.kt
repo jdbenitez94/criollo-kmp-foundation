@@ -35,6 +35,7 @@ public sealed interface StoreLocator {
         }
     }
 
+    /** Factories for [StoreLocator] variants. */
     public companion object {
         /** Dual identity — preferred for shared commonMain factories. */
         public fun platform(producePath: () -> Path, name: String): StoreLocator = Platform(producePath, name)
@@ -56,17 +57,16 @@ public fun <R> StoreLocator.resolve(onFile: (producePath: () -> Path) -> R, onNa
 /**
  * Same as [resolve] with an explicit [usesFileStorage] override (tests / tooling).
  */
-public fun <R> StoreLocator.resolve(usesFileStorage: Boolean, onFile: (producePath: () -> Path) -> R, onNamed: (name: String) -> R): R = when (this) {
-    is StoreLocator.Platform ->
-        if (usesFileStorage) {
-            onFile(producePath)
-        } else {
-            onNamed(name)
-        }
-
-    is StoreLocator.File -> onFile(producePath)
-
-    is StoreLocator.Named -> onNamed(name)
+public fun <R> StoreLocator.resolve(
+    usesFileStorage: Boolean,
+    onFile: (producePath: () -> Path) -> R,
+    onNamed: (name: String) -> R,
+): R = if (this is StoreLocator.Platform) {
+    if (usesFileStorage) onFile(producePath) else onNamed(name)
+} else if (this is StoreLocator.File) {
+    onFile(producePath)
+} else {
+    onNamed((this as StoreLocator.Named).name)
 }
 
 /**
@@ -75,9 +75,9 @@ public fun <R> StoreLocator.resolve(usesFileStorage: Boolean, onFile: (producePa
  * across file and web targets when [EncryptedStoreOptions.storeName] is left at its default.
  */
 public fun StoreLocator.applyDefaultStoreNameTo(options: EncryptedStoreOptions) {
-    when (this) {
-        is StoreLocator.Platform -> options.applyDefaultStoreName(name)
-        is StoreLocator.Named -> options.applyDefaultStoreName(name)
-        is StoreLocator.File -> Unit
+    if (this is StoreLocator.Platform) {
+        options.applyDefaultStoreName(name)
+    } else if (this is StoreLocator.Named) {
+        options.applyDefaultStoreName(name)
     }
 }

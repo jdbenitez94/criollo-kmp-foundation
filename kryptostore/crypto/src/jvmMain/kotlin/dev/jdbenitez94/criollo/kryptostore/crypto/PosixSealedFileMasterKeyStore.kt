@@ -14,7 +14,7 @@ import java.util.EnumSet
  * mint a new wrapping key and orphan existing keysets.
  */
 internal class PosixSealedFileMasterKeyStore(private val appId: String) : JvmSecureMasterKeyStore {
-    public override fun readOrCreate(account: String): ByteArray {
+    override fun readOrCreate(account: String): ByteArray {
         val baseDir = File(System.getProperty("user.home"), ".kryptostore/$appId/crypto").apply {
             mkdirs()
             runCatching {

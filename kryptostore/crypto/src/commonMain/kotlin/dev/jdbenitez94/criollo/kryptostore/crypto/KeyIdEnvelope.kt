@@ -7,9 +7,9 @@ package dev.jdbenitez94.criollo.kryptostore.crypto
  * Decrypt fails closed when the header is missing or malformed (no legacy plaintext path).
  */
 internal object KeyIdEnvelope {
-    public const val MAX_KEY_ID_LENGTH = 64
+    const val MAX_KEY_ID_LENGTH = 64
 
-    public fun encode(keyId: String): ByteArray {
+    fun encode(keyId: String): ByteArray {
         val keyIdBytes = keyId.encodeToByteArray()
         require(keyIdBytes.isNotEmpty() && keyIdBytes.size <= MAX_KEY_ID_LENGTH) {
             "Key id length out of range."
@@ -17,7 +17,7 @@ internal object KeyIdEnvelope {
         return byteArrayOf(keyIdBytes.size.toByte()) + keyIdBytes
     }
 
-    public fun decode(message: ByteArray): Pair<String, ByteArray> {
+    fun decode(message: ByteArray): Pair<String, ByteArray> {
         require(message.isNotEmpty()) { "Ciphertext missing key-id header." }
         val keyIdLength = message.first().toInt() and 0xFF
         require(keyIdLength in 1..MAX_KEY_ID_LENGTH && message.size >= 1 + keyIdLength) {

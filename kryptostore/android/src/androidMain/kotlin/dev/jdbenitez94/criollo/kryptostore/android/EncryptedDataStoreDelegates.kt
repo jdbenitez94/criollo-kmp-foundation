@@ -131,9 +131,9 @@ internal class ContextDataStoreSingleton<T>(private val key: String, private val
     @Volatile
     private var instance: DataStore<T>? = null
 
-    public override fun getValue(thisRef: Context, property: KProperty<*>): DataStore<T> = instance ?: synchronized(lock) {
+    override fun getValue(thisRef: Context, property: KProperty<*>): DataStore<T> = instance ?: synchronized(lock) {
         instance ?: create(thisRef.applicationContext).also { instance = it }
     }
 
-    public override fun toString(): String = "ContextDataStoreSingleton($key)"
+    override fun toString(): String = "ContextDataStoreSingleton($key)"
 }

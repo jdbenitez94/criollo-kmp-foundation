@@ -1,3 +1,5 @@
+@file:Suppress("ConstPropertyName")
+
 package dev.jdbenitez94.criollo.buildlogic
 
 object ProjectConfig {
@@ -11,6 +13,7 @@ object ProjectConfig {
 
     object Artifacts {
         const val bom = "bom"
+        const val annotations = "annotations"
         const val coroutines = "coroutines"
         const val coroutinesCompose = "coroutines-compose"
         const val coroutinesViewmodel = "coroutines-viewmodel"
@@ -56,6 +59,7 @@ object ProjectConfig {
 
     object Android {
         const val compileSdk = 37
+        const val compileSdkMinor = 2
         const val minSdk = 24
     }
 
@@ -72,5 +76,6 @@ object ProjectConfig {
         const val kryptostoreAndroid = "$group.kryptostore.android"
         const val kryptostoreMigrateAndroid = "$group.kryptostore.migrate"
         const val ui = "$group.ui"
+        const val annotations = "$group.annotations"
     }
 }

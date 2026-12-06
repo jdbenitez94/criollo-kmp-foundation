@@ -2,6 +2,7 @@ package dev.jdbenitez94.criollo.buildlogic
 
 /** Published Maven library modules included in root Kover merge + 100% line coverage gate. */
 val CRIOLLO_KOVER_PUBLISHED_LIBRARY_MODULES = listOf(
+    ":annotations",
     ":coroutines",
     ":coroutines:compose",
     ":coroutines:viewmodel",

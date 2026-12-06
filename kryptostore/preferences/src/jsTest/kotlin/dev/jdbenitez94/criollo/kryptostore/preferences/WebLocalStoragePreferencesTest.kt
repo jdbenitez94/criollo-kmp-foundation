@@ -9,13 +9,11 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFails
 import kotlin.test.assertTrue
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher as WebPrefsCipher
 import dev.jdbenitez94.criollo.kryptostore.serializers.EncryptedStoreOptions as WebPrefsOptions
 import dev.jdbenitez94.criollo.kryptostore.serializers.StoreLocator as WebPrefsLocator
 
 /** REQ-STO-03, REQ-STO-04 — web preferences via localStorage. */
-@OptIn(ExperimentalTime::class)
 class WebLocalStoragePreferencesTest {
     @Test
     fun plainPrefs_namedLocator_persistsAcrossRecreate() = runTest {

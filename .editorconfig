@@ -32,6 +32,10 @@ ij_kotlin_name_count_to_use_star_import = 2147483647
 ij_kotlin_name_count_to_use_star_import_for_members = 2147483647
 ij_kotlin_allow_trailing_comma = true
 ij_kotlin_allow_trailing_comma_on_call_site = true
+ij_kotlin_method_parameters_wrap = on_every_item
+ij_kotlin_method_parameters_new_line_after_left_paren = true
+ij_kotlin_method_parameters_right_paren_on_new_line = true
+ktlint_function_signature_rule_force_multiline_when_parameter_count_greater_or_equal_than = 3
 ij_kotlin_imports_layout = *,java.**,javax.**,kotlin.**,^
 
 [**/src/test/**/*.kt]

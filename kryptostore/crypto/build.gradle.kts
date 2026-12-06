@@ -5,16 +5,14 @@ plugins {
 }
 
 kotlin {
-    @Suppress("UnstableApiUsage")
     android {
         withHostTest {}
-        @Suppress("UnstableApiUsage")
         withDeviceTest {
             instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         }
     }
     sourceSets {
-        val jvmAndAndroidMain by creating {
+        val jvmAndAndroidMain = create("jvmAndAndroidMain") {
             dependsOn(commonMain.get())
             dependencies {
                 // Shared Android/JVM Tink APIs; compileOnly so androidMain gets tink-android

@@ -1,17 +1,14 @@
 package dev.jdbenitez94.criollo.kryptostore.crypto
 
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-@OptIn(ExperimentalTime::class, ExperimentalUuidApi::class)
 internal class SecureKeyRotator(
     private val store: SecureKeyStore,
     private val config: KeyRotationConfig = KeyRotationConfig.DEFAULT,
     private val nowMillis: () -> Long = { Clock.System.now().toEpochMilliseconds() },
 ) : KeyRotator {
-    public override suspend fun rotateKeyIfNeeded(): Boolean {
+    override suspend fun rotateKeyIfNeeded(): Boolean {
         val pending = store.readReencryptPendingMillis()
         if (pending != 0L) {
             return true
@@ -38,7 +35,7 @@ internal class SecureKeyRotator(
         return rotated
     }
 
-    public override suspend fun commitRotationStamp() {
+    override suspend fun commitRotationStamp() {
         val pending = store.readReencryptPendingMillis()
         if (pending == 0L) {
             return
@@ -50,35 +47,34 @@ internal class SecureKeyRotator(
 
 internal interface SecureKeyStore {
     /** Legacy single-key read (account `aes_key`). */
-    public suspend fun readKey(): ByteArray
+    suspend fun readKey(): ByteArray
 
     /** Legacy single-key write (account `aes_key`). */
-    public suspend fun writeKey(key: ByteArray)
+    suspend fun writeKey(key: ByteArray)
 
-    public suspend fun readActiveKeyId(): String
+    suspend fun readActiveKeyId(): String
 
-    public suspend fun setActiveKeyId(keyId: String)
+    suspend fun setActiveKeyId(keyId: String)
 
-    public suspend fun readKey(keyId: String): ByteArray
+    suspend fun readKey(keyId: String): ByteArray
 
-    public suspend fun writeKey(keyId: String, key: ByteArray)
+    suspend fun writeKey(keyId: String, key: ByteArray)
 
-    public suspend fun listKeyIds(): List<String>
+    suspend fun listKeyIds(): List<String>
 
-    public suspend fun deleteKey(keyId: String)
+    suspend fun deleteKey(keyId: String)
 
-    public suspend fun readLastRotationMillis(): Long
+    suspend fun readLastRotationMillis(): Long
 
-    public suspend fun writeLastRotationMillis(value: Long)
+    suspend fun writeLastRotationMillis(value: Long)
 
-    public suspend fun readReencryptPendingMillis(): Long
+    suspend fun readReencryptPendingMillis(): Long
 
-    public suspend fun writeReencryptPendingMillis(value: Long)
+    suspend fun writeReencryptPendingMillis(value: Long)
 }
 
 internal expect fun randomPlatformAesKey(): ByteArray
 
-@OptIn(ExperimentalTime::class)
 internal fun createAesPlatformStack(
     store: SecureKeyStore,
     rotationConfig: KeyRotationConfig = KeyRotationConfig.DEFAULT,

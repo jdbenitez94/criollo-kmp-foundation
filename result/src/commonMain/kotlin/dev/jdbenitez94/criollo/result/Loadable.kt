@@ -32,8 +32,10 @@ public sealed interface Loadable<out T> {
         }
     }
 
+    /** Successful value. */
     public data class Success<T>(val data: T) : Loadable<T>
 
+    /** Failed load with [exception]. */
     public data class Error(val exception: Throwable) : Loadable<Nothing>
 }
 
@@ -82,14 +84,30 @@ public fun <T> LoadFlow<T>.asLoadable(): Flow<Loadable<T>> = map<LoadEvent<T>, L
 
 /** Converts to [Outcome]; progress information is dropped. */
 public fun <T> Loadable<T>.toOutcome(): Outcome<T> = when (this) {
-    is Loadable.Loading -> Outcome.Loading
-    is Loadable.Success -> Outcome.Success(data)
-    is Loadable.Error -> Outcome.Error(exception)
+    is Loadable.Loading -> {
+        Outcome.Loading
+    }
+
+    is Loadable.Success -> {
+        Outcome.Success(data)
+    }
+
+    else -> {
+        Outcome.Error((this as Loadable.Error).exception)
+    }
 }
 
 /** Converts to [Loadable]; [Outcome.Loading] becomes an indeterminate [Loadable.Loading]. */
 public fun <T> Outcome<T>.toLoadable(): Loadable<T> = when (this) {
-    is Outcome.Loading -> Loadable.Loading()
-    is Outcome.Success -> Loadable.Success(data)
-    is Outcome.Error -> Loadable.Error(exception)
+    is Outcome.Loading -> {
+        Loadable.Loading()
+    }
+
+    is Outcome.Success -> {
+        Loadable.Success(data)
+    }
+
+    else -> {
+        Loadable.Error((this as Outcome.Error).exception)
+    }
 }

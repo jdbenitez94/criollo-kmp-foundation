@@ -7,14 +7,18 @@ import com.google.crypto.tink.aead.PredefinedAeadParameters
 import com.google.crypto.tink.subtle.AesGcmJce
 import com.sun.jna.Memory
 import com.sun.jna.Pointer
+import com.sun.jna.platform.win32.WinCrypt
 import com.sun.jna.ptr.IntByReference
 import com.sun.jna.ptr.PointerByReference
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.condition.EnabledOnOs
@@ -28,6 +32,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFails
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -48,13 +53,19 @@ class JvmCryptoCoverageTest {
     @Test
     fun tinkHelpers_providerAndCipherExerciseAllInitializationPaths() = runTest {
         AeadConfig.register()
-        val first = KeysetHandle.generateNew(PredefinedAeadParameters.AES256_GCM)
+        val first = KeysetHandle.newBuilder()
+            .addEntry(
+                KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
+                    .withRandomId()
+                    .makePrimary(),
+            )
+            .build()
         val provider = TinkAeadProvider(first)
         // Concurrent first-time init hits the inner double-check after the winner finishes.
         (1..8).map { async { provider.initialize() } }.awaitAll()
         provider.initialize()
 
-        val cipher = TinkCipher(provider, Dispatchers.Unconfined)
+        val cipher = TinkCipher(provider, StandardTestDispatcher(testScheduler))
         val plain = byteArrayOf(1, 2, 3)
         val encrypted = cipher.encrypt(plain, null)
         assertContentEquals(plain, cipher.decrypt(encrypted, null))
@@ -74,7 +85,7 @@ class JvmCryptoCoverageTest {
 
     @Test
     fun streamingCipher_roundTripsWithoutAssociatedData() = runTest {
-        val cipher = createStreamingAeadCipher(Dispatchers.Unconfined)
+        val cipher = createStreamingAeadCipher(StandardTestDispatcher(testScheduler))
         val plain = ByteArray(8_193) { it.toByte() }
         assertContentEquals(plain, cipher.decrypt(cipher.encrypt(plain, null), null))
     }
@@ -134,7 +145,7 @@ class JvmCryptoCoverageTest {
             System.setProperty("os.name", "Linux")
             assertTrue(JvmSecureMasterKeyStore.current("linux") is PosixSealedFileMasterKeyStore)
             System.setProperty("os.name", "Mac OS X")
-            assertTrue(JvmSecureMasterKeyStore.current("mac") === MacOsKeychainMasterKeyStore)
+            assertSame(JvmSecureMasterKeyStore.current("mac"), MacOsKeychainMasterKeyStore)
             System.setProperty("os.name", "Windows 11")
             assertTrue(JvmSecureMasterKeyStore.current("win") is WindowsDpapiMasterKeyStore)
         } finally {
@@ -150,42 +161,44 @@ class JvmCryptoCoverageTest {
         val keyFile = File(System.getProperty("user.home"), ".kryptostore/$appId/crypto/$account.dpapi")
         keyFile.parentFile?.deleteRecursively()
         try {
-            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
-                override fun CryptProtectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                    szDataDescr: String?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                ): Boolean {
-                    val plain = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
-                    val sealed = byteArrayOf(0x44, 0x50) + plain // "DP" + plaintext (test-only)
-                    val memory = Memory(sealed.size.toLong()).also { it.write(0, sealed, 0, sealed.size) }
-                    pDataOut.cbData = sealed.size
-                    pDataOut.pbData = memory
-                    return true
-                }
+            JvmCryptoTestSeams.windowsCrypt32Override =
+                @Suppress("TestFunctionName")
+                object : WindowsCrypt32Library {
+                    override fun CryptProtectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        szDataDescr: String?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean {
+                        val plain = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
+                        val sealed = byteArrayOf(0x44, 0x50) + plain // "DP" + plaintext (test-only)
+                        val memory = Memory(sealed.size.toLong()).also { it.write(0, sealed, 0, sealed.size) }
+                        pDataOut.cbData = sealed.size
+                        pDataOut.pbData = memory
+                        return true
+                    }
 
-                override fun CryptUnprotectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                    ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                ): Boolean {
-                    val sealed = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
-                    require(sealed.size >= 2 && sealed[0] == 0x44.toByte() && sealed[1] == 0x50.toByte())
-                    val plain = sealed.copyOfRange(2, sealed.size)
-                    val memory = Memory(plain.size.toLong()).also { it.write(0, plain, 0, plain.size) }
-                    pDataOut.cbData = plain.size
-                    pDataOut.pbData = memory
-                    return true
+                    override fun CryptUnprotectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        ppszDataDescr: PointerByReference?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean {
+                        val sealed = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
+                        require(sealed.size >= 2 && sealed[0] == 0x44.toByte() && sealed[1] == 0x50.toByte())
+                        val plain = sealed.copyOfRange(2, sealed.size)
+                        val memory = Memory(plain.size.toLong()).also { it.write(0, plain, 0, plain.size) }
+                        pDataOut.cbData = plain.size
+                        pDataOut.pbData = memory
+                        return true
+                    }
                 }
-            }
             val store = WindowsDpapiMasterKeyStore(appId)
             val first = store.readOrCreate(account)
             assertEquals(32, first.size)
@@ -206,27 +219,29 @@ class JvmCryptoCoverageTest {
         val keyDir = File(System.getProperty("user.home"), ".kryptostore/$appId")
         keyDir.deleteRecursively()
         try {
-            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
-                override fun CryptProtectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                    szDataDescr: String?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                ): Boolean = false
+            JvmCryptoTestSeams.windowsCrypt32Override =
+                @Suppress("TestFunctionName")
+                object : WindowsCrypt32Library {
+                    override fun CryptProtectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        szDataDescr: String?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean = false
 
-                override fun CryptUnprotectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                    ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                ): Boolean = error("unused")
-            }
+                    override fun CryptUnprotectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        ppszDataDescr: PointerByReference?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean = error("unused")
+                }
             val error = assertFailsWith<IllegalArgumentException> {
                 WindowsDpapiMasterKeyStore(appId).readOrCreate(account)
             }
@@ -246,59 +261,63 @@ class JvmCryptoCoverageTest {
         keyFile.parentFile.mkdirs()
         keyFile.writeBytes(byteArrayOf(1, 2, 3))
         try {
-            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
-                override fun CryptProtectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                    szDataDescr: String?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                ): Boolean = error("unused")
+            JvmCryptoTestSeams.windowsCrypt32Override =
+                @Suppress("TestFunctionName")
+                object : WindowsCrypt32Library {
+                    override fun CryptProtectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        szDataDescr: String?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean = error("unused")
 
-                override fun CryptUnprotectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                    ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                ): Boolean = false
-            }
+                    override fun CryptUnprotectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        ppszDataDescr: PointerByReference?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean = false
+                }
             val unprotectError = assertFailsWith<IllegalArgumentException> {
                 WindowsDpapiMasterKeyStore(appId).readOrCreate(account)
             }
             assertTrue(unprotectError.message!!.contains("CryptUnprotectData failed"))
 
-            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
-                override fun CryptProtectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                    szDataDescr: String?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                ): Boolean = error("unused")
+            JvmCryptoTestSeams.windowsCrypt32Override =
+                @Suppress("TestFunctionName")
+                object : WindowsCrypt32Library {
+                    override fun CryptProtectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        szDataDescr: String?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean = error("unused")
 
-                override fun CryptUnprotectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                    ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
-                    pvReserved: Pointer?,
-                    pPromptStruct: Pointer?,
-                    dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
-                ): Boolean {
-                    val plain = byteArrayOf(9)
-                    val memory = Memory(1).also { it.write(0, plain, 0, 1) }
-                    pDataOut.cbData = 1
-                    pDataOut.pbData = memory
-                    return true
+                    override fun CryptUnprotectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        ppszDataDescr: PointerByReference?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean {
+                        val plain = byteArrayOf(9)
+                        val memory = Memory(1).also { it.write(0, plain, 0, 1) }
+                        pDataOut.cbData = 1
+                        pDataOut.pbData = memory
+                        return true
+                    }
                 }
-            }
             val lengthError = assertFailsWith<IllegalArgumentException> {
                 WindowsDpapiMasterKeyStore(appId).readOrCreate(account)
             }
@@ -382,9 +401,9 @@ class JvmCryptoCoverageTest {
         assertContentEquals(first, MacOsKeychainMasterKeyStore.readOrCreate(account))
 
         val type = MacOsKeychainMasterKeyStore::class.java
-        type.getDeclaredMethod("write", String::class.java, ByteArray::class.java).apply {
+        type.getDeclaredMethod("write", String::class.java, ByteArray::class.java, Boolean::class.javaPrimitiveType).apply {
             isAccessible = true
-            invoke(MacOsKeychainMasterKeyStore, account, ByteArray(32) { 12 })
+            invoke(MacOsKeychainMasterKeyStore, account, ByteArray(32) { 12 }, true)
         }
         assertContentEquals(ByteArray(32) { 12 }, MacOsKeychainMasterKeyStore.readOrCreate(account))
         val statusCheck = type.getDeclaredMethod("checkStatus", Int::class.java, String::class.java).apply {
@@ -453,7 +472,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -505,7 +529,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.ERR_SEC_DUPLICATE_ITEM
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -577,7 +606,14 @@ class JvmCryptoCoverageTest {
         )
         assertEquals(
             JvmRotationState(2L, 0L),
-            parseJvmRotationFileText("ignored line\n=novalue\nlastRotation=2\nreencryptPending=0"),
+            parseJvmRotationFileText(
+                """
+                ignored line
+                =novalue
+                lastRotation=2
+                reencryptPending=0
+                """.trimIndent(),
+            ),
         )
     }
 
@@ -620,26 +656,31 @@ class JvmCryptoCoverageTest {
     @Test
     fun tinkAeadProvider_innerDoubleCheck_underContention() = runTest {
         AeadConfig.register()
-        val handle = KeysetHandle.generateNew(
-            PredefinedAeadParameters.AES256_GCM,
-        )
-        repeat(50) {
-            val provider = TinkAeadProvider(handle)
-            val threads = (1..64).map {
-                thread {
-                    runBlocking { provider.initialize() }
-                }
-            }
-            threads.forEach { it.join() }
-            provider.algorithm // must be initialized
-            provider.replaceKeyset(handle.withRotatedAes256GcmPrimary())
-            val threads2 = (1..64).map {
-                thread {
-                    runBlocking { provider.initialize() }
-                }
-            }
-            threads2.forEach { it.join() }
-        }
+        val handle = KeysetHandle.newBuilder()
+            .addEntry(
+                KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
+                    .withRandomId()
+                    .makePrimary(),
+            )
+            .build()
+        val provider = TinkAeadProvider(handle)
+        val mutexField = TinkAeadProvider::class.java.getDeclaredField("mutex").apply { isAccessible = true }
+        val initializedField = TinkAeadProvider::class.java.getDeclaredField("initialized").apply { isAccessible = true }
+        val mutex = mutexField.get(provider) as Mutex
+
+        // Deterministic inner double-check: hold mutex while a caller passes the outer check,
+        // mark initialized = true, then release so the caller hits `if (initialized) return` inside lock.
+        mutex.lock()
+        val waiter = async { provider.initialize() }
+        testScheduler.runCurrent()
+        initializedField.setBoolean(provider, true)
+        mutex.unlock()
+        waiter.await()
+
+        // Reset and exercise real initialization + rotation.
+        provider.replaceKeyset(handle.withRotatedAes256GcmPrimary())
+        provider.initialize()
+        assertTrue(provider.algorithm.encrypt(byteArrayOf(1), byteArrayOf()).isNotEmpty())
     }
 
     @Test
@@ -688,7 +729,12 @@ class JvmCryptoCoverageTest {
                     return MacOsKeychainMasterKeyStore.NO_ERR
                 }
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -705,9 +751,9 @@ class JvmCryptoCoverageTest {
             // Update path via reflective write with itemRef non-null (L64/L66)
             mode = "update"
             val type = MacOsKeychainMasterKeyStore::class.java
-            type.getDeclaredMethod("write", String::class.java, ByteArray::class.java).apply {
+            type.getDeclaredMethod("write", String::class.java, ByteArray::class.java, Boolean::class.javaPrimitiveType).apply {
                 isAccessible = true
-                invoke(MacOsKeychainMasterKeyStore, "override-itemref", ByteArray(32) { 3 })
+                invoke(MacOsKeychainMasterKeyStore, "override-itemref", ByteArray(32) { 3 }, true)
             }
         } finally {
             JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
@@ -749,7 +795,12 @@ class JvmCryptoCoverageTest {
                     return MacOsKeychainMasterKeyStore.NO_ERR
                 }
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = error("should not update")
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = error("should not update")
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -757,9 +808,9 @@ class JvmCryptoCoverageTest {
             }
             // Invoke write directly: find returns NO_ERR with null itemRef → skip update, add.
             MacOsKeychainMasterKeyStore::class.java
-                .getDeclaredMethod("write", String::class.java, ByteArray::class.java)
+                .getDeclaredMethod("write", String::class.java, ByteArray::class.java, Boolean::class.javaPrimitiveType)
                 .apply { isAccessible = true }
-                .invoke(MacOsKeychainMasterKeyStore, "null-itemref", ByteArray(32) { 1 })
+                .invoke(MacOsKeychainMasterKeyStore, "null-itemref", ByteArray(32) { 1 }, true)
             assertTrue(added)
         } finally {
             JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
@@ -801,7 +852,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -850,7 +906,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -897,7 +958,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -943,7 +1009,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -1032,7 +1103,12 @@ class JvmCryptoCoverageTest {
                     return MacOsKeychainMasterKeyStore.NO_ERR
                 }
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -1051,8 +1127,12 @@ class JvmCryptoCoverageTest {
     }
 }
 
-private suspend inline fun withTemporaryHome(label: String, crossinline block: suspend File.() -> Unit) {
-    val directory = Files.createTempDirectory("crypto-$label").toFile()
+private suspend inline fun withTemporaryHome(
+    label: String,
+    ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    crossinline block: suspend File.() -> Unit,
+) {
+    val directory = withContext(ioDispatcher) { Files.createTempDirectory("crypto-$label").toFile() }
     val previous = System.getProperty("user.home")
     System.setProperty("user.home", directory.absolutePath)
     try {

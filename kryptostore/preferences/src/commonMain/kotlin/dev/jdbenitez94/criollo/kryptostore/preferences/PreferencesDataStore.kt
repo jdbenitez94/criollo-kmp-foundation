@@ -3,7 +3,6 @@ package dev.jdbenitez94.criollo.kryptostore.preferences
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher
-import dev.jdbenitez94.criollo.kryptostore.crypto.EncryptedStoreHandle
 import dev.jdbenitez94.criollo.kryptostore.crypto.StoreRegistry
 import dev.jdbenitez94.criollo.kryptostore.serializers.EncryptedPreferencesSerializer
 import dev.jdbenitez94.criollo.kryptostore.serializers.EncryptedStoreOptions
@@ -23,7 +22,7 @@ import dev.jdbenitez94.criollo.kryptostore.serializers.StoreLocator as PrefsStor
 /**
  * Encrypted Preferences [PrefsDataStore] over caller-supplied [storage].
  *
- * Ensure [CryptoRuntime] is Ready before use (REQ-STO-05).
+ * Ensure [dev.jdbenitez94.criollo.kryptostore.crypto.CryptoRuntime] is Ready before use (REQ-STO-05).
  */
 public fun createEncryptedPreferencesDataStore(
     storage: PrefsStorage<Preferences>,
@@ -35,7 +34,7 @@ public fun createEncryptedPreferencesDataStore(
     corruptionHandler = corruptionHandler,
     migrations = migrations,
 ).also { store ->
-    registry?.register(EncryptedStoreHandle { store.updateData { it } })
+    registry?.register { store.updateData { it } }
 }
 
 /**

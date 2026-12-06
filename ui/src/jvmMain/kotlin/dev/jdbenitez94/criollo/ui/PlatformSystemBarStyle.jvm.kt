@@ -6,6 +6,11 @@ import androidx.compose.ui.graphics.Color
 
 @NonRestartableComposable
 @Composable
-public actual fun PlatformSystemBarStyle(darkTheme: Boolean, backgroundColor: Color, webDarkThemeClass: String?, webLightThemeClass: String?) {
+public actual fun PlatformSystemBarStyle(
+    darkTheme: Boolean,
+    backgroundColor: Color,
+    webDarkThemeClass: String?,
+    webLightThemeClass: String?,
+) {
     // No-op on JVM desktop.
 }

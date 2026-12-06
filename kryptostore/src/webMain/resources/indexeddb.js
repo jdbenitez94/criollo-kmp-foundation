@@ -2,9 +2,7 @@ const webUtils = require('./web-utils');
 
 const PROTO_DB_NAME = 'app-proto';
 const PROTO_STORE_NAME = 'stores';
-const LEGACY_PROTO_DB_NAME = 'consumer-proto';
 
-let legacyProtoDbWiped = false;
 let protoDbPromise = null;
 
 function openProtoDb() {
@@ -149,17 +147,7 @@ async function unlock(name) {
     return true;
 }
 
-function install() {
-    if (legacyProtoDbWiped || typeof indexedDB === 'undefined') {
-        return;
-    }
-    legacyProtoDbWiped = true;
-    try {
-        indexedDB.deleteDatabase(LEGACY_PROTO_DB_NAME);
-    } catch (_error) {
-        // Best-effort legacy wipe.
-    }
-}
+function install() {}
 
 module.exports = {
     install,

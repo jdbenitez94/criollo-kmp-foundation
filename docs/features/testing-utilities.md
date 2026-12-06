@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Testing Utilities
+## Testing Utilities
 
 `dev.jdbenitez94.criollo:testing` provides JUnit 5 extensions, `@Tag` constants, meta-annotations,
 packaging assertions, and the `@CoverageExclude` toolkit for Kover.
@@ -24,7 +24,7 @@ testImplementation("dev.jdbenitez94.criollo:testing")
 ## Source Set Rules
 
 | Source Set | Framework | Notes |
-| :--- | :--- | :--- |
+| :------------------------------ | :------------------------------------ | :---------------------------------------------------- |
 | `commonTest` | `kotlin.test` | Runs on JVM, JS, Wasm, Apple, Android |
 | `jvmTest` / `androidHostTest` | JUnit Jupiter (`org.junit.jupiter`) | Supports `@Nested`, extensions, parameterized tests |
 
@@ -48,7 +48,7 @@ class SignInViewModelTest {
 ## `TestTags` & Meta-Annotations
 
 | Annotation | Underlying `@Tag` | Purpose |
-| :--- | :--- | :--- |
+| :------------------- | :----------------------------------------- | :--------------------------------------------------------------------- |
 | `@RobolectricTest` | `TestTags.ROBOLECTRIC` (`"robolectric"`) | Excluded by default; runs sequentially in `test*UnitTestRobolectric` |
 | `@IntegrationTest` | `TestTags.INTEGRATION` (`"integration"`) | Targeted by `integrationTest` |
 | `@SlowTest` | `TestTags.SLOW` (`"slow"`) | Long-running tests |
@@ -60,11 +60,16 @@ Surgical Kover exclusions with a required `why` justification (see [`config/kove
 
 ```kotlin
 @CoverageExclude(why = "compose-ir residual after thin syncWith")
-fun ComposeFacade(...) { ... }
+fun composeFacade() { /* ... */ }
 
-@CoverageExclude.Lines(why = "platform expect stub")
-@CoverageExclude.Branches(why = "compose restart-group edges")
+@CoverageExclude(why = "platform expect stub", CoverageMetric.LINE)
+fun platformStub() = Unit
+
+@CoverageExclude(why = "compose restart-group edges", CoverageMetric.BRANCH, CoverageMetric.INSTRUCTION)
+fun restartGroupEdge() = Unit
 ```
+
+See [Annotations](annotations.md) for the full `CoverageMetric` API (`CLASS`, `METHOD`, `LINE`, `BRANCH`, `INSTRUCTION`).
 
 Prefer thinning Compose APIs and behavioral tests before annotating. Never exclude product/business logic (tier C).
 

@@ -17,7 +17,12 @@ internal const val ENCRYPTION_ENVELOPE_VERSION = 1
  * [CancellationException] always propagates so a cancelled read cannot be
  * misreported as [CorruptionException] and trigger quarantine.
  */
-internal suspend fun decryptWithAssociatedDataFallback(cipher: Cipher, ciphertext: ByteArray, associatedData: ByteArray, legacyAssociatedData: ByteArray? = null): ByteArray {
+internal suspend fun decryptWithAssociatedDataFallback(
+    cipher: Cipher,
+    ciphertext: ByteArray,
+    associatedData: ByteArray,
+    legacyAssociatedData: ByteArray? = null,
+): ByteArray {
     var lastError: Throwable? = null
     for (aad in associatedDataCandidates(associatedData, legacyAssociatedData)) {
         try {
@@ -34,8 +39,7 @@ internal suspend fun decryptWithAssociatedDataFallback(cipher: Cipher, ciphertex
 
 internal fun ByteArray.startsWithEncryptedBlobMagic(): Boolean {
     val magic = ENCRYPTED_BLOB_MAGIC.encodeToByteArray()
-    if (size < magic.size) return false
-    return copyOfRange(0, magic.size).contentEquals(magic)
+    return size >= magic.size && copyOfRange(0, magic.size).contentEquals(magic)
 }
 
 internal fun rejectPlaintextPayload(): Nothing = throw CorruptionException("Encrypted store rejected plaintext payload (missing $ENCRYPTED_BLOB_MAGIC magic).")

@@ -54,7 +54,7 @@ public class ProjectConventionsPlugin : Plugin<Project> {
 
         target.afterEvaluate {
             if (extension.attachCheckToLifecycle.get()) {
-                target.tasks.matching { it.name == "check" }.configureEach { checkLifecycle ->
+                target.tasks.matching { task -> task.name == "check" }.configureEach { checkLifecycle ->
                     checkLifecycle.dependsOn(checkTask)
                 }
             }

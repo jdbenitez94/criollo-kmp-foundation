@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Testing Inventory
+## Testing Inventory
 
 Two different questions: what **can** run locally on a given OS, and what **`ci.yml`**
 (ubuntu-24.04 + path-filtered jobs) runs on pushes and PRs to `main` / `dev`.
@@ -18,7 +18,7 @@ Two different questions: what **can** run locally on a given OS, and what **`ci.
 ## Local capability matrix
 
 | Module | `jvmTest` | `androidHostTest` | `jsBrowserTest` | `wasmJs` | `iosSimulatorArm64Test` |
-| :--- | :---: | :---: | :---: | :---: | :---: |
+| :------------------------------- | :---------: | :-----------------: | :---------------: | :--------: | :-----------------------: |
 | `:coroutines` | ✅ | — | ✅ | ✅ | ✅ |
 | `:coroutines:compose` | ✅ | — | ✅ | ✅ | ✅ |
 | `:coroutines:viewmodel` | ✅ | — | ✅ | ✅ | ✅ |
@@ -31,6 +31,7 @@ Two different questions: what **can** run locally on a given OS, and what **`ci.
 | `:kryptostore:android` | ✅ | ✅ | — | — | — |
 | `:kryptostore:migrate-android` | ✅ | — | — | — | — |
 | `:ui` | ✅ | — | ✅ | ✅ | ✅ |
+| `:annotations` | ✅ | — | ✅ | ✅ | ✅ |
 | `:testing` | ✅ | — | — | — | — |
 | `:project-conventions` | ✅ | — | — | — | — |
 
@@ -44,7 +45,7 @@ Notes:
 ## PR CI (`ci.yml`) — gate → platform → supply
 
 | Layer | Suite | When it runs |
-| :--- | :--- | :---: |
+| :--------- | :-------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------: |
 | Gate | `build`: `qualityCheck` + `jvmLibraryTests` + `apiCheck` + `koverVerify` (+ Codecov/Codacy) | Always (after path filters job) |
 | Platform | `kryptostore-android-host-test` | Path-filter `kryptostore-android`; **`needs` gate** |
 | Platform | `kryptostore-crypto-android-device-test` (emulator Keystore) | Path-filter `kryptostore-crypto`; **`needs` gate** |
