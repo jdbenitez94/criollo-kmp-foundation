@@ -129,36 +129,14 @@ class KonsistArchitectureTest {
          * True for top-level public API and for members whose enclosing types are all public.
          * Skips `public` members of `internal`/`private` containers (module SPI, not published API).
          */
-        fun isPublishedPublicApiMember(declaration: KoContainingDeclarationProvider): Boolean {
-            if (declaration is KoIsTopLevelProvider && declaration.isTopLevel) {
-                return true
-            }
-            var current: KoBaseDeclaration = declaration.containingDeclaration
-            var depth = 0
-            while (depth < 16) {
-                if (current is KoVisibilityModifierProvider &&
-                    (
-                        current.hasInternalModifier ||
-                            current.hasPrivateModifier ||
-                            current.hasProtectedModifier
-                        )
-                ) {
-                    return false
-                }
-                if (current !is KoContainingDeclarationProvider) {
-                    return true
-                }
-                if (current is KoIsTopLevelProvider && current.isTopLevel) {
-                    return true
-                }
-                val next = current.containingDeclaration
-                if (next === current) {
-                    return true
-                }
-                current = next
-                depth++
-            }
-            return true
+        fun isPublishedPublicApiMember(declaration: KoContainingDeclarationProvider): Boolean = generateSequence(declaration as KoBaseDeclaration) { current ->
+            (current as? KoContainingDeclarationProvider)
+                ?.takeUnless { it is KoIsTopLevelProvider && it.isTopLevel }
+                ?.containingDeclaration
+                ?.takeIf { it !== current }
+        }.take(17).none { container ->
+            container is KoVisibilityModifierProvider &&
+                (container.hasInternalModifier || container.hasPrivateModifier || container.hasProtectedModifier)
         }
 
         fun publicApiFunctions(memberScope: List<KoFileDeclaration>): List<KoFunctionDeclaration> = memberScope
