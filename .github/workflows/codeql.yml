@@ -19,6 +19,9 @@ jobs:
     name: Analyze (Kotlin/Java)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    # TODO: remove continue-on-error once CodeQL supports Kotlin 2.5.0
+    # (CodeQL 2.27.6 fails with: "Kotlin version 2.5.0 is too recent. CodeQL currently supports versions below 2.4.30").
+    continue-on-error: true
     env:
       # Overlay/incremental DBs require build-mode: none. Kotlin cannot use none
       # (needs a real build). Without this, CodeQL warns and falls back anyway.
@@ -74,8 +77,6 @@ jobs:
               --no-configuration-cache \
               --no-build-cache \
               --rerun-tasks \
-              -Pkotlin.compiler.execution.strategy=in-process \
-              -Pkotlin.compiler.runViaBuildToolsApi=false \
               -Dorg.gradle.dependency.verification=off; then
               exit 0
             fi
