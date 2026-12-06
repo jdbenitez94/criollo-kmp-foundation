@@ -54,8 +54,8 @@ jobs:
         with:
           fail-on-severity: high
           # Transitive yarn pins may still surface advisories until Kotlin/JS re-resolves cleanly.
-          # cross-spawn: GHSA-ghv9-86vm-4v8m (patched >=7.0.5); serialize-javascript: GHSA-5c6j-r48x-rmvq (patched >=7.0.3).
-          allow-ghsas: GHSA-ghv9-86vm-4v8m, GHSA-5c6j-r48x-rmvq
+          # serialize-javascript: GHSA-5c6j-r48x-rmvq (patched >=7.0.3).
+          allow-ghsas: GHSA-5c6j-r48x-rmvq
           # Scorecard noise on transitive webpack/webassemblyjs graph is not actionable here.
           # Valid input name for dependency-review-action v4.8.3 (was incorrectly *-below).
           warn-on-openssf-scorecard-level: 0
@@ -144,7 +144,7 @@ jobs:
           cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
-      - name: Ensure Android SDK platform 37
+      - name: Ensure Android SDK platform 37.2
         uses: ./.github/actions/setup-android-sdk
 
       # Quality shares the runner storm with SBOM/Security/device jobs; cold resolve of
@@ -268,7 +268,7 @@ jobs:
           cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
-      - name: Ensure Android SDK platform 37
+      - name: Ensure Android SDK platform 37.2
         uses: ./.github/actions/setup-android-sdk
 
       # Cold runners sometimes fail to resolve included-build classpath (Kotlin 2.4.x /
@@ -325,7 +325,7 @@ jobs:
           cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
-      - name: Ensure Android SDK platform 37
+      - name: Ensure Android SDK platform 37.2
         uses: ./.github/actions/setup-android-sdk
 
       # Warm plugins before UTP/device-test resolve; avoids competing cold-configure with SBOM/OWASP.

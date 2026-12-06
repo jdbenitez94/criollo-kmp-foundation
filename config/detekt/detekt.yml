@@ -216,6 +216,8 @@ style:
     active: false
   NewLineAtEndOfFile:
     active: false
+  StringShouldBeRawString:
+    active: false
   ReturnCount:
     active: true
     max: 3

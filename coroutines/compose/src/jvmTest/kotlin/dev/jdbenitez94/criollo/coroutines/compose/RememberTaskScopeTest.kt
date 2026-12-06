@@ -2,7 +2,6 @@ package dev.jdbenitez94.criollo.coroutines.compose
 
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import dev.jdbenitez94.criollo.coroutines.TaskKey
 import dev.jdbenitez94.criollo.coroutines.TaskPolicy
@@ -15,7 +14,6 @@ import strikt.assertions.isNotNull
 import strikt.assertions.isTrue
 import kotlin.time.Duration.Companion.seconds
 
-@OptIn(ExperimentalTestApi::class)
 class RememberTaskScopeTest {
 
     @Test

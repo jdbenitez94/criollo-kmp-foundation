@@ -6,7 +6,7 @@ supporting both Detekt 2.x (active in Gradle) and Detekt 1.x (IDE plugins).
 ## Plugins & wiring
 
 | Mode | Plugin ID | Config file |
-| --- | --- | --- |
+| ------------------------- | ------------------------------- | ---------------------------------- |
 | Detekt 2.x (default) | `dev.detekt` | [`detekt-v2.yml`](detekt-v2.yml) |
 | Detekt 1.x (IDE parity) | `io.gitlab.arturbosch.detekt` | [`detekt.yml`](detekt.yml) |
 
@@ -18,7 +18,7 @@ supporting both Detekt 2.x (active in Gradle) and Detekt 1.x (IDE plugins).
 ## Configuration files
 
 | File | Purpose |
-| --- | --- |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`detekt-v2.yml`](detekt-v2.yml) | Active monorepo Detekt 2.x ruleset (`ComplexCondition`, `LargeClass`, `MatchingDeclarationName` excluding `*.*.kt`, `ReturnCount.max: 5`) |
 | [`detekt.yml`](detekt.yml) | Synchronized Detekt 1.x ruleset for IDE plugins (`formatting: active: false` for KtLint parity, `LargeClass`, `MatchingDeclarationName`) |
 | [`baseline.xml`](baseline.xml) | Shared empty baseline file (regenerated via `./gradlew detektProjectBaseline`) |

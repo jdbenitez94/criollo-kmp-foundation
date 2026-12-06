@@ -5,7 +5,7 @@
 Security fixes are published for the latest SemVer release line on Maven Central.
 
 | Version | Supported |
-| ------- | --------- |
+| --------- | -------------------------------- |
 | 0.2.x | :white_check_mark: |
 | 0.1.x | :x: (superseded) |
 | < 0.1 | :x: (unreleased / pre-Central) |
@@ -33,7 +33,7 @@ Please include:
 ### What to expect
 
 | Stage | Target |
-| ----- | ------ |
+| --------------------------------------------------- | --------------------------------------------------- |
 | Acknowledgement | within **72 hours** |
 | Initial triage (accepted / needs info / declined) | within **7 days** |
 | Fix or mitigation plan for accepted reports | as soon as practical; critical issues prioritized |

@@ -8,9 +8,12 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import dev.jdbenitez94.criollo.kryptostore.crypto.AndroidCryptoContextHolder
 import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher
 import dev.jdbenitez94.criollo.kryptostore.serializers.KryptostorePaths
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import org.junit.jupiter.api.Test
 import strikt.api.expectThat
@@ -61,7 +64,7 @@ class AndroidDelegateTest {
             Thread {
                 barrier.await()
                 delegate.getValue(FakeContext, TestProps::unused)
-            }.also { it.start() }
+            }.also(Thread::start)
         }
         threads.forEach { it.join() }
         expectThat(creates.get()).isEqualTo(1)
@@ -166,10 +169,12 @@ class AndroidDelegateTest {
     }
 }
 
-private suspend fun withTempContext(block: suspend (Context) -> Unit) {
-    val files = File.createTempFile("ks-delegate", null).apply {
-        delete()
-        mkdirs()
+private suspend fun withTempContext(ioDispatcher: CoroutineDispatcher = Dispatchers.IO, block: suspend (Context) -> Unit) {
+    val files = withContext(ioDispatcher) {
+        File.createTempFile("ks-delegate", null).apply {
+            delete()
+            mkdirs()
+        }
     }
     try {
         val ctx = object : ContextWrapper(null) {

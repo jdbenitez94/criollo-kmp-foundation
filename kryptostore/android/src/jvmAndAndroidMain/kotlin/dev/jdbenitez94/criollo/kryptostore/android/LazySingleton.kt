@@ -9,7 +9,7 @@ internal class LazySingleton<T>(private val create: () -> T) {
     private var instance: T? = null
     private val lock = Any()
 
-    public fun get(): T = instance ?: synchronized(lock) {
+    fun get(): T = instance ?: synchronized(lock) {
         instance ?: create().also { instance = it }
     }
 }

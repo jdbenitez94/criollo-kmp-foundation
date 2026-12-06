@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Outcome and Loadable
+## Outcome and Loadable
 
 `dev.jdbenitez94.criollo.result` provides `Outcome<out T>` (**Loading → Success / Error**) without colliding with
 `kotlin.Result`, plus `Loadable<out T>` for long-running loads that report progress.
@@ -71,7 +71,7 @@ If the `kotlin.Result` holds a `CancellationException`, `toOutcome()` rethrows i
 Use `Loadable<out T>` when the UI needs a determinate or indeterminate progress bar (downloads, uploads, syncs).
 
 | Upstream `LoadEvent` | Emitted `Loadable` |
-| :--- | :--- |
+| :------------------------------------- | :--------------------------------------------------------------- |
 | Collection start | `Loadable.Loading()` (indeterminate) |
 | `LoadEvent.Progress(fraction)` | `Loadable.Loading(progress = fraction)` |
 | `LoadEvent.Progress(current, total)` | `Loadable.Loading(progress = current / total, current, total)` |

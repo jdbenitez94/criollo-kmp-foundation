@@ -10,14 +10,14 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Documentation Standard
+## Documentation Standard
 
 All documentation in `docs/` follows the **Diátaxis** taxonomy and Obsidian-compatible Markdown rules.
 
 ## Directory Taxonomy
 
 | Directory | Purpose |
-| :--- | :--- |
+| :---------------- | :----------------------------------------------------------------------------- |
 | `adr/` | Architecture Decision Records (`0001-kebab-case.md`, 1 Mermaid diagram each) |
 | `rfc/` | Request for Comments (`0001-kebab-case.md`) |
 | `architecture/` | System design, module graphs, testing architecture, repository tree |

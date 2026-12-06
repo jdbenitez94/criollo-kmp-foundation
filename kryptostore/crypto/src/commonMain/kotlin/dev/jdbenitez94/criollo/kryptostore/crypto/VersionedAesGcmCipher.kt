@@ -13,14 +13,14 @@ internal class VersionedAesGcmCipher(private val store: SecureKeyStore) : Cipher
     private val keyCacheMutex = Mutex()
     private val keyCache = mutableMapOf<String, ByteArray>()
 
-    public override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
+    override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
         val activeKeyId = store.readActiveKeyId()
         val key = cachedKey(activeKeyId)
         val ciphertext = aesGcmEncrypt(key, message, associatedData)
         return KeyIdEnvelope.encode(activeKeyId) + ciphertext
     }
 
-    public override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
+    override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
         val parsed = runCatching { KeyIdEnvelope.decode(message) }.getOrNull()
         if (parsed != null) {
             val key = runCatching { cachedKey(parsed.first) }.getOrNull()
@@ -31,7 +31,7 @@ internal class VersionedAesGcmCipher(private val store: SecureKeyStore) : Cipher
         return aesGcmDecrypt(cachedLegacyKey(), message, associatedData)
     }
 
-    public suspend fun clearKeyCache() {
+    suspend fun clearKeyCache() {
         keyCacheMutex.withLock {
             keyCache.values.forEach { it.fill(0) }
             keyCache.clear()

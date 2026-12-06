@@ -10,9 +10,18 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Contributing
+## Contributing
 
 Thank you for contributing to Criollo KMP Foundation. Every pull request is validated against strict compiler, ABI, coverage, and static-analysis gates.
+
+## Licensing & Contributions
+
+Criollo KMP Foundation is licensed under the **Apache License, Version 2.0** (see `LICENSE` and `NOTICE` in the repository root).
+
+- **Inbound = Outbound (Apache 2.0 Section 5):** Any contribution intentionally submitted for inclusion is licensed under the Apache License, Version 2.0, without any additional
+  terms or conditions.
+- **Developer Certificate of Origin (DCO 1.1):** By submitting a pull request, you certify that you have the right to submit the code under the Apache License 2.0.
+  Sign off every commit with `git commit -s` (adds `Signed-off-by: Your Name <you@example.com>`). The repository enables `web_commit_signoff_required` on GitHub.
 
 ## Prerequisites
 
@@ -71,16 +80,16 @@ If you modify any public API:
 After each push to `main`, [`sync-dev-to-main.yml`](../../.github/workflows/sync-dev-to-main.yml)
 force-aligns `origin/dev` to the same commit. It uses deploy key **`dev-tip-sync`** (write access to
 this repo only) stored as `DEV_SYNC_SSH_KEY`, with **ruleset Deploy Key bypass** so protected `dev`
-can be updated. The key must not be reused elsewhere; rotate by revoking the deploy key on GitHub,
+can be updated. The key must not be reused elsewhere; rotate by revoking the deployment key on GitHub,
 adding a new key pair, and updating the secret. Long-term direction is a dedicated GitHub App
-instead of a deploy key.
+instead of a deployment key.
 
 ## Commit Conventions
 
 All commits must follow **Conventional Commits** with imperative, present-tense verbs and no `Co-authored-by` trailers:
 
 | Type | When to use |
-| :--- | :--- |
+| :------------------------ | :-------------------------------------------- |
 | `feat(scope): ...` | New public API or capability |
 | `fix(scope): ...` | Bug fix |
 | `refactor(scope)!: ...` | Breaking or non-functional code restructure |

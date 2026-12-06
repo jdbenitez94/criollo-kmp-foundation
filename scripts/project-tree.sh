@@ -28,7 +28,7 @@ if ! command -v tree >/dev/null 2>&1; then
   exit 1
 fi
 
-PRUNE_PATTERN="build|.gradle|.kotlin|.build|kotlin-js-store|node_modules|.idea|.DS_Store|captures|.externalNativeBuild|.cxx|xcuserdata|test-results|playwright-report|.cursor|.antigravitycli|.claude|.playwright-mcp|.git|.vault|local-extra"
+PRUNE_PATTERN="build|.gradle|.kotlin|.build|kotlin-js-store|node_modules|.idea|.DS_Store|captures|.externalNativeBuild|.cxx|xcuserdata|test-results|playwright-report|.playwright-mcp|.git|.vault"
 
 TREE_CMD=(tree --dirsfirst -L "$DEPTH" --gitignore -I "$PRUNE_PATTERN")
 

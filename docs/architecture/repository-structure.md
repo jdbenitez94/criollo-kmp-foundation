@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Monorepo Repository Structure
+## Monorepo Repository Structure
 
 Generated snapshot (depth=5) via `scripts/project-tree.sh`. Regenerate after large tree moves.
 

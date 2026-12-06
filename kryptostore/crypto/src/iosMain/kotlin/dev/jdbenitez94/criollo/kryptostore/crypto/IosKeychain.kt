@@ -49,7 +49,7 @@ import platform.posix.memcpy
  * for platform crypto stays focused on key-lifecycle logic.
  */
 internal class IosKeychain(private val service: String) {
-    public fun read(account: String): NSData? = memScoped {
+    fun read(account: String): NSData? = memScoped {
         val result = alloc<CFTypeRefVar>()
         val query = query(account, returnData = true, includeValue = null, forAdd = false)
         val status = SecItemCopyMatching(query, result.ptr)
@@ -59,7 +59,7 @@ internal class IosKeychain(private val service: String) {
         CFBridgingRelease(result.value) as? NSData
     }
 
-    public fun write(account: String, data: NSData) {
+    fun write(account: String, data: NSData) {
         val updateQuery = query(account, returnData = false, includeValue = null, forAdd = false)
         val values = valueDictionary(data)
         val updateStatus = SecItemUpdate(updateQuery, values)
@@ -76,7 +76,7 @@ internal class IosKeychain(private val service: String) {
         }
     }
 
-    public fun delete(account: String) {
+    fun delete(account: String) {
         val query = query(account, returnData = false, includeValue = null, forAdd = false)
         val status = SecItemDelete(query)
         if (query != null) CFRelease(query)
@@ -85,7 +85,12 @@ internal class IosKeychain(private val service: String) {
         }
     }
 
-    private fun query(account: String, returnData: Boolean, includeValue: NSData?, forAdd: Boolean): CFDictionaryRef? {
+    private fun query(
+        account: String,
+        returnData: Boolean,
+        includeValue: NSData?,
+        forAdd: Boolean,
+    ): CFDictionaryRef? {
         val capacity = BASE_ENTRIES +
             (if (returnData) 1 else 0) +
             (if (includeValue != null) 1 else 0) +

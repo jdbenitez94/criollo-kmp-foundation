@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Project Conventions Plugin
+## Project Conventions Plugin
 
 `dev.jdbenitez94.criollo:project-conventions` publishes two Gradle plugins for consumer repositories.
 
@@ -19,7 +19,7 @@ updated: "2026-12-01"
 Syncs the canonical style and static-analysis files packaged from this monorepo:
 
 | Synced File | Role |
-| :--- | :--- |
+| :------------------------------ | :--------------------------------------------------------------------------------- |
 | `.editorconfig` | KtLint / IDE indent, imports, trailing commas, `max_line_length = 180` |
 | `config/detekt/detekt.yml` | Detekt 1.x policy (`formatting: active: false`, `MatchingDeclarationName: true`) |
 | `config/detekt/detekt-v2.yml` | Detekt 2.x policy (`ComplexCondition: 4`, `LargeClass: 1200`, `ReturnCount: 5`) |

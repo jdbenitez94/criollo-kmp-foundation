@@ -9,10 +9,6 @@ config:
     - '.*/ksp/.*'
     - '.*/resources/.*'
 
-processors:
-  active: true
-  exclude:
-
 console-reports:
   active: true
   exclude:
@@ -208,6 +204,8 @@ style:
   ModifierOrder:
     active: false
   NewLineAtEndOfFile:
+    active: false
+  StringShouldBeRawString:
     active: false
   ReturnCount:
     active: true

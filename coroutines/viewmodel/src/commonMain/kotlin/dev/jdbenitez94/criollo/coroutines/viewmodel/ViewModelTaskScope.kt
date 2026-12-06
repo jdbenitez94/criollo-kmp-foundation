@@ -18,7 +18,7 @@ public fun ViewModel.taskScope(): ReadOnlyProperty<Any?, TaskScope> = ViewModelT
 private class ViewModelTaskScopeProperty : ReadOnlyProperty<Any?, TaskScope> {
     private var cached: TaskScope? = null
 
-    public override fun getValue(thisRef: Any?, property: KProperty<*>): TaskScope {
+    override fun getValue(thisRef: Any?, property: KProperty<*>): TaskScope {
         val viewModel = thisRef as ViewModel
         return cached ?: TaskScope(viewModel.viewModelScope).also { cached = it }
     }

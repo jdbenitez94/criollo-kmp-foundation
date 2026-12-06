@@ -54,9 +54,7 @@ internal const val INDEXED_DB_INIT_FUNCTION: String = """() => {
 
     const PROTO_DB_NAME = 'app-proto';
     const PROTO_STORE_NAME = 'stores';
-    const LEGACY_PROTO_DB_NAME = 'consumer-proto';
 
-    let legacyProtoDbWiped = false;
     let protoDbPromise = null;
 
     function openProtoDb() {
@@ -89,13 +87,7 @@ internal const val INDEXED_DB_INIT_FUNCTION: String = """() => {
     }
 
     globalThis.__kryptostore_idb = {
-        install: function() {
-            if (legacyProtoDbWiped || typeof indexedDB === 'undefined') return;
-            legacyProtoDbWiped = true;
-            try {
-                indexedDB.deleteDatabase(LEGACY_PROTO_DB_NAME);
-            } catch (_error) {}
-        },
+        install: function() {},
         read: async function(name) {
             const db = await openProtoDb();
             const record = await idbGet(db, PROTO_STORE_NAME, name);

@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Criollo KMP Foundation
+## Criollo KMP Foundation
 
 Kotlin Multiplatform building blocks for the Criollo architecture under **`dev.jdbenitez94.criollo`**.
 

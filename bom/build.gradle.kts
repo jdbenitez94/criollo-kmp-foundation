@@ -12,6 +12,7 @@ version = criolloResolvedVersion()
 
 dependencies {
     constraints {
+        api(project(":annotations"))
         api(project(":coroutines"))
         api(project(":coroutines:compose"))
         api(project(":coroutines:viewmodel"))

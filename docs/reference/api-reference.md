@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# API Reference
+## API Reference
 
 Multiplatform Dokka v2 HTML documentation is published alongside MkDocs at:
 

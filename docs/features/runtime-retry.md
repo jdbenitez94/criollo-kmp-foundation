@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Runtime & Retry
+## Runtime & Retry
 
 `dev.jdbenitez94.criollo.runtime` provides cancellation-safe `Result` wrappers and configurable exponential backoff retries.
 
@@ -37,7 +37,7 @@ In coroutines, swallowing `CancellationException` breaks structured concurrency
 (ViewModel jobs that never stop, delayed cleanup, silent hangs).
 
 | API | Role |
-| :--- | :--- |
+| :---------------------------------------- | :------------------------------------------------------------ |
 | `runCatchingCancellable { ... }` | Non-suspend; rethrows `CancellationException` |
 | `suspendRunCatchingCancellable { ... }` | Suspend; rethrows `CancellationException` |
 | `Result.rethrowCancellation()` | Defensive guard if a `Result` might still hold cancellation |
@@ -56,7 +56,7 @@ val outcome = suspendRunCatchingCancellable { api.fetch() }
 `retryWithBackoff` runs a suspend block and retries transient failures with exponential backoff and optional jitter. `CancellationException` is **never** retried.
 
 | Parameter | Default / Behavior |
-| :--- | :--- |
+| :-------------------- | :-------------------------------------------------------------- |
 | `maxAttempts` | Total attempts (`>= 1`, 1-based `attempt` passed to `block`) |
 | `initialBackoff` | Delay before the first retry |
 | `maxBackoff` | Upper cap for exponential backoff |

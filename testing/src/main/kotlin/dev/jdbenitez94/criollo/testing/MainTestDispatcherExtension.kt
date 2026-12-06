@@ -36,6 +36,7 @@ public class MainTestDispatcherExtension(private val dispatcherFactory: () -> Te
 
     private var _dispatcher: TestDispatcher? = null
 
+    /** Active [TestDispatcher] installed as [Dispatchers.Main] for the current test. */
     public val dispatcher: TestDispatcher
         get() = _dispatcher
             ?: throw UninitializedPropertyAccessException("lateinit property dispatcher has not been initialized")

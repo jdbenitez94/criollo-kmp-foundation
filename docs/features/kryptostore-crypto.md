@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# KryptoStore Crypto
+## KryptoStore Crypto
 
 `dev.jdbenitez94.criollo.kryptostore.crypto` provides `CryptoRuntime`, `Cipher`, and `KeyRotator` across all KMP targets.
 
@@ -32,7 +32,7 @@ implementation("dev.jdbenitez94.criollo:kryptostore-crypto")
 ## Platform Stacks
 
 | Target | Key Storage | Cipher Backend |
-| :--- | :--- | :--- |
+| :-------------- | :---------------------------------------------------------------------------------------------------------- | :---------------------------------- |
 | **Android** | Android Keystore master key + encrypted keyset | Google Tink AEAD / StreamingAEAD |
 | **JVM** | macOS Keychain master key, else owner-only sealed file under `~/.kryptostore/<appId>/` + encrypted keyset | Google Tink AEAD / StreamingAEAD |
 | **iOS** | Apple Keychain | Native iOS crypto |

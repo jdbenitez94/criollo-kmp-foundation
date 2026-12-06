@@ -7,7 +7,7 @@ Consumer-facing overview: [KryptoStore Crypto](../../docs/features/kryptostore-c
 ## Rotation
 
 | Target | Behavior |
-| -------- | ---------- |
+| --- | --- |
 | Android / JVM | Time-based Tink keyset rotation via [KeyRotationConfig] (default 90 days); Android uses `SharedPreferences.commit()`; JVM keyset writes are atomic |
 | iOS | Time-based AES-GCM key rotation; master keys in **Keychain** (not sandbox files) |
 | Web (JS/Wasm) | Multi-key WebCrypto keyring in IndexedDB (`extractable: false`); `KeyRotationConfig` honored; re-encrypts stores then cleans inactive keys (REQ-ROT-05) |

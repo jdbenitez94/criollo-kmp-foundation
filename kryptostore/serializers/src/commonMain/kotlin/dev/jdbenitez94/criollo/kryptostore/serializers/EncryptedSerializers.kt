@@ -39,8 +39,10 @@ public class ProtoOkioSerializer<T : Any>(private val kSerializer: KSerializer<T
         sink.write(ProtoBuf.encodeToByteArray(kSerializer, t))
     }
 
+    /** Encodes [value] to protobuf bytes without touching disk. */
     public fun encodeBytes(value: T): ByteArray = ProtoBuf.encodeToByteArray(kSerializer, value)
 
+    /** Decodes protobuf [bytes] into [T]. */
     public fun decodeBytes(bytes: ByteArray): T = ProtoBuf.decodeFromByteArray(kSerializer, bytes)
 }
 
@@ -145,20 +147,33 @@ internal class FrozenEncryptedStoreOptions(val associatedData: ByteArray, val le
     }
 }
 
-private fun encryptedStoreOptionsOf(associatedData: ByteArray, legacyAssociatedData: ByteArray?, allowPlaintextRead: Boolean): EncryptedStoreOptions = EncryptedStoreOptions {
+private fun encryptedStoreOptionsOf(
+    associatedData: ByteArray,
+    legacyAssociatedData: ByteArray?,
+    allowPlaintextRead: Boolean,
+): EncryptedStoreOptions = EncryptedStoreOptions {
     this.associatedData = associatedData
     this.legacyAssociatedData = legacyAssociatedData
     this.allowPlaintextRead = allowPlaintextRead
 }
 
-private suspend fun writeEncryptedEnvelope(plain: ByteArray, cipher: Cipher, associatedData: ByteArray, sink: BufferedSink) {
+private suspend fun writeEncryptedEnvelope(
+    plain: ByteArray,
+    cipher: Cipher,
+    associatedData: ByteArray,
+    sink: BufferedSink,
+) {
     val encrypted = cipher.encrypt(plain, associatedData)
     sink.writeUtf8(ENCRYPTED_BLOB_MAGIC)
     sink.writeByte(ENCRYPTION_ENVELOPE_VERSION)
     sink.write(encrypted)
 }
 
-private suspend fun readEncryptedEnvelope(bytes: ByteArray, cipher: Cipher, options: FrozenEncryptedStoreOptions): ByteArray {
+private suspend fun readEncryptedEnvelope(
+    bytes: ByteArray,
+    cipher: Cipher,
+    options: FrozenEncryptedStoreOptions,
+): ByteArray {
     val payload = bytes.copyOfRange(ENCRYPTED_BLOB_MAGIC.length, bytes.size)
     if (payload.isEmpty()) throw CorruptionException("Encrypted payload is empty.")
     if (payload.first().toInt() != ENCRYPTION_ENVELOPE_VERSION) {

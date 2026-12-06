@@ -1,15 +1,3 @@
-public abstract interface annotation class dev/jdbenitez94/criollo/testing/CoverageExclude : java/lang/annotation/Annotation {
-	public abstract fun why ()Ljava/lang/String;
-}
-
-public abstract interface annotation class dev/jdbenitez94/criollo/testing/CoverageExclude$Branches : java/lang/annotation/Annotation {
-	public abstract fun why ()Ljava/lang/String;
-}
-
-public abstract interface annotation class dev/jdbenitez94/criollo/testing/CoverageExclude$Lines : java/lang/annotation/Annotation {
-	public abstract fun why ()Ljava/lang/String;
-}
-
 public abstract interface annotation class dev/jdbenitez94/criollo/testing/DockerTest : java/lang/annotation/Annotation {
 }
 

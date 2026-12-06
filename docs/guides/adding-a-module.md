@@ -9,7 +9,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Adding a Module
+## Adding a Module
 
 1. Create `<module>/build.gradle.kts` applying `criollo.kmp-library` (or `org.jetbrains.kotlin.jvm` + `criollo.maven-publish` for JVM-only tooling).
 2. Register `include(":<module>")` in `settings.gradle.kts`.

@@ -8,7 +8,7 @@ import java.util.concurrent.CyclicBarrier
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * REQ-AND-01 — singleton identity for Context delegates (logic under [ContextDataStoreSingleton]).
+ * REQ-AND-01 — singleton identity for Context delegates (logic under `ContextDataStoreSingleton`).
  * Full Context file round-trips (REQ-AND-02/03) need androidHostTest / device; covered by
  * preferences/core jvmTest factories until host tests are wired in convention.
  */
@@ -39,7 +39,7 @@ class AndroidDelegateSingletonTest {
             Thread {
                 barrier.await()
                 singleton.get()
-            }.also { it.start() }
+            }.also(Thread::start)
         }
         threads.forEach { it.join() }
         expectThat(creates.get()).isEqualTo(1)

@@ -15,7 +15,12 @@ import androidx.core.view.WindowCompat
 private const val LIGHT_LUMINANCE_THRESHOLD = 0.5
 
 @Composable
-public actual fun PlatformSystemBarStyle(darkTheme: Boolean, backgroundColor: Color, webDarkThemeClass: String?, webLightThemeClass: String?) {
+public actual fun PlatformSystemBarStyle(
+    darkTheme: Boolean,
+    backgroundColor: Color,
+    webDarkThemeClass: String?,
+    webLightThemeClass: String?,
+) {
     val view = LocalView.current
     if (view.isInEditMode) return
 

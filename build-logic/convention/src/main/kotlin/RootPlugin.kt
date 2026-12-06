@@ -351,6 +351,7 @@ class RootPlugin : Plugin<Project> {
             group = "verification"
             description = "Runs JVM unit tests for all library modules."
             dependsOn(
+                ":annotations:jvmTest",
                 ":coroutines:jvmTest",
                 ":coroutines:compose:jvmTest",
                 ":coroutines:viewmodel:jvmTest",
@@ -364,6 +365,7 @@ class RootPlugin : Plugin<Project> {
                 ":kryptostore:migrate-android:jvmTest",
                 ":ui:jvmTest",
                 ":testing:test",
+                ":quality:rules:test",
                 "verifyKlibMetadata",
             )
         }
@@ -384,6 +386,7 @@ class RootPlugin : Plugin<Project> {
             description = "Publishes the BOM, library modules, and the project-conventions plugin locally."
             dependsOn(
                 ":bom:publishToMavenLocal",
+                ":annotations:publishToMavenLocal",
                 ":coroutines:publishToMavenLocal",
                 ":coroutines:compose:publishToMavenLocal",
                 ":coroutines:viewmodel:publishToMavenLocal",

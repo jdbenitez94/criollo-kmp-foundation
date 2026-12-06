@@ -4,21 +4,19 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.google.crypto.tink.Aead
 import com.google.crypto.tink.KeysetHandle
-import com.google.crypto.tink.TinkProtoKeysetFormat
 import com.google.crypto.tink.aead.AeadConfig
 import com.google.crypto.tink.aead.PredefinedAeadParameters
 import com.google.crypto.tink.integration.android.AndroidKeystore
 import com.google.crypto.tink.subtle.Hex
 import kotlinx.coroutines.Dispatchers
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 internal fun interface AndroidMasterAeadFactory {
     fun getOrCreate(alias: String): Aead
 }
 
 internal object AndroidKeystoreMasterAeadFactory : AndroidMasterAeadFactory {
-    public override fun getOrCreate(alias: String): Aead {
+    override fun getOrCreate(alias: String): Aead {
         if (!AndroidKeystore.hasKey(alias)) {
             AndroidKeystore.generateNewAes256GcmKey(alias)
         }
@@ -26,7 +24,6 @@ internal object AndroidKeystoreMasterAeadFactory : AndroidMasterAeadFactory {
     }
 }
 
-@OptIn(ExperimentalTime::class)
 internal fun createAndroidTinkStack(appId: String, rotationConfig: KeyRotationConfig = KeyRotationConfig.DEFAULT): PlatformCryptoStack {
     AeadConfig.register()
     val context = AndroidCryptoContextHolder.applicationContext
@@ -39,6 +36,8 @@ internal fun createAndroidTinkStack(appId: String, rotationConfig: KeyRotationCo
 
     val keysetHandle = loadOrCreateKeyset(context, preferenceFile, keysetName, masterAead, associatedData)
     val aeadProvider = TinkAeadProvider(keysetHandle)
+
+    @Suppress("InjectDispatcher")
     val cipher = TinkCipher(aeadProvider, Dispatchers.Default)
     val keyRotator = AndroidTimeBasedKeyRotator(
         context = context,
@@ -58,21 +57,34 @@ internal fun createAndroidTinkStack(appId: String, rotationConfig: KeyRotationCo
     )
 }
 
+@Suppress("UseKtx")
 internal fun SharedPreferences.editCommit(block: SharedPreferences.Editor.() -> Unit) {
     val editor = edit()
     editor.block()
     check(editor.commit()) { "SharedPreferences commit failed for KryptoStore keyset metadata" }
 }
 
-internal fun loadOrCreateKeyset(context: Context, preferenceFile: String, keysetName: String, masterAead: Aead, associatedData: ByteArray): KeysetHandle {
+internal fun loadOrCreateKeyset(
+    context: Context,
+    preferenceFile: String,
+    keysetName: String,
+    masterAead: Aead,
+    associatedData: ByteArray,
+): KeysetHandle {
     val prefs = context.getSharedPreferences(preferenceFile, Context.MODE_PRIVATE)
     val encryptedKeysetHex = prefs.getString(keysetName, null)
     return if (encryptedKeysetHex != null) {
         val serialized = Hex.decode(encryptedKeysetHex)
-        TinkProtoKeysetFormat.parseEncryptedKeyset(serialized, masterAead, associatedData)
+        serialized.parseEncryptedKeyset(masterAead, associatedData)
     } else {
-        val newHandle = KeysetHandle.generateNew(PredefinedAeadParameters.AES256_GCM)
-        val encryptedKeyset = TinkProtoKeysetFormat.serializeEncryptedKeyset(newHandle, masterAead, associatedData)
+        val newHandle = KeysetHandle.newBuilder()
+            .addEntry(
+                KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
+                    .withRandomId()
+                    .makePrimary(),
+            )
+            .build()
+        val encryptedKeyset = newHandle.serializeEncryptedKeyset(masterAead, associatedData)
         prefs.editCommit { putString(keysetName, Hex.encode(encryptedKeyset)) }
         val now = Clock.System.now().toEpochMilliseconds()
         context.getSharedPreferences("$preferenceFile.rotation", Context.MODE_PRIVATE).editCommit {
@@ -92,7 +104,7 @@ internal class AndroidTimeBasedKeyRotator(
     private val preferenceFileName: String,
     private val config: KeyRotationConfig = KeyRotationConfig.DEFAULT,
 ) : KeyRotator {
-    public override suspend fun rotateKeyIfNeeded(): Boolean {
+    override suspend fun rotateKeyIfNeeded(): Boolean {
         val prefs = context.getSharedPreferences("$preferenceFileName.rotation", Context.MODE_PRIVATE)
         val pendingMs = prefs.getLong(TinkRotationStampKeys.REENCRYPT_PENDING_MS, 0L)
         if (pendingMs != 0L) {
@@ -123,7 +135,7 @@ internal class AndroidTimeBasedKeyRotator(
         return rotated
     }
 
-    public override suspend fun commitRotationStamp() {
+    override suspend fun commitRotationStamp() {
         val prefs = context.getSharedPreferences("$preferenceFileName.rotation", Context.MODE_PRIVATE)
         val pendingMs = prefs.getLong(TinkRotationStampKeys.REENCRYPT_PENDING_MS, 0L)
         if (pendingMs == 0L) {

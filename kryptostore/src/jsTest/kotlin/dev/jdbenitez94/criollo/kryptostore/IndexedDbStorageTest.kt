@@ -7,14 +7,12 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
 import kotlin.test.assertTrue
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher as IdbTestCipher
 import dev.jdbenitez94.criollo.kryptostore.serializers.EncryptedStoreOptions as IdbEncOptions
 import dev.jdbenitez94.criollo.kryptostore.serializers.StoreLocator as IdbLocator
 
 /** REQ-STO-02 — web typed store uses IndexedDB via StoreLocator. */
-@OptIn(ExperimentalUuidApi::class)
 class IndexedDbStorageTest {
     @Test
     fun plainProto_platformLocator_persistsAcrossRecreate() = runTest {

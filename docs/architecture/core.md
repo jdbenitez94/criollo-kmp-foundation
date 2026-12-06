@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Core Architecture
+## Core Architecture
 
 Criollo KMP Foundation is organized into four independent planes under **`dev.jdbenitez94.criollo`**:
 
@@ -29,7 +29,7 @@ flowchart TD
 
 All **12** KMP library modules (`:coroutines*`, `:result`, `:runtime`, `:kryptostore*`, `:ui`) target:
 
-- `android` (AGP KMP library, `minSdk = 24`, `compileSdk = 37`)
+- `android` (AGP KMP library, `minSdk = 24`, `compileSdk = 37.2`)
 - `jvm` (Java 21 toolchain, `-jvm-default=no-compatibility`)
 - `js` (Browser / Karma Chrome Headless)
 - `wasmJs` (Browser)
@@ -38,7 +38,7 @@ All **12** KMP library modules (`:coroutines*`, `:result`, `:runtime`, `:kryptos
 ## Compiler, ABI & Coverage Guarantees
 
 | Guarantee | Enforcement |
-| :--- | :--- |
+| :--------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Explicit API** | `explicitApi()` enabled on all KMP & JVM libraries |
 | **Binary Compatibility** | Kotlin 2.x `abiValidation()` (`.api` + `.klib.api`), checked via `./gradlew apiCheck` |
 | **Line + Branch Coverage** | **100%** Kover (`CoverageUnit.LINE` + `CoverageUnit.BRANCH`, `minBound(100)`) per published library and at root (`./gradlew koverVerify`) |

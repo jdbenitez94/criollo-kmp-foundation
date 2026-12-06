@@ -7,9 +7,16 @@ import org.junit.jupiter.api.Tag
  * filters stay consistent instead of relying on ad-hoc strings.
  */
 public object TestTags {
+    /** Tag value for Robolectric suites. */
     public const val ROBOLECTRIC: String = "robolectric"
+
+    /** Tag value for integration suites. */
     public const val INTEGRATION: String = "integration"
+
+    /** Tag value for intentionally slow suites. */
     public const val SLOW: String = "slow"
+
+    /** Tag value for suites that require Docker. */
     public const val DOCKER: String = "docker"
 }
 

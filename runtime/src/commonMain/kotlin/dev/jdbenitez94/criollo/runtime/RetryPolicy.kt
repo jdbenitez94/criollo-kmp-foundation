@@ -22,10 +22,15 @@ import kotlin.time.Duration.Companion.seconds
  *   [CancellationException] is always rethrown and never retried.
  */
 public class RetryPolicy(
+    /** Total tries including the first attempt (must be ≥ 1). */
     public val maxAttempts: Int = DEFAULT_MAX_ATTEMPTS,
+    /** Delay before the second attempt. */
     public val initialBackoff: Duration = DEFAULT_INITIAL_BACKOFF,
+    /** Upper bound for exponential backoff growth. */
     public val maxBackoff: Duration = DEFAULT_MAX_BACKOFF,
+    /** Fraction of the current backoff used as ± jitter (`0` disables jitter). */
     public val jitterFactor: Double = DEFAULT_JITTER_FACTOR,
+    /** Return false to stop retrying and rethrow immediately after a failed attempt. */
     public val shouldRetry: (Exception) -> Boolean = { true },
 ) {
     init {
@@ -37,6 +42,7 @@ public class RetryPolicy(
         require(jitterFactor in 0.0..1.0) { "jitterFactor must be in 0.0..1.0 (was $jitterFactor)" }
     }
 
+    /** Returns a copy with the supplied fields replaced. */
     public fun copy(
         maxAttempts: Int = this.maxAttempts,
         initialBackoff: Duration = this.initialBackoff,
@@ -72,12 +78,21 @@ public class RetryPolicy(
     public override fun toString(): String = "RetryPolicy(maxAttempts=$maxAttempts, initialBackoff=$initialBackoff, " +
         "maxBackoff=$maxBackoff, jitterFactor=$jitterFactor)"
 
+    /** Default constants and a shared [DEFAULT] policy instance. */
     public companion object {
+        /** Default [RetryPolicy.maxAttempts] (`3`). */
         public const val DEFAULT_MAX_ATTEMPTS: Int = 3
+
+        /** Default [RetryPolicy.initialBackoff] (`100ms`). */
         public val DEFAULT_INITIAL_BACKOFF: Duration = 100.milliseconds
+
+        /** Default [RetryPolicy.maxBackoff] (`30s`). */
         public val DEFAULT_MAX_BACKOFF: Duration = 30.seconds
+
+        /** Default [RetryPolicy.jitterFactor] (`0.1`). */
         public const val DEFAULT_JITTER_FACTOR: Double = 0.1
 
+        /** Shared policy using all default settings. */
         public val DEFAULT: RetryPolicy = RetryPolicy()
     }
 }
@@ -88,7 +103,11 @@ public class RetryPolicy(
  * Attempt indices passed to [block] are 1-based (`1` = first try).
  * [CancellationException] is never retried.
  */
-public suspend fun <T> retryWithBackoff(policy: RetryPolicy = RetryPolicy.DEFAULT, random: Random = Random.Default, block: suspend (attempt: Int) -> T): T {
+public suspend fun <T> retryWithBackoff(
+    policy: RetryPolicy = RetryPolicy.DEFAULT,
+    random: Random = Random.Default,
+    block: suspend (attempt: Int) -> T,
+): T {
     var attempt = 1
     var currentBackoff = policy.initialBackoff
 
@@ -109,7 +128,11 @@ public suspend fun <T> retryWithBackoff(policy: RetryPolicy = RetryPolicy.DEFAUL
     }
 }
 
-internal fun backoffWithJitter(backoff: Duration, jitterFactor: Double, random: Random): Duration {
+internal fun backoffWithJitter(
+    backoff: Duration,
+    jitterFactor: Double,
+    random: Random,
+): Duration {
     if (jitterFactor == 0.0) return backoff
     val baseMs = backoff.inWholeMilliseconds.coerceAtLeast(0L)
     val jitterMs = (baseMs * jitterFactor).roundToLong().coerceAtLeast(1L)

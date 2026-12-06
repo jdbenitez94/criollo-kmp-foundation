@@ -83,4 +83,9 @@ public fun <T : Any> createPlainProtoDataStore(
 /** Builds a [ProtoOkioSerializer] for custom [Storage] (e.g. IndexedDB) without encryption. */
 public fun <T : Any> plainProtoSerializer(kSerializer: KSerializer<T>, defaultValue: T): ProtoOkioSerializer<T> = ProtoOkioSerializer(kSerializer, defaultValue)
 
-internal expect fun <T : Any> createNamedPlainProtoDataStore(kSerializer: KSerializer<T>, defaultValue: T, name: String, migrations: List<PlainDataMigration<T>>): DataStore<T>
+internal expect fun <T : Any> createNamedPlainProtoDataStore(
+    kSerializer: KSerializer<T>,
+    defaultValue: T,
+    name: String,
+    migrations: List<PlainDataMigration<T>>,
+): DataStore<T>

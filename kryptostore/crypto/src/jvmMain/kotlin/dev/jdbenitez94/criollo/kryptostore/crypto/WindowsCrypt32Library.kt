@@ -7,7 +7,7 @@ import com.sun.jna.win32.StdCallLibrary
 
 /** Narrow Crypt32 surface for production load + test seams. */
 internal interface WindowsCrypt32Library : StdCallLibrary {
-    @Suppress("FunctionNaming") // Win32 stdcall export name must match Crypt32 exactly.
+    @Suppress("FunctionNaming", "FunctionName") // Win32 stdcall export name must match Crypt32 exactly.
     fun CryptProtectData(
         pDataIn: WinCrypt.DATA_BLOB,
         szDataDescr: String?,
@@ -18,7 +18,7 @@ internal interface WindowsCrypt32Library : StdCallLibrary {
         pDataOut: WinCrypt.DATA_BLOB,
     ): Boolean
 
-    @Suppress("FunctionNaming") // Win32 stdcall export name must match Crypt32 exactly.
+    @Suppress("FunctionNaming", "FunctionName") // Win32 stdcall export name must match Crypt32 exactly.
     fun CryptUnprotectData(
         pDataIn: WinCrypt.DATA_BLOB,
         ppszDataDescr: PointerByReference?,

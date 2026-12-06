@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# Testing Architecture
+## Testing Architecture
 
 - **`commonTest`:** Uses `kotlin.test` across KMP targets (JVM, JS, Wasm, Apple, Android).
 - **`jvmTest` / `androidHostTest`:** Uses JUnit Jupiter (`org.junit.jupiter`) with `@Nested` suites and `Strikt` assertions.
@@ -29,4 +29,4 @@ flowchart LR
 
 ## Coverage Gate
 
-All 13 published library modules enforce **100% Kover line and branch coverage** (`CoverageUnit.LINE` + `CoverageUnit.BRANCH`), verified via `./gradlew koverVerify`.
+All 14 published library modules enforce **100% Kover line and branch coverage** (`CoverageUnit.LINE` + `CoverageUnit.BRANCH`), verified via `./gradlew koverVerify`.

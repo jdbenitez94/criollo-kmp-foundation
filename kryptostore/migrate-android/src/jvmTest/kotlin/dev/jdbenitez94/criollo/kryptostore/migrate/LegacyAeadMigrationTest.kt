@@ -17,8 +17,10 @@ class LegacyAeadMigrationTest {
     @Test
     fun decryptUnenveloped_roundTripsTinkAeadBlob() = runTest {
         AeadConfig.register()
-        val aead = KeysetHandle.generateNew(PredefinedAeadParameters.AES256_GCM)
-            .getPrimitive(Aead::class.java)
+        val aead = KeysetHandle.newBuilder()
+            .addEntry(KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM).withRandomId().makePrimary())
+            .build()
+            .getPrimitive(com.google.crypto.tink.RegistryConfiguration.get(), Aead::class.java)
         val cipher = object : Cipher {
             override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = aead.encrypt(message, associatedData)
 

@@ -104,6 +104,7 @@ plugins {
 includeBuild("build-logic")
 
 include(":bom")
+include(":annotations")
 include(":coroutines")
 include(":coroutines:compose")
 include(":coroutines:viewmodel")
@@ -118,6 +119,7 @@ include(":kryptostore:migrate-android")
 include(":ui")
 include(":testing")
 include(":project-conventions")
+include(":quality:rules")
 
 check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_21)) {
     """

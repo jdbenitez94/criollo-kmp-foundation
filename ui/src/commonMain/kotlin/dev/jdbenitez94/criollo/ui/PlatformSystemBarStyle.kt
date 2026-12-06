@@ -10,4 +10,9 @@ import androidx.compose.ui.graphics.Color
  * sets `color-scheme`, and updates `<meta name="theme-color">`.
  */
 @Composable
-public expect fun PlatformSystemBarStyle(darkTheme: Boolean, backgroundColor: Color, webDarkThemeClass: String? = null, webLightThemeClass: String? = null)
+public expect fun PlatformSystemBarStyle(
+    darkTheme: Boolean,
+    backgroundColor: Color,
+    webDarkThemeClass: String? = null,
+    webLightThemeClass: String? = null,
+)

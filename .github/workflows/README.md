@@ -23,7 +23,7 @@ Required secrets: `CODECOV_TOKEN`, `CODACY_API_TOKEN` (or `CODACY_PROJECT_TOKEN`
 `GRADLE_ENCRYPTION_KEY`, `NVD_API_KEY`.
 
 Triggers: push and pull_request to **`main`** and **`dev`** (docs-only / markdown-only
-changes are skipped via `paths-ignore`), matching Consumer.
+changes are skipped via `paths-ignore`).
 
 ### Gradle cache policy
 
@@ -142,8 +142,7 @@ Injects CI-friendly settings into [`gradle.properties`](../../gradle.properties)
 ## Composite action: `setup-android-sdk`
 
 Uses the Ubuntu runner `ANDROID_HOME` (no third-party actions). Symlinks
-`platforms/android-37` → `android-37.0` when the image only ships the dotted
-layout, so AGP `compileSdk = 37` resolves. See [`action.yml`](../actions/setup-android-sdk/action.yml).
+`platforms/android-37.2` when missing, so AGP `compileSdk = 37.2` resolves. See [`action.yml`](../actions/setup-android-sdk/action.yml).
 
 ## Local parity
 

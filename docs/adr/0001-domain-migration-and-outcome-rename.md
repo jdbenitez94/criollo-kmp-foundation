@@ -10,13 +10,13 @@ tags:
 updated: "2026-12-01"
 ---
 
-# ADR 0001: Domain Migration and `Outcome` Rename
+## ADR 0001: Domain Migration and `Outcome` Rename
 
 **Status:** Accepted (Phase 2)
 
 ## Context
 
-1. `criollo-kmp-foundation` previously published under `io.github.jdbenitez94.criollo.kmp.foundation`, whereas sibling project `consumer` uses the personal domain `dev.jdbenitez94.consumer`.
+1. `criollo-kmp-foundation` previously published under `io.github.jdbenitez94.criollo.kmp.foundation`, and needed to align all foundation artifacts under the personal domain `dev.jdbenitez94.criollo`.
 2. `Result<out T>` in `:result` collided with `kotlin.Result<T>` whenever both were in scope, forcing consumers to maintain local `typealias Outcome<T>` bridges.
 
 ## Decision

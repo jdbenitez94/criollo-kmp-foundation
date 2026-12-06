@@ -2,13 +2,13 @@
 
 package dev.jdbenitez94.criollo.kryptostore.crypto
 
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.await
 import kotlin.io.encoding.Base64
 import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.js.JsAny
 import kotlin.js.Promise
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 public actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRotationConfig): PlatformCryptoStack {
     require(appId.isNotBlank()) { "WebCrypto appId cannot be blank." }
@@ -21,7 +21,7 @@ public actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRo
 }
 
 private class WebCryptoCipher(private val appId: String) : Cipher {
-    public override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
+    override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
         val plaintextBase64 = Base64.encode(message)
         val associatedDataBase64 = associatedData?.let(Base64::encode)
         validateWebCryptoInput(appId, plaintextBase64, associatedDataBase64)
@@ -34,7 +34,7 @@ private class WebCryptoCipher(private val appId: String) : Cipher {
         return Base64.decode(ciphertext)
     }
 
-    public override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
+    override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
         val ciphertextBase64 = Base64.encode(message)
         val associatedDataBase64 = associatedData?.let(Base64::encode)
         validateWebCryptoInput(appId, ciphertextBase64, associatedDataBase64)
@@ -48,13 +48,12 @@ private class WebCryptoCipher(private val appId: String) : Cipher {
     }
 }
 
-@OptIn(ExperimentalTime::class)
 private class WebCryptoKeyRotator(
     private val appId: String,
     private val rotationConfig: KeyRotationConfig,
     private val nowMillis: () -> Long = { Clock.System.now().toEpochMilliseconds() },
 ) : KeyRotator {
-    public override suspend fun rotateKeyIfNeeded(): Boolean {
+    override suspend fun rotateKeyIfNeeded(): Boolean {
         ensureWebCryptoHelpersInstalled()
         val result = CryptoBindings.rotateIfNeeded(
             appId = appId,
@@ -64,7 +63,7 @@ private class WebCryptoKeyRotator(
         return result.toString().equals("true", ignoreCase = true)
     }
 
-    public override suspend fun commitRotationStamp() {
+    override suspend fun commitRotationStamp() {
         ensureWebCryptoHelpersInstalled()
         CryptoBindings.commitRotationStamp(appId).await()
     }
@@ -72,11 +71,19 @@ private class WebCryptoKeyRotator(
 
 internal actual fun randomPlatformAesKey(): ByteArray = error("Raw WebCrypto key export is disabled for web targets.")
 
-internal actual suspend fun aesGcmEncrypt(key: ByteArray, plaintext: ByteArray, associatedData: ByteArray?): ByteArray =
-    error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
+internal actual suspend fun aesGcmEncrypt(
+    key: ByteArray,
+    plaintext: ByteArray,
+    associatedData: ByteArray?,
+    dispatcher: CoroutineDispatcher,
+): ByteArray = error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
 
-internal actual suspend fun aesGcmDecrypt(key: ByteArray, ciphertext: ByteArray, associatedData: ByteArray?): ByteArray =
-    error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
+internal actual suspend fun aesGcmDecrypt(
+    key: ByteArray,
+    ciphertext: ByteArray,
+    associatedData: ByteArray?,
+    dispatcher: CoroutineDispatcher,
+): ByteArray = error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
 
 private suspend fun ensureWebCryptoKeyring(appId: String) {
     require(appId.isNotBlank()) { "WebCrypto appId cannot be blank." }
@@ -88,12 +95,14 @@ private suspend fun deleteInactiveWebCryptoKeys(appId: String) {
     ensureWebCryptoHelpersInstalled()
     val activeKeyId = CryptoBindings.getActiveKeyId(appId).awaitString()
     val keyIdsJson = CryptoBindings.listKeyIds(appId).awaitString()
-    parseJsonStringArray(keyIdsJson)
-        .filter { it != activeKeyId }
-        .forEach { keyId -> CryptoBindings.deleteKey(appId, keyId).await() }
+    parseJsonStringArray(keyIdsJson).filter { it != activeKeyId }.forEach { keyId -> CryptoBindings.deleteKey(appId, keyId).await() }
 }
 
-private fun validateWebCryptoInput(appId: String, payloadBase64: String, associatedDataBase64: String?) {
+private fun validateWebCryptoInput(
+    appId: String,
+    payloadBase64: String,
+    associatedDataBase64: String?,
+) {
     require(appId.isNotBlank()) { "WebCrypto appId cannot be blank." }
     require(payloadBase64.all(Char::isAscii)) { "WebCrypto payload must be Base64 ASCII." }
     require(associatedDataBase64 == null || associatedDataBase64.all(Char::isAscii)) {

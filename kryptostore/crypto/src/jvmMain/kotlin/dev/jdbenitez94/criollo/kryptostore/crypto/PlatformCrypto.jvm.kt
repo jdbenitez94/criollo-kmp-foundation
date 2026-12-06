@@ -2,19 +2,21 @@ package dev.jdbenitez94.criollo.kryptostore.crypto
 
 import com.google.crypto.tink.Aead
 import com.google.crypto.tink.KeysetHandle
-import com.google.crypto.tink.TinkProtoKeysetFormat
 import com.google.crypto.tink.aead.AeadConfig
 import com.google.crypto.tink.aead.PredefinedAeadParameters
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.attribute.PosixFilePermission
 import java.util.EnumSet
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
-internal fun createJvmTinkStack(appId: String, rotationConfig: KeyRotationConfig = KeyRotationConfig.DEFAULT): PlatformCryptoStack {
+internal fun createJvmTinkStack(
+    appId: String,
+    rotationConfig: KeyRotationConfig = KeyRotationConfig.DEFAULT,
+    dispatcher: CoroutineDispatcher = Dispatchers.Default,
+): PlatformCryptoStack {
     AeadConfig.register()
     val baseDir = File(System.getProperty("user.home"), ".kryptostore/$appId").apply {
         mkdirs()
@@ -28,7 +30,7 @@ internal fun createJvmTinkStack(appId: String, rotationConfig: KeyRotationConfig
 
     val keysetHandle = loadOrCreateJvmKeyset(keysetFile, rotationFile, masterAead, associatedData)
     val aeadProvider = TinkAeadProvider(keysetHandle)
-    val cipher = TinkCipher(aeadProvider, Dispatchers.Default)
+    val cipher = TinkCipher(aeadProvider, dispatcher)
     val keyRotator = JvmTimeBasedKeyRotator(
         keysetHandle = keysetHandle,
         aeadProvider = aeadProvider,
@@ -46,13 +48,24 @@ internal fun createJvmTinkStack(appId: String, rotationConfig: KeyRotationConfig
     )
 }
 
-private fun loadOrCreateJvmKeyset(keysetFile: File, rotationFile: File, masterAead: Aead, associatedData: ByteArray): KeysetHandle {
+private fun loadOrCreateJvmKeyset(
+    keysetFile: File,
+    rotationFile: File,
+    masterAead: Aead,
+    associatedData: ByteArray,
+): KeysetHandle {
     if (keysetFile.exists() && keysetFile.length() > 0) {
         val serialized = keysetFile.readBytes()
-        return TinkProtoKeysetFormat.parseEncryptedKeyset(serialized, masterAead, associatedData)
+        return serialized.parseEncryptedKeyset(masterAead, associatedData)
     }
-    val newHandle = KeysetHandle.generateNew(PredefinedAeadParameters.AES256_GCM)
-    val encrypted = TinkProtoKeysetFormat.serializeEncryptedKeyset(newHandle, masterAead, associatedData)
+    val newHandle = KeysetHandle.newBuilder()
+        .addEntry(
+            KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
+                .withRandomId()
+                .makePrimary(),
+        )
+        .build()
+    val encrypted = newHandle.serializeEncryptedKeyset(masterAead, associatedData)
     writeBytesAtomically(keysetFile, encrypted)
     // Stamp creation time so the first initialize() does not treat "never rotated" as overdue.
     val now = Clock.System.now().toEpochMilliseconds()
@@ -69,7 +82,7 @@ private class JvmTimeBasedKeyRotator(
     private val associatedData: ByteArray,
     private val config: KeyRotationConfig = KeyRotationConfig.DEFAULT,
 ) : KeyRotator {
-    public override suspend fun rotateKeyIfNeeded(): Boolean {
+    override suspend fun rotateKeyIfNeeded(): Boolean {
         val state = readJvmRotationState(rotationFile)
         if (state.reencryptPendingMs != 0L) {
             return true
@@ -98,7 +111,7 @@ private class JvmTimeBasedKeyRotator(
         return rotated
     }
 
-    public override suspend fun commitRotationStamp() {
+    override suspend fun commitRotationStamp() {
         val state = readJvmRotationState(rotationFile)
         if (state.reencryptPendingMs == 0L) {
             return
@@ -114,7 +127,11 @@ private fun readJvmRotationState(rotationFile: File): JvmRotationState {
     return parseJvmRotationFileText(rotationFile.readText())
 }
 
-private fun writeJvmRotationStamp(rotationFile: File, lastRotationMs: Long, reencryptPendingMs: Long) {
+private fun writeJvmRotationStamp(
+    rotationFile: File,
+    lastRotationMs: Long,
+    reencryptPendingMs: Long,
+) {
     writeTextAtomically(rotationFile, formatJvmRotationFileText(lastRotationMs, reencryptPendingMs))
 }
 

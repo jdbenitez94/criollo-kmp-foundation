@@ -10,7 +10,7 @@ tags:
 updated: "2026-12-01"
 ---
 
-# JS and Wasm
+## JS and Wasm
 
 - **WebCrypto & IndexedDB:** KryptoStore stores keys in IndexedDB (`app-crypto`), never `localStorage`.
 - **Browser Tests:** Run `./gradlew kryptostoreJsBrowserTests` (uses Karma Chrome Headless).

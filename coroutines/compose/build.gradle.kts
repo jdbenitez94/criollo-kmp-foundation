@@ -12,7 +12,6 @@ kotlin {
         }
         jvmTest.dependencies {
             implementation(libs.org.jetbrains.compose.ui.test.junit4)
-            implementation(compose.desktop.currentOs)
         }
     }
 }

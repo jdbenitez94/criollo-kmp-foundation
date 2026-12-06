@@ -9,10 +9,10 @@ tags:
 updated: "2026-12-01"
 ---
 
-# KryptoStore Migration
+## KryptoStore Migration
 
 This page describes the **actual** migration surface in `dev.jdbenitez94.criollo:kryptostore-migrate-android`
-and `EncryptedStoreOptions`. Automatic migration from `EncryptedSharedPreferences` or `third-party` is
+and `EncryptedStoreOptions`. Automatic migration from `EncryptedSharedPreferences` or third-party encrypted DataStore wrappers is
 **not** shipped (those stacks pull forbidden `security-crypto` / Tink-DataStore dependencies).
 
 ```mermaid
@@ -20,7 +20,7 @@ flowchart LR
     PLAIN["Plaintext DataStore"] -->|"allowPlaintextRead = true"| KS["KryptoStore Envelope v1"]
     AEAD["Unenveloped Tink AEAD blob"] -->|"LegacyAeadMigration.decryptUnenveloped"| KS
     ESP["EncryptedSharedPreferences"] -.->|"out of scope — app-owned"| APP["App migration code"]
-    OSIP["third-party Encrypted DataStore"] -.->|"out of scope — app-owned"| APP
+    THIRD["Third-Party Encrypted DataStore"] -.->|"out of scope — app-owned"| APP
     APP -->|"write via Encrypted*Serializer"| KS
 ```
 
@@ -34,15 +34,15 @@ implementation("dev.jdbenitez94.criollo:kryptostore-migrate-android")
 The Android artifact is a thin publish target. The public helper lives in `commonMain`:
 
 - `LegacyAeadMigration.decryptUnenveloped(cipher, ciphertext, associatedData?)`
-- Marker object `KryptostoreMigrateAndroid` (no ESP/third-party APIs)
+- Marker object `KryptostoreMigrateAndroid` (no ESP or third-party wrapper APIs)
 
 ## Migration Paths
 
 | Legacy Store | Strategy | Notes |
-| :--- | :--- | :--- |
+| :-------------------------------------------- | :------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Plaintext DataStore** | `EncryptedStoreOptions { allowPlaintextRead = true }` | One-shot opt-in. Next write seals Envelope v1. Snapshot options at serializer construction — mutating the builder later does not affect a live serializer. |
 | **Unenveloped Tink AEAD** | `LegacyAeadMigration.decryptUnenveloped` | Decrypts raw AEAD bytes **without** `SVBLENC1` magic; re-write with `EncryptedProtoSerializer` / `EncryptedPreferencesSerializer`. |
-| **`EncryptedSharedPreferences` / `third-party`** | App-owned | Documented as out of scope so the library never depends on `androidx.security:security-crypto` or `io.github.third-party:security-crypto-datastore`. Decrypt with those libraries in the app, then write through KryptoStore serializers. |
+| **`EncryptedSharedPreferences` / third-party wrappers** | App-owned | Documented as out of scope so the library never depends on `androidx.security:security-crypto` or third-party encrypted DataStore wrappers. Decrypt with those libraries in the app, then write through KryptoStore serializers. |
 
 ## Associated Data (AAD) Fallback
 

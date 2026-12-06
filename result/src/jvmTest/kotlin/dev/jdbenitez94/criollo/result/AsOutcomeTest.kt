@@ -53,19 +53,19 @@ class AsOutcomeTest {
 
     @Test
     fun resultToOutcome_mapsSuccess() {
-        expectThat(kotlin.Result.success(42).toOutcome()).isEqualTo(Outcome.Success(42))
+        expectThat(Result.success(42).toOutcome()).isEqualTo(Outcome.Success(42))
     }
 
     @Test
     fun resultToOutcome_mapsFailure() {
         val boom = IllegalStateException("boom")
-        expectThat(kotlin.Result.failure<Int>(boom).toOutcome()).isEqualTo(Outcome.Error(boom))
+        expectThat(Result.failure<Int>(boom).toOutcome()).isEqualTo(Outcome.Error(boom))
     }
 
     @Test
     fun resultToOutcome_rethrowsCancellationException() {
         expectThrows<CancellationException> {
-            kotlin.Result.failure<Int>(CancellationException("cancelled")).toOutcome()
+            Result.failure<Int>(CancellationException("cancelled")).toOutcome()
         }
     }
 }

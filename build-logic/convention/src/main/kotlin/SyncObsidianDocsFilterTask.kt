@@ -124,7 +124,6 @@ abstract class SyncObsidianDocsFilterTask @Inject constructor(private val execOp
             .filter {
                 it.isNotEmpty() &&
                     !it.startsWith(".") &&
-                    !it.startsWith("local-extra/") &&
                     !it.startsWith("site/")
             }
             .toList()
@@ -200,8 +199,8 @@ abstract class SyncObsidianDocsFilterTask @Inject constructor(private val execOp
 
         sb.appendLine()
         sb.appendLine("/* 4. Hide non-markdown files inside symlinked assets/ and config/ */")
-        sb.appendLine(".nav-file:has(> .nav-file-title[data-path^=\"assets/\"]:not([data-path$=\".md\"])),")
-        sb.appendLine(".nav-file:has(> .nav-file-title[data-path^=\"config/\"]:not([data-path$=\".md\"])) {")
+        sb.appendLine(""".nav-file:has(> .nav-file-title[data-path^="assets/"]:not([data-path$=".md"])),""")
+        sb.appendLine(""".nav-file:has(> .nav-file-title[data-path^="config/"]:not([data-path$=".md"])) {""")
         sb.appendLine("  display: none;")
         sb.appendLine("}")
 
