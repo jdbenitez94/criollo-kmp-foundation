@@ -1,14 +1,19 @@
-# Criollo KMP Foundation
+<p align="center">
+  <img src="assets/logo.svg" alt="Criollo KMP Foundation"/>
+</p>
 
-![Criollo KMP Foundation](assets/logo.svg)
-
-[![CI][ci-badge]][ci-url]
-[![Release][release-badge]][release-url]
-[![Kotlin][kotlin-badge]][kotlin-url]
-[![Maven Central][central-badge]][central-url]
-[![codecov][codecov-badge]][codecov-url]
-[![Docs][docs-badge]][docs-url]
-[![License][license-badge]][license-url]
+<p align="center">
+  <a href="https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml"><img src="https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml/badge.svg?branch=main&event=push" alt="CI"/></a>
+  <a href="https://github.com/jdbenitez94/criollo-kmp-foundation/releases"><img src="https://img.shields.io/github/v/release/jdbenitez94/criollo-kmp-foundation?include_prereleases" alt="Release"/></a>
+  <a href="https://kotlinlang.org/docs/releases.html"><img src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin"/></a>
+  <a href="https://kotlinlang.org/docs/multiplatform.html"><img src="https://img.shields.io/badge/Kotlin_Multiplatform-Platform_Support-%237F52FF?logo=kotlin&logoColor=white" alt="Kotlin Multiplatform"/></a>
+  <a href="https://central.sonatype.com/namespace/dev.jdbenitez94.criollo"><img src="https://img.shields.io/maven-central/v/dev.jdbenitez94.criollo/bom.svg" alt="Maven Central"/></a>
+  <a href="https://codecov.io/gh/jdbenitez94/criollo-kmp-foundation"><img src="https://codecov.io/gh/jdbenitez94/criollo-kmp-foundation/graph/badge.svg" alt="codecov"/></a>
+  <a href="https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/jdbenitez94/criollo-kmp-foundation/codeql.yml?branch=main&label=CodeQL" alt="CodeQL"/></a>
+  <a href="https://criollo-kmp-foundation.jdbenitez94.dev/"><img src="https://img.shields.io/badge/docs-criollo--kmp--foundation.jdbenitez94.dev-00C2FF" alt="Docs"/></a>
+  <a href="https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/Security-OWASP_Scan-brightgreen" alt="OWASP Dependency Check"/></a>
+  <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License"/></a>
+</p>
 
 Kotlin Multiplatform building blocks for the Criollo architecture under **`dev.jdbenitez94.criollo`** —
 covering keyed coroutine execution (`TaskScope`), cancellation-safe `Outcome<T>` & `Loadable<T>`,
