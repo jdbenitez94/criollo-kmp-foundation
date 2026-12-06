@@ -17,13 +17,13 @@ import kotlin.time.Duration.Companion.milliseconds
 class AndroidCryptoCoverageTest {
     @Test
     fun applicationContext_beforeInit_throws() {
-        val field = AndroidCryptoContextHolder::class.java.getDeclaredField("context").apply {
+        val field = AndroidCryptoContextHolder::class.java.getDeclaredField("contextRef").apply {
             isAccessible = true
         }
         val previous = field.get(AndroidCryptoContextHolder)
         try {
             field.set(AndroidCryptoContextHolder, null)
-            assertFailsWith<UninitializedPropertyAccessException> {
+            assertFailsWith<IllegalStateException> {
                 AndroidCryptoContextHolder.applicationContext
             }
         } finally {

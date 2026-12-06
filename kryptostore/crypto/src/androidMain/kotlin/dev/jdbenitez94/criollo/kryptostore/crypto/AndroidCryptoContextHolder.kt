@@ -1,6 +1,7 @@
 package dev.jdbenitez94.criollo.kryptostore.crypto
 
 import android.content.Context
+import java.lang.ref.WeakReference
 
 /**
  * Holds the application [Context] required by Android's [createPlatformCryptoStack]
@@ -9,13 +10,13 @@ import android.content.Context
  * Initialized automatically by `KryptostoreAndroid.initialize(context)` or directly via [init].
  */
 public object AndroidCryptoContextHolder {
-    @Suppress("StaticFieldLeak")
-    private lateinit var context: Context
+    private var contextRef: WeakReference<Context>? = null
 
     public val applicationContext: Context
-        get() = context
+        get() = contextRef?.get()
+            ?: error("AndroidCryptoContextHolder.init(context) must be called before accessing applicationContext.")
 
     public fun init(context: Context) {
-        this.context = context.applicationContext ?: context
+        contextRef = WeakReference(context.applicationContext ?: context)
     }
 }
