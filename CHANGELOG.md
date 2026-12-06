@@ -14,6 +14,33 @@
 * **kryptostore:** keep `ByteArray` pinned across `SecRandomCopyBytes` and reject unknown non-legacy key IDs on iOS
 * **kryptostore:** deduplicate concurrent `ensureKeyring` calls per `appId` in the WebCrypto worker
 
+## [0.2.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.1...v0.2.0) (2026-12-06)
+
+
+### Features
+
+* **build:** add local cloud parity and clear jscpd clones ([#18](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/18)) ([f3ee96e](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/f3ee96e2a77990c9c327e11d5682cd8c62f7a940))
+* **build:** run Detekt on build-logic ([#20](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/20)) ([d9ce50f](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/d9ce50fe63b4763b9351f1dc7fa2f87c19ce4835))
+* **ci:** hard ruleset sync via Deploy Key bypass ([#26](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/26)) ([79d46ab](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/79d46ab6e30f671c889dc6a969b78e05953f6726))
+* **ci:** snapshots from dev and keep tips aligned ([#23](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/23)) ([b92504d](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/b92504d6404fb69b25afbdbd0ce97da50c350b4b))
+* coverage toolkit, crypto hardening, and CI polish ([2f5eed8](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/2f5eed85f172a3a3281454d918240bf2659ddf66))
+* initial Criollo KMP Foundation release (0.1.0) ([ea37b83](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/ea37b831896a8a989dd51ecf54843faf944a6464))
+* publish kryptostore, result, runtime, and testing ([a25b0b1](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/a25b0b144ce2fc8cde4f8efed785fdba5932e05f))
+
+
+### Bug Fixes
+
+* clean CHANGELOG and map Codacy Kover as Kotlin ([bca783b](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/bca783b0f60a1f2a1021a47123e71822d7b7bc51))
+* **kryptostore:** replace relative js modules with zero-config web interop ([#61](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/61)) ([6da58e3](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/6da58e3c23cc1cbf2970959dc6fb9ad8a8955fa8))
+* **kryptostore:** zero-config js interop and sync stabilization ([6da58e3](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/6da58e3c23cc1cbf2970959dc6fb9ad8a8955fa8))
+* **publish:** auto-publish full Central deployments ([#31](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/31)) ([7a0a6b9](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/7a0a6b93f29d4be6b000b2b899d34040696300a2))
+* **publish:** gate releases on full Central set ([#34](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/34)) ([bac84f3](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/bac84f376d8d1db9e22ad554c286129eda17ea24))
+* **publish:** include iOS klibs on Maven Central ([#27](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/27)) ([17354b4](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/17354b4716cab22b6e7361c808d419c7d5389e9e))
+* **publish:** javadoc jars, finalize CI, README badges ([7f34a33](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/7f34a334f2df2b04d30ade60f47a62d522919bbc))
+* **publish:** upload atomic Portal release bundles ([#37](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/37)) ([c596cb8](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/c596cb8e5f4edd817c1af377e6ceaed9cf457a26))
+* **release:** repair release-please workflow YAML ([#35](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/35)) ([9c8cdd2](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/9c8cdd22f21ad676ca322d18edc0baa4f5f68ff0))
+* **security:** bump Kotlin and patch Jackson ([56637b7](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/56637b74574575caec86e8660b90c20a0ec571b2))
+
 ## [0.2.1](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.0...v0.2.1) (2026-11-12)
 
 ### Bug Fixes
