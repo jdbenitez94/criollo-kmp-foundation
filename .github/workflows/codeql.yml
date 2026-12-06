@@ -19,9 +19,6 @@ jobs:
     name: Analyze (Kotlin/Java)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    # TODO: remove continue-on-error once CodeQL supports Kotlin 2.5.0
-    # (CodeQL 2.27.6 fails with: "Kotlin version 2.5.0 is too recent. CodeQL currently supports versions below 2.4.30").
-    continue-on-error: true
     env:
       # Overlay/incremental DBs require build-mode: none. Kotlin cannot use none
       # (needs a real build). Without this, CodeQL warns and falls back anyway.
@@ -44,7 +41,13 @@ jobs:
           java-version: '21'
           cache: gradle
 
+      # TODO: remove `if: false` from the steps below once CodeQL supports Kotlin 2.5.0
+      # (CodeQL 2.27.6 fails with: "Kotlin version 2.5.0 is too recent. CodeQL currently supports versions below 2.4.30").
+      - name: Skip notice (Kotlin 2.5.0 unsupported by CodeQL)
+        run: echo "::notice::CodeQL analysis skipped until CodeQL supports Kotlin 2.5.0 (currently requires < 2.4.30)."
+
       - name: Initialize CodeQL
+        if: false
         uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
         with:
           languages: java-kotlin
@@ -53,12 +56,14 @@ jobs:
           build-mode: manual
 
       - name: Resolve build-logic plugins (retry transient repo failures)
+        if: false
         run: >
           bash scripts/ci-resolve-build-logic-plugins.sh 5 help
           --no-daemon
           -Dorg.gradle.dependency.verification=off
 
       - name: Build for CodeQL
+        if: false
         run: |
           set -euo pipefail
           attempt=1
@@ -91,6 +96,7 @@ jobs:
           done
 
       - name: Perform CodeQL Analysis
+        if: false
         uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
         with:
           category: /language:java-kotlin
