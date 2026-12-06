@@ -48,4 +48,11 @@
         <cve>CVE-2022-3171</cve>
         <cve>CVE-2021-22569</cve>
     </suppress>
+    <suppress>
+        <notes><![CDATA[
+        Kotlin 2.4.10 compiler and build-tools-api are build-time tooling only; not shipped in published artifacts.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.jetbrains\.kotlin/kotlin-(compiler|build-tools-api)@.*$</packageUrl>
+        <cve>CVE-2026-53914</cve>
+    </suppress>
 </suppressions>
