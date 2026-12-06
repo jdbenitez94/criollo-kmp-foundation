@@ -75,6 +75,7 @@ jobs:
               --no-build-cache \
               --rerun-tasks \
               -Pkotlin.compiler.execution.strategy=in-process \
+              -Pkotlin.compiler.runViaBuildToolsApi=false \
               -Dorg.gradle.dependency.verification=off; then
               exit 0
             fi
