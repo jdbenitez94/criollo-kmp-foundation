@@ -39,8 +39,7 @@ internal suspend fun decryptWithAssociatedDataFallback(
 
 internal fun ByteArray.startsWithEncryptedBlobMagic(): Boolean {
     val magic = ENCRYPTED_BLOB_MAGIC.encodeToByteArray()
-    if (size < magic.size) return false
-    return copyOfRange(0, magic.size).contentEquals(magic)
+    return size >= magic.size && copyOfRange(0, magic.size).contentEquals(magic)
 }
 
 internal fun rejectPlaintextPayload(): Nothing = throw CorruptionException("Encrypted store rejected plaintext payload (missing $ENCRYPTED_BLOB_MAGIC magic).")

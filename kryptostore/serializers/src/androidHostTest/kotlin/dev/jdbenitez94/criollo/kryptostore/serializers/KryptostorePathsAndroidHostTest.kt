@@ -15,7 +15,7 @@ class KryptostorePathsAndroidHostTest {
         val error = assertFails {
             KryptostorePaths.file("settings.pb")
         }
-        assertTrue(error.message!!.contains("KryptostoreAndroid.initialize"))
+        assertTrue(error.message.orEmpty().contains("KryptostoreAndroid.initialize"))
     }
 
     @Test

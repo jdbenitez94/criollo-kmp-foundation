@@ -1,8 +1,5 @@
-@file:OptIn(ExperimentalForeignApi::class)
-
 package dev.jdbenitez94.criollo.kryptostore.serializers
 
-import kotlinx.cinterop.ExperimentalForeignApi
 import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toPath

@@ -4,7 +4,6 @@ plugins {
 }
 
 kotlin {
-    @Suppress("UnstableApiUsage")
     android {
         withHostTest {}
     }
