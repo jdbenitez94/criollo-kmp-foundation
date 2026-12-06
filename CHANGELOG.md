@@ -16,7 +16,6 @@
 
 ## [0.2.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.1...v0.2.0) (2026-12-06)
 
-
 ### Features
 
 * **build:** add local cloud parity and clear jscpd clones ([#18](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/18)) ([f3ee96e](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/f3ee96e2a77990c9c327e11d5682cd8c62f7a940))
@@ -26,7 +25,6 @@
 * coverage toolkit, crypto hardening, and CI polish ([2f5eed8](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/2f5eed85f172a3a3281454d918240bf2659ddf66))
 * initial Criollo KMP Foundation release (0.1.0) ([ea37b83](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/ea37b831896a8a989dd51ecf54843faf944a6464))
 * publish kryptostore, result, runtime, and testing ([a25b0b1](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/a25b0b144ce2fc8cde4f8efed785fdba5932e05f))
-
 
 ### Bug Fixes
 
