@@ -140,18 +140,3 @@ Site (MkDocs + Dokka API HTML): [criollo-kmp-foundation.jdbenitez94.dev](https:/
 ## License
 
 [Apache License 2.0](LICENSE)
-
-[ci-badge]: https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml/badge.svg?branch=main&event=push
-[ci-url]: https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml
-[release-badge]: https://img.shields.io/github/v/release/jdbenitez94/criollo-kmp-foundation
-[release-url]: https://github.com/jdbenitez94/criollo-kmp-foundation/releases
-[kotlin-badge]: https://img.shields.io/badge/Kotlin-2.4.10-7F52FF?logo=kotlin&logoColor=white
-[kotlin-url]: https://kotlinlang.org/docs/releases.html
-[central-badge]: https://img.shields.io/maven-central/v/dev.jdbenitez94.criollo/coroutines.svg
-[central-url]: https://central.sonatype.com/artifact/dev.jdbenitez94.criollo/coroutines
-[codecov-badge]: https://codecov.io/gh/jdbenitez94/criollo-kmp-foundation/graph/badge.svg
-[codecov-url]: https://codecov.io/gh/jdbenitez94/criollo-kmp-foundation
-[docs-badge]: https://img.shields.io/github/deployments/jdbenitez94/criollo-kmp-foundation/github-pages?label=docs
-[docs-url]: https://criollo-kmp-foundation.jdbenitez94.dev/
-[license-badge]: https://img.shields.io/badge/License-Apache_2.0-blue.svg
-[license-url]: https://www.apache.org/licenses/LICENSE-2.0
