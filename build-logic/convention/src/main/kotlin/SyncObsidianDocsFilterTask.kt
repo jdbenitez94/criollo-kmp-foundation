@@ -124,7 +124,6 @@ abstract class SyncObsidianDocsFilterTask @Inject constructor(private val execOp
             .filter {
                 it.isNotEmpty() &&
                     !it.startsWith(".") &&
-                    !it.startsWith("local-extra/") &&
                     !it.startsWith("site/")
             }
             .toList()

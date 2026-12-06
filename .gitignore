@@ -85,11 +85,7 @@ site/
 !config/kover/README.md
 
 # =============================================================================
-# Agents
-# =============================================================================
-.cursor/
-.antigravitycli/
-.claude/
+# Local tools & Obsidian vault
 .playwright-mcp/
 .harper-dictionary.txt
 .ssh/
@@ -97,8 +93,3 @@ site/
 # Third-party Obsidian plugins/themes (local vault only)
 .vault/.obsidian/plugins/
 .vault/.obsidian/themes/
-
-# Owner / agent-only docs (never tracked in git)
-AGENTS.md
-.vault/AGENTS.md
-docs/owner/

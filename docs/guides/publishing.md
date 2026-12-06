@@ -41,6 +41,6 @@ an explicit **Approve** (or Reject) after the tag/Release exists. Do **not** put
 map signing and Portal secrets at **repository** or **environment** scope consistent with your
 rotation policy. Reject cancels that publish attempt; retry via re-run or the tag/`release.yml` path.
 
-Publish workflows do **not** read maintainer playbook files under `docs/owner/` (local-only).
+Publish workflows run self-contained from repository scripts and CI secrets.
 
 See also [`.github/workflows/README.md`](../../.github/workflows/README.md) and [SECURITY.md](../../SECURITY.md).
