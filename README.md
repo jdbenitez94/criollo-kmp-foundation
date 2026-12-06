@@ -1,6 +1,6 @@
-<p align="center">
+<div align="center">
   <img src="assets/logo.svg" alt="Criollo KMP Foundation"/>
-</p>
+</div>
 
 <p align="center">
   <a href="https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml"><img src="https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml/badge.svg?branch=main&event=push" alt="CI"/></a>
