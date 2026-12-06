@@ -64,12 +64,6 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
         }
     }
 
-    /** Explicit overwrite path (also targeted by reflective coverage tests). */
-    @Suppress("UnusedPrivateFunction", "unused")
-    private fun write(account: String, value: ByteArray) {
-        write(account, value, overwriteIfExists = true)
-    }
-
     private fun write(
         account: String,
         value: ByteArray,

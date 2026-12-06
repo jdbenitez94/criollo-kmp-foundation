@@ -10,12 +10,15 @@ import com.sun.jna.Pointer
 import com.sun.jna.platform.win32.WinCrypt
 import com.sun.jna.ptr.IntByReference
 import com.sun.jna.ptr.PointerByReference
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.condition.EnabledOnOs
@@ -62,7 +65,7 @@ class JvmCryptoCoverageTest {
         (1..8).map { async { provider.initialize() } }.awaitAll()
         provider.initialize()
 
-        val cipher = TinkCipher(provider, kotlinx.coroutines.test.StandardTestDispatcher(testScheduler))
+        val cipher = TinkCipher(provider, StandardTestDispatcher(testScheduler))
         val plain = byteArrayOf(1, 2, 3)
         val encrypted = cipher.encrypt(plain, null)
         assertContentEquals(plain, cipher.decrypt(encrypted, null))
@@ -82,7 +85,7 @@ class JvmCryptoCoverageTest {
 
     @Test
     fun streamingCipher_roundTripsWithoutAssociatedData() = runTest {
-        val cipher = createStreamingAeadCipher(kotlinx.coroutines.test.StandardTestDispatcher(testScheduler))
+        val cipher = createStreamingAeadCipher(StandardTestDispatcher(testScheduler))
         val plain = ByteArray(8_193) { it.toByte() }
         assertContentEquals(plain, cipher.decrypt(cipher.encrypt(plain, null), null))
     }
@@ -390,9 +393,9 @@ class JvmCryptoCoverageTest {
         assertContentEquals(first, MacOsKeychainMasterKeyStore.readOrCreate(account))
 
         val type = MacOsKeychainMasterKeyStore::class.java
-        type.getDeclaredMethod("write", String::class.java, ByteArray::class.java).apply {
+        type.getDeclaredMethod("write", String::class.java, ByteArray::class.java, Boolean::class.javaPrimitiveType).apply {
             isAccessible = true
-            invoke(MacOsKeychainMasterKeyStore, account, ByteArray(32) { 12 })
+            invoke(MacOsKeychainMasterKeyStore, account, ByteArray(32) { 12 }, true)
         }
         assertContentEquals(ByteArray(32) { 12 }, MacOsKeychainMasterKeyStore.readOrCreate(account))
         val statusCheck = type.getDeclaredMethod("checkStatus", Int::class.java, String::class.java).apply {
@@ -739,9 +742,9 @@ class JvmCryptoCoverageTest {
             // Update path via reflective write with itemRef non-null (L64/L66)
             mode = "update"
             val type = MacOsKeychainMasterKeyStore::class.java
-            type.getDeclaredMethod("write", String::class.java, ByteArray::class.java).apply {
+            type.getDeclaredMethod("write", String::class.java, ByteArray::class.java, Boolean::class.javaPrimitiveType).apply {
                 isAccessible = true
-                invoke(MacOsKeychainMasterKeyStore, "override-itemref", ByteArray(32) { 3 })
+                invoke(MacOsKeychainMasterKeyStore, "override-itemref", ByteArray(32) { 3 }, true)
             }
         } finally {
             JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
@@ -796,9 +799,9 @@ class JvmCryptoCoverageTest {
             }
             // Invoke write directly: find returns NO_ERR with null itemRef → skip update, add.
             MacOsKeychainMasterKeyStore::class.java
-                .getDeclaredMethod("write", String::class.java, ByteArray::class.java)
+                .getDeclaredMethod("write", String::class.java, ByteArray::class.java, Boolean::class.javaPrimitiveType)
                 .apply { isAccessible = true }
-                .invoke(MacOsKeychainMasterKeyStore, "null-itemref", ByteArray(32) { 1 })
+                .invoke(MacOsKeychainMasterKeyStore, "null-itemref", ByteArray(32) { 1 }, true)
             assertTrue(added)
         } finally {
             JvmCryptoTestSeams.macOsKeychainSecurityOverride = previous
@@ -1115,9 +1118,12 @@ class JvmCryptoCoverageTest {
     }
 }
 
-@Suppress("BlockingMethodInNonBlockingContext")
-private suspend inline fun withTemporaryHome(label: String, crossinline block: suspend File.() -> Unit) {
-    val directory = Files.createTempDirectory("crypto-$label").toFile()
+private suspend inline fun withTemporaryHome(
+    label: String,
+    ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    crossinline block: suspend File.() -> Unit,
+) {
+    val directory = withContext(ioDispatcher) { Files.createTempDirectory("crypto-$label").toFile() }
     val previous = System.getProperty("user.home")
     System.setProperty("user.home", directory.absolutePath)
     try {

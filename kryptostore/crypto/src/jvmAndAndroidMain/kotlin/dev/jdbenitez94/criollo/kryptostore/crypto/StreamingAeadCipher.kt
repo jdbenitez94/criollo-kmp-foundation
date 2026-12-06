@@ -1,6 +1,7 @@
 package dev.jdbenitez94.criollo.kryptostore.crypto
 
 import com.google.crypto.tink.KeysetHandle
+import com.google.crypto.tink.RegistryConfiguration
 import com.google.crypto.tink.StreamingAead
 import com.google.crypto.tink.streamingaead.PredefinedStreamingAeadParameters
 import com.google.crypto.tink.streamingaead.StreamingAeadConfig
@@ -55,7 +56,7 @@ public fun createStreamingAeadCipher(dispatcher: CoroutineDispatcher = Dispatche
         )
         .build()
     return StreamingAeadCipher(
-        handle.getPrimitive(com.google.crypto.tink.RegistryConfiguration.get(), StreamingAead::class.java),
+        handle.getPrimitive(RegistryConfiguration.get(), StreamingAead::class.java),
         dispatcher,
     )
 }
