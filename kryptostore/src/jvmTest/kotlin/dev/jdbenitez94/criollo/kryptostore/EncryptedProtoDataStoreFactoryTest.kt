@@ -176,8 +176,12 @@ private suspend fun roundTripSerializer(serializer: EncryptedProtoSerializer<Sam
     assertEquals(value, serializer.readFrom(Buffer().write(out.readByteArray())))
 }
 
-private suspend fun withTempPb(label: String, block: suspend (Path) -> Unit) {
-    val dir = withContext(Dispatchers.IO) {
+private suspend fun withTempPb(
+    label: String,
+    ioDispatcher: kotlinx.coroutines.CoroutineDispatcher = Dispatchers.IO,
+    block: suspend (Path) -> Unit,
+) {
+    val dir = withContext(ioDispatcher) {
         Files.createTempDirectory(label)
     }.toFile()
     try {
