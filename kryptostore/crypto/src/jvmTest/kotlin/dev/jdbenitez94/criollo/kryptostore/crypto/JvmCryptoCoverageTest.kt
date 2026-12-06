@@ -7,6 +7,7 @@ import com.google.crypto.tink.aead.PredefinedAeadParameters
 import com.google.crypto.tink.subtle.AesGcmJce
 import com.sun.jna.Memory
 import com.sun.jna.Pointer
+import com.sun.jna.platform.win32.WinCrypt
 import com.sun.jna.ptr.IntByReference
 import com.sun.jna.ptr.PointerByReference
 import kotlinx.coroutines.Dispatchers
@@ -28,6 +29,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFails
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -48,13 +50,19 @@ class JvmCryptoCoverageTest {
     @Test
     fun tinkHelpers_providerAndCipherExerciseAllInitializationPaths() = runTest {
         AeadConfig.register()
-        val first = KeysetHandle.generateNew(PredefinedAeadParameters.AES256_GCM)
+        val first = KeysetHandle.newBuilder()
+            .addEntry(
+                KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
+                    .withRandomId()
+                    .makePrimary(),
+            )
+            .build()
         val provider = TinkAeadProvider(first)
         // Concurrent first-time init hits the inner double-check after the winner finishes.
         (1..8).map { async { provider.initialize() } }.awaitAll()
         provider.initialize()
 
-        val cipher = TinkCipher(provider, Dispatchers.Unconfined)
+        val cipher = TinkCipher(provider, kotlinx.coroutines.test.StandardTestDispatcher(testScheduler))
         val plain = byteArrayOf(1, 2, 3)
         val encrypted = cipher.encrypt(plain, null)
         assertContentEquals(plain, cipher.decrypt(encrypted, null))
@@ -74,7 +82,7 @@ class JvmCryptoCoverageTest {
 
     @Test
     fun streamingCipher_roundTripsWithoutAssociatedData() = runTest {
-        val cipher = createStreamingAeadCipher(Dispatchers.Unconfined)
+        val cipher = createStreamingAeadCipher(kotlinx.coroutines.test.StandardTestDispatcher(testScheduler))
         val plain = ByteArray(8_193) { it.toByte() }
         assertContentEquals(plain, cipher.decrypt(cipher.encrypt(plain, null), null))
     }
@@ -134,7 +142,7 @@ class JvmCryptoCoverageTest {
             System.setProperty("os.name", "Linux")
             assertTrue(JvmSecureMasterKeyStore.current("linux") is PosixSealedFileMasterKeyStore)
             System.setProperty("os.name", "Mac OS X")
-            assertTrue(JvmSecureMasterKeyStore.current("mac") === MacOsKeychainMasterKeyStore)
+            assertSame(JvmSecureMasterKeyStore.current("mac"), MacOsKeychainMasterKeyStore)
             System.setProperty("os.name", "Windows 11")
             assertTrue(JvmSecureMasterKeyStore.current("win") is WindowsDpapiMasterKeyStore)
         } finally {
@@ -150,15 +158,15 @@ class JvmCryptoCoverageTest {
         val keyFile = File(System.getProperty("user.home"), ".kryptostore/$appId/crypto/$account.dpapi")
         keyFile.parentFile?.deleteRecursively()
         try {
-            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
+            JvmCryptoTestSeams.windowsCrypt32Override = @Suppress("TestFunctionName") object : WindowsCrypt32Library {
                 override fun CryptProtectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataIn: WinCrypt.DATA_BLOB,
                     szDataDescr: String?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
                     pvReserved: Pointer?,
                     pPromptStruct: Pointer?,
                     dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataOut: WinCrypt.DATA_BLOB,
                 ): Boolean {
                     val plain = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
                     val sealed = byteArrayOf(0x44, 0x50) + plain // "DP" + plaintext (test-only)
@@ -169,13 +177,13 @@ class JvmCryptoCoverageTest {
                 }
 
                 override fun CryptUnprotectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataIn: WinCrypt.DATA_BLOB,
                     ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
                     pvReserved: Pointer?,
                     pPromptStruct: Pointer?,
                     dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataOut: WinCrypt.DATA_BLOB,
                 ): Boolean {
                     val sealed = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
                     require(sealed.size >= 2 && sealed[0] == 0x44.toByte() && sealed[1] == 0x50.toByte())
@@ -206,25 +214,25 @@ class JvmCryptoCoverageTest {
         val keyDir = File(System.getProperty("user.home"), ".kryptostore/$appId")
         keyDir.deleteRecursively()
         try {
-            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
+            JvmCryptoTestSeams.windowsCrypt32Override = @Suppress("TestFunctionName") object : WindowsCrypt32Library {
                 override fun CryptProtectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataIn: WinCrypt.DATA_BLOB,
                     szDataDescr: String?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
                     pvReserved: Pointer?,
                     pPromptStruct: Pointer?,
                     dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataOut: WinCrypt.DATA_BLOB,
                 ): Boolean = false
 
                 override fun CryptUnprotectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataIn: WinCrypt.DATA_BLOB,
                     ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
                     pvReserved: Pointer?,
                     pPromptStruct: Pointer?,
                     dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataOut: WinCrypt.DATA_BLOB,
                 ): Boolean = error("unused")
             }
             val error = assertFailsWith<IllegalArgumentException> {
@@ -246,25 +254,25 @@ class JvmCryptoCoverageTest {
         keyFile.parentFile.mkdirs()
         keyFile.writeBytes(byteArrayOf(1, 2, 3))
         try {
-            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
+            JvmCryptoTestSeams.windowsCrypt32Override = @Suppress("TestFunctionName") object : WindowsCrypt32Library {
                 override fun CryptProtectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataIn: WinCrypt.DATA_BLOB,
                     szDataDescr: String?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
                     pvReserved: Pointer?,
                     pPromptStruct: Pointer?,
                     dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataOut: WinCrypt.DATA_BLOB,
                 ): Boolean = error("unused")
 
                 override fun CryptUnprotectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataIn: WinCrypt.DATA_BLOB,
                     ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
                     pvReserved: Pointer?,
                     pPromptStruct: Pointer?,
                     dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataOut: WinCrypt.DATA_BLOB,
                 ): Boolean = false
             }
             val unprotectError = assertFailsWith<IllegalArgumentException> {
@@ -272,25 +280,25 @@ class JvmCryptoCoverageTest {
             }
             assertTrue(unprotectError.message!!.contains("CryptUnprotectData failed"))
 
-            JvmCryptoTestSeams.windowsCrypt32Override = object : WindowsCrypt32Library {
+            JvmCryptoTestSeams.windowsCrypt32Override = @Suppress("TestFunctionName") object : WindowsCrypt32Library {
                 override fun CryptProtectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataIn: WinCrypt.DATA_BLOB,
                     szDataDescr: String?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
                     pvReserved: Pointer?,
                     pPromptStruct: Pointer?,
                     dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataOut: WinCrypt.DATA_BLOB,
                 ): Boolean = error("unused")
 
                 override fun CryptUnprotectData(
-                    pDataIn: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataIn: WinCrypt.DATA_BLOB,
                     ppszDataDescr: PointerByReference?,
-                    pOptionalEntropy: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB?,
+                    pOptionalEntropy: WinCrypt.DATA_BLOB?,
                     pvReserved: Pointer?,
                     pPromptStruct: Pointer?,
                     dwFlags: Int,
-                    pDataOut: com.sun.jna.platform.win32.WinCrypt.DATA_BLOB,
+                    pDataOut: WinCrypt.DATA_BLOB,
                 ): Boolean {
                     val plain = byteArrayOf(9)
                     val memory = Memory(1).also { it.write(0, plain, 0, 1) }
@@ -637,9 +645,13 @@ class JvmCryptoCoverageTest {
     @Test
     fun tinkAeadProvider_innerDoubleCheck_underContention() = runTest {
         AeadConfig.register()
-        val handle = KeysetHandle.generateNew(
-            PredefinedAeadParameters.AES256_GCM,
-        )
+        val handle = KeysetHandle.newBuilder()
+            .addEntry(
+                KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
+                    .withRandomId()
+                    .makePrimary(),
+            )
+            .build()
         repeat(50) {
             val provider = TinkAeadProvider(handle)
             val threads = (1..64).map {
@@ -647,7 +659,7 @@ class JvmCryptoCoverageTest {
                     runBlocking { provider.initialize() }
                 }
             }
-            threads.forEach { it.join() }
+            threads.forEach { thread -> thread.join() }
             provider.algorithm // must be initialized
             provider.replaceKeyset(handle.withRotatedAes256GcmPrimary())
             val threads2 = (1..64).map {
@@ -655,7 +667,7 @@ class JvmCryptoCoverageTest {
                     runBlocking { provider.initialize() }
                 }
             }
-            threads2.forEach { it.join() }
+            threads2.forEach { thread -> thread.join() }
         }
     }
 
@@ -1103,6 +1115,7 @@ class JvmCryptoCoverageTest {
     }
 }
 
+@Suppress("BlockingMethodInNonBlockingContext")
 private suspend inline fun withTemporaryHome(label: String, crossinline block: suspend File.() -> Unit) {
     val directory = Files.createTempDirectory("crypto-$label").toFile()
     val previous = System.getProperty("user.home")

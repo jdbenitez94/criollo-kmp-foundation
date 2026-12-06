@@ -3,7 +3,7 @@ package dev.jdbenitez94.criollo.kryptostore.crypto
 /**
  * Authenticated encryption with associated data (AEAD) contract for KryptoStore payloads.
  *
- * Implementations must bind [associatedData] (when non-null) to the ciphertext so tampering
+ * Implementations must bind `associatedData` (when non-null) to the ciphertext so tampering
  * with either the ciphertext or store metadata fails authentication.
  */
 public interface Cipher {

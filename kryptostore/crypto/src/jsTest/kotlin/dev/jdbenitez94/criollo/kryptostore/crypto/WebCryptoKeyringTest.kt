@@ -3,8 +3,6 @@ package dev.jdbenitez94.criollo.kryptostore.crypto
 import kotlinx.coroutines.await
 import kotlinx.coroutines.test.runTest
 import kotlin.io.encoding.Base64
-import kotlin.io.encoding.ExperimentalEncodingApi
-import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -12,11 +10,10 @@ import kotlin.test.assertFails
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 /** REQ-ROT-05 — Web multi-key WebCrypto keyring + re-encrypt cleanup. */
-@OptIn(ExperimentalEncodingApi::class, ExperimentalUuidApi::class, ExperimentalWasmJsInterop::class)
+@OptIn(ExperimentalWasmJsInterop::class)
 class WebCryptoKeyringTest {
     @Test
     fun encryptDecrypt_roundTripsWithKeyIdHeader() = runTest {
@@ -75,12 +72,10 @@ class WebCryptoKeyringTest {
         )
         val registry = StoreRegistry()
         var blob = stack.cipher.encrypt("payload".encodeToByteArray(), null)
-        registry.register(
-            EncryptedStoreHandle {
-                val plain = stack.cipher.decrypt(blob, null)
-                blob = stack.cipher.encrypt(plain, null)
-            },
-        )
+        registry.register {
+            val plain = stack.cipher.decrypt(blob, null)
+            blob = stack.cipher.encrypt(plain, null)
+        }
 
         // Force rotation outside the stack clock, then run initialize path manually.
         assertTrue(rotate(appId, periodMs = 1.0, nowMillis = 9_000.0))

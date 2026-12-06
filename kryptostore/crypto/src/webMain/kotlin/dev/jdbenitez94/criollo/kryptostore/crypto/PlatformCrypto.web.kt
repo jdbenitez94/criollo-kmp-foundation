@@ -8,7 +8,6 @@ import kotlin.js.ExperimentalWasmJsInterop
 import kotlin.js.JsAny
 import kotlin.js.Promise
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 public actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRotationConfig): PlatformCryptoStack {
     require(appId.isNotBlank()) { "WebCrypto appId cannot be blank." }
@@ -21,7 +20,7 @@ public actual fun createPlatformCryptoStack(appId: String, rotationConfig: KeyRo
 }
 
 private class WebCryptoCipher(private val appId: String) : Cipher {
-    public override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
+    override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
         val plaintextBase64 = Base64.encode(message)
         val associatedDataBase64 = associatedData?.let(Base64::encode)
         validateWebCryptoInput(appId, plaintextBase64, associatedDataBase64)
@@ -34,7 +33,7 @@ private class WebCryptoCipher(private val appId: String) : Cipher {
         return Base64.decode(ciphertext)
     }
 
-    public override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
+    override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
         val ciphertextBase64 = Base64.encode(message)
         val associatedDataBase64 = associatedData?.let(Base64::encode)
         validateWebCryptoInput(appId, ciphertextBase64, associatedDataBase64)
@@ -48,13 +47,12 @@ private class WebCryptoCipher(private val appId: String) : Cipher {
     }
 }
 
-@OptIn(ExperimentalTime::class)
 private class WebCryptoKeyRotator(
     private val appId: String,
     private val rotationConfig: KeyRotationConfig,
     private val nowMillis: () -> Long = { Clock.System.now().toEpochMilliseconds() },
 ) : KeyRotator {
-    public override suspend fun rotateKeyIfNeeded(): Boolean {
+    override suspend fun rotateKeyIfNeeded(): Boolean {
         ensureWebCryptoHelpersInstalled()
         val result = CryptoBindings.rotateIfNeeded(
             appId = appId,
@@ -64,7 +62,7 @@ private class WebCryptoKeyRotator(
         return result.toString().equals("true", ignoreCase = true)
     }
 
-    public override suspend fun commitRotationStamp() {
+    override suspend fun commitRotationStamp() {
         ensureWebCryptoHelpersInstalled()
         CryptoBindings.commitRotationStamp(appId).await()
     }
@@ -94,9 +92,7 @@ private suspend fun deleteInactiveWebCryptoKeys(appId: String) {
     ensureWebCryptoHelpersInstalled()
     val activeKeyId = CryptoBindings.getActiveKeyId(appId).awaitString()
     val keyIdsJson = CryptoBindings.listKeyIds(appId).awaitString()
-    parseJsonStringArray(keyIdsJson)
-        .filter { it != activeKeyId }
-        .forEach { keyId -> CryptoBindings.deleteKey(appId, keyId).await() }
+    parseJsonStringArray(keyIdsJson).filter { it != activeKeyId }.forEach { keyId -> CryptoBindings.deleteKey(appId, keyId).await() }
 }
 
 private fun validateWebCryptoInput(

@@ -39,7 +39,7 @@ class AndroidDelegateSingletonTest {
             Thread {
                 barrier.await()
                 singleton.get()
-            }.also { it.start() }
+            }.also(Thread::start)
         }
         threads.forEach { it.join() }
         expectThat(creates.get()).isEqualTo(1)

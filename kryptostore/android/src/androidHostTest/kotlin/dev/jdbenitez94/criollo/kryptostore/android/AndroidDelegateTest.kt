@@ -61,7 +61,7 @@ class AndroidDelegateTest {
             Thread {
                 barrier.await()
                 delegate.getValue(FakeContext, TestProps::unused)
-            }.also { it.start() }
+            }.also(Thread::start)
         }
         threads.forEach { it.join() }
         expectThat(creates.get()).isEqualTo(1)

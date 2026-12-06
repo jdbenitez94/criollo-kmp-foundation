@@ -2,7 +2,7 @@ package dev.jdbenitez94.criollo.kryptostore.crypto
 
 import dev.jdbenitez94.criollo.testing.KryptostorePackagingAssertions
 import org.junit.jupiter.api.Test
-import kotlin.test.assertTrue
+import kotlin.test.assertEquals
 
 /**
  * REQ-PKG-04, REQ-PKG-05 — classpath + package smoke checks.
@@ -20,6 +20,6 @@ class ForbiddenDependenciesTest {
 
     @Test
     fun encryptedBlobMagic_unchangedForWireCompat() {
-        assertTrue(ENCRYPTED_BLOB_MAGIC == "SVBLENC1")
+        assertEquals(ENCRYPTED_BLOB_MAGIC, "SVBLENC1")
     }
 }

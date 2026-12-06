@@ -47,6 +47,15 @@ public class StreamingAeadCipher(private val streamingAead: StreamingAead, priva
  */
 public fun createStreamingAeadCipher(dispatcher: CoroutineDispatcher = Dispatchers.Default): StreamingAeadCipher {
     StreamingAeadConfig.register()
-    val handle = KeysetHandle.generateNew(PredefinedStreamingAeadParameters.AES256_GCM_HKDF_1MB)
-    return StreamingAeadCipher(handle.getPrimitive(StreamingAead::class.java), dispatcher)
+    val handle = KeysetHandle.newBuilder()
+        .addEntry(
+            KeysetHandle.generateEntryFromParameters(PredefinedStreamingAeadParameters.AES256_GCM_HKDF_1MB)
+                .withRandomId()
+                .makePrimary(),
+        )
+        .build()
+    return StreamingAeadCipher(
+        handle.getPrimitive(com.google.crypto.tink.RegistryConfiguration.get(), StreamingAead::class.java),
+        dispatcher,
+    )
 }

@@ -15,8 +15,8 @@ class StoreReEncryptTest {
     fun reEncryptAll_rewritesRegisteredHandles() = runTest {
         var rewriteCount = 0
         val registry = StoreRegistry()
-        registry.register(EncryptedStoreHandle { rewriteCount++ })
-        registry.register(EncryptedStoreHandle { rewriteCount++ })
+        registry.register { rewriteCount++ }
+        registry.register { rewriteCount++ }
 
         registry.reEncryptAll()
 
@@ -28,11 +28,9 @@ class StoreReEncryptTest {
     fun initialize_callsReEncryptWhenRotationOccurs_thenReady() = runTest {
         val order = mutableListOf<String>()
         val registry = StoreRegistry()
-        registry.register(
-            EncryptedStoreHandle {
-                order += "reEncrypt"
-            },
-        )
+        registry.register {
+            order += "reEncrypt"
+        }
         val runtime = CryptoRuntime(
             stack = PlatformCryptoStack(
                 cipher = PassthroughCipher(),
@@ -69,7 +67,7 @@ class StoreReEncryptTest {
                 },
             ),
             storeRegistry = StoreRegistry().apply {
-                register(EncryptedStoreHandle { error("re-encrypt failed") })
+                register { error("re-encrypt failed") }
             },
         )
 
@@ -93,7 +91,7 @@ class StoreReEncryptTest {
                 },
             ),
             storeRegistry = StoreRegistry().apply {
-                register(EncryptedStoreHandle {})
+                register {}
             },
         )
 
@@ -107,7 +105,7 @@ class StoreReEncryptTest {
     fun initialize_skipsReEncryptWhenNoRotation() = runTest {
         var reEncryptCalls = 0
         val registry = StoreRegistry()
-        registry.register(EncryptedStoreHandle { reEncryptCalls++ })
+        registry.register { reEncryptCalls++ }
         val runtime = CryptoRuntime(
             stack = PlatformCryptoStack(
                 cipher = PassthroughCipher(),
@@ -128,7 +126,7 @@ class StoreReEncryptTest {
     fun initialize_failedReEncrypt_surfacesErrorNotReady() = runTest {
         val boom = IllegalStateException("re-encrypt failed")
         val registry = StoreRegistry()
-        registry.register(EncryptedStoreHandle { throw boom })
+        registry.register { throw boom }
         val runtime = CryptoRuntime(
             stack = PlatformCryptoStack(
                 cipher = PassthroughCipher(),
@@ -147,7 +145,7 @@ class StoreReEncryptTest {
     fun keyIdEnvelope_roundTripsAndRejectsInvalidHeaders() {
         val header = KeyIdEnvelope.encode("active-key")
         val message = header + byteArrayOf(1, 2, 3)
-        val (keyId, payload) = KeyIdEnvelope.decode(message)
+        val [keyId, payload] = KeyIdEnvelope.decode(message)
         assertEquals("active-key", keyId)
         assertBytesEqual(byteArrayOf(1, 2, 3), payload)
 

@@ -9,6 +9,7 @@ import android.content.Context
  * Initialized automatically by `KryptostoreAndroid.initialize(context)` or directly via [init].
  */
 public object AndroidCryptoContextHolder {
+    @Suppress("StaticFieldLeak")
     private lateinit var context: Context
 
     public val applicationContext: Context

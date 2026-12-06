@@ -1,10 +1,9 @@
-@file:OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
+@file:OptIn(ExperimentalForeignApi::class)
 
 package dev.jdbenitez94.criollo.kryptostore.crypto
 
 import dev.whyoleg.cryptography.CryptographyProvider
 import dev.whyoleg.cryptography.algorithms.AES
-import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
@@ -13,7 +12,7 @@ import platform.Security.SecRandomCopyBytes
 private class IosSecureKeyStore(appId: String) : SecureKeyStore {
     private val keychain = IosKeychain(service = "$appId.crypto")
 
-    public override suspend fun readKey(): ByteArray {
+    override suspend fun readKey(): ByteArray {
         val existing = keychain.read(LEGACY_KEY_ACCOUNT)
         check(existing != null && existing.length > 0u) {
             "Legacy AES key is not initialized (fail-closed). Bootstrap via CryptoRuntime.initialize / readActiveKeyId."
@@ -25,12 +24,12 @@ private class IosSecureKeyStore(appId: String) : SecureKeyStore {
         return key
     }
 
-    public override suspend fun writeKey(key: ByteArray) {
+    override suspend fun writeKey(key: ByteArray) {
         keychain.write(LEGACY_KEY_ACCOUNT, key.toNSData())
         addKeyIdToIndex(VersionedAesGcmCipher.LEGACY_KEY_ID)
     }
 
-    public override suspend fun readActiveKeyId(): String {
+    override suspend fun readActiveKeyId(): String {
         val stored = keychain.read(ACTIVE_KEY_ID_ACCOUNT)?.toByteArray()?.decodeToString()
         if (!stored.isNullOrBlank()) return stored
         if (keychain.read(LEGACY_KEY_ACCOUNT) != null) {
@@ -42,12 +41,12 @@ private class IosSecureKeyStore(appId: String) : SecureKeyStore {
         return initialKeyId
     }
 
-    public override suspend fun setActiveKeyId(keyId: String) {
+    override suspend fun setActiveKeyId(keyId: String) {
         keychain.write(ACTIVE_KEY_ID_ACCOUNT, keyId.encodeToByteArray().toNSData())
         addKeyIdToIndex(keyId)
     }
 
-    public override suspend fun readKey(keyId: String): ByteArray {
+    override suspend fun readKey(keyId: String): ByteArray {
         if (keyId == VersionedAesGcmCipher.LEGACY_KEY_ID) {
             return readKey()
         }
@@ -59,27 +58,27 @@ private class IosSecureKeyStore(appId: String) : SecureKeyStore {
         return existing.toByteArray()
     }
 
-    public override suspend fun writeKey(keyId: String, key: ByteArray) {
+    override suspend fun writeKey(keyId: String, key: ByteArray) {
         keychain.write(accountForKeyId(keyId), key.toNSData())
         addKeyIdToIndex(keyId)
     }
 
-    public override suspend fun listKeyIds(): List<String> = readKeyringIndex()
+    override suspend fun listKeyIds(): List<String> = readKeyringIndex()
 
-    public override suspend fun deleteKey(keyId: String) {
+    override suspend fun deleteKey(keyId: String) {
         keychain.delete(accountForKeyId(keyId))
         removeKeyIdFromIndex(keyId)
     }
 
-    public override suspend fun readLastRotationMillis(): Long = keychain.read(ROTATION_ACCOUNT)?.toByteArray()?.decodeToString()?.toLongOrNull() ?: 0L
+    override suspend fun readLastRotationMillis(): Long = keychain.read(ROTATION_ACCOUNT)?.toByteArray()?.decodeToString()?.toLongOrNull() ?: 0L
 
-    public override suspend fun writeLastRotationMillis(value: Long) {
+    override suspend fun writeLastRotationMillis(value: Long) {
         keychain.write(ROTATION_ACCOUNT, value.toString().encodeToByteArray().toNSData())
     }
 
-    public override suspend fun readReencryptPendingMillis(): Long = keychain.read(REENCRYPT_PENDING_ACCOUNT)?.toByteArray()?.decodeToString()?.toLongOrNull() ?: 0L
+    override suspend fun readReencryptPendingMillis(): Long = keychain.read(REENCRYPT_PENDING_ACCOUNT)?.toByteArray()?.decodeToString()?.toLongOrNull() ?: 0L
 
-    public override suspend fun writeReencryptPendingMillis(value: Long) {
+    override suspend fun writeReencryptPendingMillis(value: Long) {
         if (value == 0L) {
             keychain.delete(REENCRYPT_PENDING_ACCOUNT)
         } else {

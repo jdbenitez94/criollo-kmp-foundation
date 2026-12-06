@@ -8,9 +8,9 @@ import com.google.crypto.tink.subtle.AesGcmJce
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertContentEquals
-import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -40,7 +40,7 @@ class AndroidCryptoCoverageTest {
             override fun getSharedPreferences(name: String, mode: Int) = MemoryContext().getSharedPreferences(name, mode)
         }
         AndroidCryptoContextHolder.init(context)
-        assertTrue(AndroidCryptoContextHolder.applicationContext === context)
+        assertSame(AndroidCryptoContextHolder.applicationContext, context)
     }
 
     @Test
@@ -48,8 +48,8 @@ class AndroidCryptoCoverageTest {
         val context = MemoryContext()
         AndroidCryptoContextHolder.init(context)
         val held = AndroidCryptoContextHolder.applicationContext
-        assertTrue(held === context)
-        assertTrue(AndroidCryptoContextHolder.applicationContext === held)
+        assertSame(held, context)
+        assertSame(AndroidCryptoContextHolder.applicationContext, held)
     }
 
     /**

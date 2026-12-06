@@ -11,9 +11,7 @@ import java.nio.file.Files
 import java.nio.file.attribute.PosixFilePermission
 import java.util.EnumSet
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
-@OptIn(ExperimentalTime::class)
 internal fun createJvmTinkStack(appId: String, rotationConfig: KeyRotationConfig = KeyRotationConfig.DEFAULT): PlatformCryptoStack {
     AeadConfig.register()
     val baseDir = File(System.getProperty("user.home"), ".kryptostore/$appId").apply {
@@ -56,7 +54,13 @@ private fun loadOrCreateJvmKeyset(
         val serialized = keysetFile.readBytes()
         return TinkProtoKeysetFormat.parseEncryptedKeyset(serialized, masterAead, associatedData)
     }
-    val newHandle = KeysetHandle.generateNew(PredefinedAeadParameters.AES256_GCM)
+    val newHandle = KeysetHandle.newBuilder()
+        .addEntry(
+            KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
+                .withRandomId()
+                .makePrimary(),
+        )
+        .build()
     val encrypted = TinkProtoKeysetFormat.serializeEncryptedKeyset(newHandle, masterAead, associatedData)
     writeBytesAtomically(keysetFile, encrypted)
     // Stamp creation time so the first initialize() does not treat "never rotated" as overdue.
@@ -74,7 +78,7 @@ private class JvmTimeBasedKeyRotator(
     private val associatedData: ByteArray,
     private val config: KeyRotationConfig = KeyRotationConfig.DEFAULT,
 ) : KeyRotator {
-    public override suspend fun rotateKeyIfNeeded(): Boolean {
+    override suspend fun rotateKeyIfNeeded(): Boolean {
         val state = readJvmRotationState(rotationFile)
         if (state.reencryptPendingMs != 0L) {
             return true
@@ -103,7 +107,7 @@ private class JvmTimeBasedKeyRotator(
         return rotated
     }
 
-    public override suspend fun commitRotationStamp() {
+    override suspend fun commitRotationStamp() {
         val state = readJvmRotationState(rotationFile)
         if (state.reencryptPendingMs == 0L) {
             return

@@ -6,6 +6,8 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -113,7 +115,7 @@ class CryptoCoverageTest {
         stack.cipher.encrypt(byteArrayOf(1), null)
 
         assertTrue(stack.keyRotator.rotateKeyIfNeeded())
-        assertFalse(store.activeId == "old")
+        assertNotEquals(store.activeId, "old")
         assertEquals(102, store.reencryptPending)
         stack.keyRotator.commitRotationStamp()
         assertEquals(102, store.lastRotation)
@@ -153,8 +155,8 @@ class CryptoCoverageTest {
             cipher = cipher,
             storeRegistry = registry,
         )
-        assertTrue(runtime.registry === registry)
-        assertTrue(runtime.cipher === cipher)
+        assertSame(runtime.registry, registry)
+        assertSame(runtime.cipher, cipher)
         runtime.initialize()
 
         val defaultsRuntime = CryptoRuntime(

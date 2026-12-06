@@ -13,12 +13,12 @@ internal expect suspend fun aesGcmDecrypt(
 ): ByteArray
 
 internal class AesGcmCipher(private val keyProvider: suspend () -> ByteArray) : Cipher {
-    public override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
+    override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
         val key = keyProvider()
         return aesGcmEncrypt(key, message, associatedData)
     }
 
-    public override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
+    override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray {
         val key = keyProvider()
         return aesGcmDecrypt(key, message, associatedData)
     }
