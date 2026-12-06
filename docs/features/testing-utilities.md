@@ -23,9 +23,9 @@ testImplementation("dev.jdbenitez94.criollo:testing")
 
 ## Source Set Rules
 
-| Source Set                    | Framework                           | Notes                                               |
-|:------------------------------|:------------------------------------|:----------------------------------------------------|
-| `commonTest`                  | `kotlin.test`                       | Runs on JVM, JS, Wasm, Apple, Android               |
+| Source Set | Framework | Notes |
+| :------------------------------ | :------------------------------------ | :---------------------------------------------------- |
+| `commonTest` | `kotlin.test` | Runs on JVM, JS, Wasm, Apple, Android |
 | `jvmTest` / `androidHostTest` | JUnit Jupiter (`org.junit.jupiter`) | Supports `@Nested`, extensions, parameterized tests |
 
 > [!CAUTION]
@@ -47,12 +47,12 @@ class SignInViewModelTest {
 
 ## `TestTags` & Meta-Annotations
 
-| Annotation         | Underlying `@Tag`                        | Purpose                                                              |
-|:-------------------|:-----------------------------------------|:---------------------------------------------------------------------|
+| Annotation | Underlying `@Tag` | Purpose |
+| :------------------- | :----------------------------------------- | :--------------------------------------------------------------------- |
 | `@RobolectricTest` | `TestTags.ROBOLECTRIC` (`"robolectric"`) | Excluded by default; runs sequentially in `test*UnitTestRobolectric` |
-| `@IntegrationTest` | `TestTags.INTEGRATION` (`"integration"`) | Targeted by `integrationTest`                                        |
-| `@SlowTest`        | `TestTags.SLOW` (`"slow"`)               | Long-running tests                                                   |
-| `@DockerTest`      | `TestTags.DOCKER` (`"docker"`)           | Containerized tests                                                  |
+| `@IntegrationTest` | `TestTags.INTEGRATION` (`"integration"`) | Targeted by `integrationTest` |
+| `@SlowTest` | `TestTags.SLOW` (`"slow"`) | Long-running tests |
+| `@DockerTest` | `TestTags.DOCKER` (`"docker"`) | Containerized tests |
 
 ## `@CoverageExclude`
 

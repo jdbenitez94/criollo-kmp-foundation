@@ -41,7 +41,7 @@ flowchart TD
 - [Outcome & Loadable](features/outcome-and-loadable.md) — `Outcome<T>`, `asOutcome()`, `kotlin.Result.toOutcome()`, `Loadable<T>`
 - [Runtime & Retry](features/runtime-retry.md) — `retryWithBackoff`, `RetryPolicy`, `runCatchingCancellable`
 - [KryptoStore Crypto](features/kryptostore-crypto.md) — Tink, Android Keystore, iOS Keychain, WebCrypto, key rotation
-- [KryptoStore Migration](features/kryptostore-migration.md) — Plaintext opt-in + `LegacyAeadMigration` (ESP/`third-party` are app-owned)
+- [KryptoStore Migration](features/kryptostore-migration.md) — Plaintext opt-in + `LegacyAeadMigration` (ESP and third-party stores are app-owned)
 - [UI Utilities](features/ui-color-utilities.md) — Color CSS/ARGB helpers, `WindowSizeClass`, system bars, theme/splash bootstrap
 - [Testing Utilities](features/testing-utilities.md) — `MainTestDispatcherExtension`, `TestTags`, packaging assertions
 - [Project Conventions](features/project-conventions.md) — `ProjectConventionsPlugin` and `TestingConventionsPlugin`

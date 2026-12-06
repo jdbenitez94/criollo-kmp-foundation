@@ -9,7 +9,7 @@ import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 /**
- * Wires JUnit 5 (Jupiter) for JVM unit tests — aligned with consumer’s testing stack.
+ * Wires JUnit 5 (Jupiter) for JVM unit tests.
  *
  * - KMP: Jupiter on `jvmTest` / `androidHostTest` (when present) + platform launcher on `*RuntimeOnly`
  * - Kotlin JVM: `testImplementation` / `testRuntimeOnly`

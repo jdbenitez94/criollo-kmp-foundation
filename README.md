@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD013 MD033 MD041 -->
 <div align="center">
   <img src="assets/logo.svg" alt="Criollo KMP Foundation"/>
 </div>
@@ -14,6 +15,7 @@
   <a href="https://github.com/jdbenitez94/criollo-kmp-foundation/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/Security-OWASP_Scan-brightgreen" alt="OWASP Dependency Check"/></a>
   <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License"/></a>
 </p>
+<!-- markdownlint-enable MD013 MD033 MD041 -->
 
 Kotlin Multiplatform building blocks for the Criollo architecture under **`dev.jdbenitez94.criollo`** —
 covering keyed coroutine execution (`TaskScope`), cancellation-safe `Outcome<T>` & `Loadable<T>`,
@@ -33,35 +35,35 @@ flowchart TD
 
 ## Stability Contract
 
-| Gate                                     | Standard                                                                                   |
-|:-----------------------------------------|:-------------------------------------------------------------------------------------------|
+| Gate | Standard |
+| :----------------------------------------- | :------------------------------------------------------------------------------------------- |
 | **Line + Branch + Instruction Coverage** | **100%** Kover (`LINE` + `BRANCH` + `INSTRUCTION`) across all 14 published library modules |
-| **Binary Compatibility**                 | Kotlin 2.x `abiValidation()` (`.api` + `.klib.api` dumps)                                  |
-| **API Surface**                          | `explicitApi()` enforced on all KMP & JVM libraries                                        |
-| **Static Analysis**                      | Detekt 2 + KtLint (180-col `.editorconfig`)                                                |
-| **KMP Metadata**                         | `VerifyKlibMetadata` + AndroidX stub stripping                                             |
-| **Security**                             | OWASP Dependency-Check + GitHub CodeQL                                                     |
+| **Binary Compatibility** | Kotlin 2.x `abiValidation()` (`.api` + `.klib.api` dumps) |
+| **API Surface** | `explicitApi()` enforced on all KMP & JVM libraries |
+| **Static Analysis** | Detekt 2 + KtLint (180-col `.editorconfig`) |
+| **KMP Metadata** | `VerifyKlibMetadata` + AndroidX stub stripping |
+| **Security** | OWASP Dependency-Check + GitHub CodeQL |
 
 ## Artifacts
 
-| Artifact                      | Maven name                      | Gradle project                 | Role                                                                                                                                                  |
-|:------------------------------|:--------------------------------|:-------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Bill of Materials (BOM)       | `bom`                           | `:bom`                         | Aligns versions of all foundation modules                                                                                                             |
-| Core                          | `coroutines`                    | `:coroutines`                  | `TaskScope` registry (`TaskKey`, `TaskPolicy`, …)                                                                                                     |
-| ViewModel                     | `coroutines-viewmodel`          | `:coroutines:viewmodel`        | `by taskScope()` on `ViewModel`                                                                                                                       |
-| Compose                       | `coroutines-compose`            | `:coroutines:compose`          | `rememberTaskScope()` in Composables                                                                                                                  |
-| Outcome & Loadable            | `result`                        | `:result`                      | `Outcome<T>` (`Loading` / `Success` / `Error`), `asOutcome()`, `toOutcome()`, `Loadable<T>`                                                           |
-| Runtime                       | `runtime`                       | `:runtime`                     | `retryWithBackoff`, `runCatchingCancellable`                                                                                                          |
-| Tooling                       | `project-conventions`           | `:project-conventions`         | Gradle plugins (`project-conventions` + `testing-conventions`)                                                                                        |
-| Crypto (KryptoStore)          | `kryptostore-crypto`            | `:kryptostore:crypto`          | Tink / Keystore / Keychain / WebCrypto                                                                                                                |
-| Serializers (KryptoStore)     | `kryptostore-serializers`       | `:kryptostore:serializers`     | Encrypted Okio envelope serializers + fail-closed corruption handler                                                                                  |
-| Core (KryptoStore)            | `kryptostore`                   | `:kryptostore`                 | Encrypted typed DataStore factories + IndexedDB storage                                                                                               |
-| Preferences (KryptoStore)     | `kryptostore-preferences`       | `:kryptostore:preferences`     | Encrypted + plain Preferences DataStore factories                                                                                                     |
-| Android DX (KryptoStore)      | `kryptostore-android-delegates` | `:kryptostore:android`         | `Context` property delegates for encrypted/plain stores                                                                                               |
-| Migrate Android (KryptoStore) | `kryptostore-migrate-android`   | `:kryptostore:migrate-android` | `LegacyAeadMigration.decryptUnenveloped` + plaintext opt-in via serializers (ESP/third-party are app-owned)                                                |
-| UI                            | `ui`                            | `:ui`                          | Compose Multiplatform `Color` CSS/ARGB utilities, `WindowSizeClassProvider`, `PlatformSystemBarStyle`, `SelectableTextScope`, platform input/autofill |
-| Annotations                   | `annotations`                   | `:annotations`                 | Multiplatform `@CoverageExclude(why, vararg metrics)` (`CoverageMetric`) and `@InternalCriolloApi`                                                    |
-| Testing                       | `testing`                       | `:testing`                     | `MainTestDispatcherExtension`, `TestTags`, meta-annotations                                                                                           |
+| Artifact | Maven name | Gradle project | Role |
+| :------------------------------ | :-------------------------------- | :------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Bill of Materials (BOM) | `bom` | `:bom` | Aligns versions of all foundation modules |
+| Core | `coroutines` | `:coroutines` | `TaskScope` registry (`TaskKey`, `TaskPolicy`, …) |
+| ViewModel | `coroutines-viewmodel` | `:coroutines:viewmodel` | `by taskScope()` on `ViewModel` |
+| Compose | `coroutines-compose` | `:coroutines:compose` | `rememberTaskScope()` in Composables |
+| Outcome & Loadable | `result` | `:result` | `Outcome<T>` (`Loading` / `Success` / `Error`), `asOutcome()`, `toOutcome()`, `Loadable<T>` |
+| Runtime | `runtime` | `:runtime` | `retryWithBackoff`, `runCatchingCancellable` |
+| Tooling | `project-conventions` | `:project-conventions` | Gradle plugins (`project-conventions` + `testing-conventions`) |
+| Crypto (KryptoStore) | `kryptostore-crypto` | `:kryptostore:crypto` | Tink / Keystore / Keychain / WebCrypto |
+| Serializers (KryptoStore) | `kryptostore-serializers` | `:kryptostore:serializers` | Encrypted Okio envelope serializers + fail-closed corruption handler |
+| Core (KryptoStore) | `kryptostore` | `:kryptostore` | Encrypted typed DataStore factories + IndexedDB storage |
+| Preferences (KryptoStore) | `kryptostore-preferences` | `:kryptostore:preferences` | Encrypted + plain Preferences DataStore factories |
+| Android DX (KryptoStore) | `kryptostore-android-delegates` | `:kryptostore:android` | `Context` property delegates for encrypted/plain stores |
+| Migrate Android (KryptoStore) | `kryptostore-migrate-android` | `:kryptostore:migrate-android` | `LegacyAeadMigration.decryptUnenveloped` + plaintext opt-in via serializers (ESP and third-party stores are app-owned) |
+| UI | `ui` | `:ui` | Compose Multiplatform `Color` CSS/ARGB utilities, `WindowSizeClassProvider`, `PlatformSystemBarStyle`, `SelectableTextScope`, platform input/autofill |
+| Annotations | `annotations` | `:annotations` | Multiplatform `@CoverageExclude(why, vararg metrics)` (`CoverageMetric`) and `@InternalCriolloApi` |
+| Testing | `testing` | `:testing` | `MainTestDispatcherExtension`, `TestTags`, meta-annotations |
 
 ## Install
 

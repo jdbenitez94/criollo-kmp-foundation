@@ -17,30 +17,28 @@ import kotlin.js.JsAny
 import kotlin.js.Promise
 
 internal class WebIndexedDbCoordinator(private val name: String) : InterProcessCoordinator {
-    private val updates = MutableSharedFlow<Unit>(extraBufferCapacity = 64)
+    override val updateNotifications: SharedFlow<Unit>
+        field = MutableSharedFlow<Unit>(extraBufferCapacity = 64)
 
-    public override val updateNotifications: SharedFlow<Unit>
-        get() = updates
-
-    public override suspend fun <T> lock(block: suspend () -> T): T = WebIndexedDbLockRegistry.withLock(name) {
+    override suspend fun <T> lock(block: suspend () -> T): T = WebIndexedDbLockRegistry.withLock(name) {
         block()
     }
 
-    public override suspend fun <T> tryLock(block: suspend (Boolean) -> T): T = WebIndexedDbLockRegistry.tryWithLock(name) { acquired ->
+    override suspend fun <T> tryLock(block: suspend (Boolean) -> T): T = WebIndexedDbLockRegistry.tryWithLock(name) { acquired ->
         block(acquired)
     }
 
-    public override suspend fun getVersion(): Int {
+    override suspend fun getVersion(): Int {
         validateStoreName(name)
         ensureIndexedDbHelpersInstalled()
         return IndexedDbBindings.version(name).awaitJs()?.toString()?.toIntOrNull() ?: 0
     }
 
-    public override suspend fun incrementAndGetVersion(): Int {
+    override suspend fun incrementAndGetVersion(): Int {
         validateStoreName(name)
         ensureIndexedDbHelpersInstalled()
         val version = IndexedDbBindings.incrementVersion(name).awaitJs()?.toString()?.toIntOrNull() ?: 0
-        updates.tryEmit(Unit)
+        updateNotifications.tryEmit(Unit)
         return version
     }
 }
@@ -70,7 +68,7 @@ internal object WebIndexedDbLockRegistry {
 
     private suspend fun heldNamesInCurrentCoroutine(): Set<String> = currentCoroutineContext()[ReentrantLockElement]?.heldNames.orEmpty()
 
-    public suspend fun <T> withLock(name: String, block: suspend () -> T): T {
+    suspend fun <T> withLock(name: String, block: suspend () -> T): T {
         val heldNames = heldNamesInCurrentCoroutine()
         if (name in heldNames) {
             return block()
@@ -86,7 +84,7 @@ internal object WebIndexedDbLockRegistry {
         }
     }
 
-    public suspend fun <T> tryWithLock(name: String, block: suspend (Boolean) -> T): T {
+    suspend fun <T> tryWithLock(name: String, block: suspend (Boolean) -> T): T {
         val heldNames = heldNamesInCurrentCoroutine()
         if (name in heldNames) {
             return block(true)

@@ -37,10 +37,10 @@ All **12** KMP library modules (`:coroutines*`, `:result`, `:runtime`, `:kryptos
 
 ## Compiler, ABI & Coverage Guarantees
 
-| Guarantee                  | Enforcement                                                                                                                               |
-|:---------------------------|:------------------------------------------------------------------------------------------------------------------------------------------|
-| **Explicit API**           | `explicitApi()` enabled on all KMP & JVM libraries                                                                                        |
-| **Binary Compatibility**   | Kotlin 2.x `abiValidation()` (`.api` + `.klib.api`), checked via `./gradlew apiCheck`                                                     |
+| Guarantee | Enforcement |
+| :--------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Explicit API** | `explicitApi()` enabled on all KMP & JVM libraries |
+| **Binary Compatibility** | Kotlin 2.x `abiValidation()` (`.api` + `.klib.api`), checked via `./gradlew apiCheck` |
 | **Line + Branch Coverage** | **100%** Kover (`CoverageUnit.LINE` + `CoverageUnit.BRANCH`, `minBound(100)`) per published library and at root (`./gradlew koverVerify`) |
-| **KLIB Metadata Defense**  | `VerifyKlibMetadata` + `stripAllAndroidxMetadataStubKlibs` prevent AndroidX stub collisions                                               |
-| **Static Analysis**        | Detekt 2.x + KtLint (180-col `.editorconfig`)                                                                                             |
+| **KLIB Metadata Defense** | `VerifyKlibMetadata` + `stripAllAndroidxMetadataStubKlibs` prevent AndroidX stub collisions |
+| **Static Analysis** | Detekt 2.x + KtLint (180-col `.editorconfig`) |

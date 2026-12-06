@@ -36,14 +36,14 @@ Standard-library `runCatching` catches **all** `Throwable`s, including `Cancella
 In coroutines, swallowing `CancellationException` breaks structured concurrency
 (ViewModel jobs that never stop, delayed cleanup, silent hangs).
 
-| API                                     | Role                                                        |
-|:----------------------------------------|:------------------------------------------------------------|
-| `runCatchingCancellable { ... }`        | Non-suspend; rethrows `CancellationException`               |
-| `suspendRunCatchingCancellable { ... }` | Suspend; rethrows `CancellationException`                   |
-| `Result.rethrowCancellation()`          | Defensive guard if a `Result` might still hold cancellation |
-| `onFailureOrRethrow<E> { ... }`         | Handle failure unless it is type `E` (rethrows `E`)         |
-| `onFailureExceptCancellation { ... }`   | Handle failures except `CancellationException`              |
-| `getOrElseCancellable { ... }`          | Fallback value without swallowing cancellation              |
+| API | Role |
+| :---------------------------------------- | :------------------------------------------------------------ |
+| `runCatchingCancellable { ... }` | Non-suspend; rethrows `CancellationException` |
+| `suspendRunCatchingCancellable { ... }` | Suspend; rethrows `CancellationException` |
+| `Result.rethrowCancellation()` | Defensive guard if a `Result` might still hold cancellation |
+| `onFailureOrRethrow<E> { ... }` | Handle failure unless it is type `E` (rethrows `E`) |
+| `onFailureExceptCancellation { ... }` | Handle failures except `CancellationException` |
+| `getOrElseCancellable { ... }` | Fallback value without swallowing cancellation |
 
 ```kotlin
 val outcome = suspendRunCatchingCancellable { api.fetch() }
@@ -55,14 +55,14 @@ val outcome = suspendRunCatchingCancellable { api.fetch() }
 
 `retryWithBackoff` runs a suspend block and retries transient failures with exponential backoff and optional jitter. `CancellationException` is **never** retried.
 
-| Parameter           | Default / Behavior                                            |
-|:--------------------|:--------------------------------------------------------------|
-| `maxAttempts`       | Total attempts (`>= 1`, 1-based `attempt` passed to `block`)  |
-| `initialBackoff`    | Delay before the first retry                                  |
-| `maxBackoff`        | Upper cap for exponential backoff                             |
-| `backoffMultiplier` | Exponential factor applied per attempt                        |
-| `jitterRatio`       | Randomization factor in `0.0..1.0` to avoid thundering herds  |
-| `shouldRetry`       | Predicate `(Throwable) -> Boolean` to skip permanent failures |
+| Parameter | Default / Behavior |
+| :-------------------- | :-------------------------------------------------------------- |
+| `maxAttempts` | Total attempts (`>= 1`, 1-based `attempt` passed to `block`) |
+| `initialBackoff` | Delay before the first retry |
+| `maxBackoff` | Upper cap for exponential backoff |
+| `backoffMultiplier` | Exponential factor applied per attempt |
+| `jitterRatio` | Randomization factor in `0.0..1.0` to avoid thundering herds |
+| `shouldRetry` | Predicate `(Throwable) -> Boolean` to skip permanent failures |
 
 ```kotlin
 val payload = retryWithBackoff(

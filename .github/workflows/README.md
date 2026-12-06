@@ -23,7 +23,7 @@ Required secrets: `CODECOV_TOKEN`, `CODACY_API_TOKEN` (or `CODACY_PROJECT_TOKEN`
 `GRADLE_ENCRYPTION_KEY`, `NVD_API_KEY`.
 
 Triggers: push and pull_request to **`main`** and **`dev`** (docs-only / markdown-only
-changes are skipped via `paths-ignore`), matching Consumer.
+changes are skipped via `paths-ignore`).
 
 ### Gradle cache policy
 

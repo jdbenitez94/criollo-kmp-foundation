@@ -31,12 +31,12 @@ implementation("dev.jdbenitez94.criollo:kryptostore-crypto")
 
 ## Platform Stacks
 
-| Target        | Key Storage                                                                                               | Cipher Backend                    |
-|:--------------|:----------------------------------------------------------------------------------------------------------|:----------------------------------|
-| **Android**   | Android Keystore master key + encrypted keyset                                                            | Google Tink AEAD / StreamingAEAD  |
-| **JVM**       | macOS Keychain master key, else owner-only sealed file under `~/.kryptostore/<appId>/` + encrypted keyset | Google Tink AEAD / StreamingAEAD  |
-| **iOS**       | Apple Keychain                                                                                            | Native iOS crypto                 |
-| **JS / Wasm** | IndexedDB (`app-crypto` object store)                                                                     | Browser WebCrypto API (`AES-GCM`) |
+| Target | Key Storage | Cipher Backend |
+| :-------------- | :---------------------------------------------------------------------------------------------------------- | :---------------------------------- |
+| **Android** | Android Keystore master key + encrypted keyset | Google Tink AEAD / StreamingAEAD |
+| **JVM** | macOS Keychain master key, else owner-only sealed file under `~/.kryptostore/<appId>/` + encrypted keyset | Google Tink AEAD / StreamingAEAD |
+| **iOS** | Apple Keychain | Native iOS crypto |
+| **JS / Wasm** | IndexedDB (`app-crypto` object store) | Browser WebCrypto API (`AES-GCM`) |
 
 > [!IMPORTANT]
 > On JS/Wasm, cryptographic keys stay in IndexedDB (`app-crypto`) and are **never** written to `localStorage`.

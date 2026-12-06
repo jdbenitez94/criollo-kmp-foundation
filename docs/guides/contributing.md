@@ -88,16 +88,16 @@ instead of a deployment key.
 
 All commits must follow **Conventional Commits** with imperative, present-tense verbs and no `Co-authored-by` trailers:
 
-| Type                    | When to use                                 |
-|:------------------------|:--------------------------------------------|
-| `feat(scope): ...`      | New public API or capability                |
-| `fix(scope): ...`       | Bug fix                                     |
+| Type | When to use |
+| :------------------------ | :-------------------------------------------- |
+| `feat(scope): ...` | New public API or capability |
+| `fix(scope): ...` | Bug fix |
 | `refactor(scope)!: ...` | Breaking or non-functional code restructure |
-| `docs: ...`             | Documentation or Obsidian vault updates     |
-| `test(scope): ...`      | Test additions or coverage improvements     |
-| `build(scope): ...`     | Gradle, build-logic, or dependency updates  |
-| `ci: ...`               | GitHub Actions workflows                    |
-| `chore(scope): ...`     | Maintenance tasks                           |
+| `docs: ...` | Documentation or Obsidian vault updates |
+| `test(scope): ...` | Test additions or coverage improvements |
+| `build(scope): ...` | Gradle, build-logic, or dependency updates |
+| `ci: ...` | GitHub Actions workflows |
+| `chore(scope): ...` | Maintenance tasks |
 
 Keep the subject line under **100 characters**.
 
