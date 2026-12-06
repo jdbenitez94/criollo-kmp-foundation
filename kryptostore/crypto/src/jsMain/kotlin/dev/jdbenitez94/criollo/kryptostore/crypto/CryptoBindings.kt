@@ -31,17 +31,29 @@ internal actual object CryptoBindings {
         return js("globalThis.__kryptostore_crypto.ensureKeyring(appId)")
     }
 
-    public actual fun encrypt(appId: String, plaintextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
+    public actual fun encrypt(
+        appId: String,
+        plaintextBase64: String,
+        associatedDataBase64: String?,
+    ): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_crypto.encrypt(appId, plaintextBase64, associatedDataBase64)")
     }
 
-    public actual fun decrypt(appId: String, ciphertextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
+    public actual fun decrypt(
+        appId: String,
+        ciphertextBase64: String,
+        associatedDataBase64: String?,
+    ): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_crypto.decrypt(appId, ciphertextBase64, associatedDataBase64)")
     }
 
-    public actual fun rotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?> {
+    public actual fun rotateIfNeeded(
+        appId: String,
+        periodMs: Double,
+        nowMillis: Double,
+    ): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_crypto.rotateIfNeeded(appId, periodMs, nowMillis)")
     }

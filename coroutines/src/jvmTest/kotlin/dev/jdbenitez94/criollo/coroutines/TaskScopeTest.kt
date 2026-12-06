@@ -158,7 +158,7 @@ class TaskScopeTest {
             scope.launch(testKey, TaskPolicy.ReplaceActive) {
                 delay(1_000.milliseconds)
             }
-            // Drain the cancelled job's completion callback before the replacement starts.
+            // Drain the canceled job's completion callback before the replacement starts.
             runCurrent()
             observed += state.value
             expectThat(observed.toList()).isEqualTo(listOf(TaskJobState.Running))
@@ -331,10 +331,10 @@ class TaskScopeTest {
 
         @Test
         fun isActive_falseWhenJobCancelledViaHandleBeforeCompletionCallback() = runTest {
-            val (scope, started) = startLongSkipIfActiveJob()
+            val [scope, started] = startLongSkipIfActiveJob()
             expectThat(scope.isActive(testKey)).isTrue()
             started.handle.cancel()
-            // Completion has not been drained, so the cancelled Job is still registered.
+            // Completion has not been drained, so the canceled Job is still registered.
             expectThat(scope.isActive(testKey)).isFalse()
 
             val relaunched = scope.launch(testKey, TaskPolicy.SkipIfActive) {
@@ -347,7 +347,11 @@ class TaskScopeTest {
         @Test
         fun taskState_requiresDefaultTaskScope() {
             val unsupportedScope = object : TaskScope {
-                override fun launch(key: TaskKey, policy: TaskPolicy, block: suspend CoroutineScope.() -> Unit): TaskLaunchResult = TaskLaunchResult.Skipped
+                override fun launch(
+                    key: TaskKey,
+                    policy: TaskPolicy,
+                    block: suspend CoroutineScope.() -> Unit,
+                ): TaskLaunchResult = TaskLaunchResult.Skipped
 
                 override fun cancel(key: TaskKey) = Unit
 
@@ -381,13 +385,13 @@ class TaskScopeTest {
             expectThat(first).isEqualTo(same)
             expectThat(first.hashCode()).isEqualTo(same.hashCode())
             expectThat(first.toString()).isEqualTo("feature.action")
-            expectThat(first.equals(other)).isFalse()
+            expectThat(first == other).isFalse()
             expectThat(first.equals("feature.action")).isFalse()
         }
 
         @Test
         fun taskHandle_exposesJobLifecycle() = runTest {
-            val (_, started) = startLongSkipIfActiveJob()
+            val [_, started] = startLongSkipIfActiveJob()
             expectThat(started.handle.isActive).isTrue()
             started.handle.cancel()
             runCurrent()

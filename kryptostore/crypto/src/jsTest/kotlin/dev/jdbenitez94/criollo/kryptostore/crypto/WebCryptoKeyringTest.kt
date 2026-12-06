@@ -96,7 +96,11 @@ class WebCryptoKeyringTest {
         CryptoBindings.install()
     }
 
-    private suspend fun rotate(appId: String, periodMs: Double, nowMillis: Double): Boolean = CryptoBindings.rotateIfNeeded(appId, periodMs, nowMillis).await().toString()
+    private suspend fun rotate(
+        appId: String,
+        periodMs: Double,
+        nowMillis: Double,
+    ): Boolean = CryptoBindings.rotateIfNeeded(appId, periodMs, nowMillis).await().toString()
         .equals("true", ignoreCase = true)
 
     private suspend fun encrypt(appId: String, plain: ByteArray): ByteArray {

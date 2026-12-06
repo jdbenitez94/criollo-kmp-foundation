@@ -57,7 +57,11 @@ public fun <R> StoreLocator.resolve(onFile: (producePath: () -> Path) -> R, onNa
 /**
  * Same as [resolve] with an explicit [usesFileStorage] override (tests / tooling).
  */
-public fun <R> StoreLocator.resolve(usesFileStorage: Boolean, onFile: (producePath: () -> Path) -> R, onNamed: (name: String) -> R): R = if (this is StoreLocator.Platform) {
+public fun <R> StoreLocator.resolve(
+    usesFileStorage: Boolean,
+    onFile: (producePath: () -> Path) -> R,
+    onNamed: (name: String) -> R,
+): R = if (this is StoreLocator.Platform) {
     if (usesFileStorage) onFile(producePath) else onNamed(name)
 } else if (this is StoreLocator.File) {
     onFile(producePath)

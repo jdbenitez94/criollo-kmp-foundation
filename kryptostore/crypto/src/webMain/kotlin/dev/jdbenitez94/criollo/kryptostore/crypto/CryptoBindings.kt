@@ -11,11 +11,23 @@ internal expect object CryptoBindings {
 
     public fun ensureKeyring(appId: String): Promise<JsAny?>
 
-    public fun encrypt(appId: String, plaintextBase64: String, associatedDataBase64: String?): Promise<JsAny?>
+    public fun encrypt(
+        appId: String,
+        plaintextBase64: String,
+        associatedDataBase64: String?,
+    ): Promise<JsAny?>
 
-    public fun decrypt(appId: String, ciphertextBase64: String, associatedDataBase64: String?): Promise<JsAny?>
+    public fun decrypt(
+        appId: String,
+        ciphertextBase64: String,
+        associatedDataBase64: String?,
+    ): Promise<JsAny?>
 
-    public fun rotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?>
+    public fun rotateIfNeeded(
+        appId: String,
+        periodMs: Double,
+        nowMillis: Double,
+    ): Promise<JsAny?>
 
     public fun commitRotationStamp(appId: String): Promise<JsAny?>
 

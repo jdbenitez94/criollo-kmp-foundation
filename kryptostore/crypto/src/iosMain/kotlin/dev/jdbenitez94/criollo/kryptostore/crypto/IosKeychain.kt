@@ -85,7 +85,12 @@ internal class IosKeychain(private val service: String) {
         }
     }
 
-    private fun query(account: String, returnData: Boolean, includeValue: NSData?, forAdd: Boolean): CFDictionaryRef? {
+    private fun query(
+        account: String,
+        returnData: Boolean,
+        includeValue: NSData?,
+        forAdd: Boolean,
+    ): CFDictionaryRef? {
         val capacity = BASE_ENTRIES +
             (if (returnData) 1 else 0) +
             (if (includeValue != null) 1 else 0) +

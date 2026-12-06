@@ -453,7 +453,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -505,7 +510,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.ERR_SEC_DUPLICATE_ITEM
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -695,7 +705,12 @@ class JvmCryptoCoverageTest {
                     return MacOsKeychainMasterKeyStore.NO_ERR
                 }
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -756,7 +771,12 @@ class JvmCryptoCoverageTest {
                     return MacOsKeychainMasterKeyStore.NO_ERR
                 }
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = error("should not update")
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = error("should not update")
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -808,7 +828,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -857,7 +882,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -904,7 +934,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -950,7 +985,12 @@ class JvmCryptoCoverageTest {
                     itemRef: PointerByReference?,
                 ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
@@ -1039,7 +1079,12 @@ class JvmCryptoCoverageTest {
                     return MacOsKeychainMasterKeyStore.NO_ERR
                 }
 
-                override fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int = MacOsKeychainMasterKeyStore.NO_ERR
+                override fun secKeychainItemModifyAttributesAndData(
+                    itemRef: Pointer?,
+                    attrList: Pointer?,
+                    length: Int,
+                    data: ByteArray,
+                ): Int = MacOsKeychainMasterKeyStore.NO_ERR
 
                 override fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int = MacOsKeychainMasterKeyStore.NO_ERR
 

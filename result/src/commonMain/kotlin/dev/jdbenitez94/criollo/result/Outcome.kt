@@ -38,7 +38,7 @@ public fun <T> Flow<T>.asOutcome(): Flow<Outcome<T>> = map<T, Outcome<T>> { Outc
  *
  * [CancellationException] is rethrown so structured concurrency is preserved.
  */
-public fun <T> kotlin.Result<T>.toOutcome(): Outcome<T> {
+public fun <T> Result<T>.toOutcome(): Outcome<T> {
     exceptionOrNull()?.rethrowIfCancellation()
     return fold(
         onSuccess = { Outcome.Success(it) },

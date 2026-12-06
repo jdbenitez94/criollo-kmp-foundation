@@ -64,7 +64,13 @@ internal fun SharedPreferences.editCommit(block: SharedPreferences.Editor.() -> 
     check(editor.commit()) { "SharedPreferences commit failed for KryptoStore keyset metadata" }
 }
 
-internal fun loadOrCreateKeyset(context: Context, preferenceFile: String, keysetName: String, masterAead: Aead, associatedData: ByteArray): KeysetHandle {
+internal fun loadOrCreateKeyset(
+    context: Context,
+    preferenceFile: String,
+    keysetName: String,
+    masterAead: Aead,
+    associatedData: ByteArray,
+): KeysetHandle {
     val prefs = context.getSharedPreferences(preferenceFile, Context.MODE_PRIVATE)
     val encryptedKeysetHex = prefs.getString(keysetName, null)
     return if (encryptedKeysetHex != null) {

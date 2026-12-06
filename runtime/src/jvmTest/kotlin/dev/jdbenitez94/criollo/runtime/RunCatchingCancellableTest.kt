@@ -249,6 +249,7 @@ class RetryPolicyTest {
     }
 
     @Test
+    @Suppress("KotlinConstantConditions")
     fun equals_sameInstance() {
         val policy = RetryPolicy()
         expectThat(policy == policy).isTrue()

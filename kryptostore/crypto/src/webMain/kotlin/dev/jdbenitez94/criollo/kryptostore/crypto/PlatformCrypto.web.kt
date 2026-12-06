@@ -72,11 +72,17 @@ private class WebCryptoKeyRotator(
 
 internal actual fun randomPlatformAesKey(): ByteArray = error("Raw WebCrypto key export is disabled for web targets.")
 
-internal actual suspend fun aesGcmEncrypt(key: ByteArray, plaintext: ByteArray, associatedData: ByteArray?): ByteArray =
-    error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
+internal actual suspend fun aesGcmEncrypt(
+    key: ByteArray,
+    plaintext: ByteArray,
+    associatedData: ByteArray?,
+): ByteArray = error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
 
-internal actual suspend fun aesGcmDecrypt(key: ByteArray, ciphertext: ByteArray, associatedData: ByteArray?): ByteArray =
-    error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
+internal actual suspend fun aesGcmDecrypt(
+    key: ByteArray,
+    ciphertext: ByteArray,
+    associatedData: ByteArray?,
+): ByteArray = error("Raw-key AES-GCM is disabled for web targets. Use WebCryptoCipher.")
 
 private suspend fun ensureWebCryptoKeyring(appId: String) {
     require(appId.isNotBlank()) { "WebCrypto appId cannot be blank." }
@@ -93,7 +99,11 @@ private suspend fun deleteInactiveWebCryptoKeys(appId: String) {
         .forEach { keyId -> CryptoBindings.deleteKey(appId, keyId).await() }
 }
 
-private fun validateWebCryptoInput(appId: String, payloadBase64: String, associatedDataBase64: String?) {
+private fun validateWebCryptoInput(
+    appId: String,
+    payloadBase64: String,
+    associatedDataBase64: String?,
+) {
     require(appId.isNotBlank()) { "WebCrypto appId cannot be blank." }
     require(payloadBase64.all(Char::isAscii)) { "WebCrypto payload must be Base64 ASCII." }
     require(associatedDataBase64 == null || associatedDataBase64.all(Char::isAscii)) {

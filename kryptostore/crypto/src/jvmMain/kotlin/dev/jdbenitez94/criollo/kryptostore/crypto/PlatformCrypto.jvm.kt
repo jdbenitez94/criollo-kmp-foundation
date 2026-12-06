@@ -46,7 +46,12 @@ internal fun createJvmTinkStack(appId: String, rotationConfig: KeyRotationConfig
     )
 }
 
-private fun loadOrCreateJvmKeyset(keysetFile: File, rotationFile: File, masterAead: Aead, associatedData: ByteArray): KeysetHandle {
+private fun loadOrCreateJvmKeyset(
+    keysetFile: File,
+    rotationFile: File,
+    masterAead: Aead,
+    associatedData: ByteArray,
+): KeysetHandle {
     if (keysetFile.exists() && keysetFile.length() > 0) {
         val serialized = keysetFile.readBytes()
         return TinkProtoKeysetFormat.parseEncryptedKeyset(serialized, masterAead, associatedData)
@@ -114,7 +119,11 @@ private fun readJvmRotationState(rotationFile: File): JvmRotationState {
     return parseJvmRotationFileText(rotationFile.readText())
 }
 
-private fun writeJvmRotationStamp(rotationFile: File, lastRotationMs: Long, reencryptPendingMs: Long) {
+private fun writeJvmRotationStamp(
+    rotationFile: File,
+    lastRotationMs: Long,
+    reencryptPendingMs: Long,
+) {
     writeTextAtomically(rotationFile, formatJvmRotationFileText(lastRotationMs, reencryptPendingMs))
 }
 

@@ -8,7 +8,12 @@ import org.w3c.dom.HTMLElement
 import org.w3c.dom.HTMLMetaElement
 
 @Composable
-public actual fun PlatformSystemBarStyle(darkTheme: Boolean, backgroundColor: Color, webDarkThemeClass: String?, webLightThemeClass: String?) {
+public actual fun PlatformSystemBarStyle(
+    darkTheme: Boolean,
+    backgroundColor: Color,
+    webDarkThemeClass: String?,
+    webLightThemeClass: String?,
+) {
     LaunchedEffect(darkTheme, backgroundColor, webDarkThemeClass, webLightThemeClass) {
         (document.documentElement as? HTMLElement)?.let { root ->
             if (webDarkThemeClass != null) {

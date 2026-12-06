@@ -146,7 +146,11 @@ internal actual fun randomPlatformAesKey(): ByteArray = ByteArray(32).also { byt
 private suspend fun decodeAesKey(key: ByteArray): AES.GCM.Key = CryptographyProvider.Default.get(AES.GCM).keyDecoder()
     .decodeFromByteArray(AES.Key.Format.RAW, key)
 
-internal actual suspend fun aesGcmEncrypt(key: ByteArray, plaintext: ByteArray, associatedData: ByteArray?): ByteArray {
+internal actual suspend fun aesGcmEncrypt(
+    key: ByteArray,
+    plaintext: ByteArray,
+    associatedData: ByteArray?,
+): ByteArray {
     val cipher = decodeAesKey(key).cipher()
     return cipher.encrypt(
         plaintext = plaintext,
@@ -154,7 +158,11 @@ internal actual suspend fun aesGcmEncrypt(key: ByteArray, plaintext: ByteArray, 
     )
 }
 
-internal actual suspend fun aesGcmDecrypt(key: ByteArray, ciphertext: ByteArray, associatedData: ByteArray?): ByteArray {
+internal actual suspend fun aesGcmDecrypt(
+    key: ByteArray,
+    ciphertext: ByteArray,
+    associatedData: ByteArray?,
+): ByteArray {
     val cipher = decodeAesKey(key).cipher()
     return cipher.decrypt(
         ciphertext = ciphertext,

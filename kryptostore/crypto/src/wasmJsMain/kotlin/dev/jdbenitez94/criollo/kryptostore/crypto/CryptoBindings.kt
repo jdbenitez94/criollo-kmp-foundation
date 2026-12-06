@@ -16,13 +16,25 @@ private external fun jsInstall()
 private external fun jsEnsureKeyring(appId: String): Promise<JsAny?>
 
 @JsFun("(appId, plaintext, aad) => globalThis.__kryptostore_crypto.encrypt(appId, plaintext, aad)")
-private external fun jsEncrypt(appId: String, plaintextBase64: String, associatedDataBase64: String?): Promise<JsAny?>
+private external fun jsEncrypt(
+    appId: String,
+    plaintextBase64: String,
+    associatedDataBase64: String?,
+): Promise<JsAny?>
 
 @JsFun("(appId, ciphertext, aad) => globalThis.__kryptostore_crypto.decrypt(appId, ciphertext, aad)")
-private external fun jsDecrypt(appId: String, ciphertextBase64: String, associatedDataBase64: String?): Promise<JsAny?>
+private external fun jsDecrypt(
+    appId: String,
+    ciphertextBase64: String,
+    associatedDataBase64: String?,
+): Promise<JsAny?>
 
 @JsFun("(appId, period, now) => globalThis.__kryptostore_crypto.rotateIfNeeded(appId, period, now)")
-private external fun jsRotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?>
+private external fun jsRotateIfNeeded(
+    appId: String,
+    periodMs: Double,
+    nowMillis: Double,
+): Promise<JsAny?>
 
 @JsFun("(appId) => globalThis.__kryptostore_crypto.commitRotationStamp(appId)")
 private external fun jsCommitRotationStamp(appId: String): Promise<JsAny?>
@@ -56,17 +68,29 @@ internal actual object CryptoBindings {
         return jsEnsureKeyring(appId)
     }
 
-    public actual fun encrypt(appId: String, plaintextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
+    public actual fun encrypt(
+        appId: String,
+        plaintextBase64: String,
+        associatedDataBase64: String?,
+    ): Promise<JsAny?> {
         ensureInitialized()
         return jsEncrypt(appId, plaintextBase64, associatedDataBase64)
     }
 
-    public actual fun decrypt(appId: String, ciphertextBase64: String, associatedDataBase64: String?): Promise<JsAny?> {
+    public actual fun decrypt(
+        appId: String,
+        ciphertextBase64: String,
+        associatedDataBase64: String?,
+    ): Promise<JsAny?> {
         ensureInitialized()
         return jsDecrypt(appId, ciphertextBase64, associatedDataBase64)
     }
 
-    public actual fun rotateIfNeeded(appId: String, periodMs: Double, nowMillis: Double): Promise<JsAny?> {
+    public actual fun rotateIfNeeded(
+        appId: String,
+        periodMs: Double,
+        nowMillis: Double,
+    ): Promise<JsAny?> {
         ensureInitialized()
         return jsRotateIfNeeded(appId, periodMs, nowMillis)
     }

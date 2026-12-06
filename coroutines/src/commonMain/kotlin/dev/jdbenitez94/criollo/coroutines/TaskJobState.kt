@@ -25,7 +25,7 @@ public fun TaskScope.taskState(key: TaskKey): StateFlow<TaskJobState> {
 }
 
 internal interface StatefulTaskScope : TaskScope {
-    public fun taskState(key: TaskKey): StateFlow<TaskJobState>
+    fun taskState(key: TaskKey): StateFlow<TaskJobState>
 }
 
 /**
@@ -43,11 +43,15 @@ internal class DefaultTaskScope(private val parentScope: CoroutineScope) : State
     private val jobs = mutableMapOf<TaskKey, Job>()
     private val jobStates = mutableMapOf<TaskKey, MutableStateFlow<TaskJobState>>()
 
-    public override fun taskState(key: TaskKey): StateFlow<TaskJobState> = lock.withLock {
+    override fun taskState(key: TaskKey): StateFlow<TaskJobState> = lock.withLock {
         jobStates.getOrPut(key) { MutableStateFlow(TaskJobState.Idle) }.asStateFlow()
     }
 
-    public override fun launch(key: TaskKey, policy: TaskPolicy, block: suspend CoroutineScope.() -> Unit): TaskLaunchResult {
+    override fun launch(
+        key: TaskKey,
+        policy: TaskPolicy,
+        block: suspend CoroutineScope.() -> Unit,
+    ): TaskLaunchResult {
         val started = lock.withLock {
             val activeJob = jobs[key]
             if (activeJob != null && activeJob.isActive) {
@@ -85,14 +89,14 @@ internal class DefaultTaskScope(private val parentScope: CoroutineScope) : State
         }
     }
 
-    public override fun cancel(key: TaskKey) {
+    override fun cancel(key: TaskKey) {
         lock.withLock {
             jobs.remove(key)?.cancel()
             jobStates[key]?.value = TaskJobState.Idle
         }
     }
 
-    public override fun cancelAll() {
+    override fun cancelAll() {
         lock.withLock {
             jobs.values.forEach { it.cancel() }
             jobs.clear()
@@ -100,7 +104,7 @@ internal class DefaultTaskScope(private val parentScope: CoroutineScope) : State
         }
     }
 
-    public override fun isActive(key: TaskKey): Boolean = lock.withLock {
+    override fun isActive(key: TaskKey): Boolean = lock.withLock {
         val job = jobs[key]
         job != null && job.isActive
     }

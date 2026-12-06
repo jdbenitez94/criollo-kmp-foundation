@@ -6,8 +6,11 @@ import com.google.crypto.tink.TinkProtoKeysetFormat
 import com.google.crypto.tink.aead.PredefinedAeadParameters
 
 /** Returns true when rotation is not due yet (period still active). */
-internal fun isWithinRotationPeriod(lastRotationEpochMs: Long, nowEpochMs: Long, rotationPeriodMs: Long): Boolean =
-    lastRotationEpochMs != 0L && (nowEpochMs - lastRotationEpochMs) <= rotationPeriodMs
+internal fun isWithinRotationPeriod(
+    lastRotationEpochMs: Long,
+    nowEpochMs: Long,
+    rotationPeriodMs: Long,
+): Boolean = lastRotationEpochMs != 0L && (nowEpochMs - lastRotationEpochMs) <= rotationPeriodMs
 
 /** True when no rotation stamp exists yet (record stamp without rotating). */
 internal fun isUnsetRotationStamp(lastRotationEpochMs: Long): Boolean = lastRotationEpochMs == 0L

@@ -103,7 +103,11 @@ public class RetryPolicy(
  * Attempt indices passed to [block] are 1-based (`1` = first try).
  * [CancellationException] is never retried.
  */
-public suspend fun <T> retryWithBackoff(policy: RetryPolicy = RetryPolicy.DEFAULT, random: Random = Random.Default, block: suspend (attempt: Int) -> T): T {
+public suspend fun <T> retryWithBackoff(
+    policy: RetryPolicy = RetryPolicy.DEFAULT,
+    random: Random = Random.Default,
+    block: suspend (attempt: Int) -> T,
+): T {
     var attempt = 1
     var currentBackoff = policy.initialBackoff
 
@@ -124,7 +128,11 @@ public suspend fun <T> retryWithBackoff(policy: RetryPolicy = RetryPolicy.DEFAUL
     }
 }
 
-internal fun backoffWithJitter(backoff: Duration, jitterFactor: Double, random: Random): Duration {
+internal fun backoffWithJitter(
+    backoff: Duration,
+    jitterFactor: Double,
+    random: Random,
+): Duration {
     if (jitterFactor == 0.0) return backoff
     val baseMs = backoff.inWholeMilliseconds.coerceAtLeast(0L)
     val jitterMs = (baseMs * jitterFactor).roundToLong().coerceAtLeast(1L)

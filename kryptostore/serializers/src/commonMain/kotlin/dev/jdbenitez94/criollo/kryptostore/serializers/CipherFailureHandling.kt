@@ -17,7 +17,12 @@ internal const val ENCRYPTION_ENVELOPE_VERSION = 1
  * [CancellationException] always propagates so a cancelled read cannot be
  * misreported as [CorruptionException] and trigger quarantine.
  */
-internal suspend fun decryptWithAssociatedDataFallback(cipher: Cipher, ciphertext: ByteArray, associatedData: ByteArray, legacyAssociatedData: ByteArray? = null): ByteArray {
+internal suspend fun decryptWithAssociatedDataFallback(
+    cipher: Cipher,
+    ciphertext: ByteArray,
+    associatedData: ByteArray,
+    legacyAssociatedData: ByteArray? = null,
+): ByteArray {
     var lastError: Throwable? = null
     for (aad in associatedDataCandidates(associatedData, legacyAssociatedData)) {
         try {

@@ -69,7 +69,11 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
         write(account, value, overwriteIfExists = true)
     }
 
-    private fun write(account: String, value: ByteArray, overwriteIfExists: Boolean) {
+    private fun write(
+        account: String,
+        value: ByteArray,
+        overwriteIfExists: Boolean,
+    ) {
         val itemRef = PointerByReference()
         val findStatus = find(account, IntByReference(), PointerByReference(), itemRef)
         val existing = itemRef.value
@@ -99,7 +103,12 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
         if (status != ERR_SEC_DUPLICATE_ITEM) checkStatus(status, "add")
     }
 
-    private fun find(account: String, passwordLength: IntByReference, passwordData: PointerByReference, itemRef: PointerByReference): Int {
+    private fun find(
+        account: String,
+        passwordLength: IntByReference,
+        passwordData: PointerByReference,
+        itemRef: PointerByReference,
+    ): Int {
         val service = SERVICE.encodeToByteArray()
         val accountBytes = account.encodeToByteArray()
         return security.secKeychainFindGenericPassword(
@@ -157,7 +166,12 @@ internal interface SecurityLibrary : Library {
         itemRef: PointerByReference?,
     ): Int
 
-    public fun secKeychainItemModifyAttributesAndData(itemRef: Pointer?, attrList: Pointer?, length: Int, data: ByteArray): Int
+    public fun secKeychainItemModifyAttributesAndData(
+        itemRef: Pointer?,
+        attrList: Pointer?,
+        length: Int,
+        data: ByteArray,
+    ): Int
 
     public fun secKeychainItemFreeContent(attrList: Pointer?, data: Pointer?): Int
 

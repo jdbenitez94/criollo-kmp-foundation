@@ -16,7 +16,11 @@ public interface TaskScope {
     /**
      * Starts [block] under [key] using [policy], or skips/replaces an existing active job.
      */
-    public fun launch(key: TaskKey, policy: TaskPolicy = TaskPolicy.SkipIfActive, block: suspend CoroutineScope.() -> Unit): TaskLaunchResult
+    public fun launch(
+        key: TaskKey,
+        policy: TaskPolicy = TaskPolicy.SkipIfActive,
+        block: suspend CoroutineScope.() -> Unit,
+    ): TaskLaunchResult
 
     /** Cancels the active job for [key], if any, and marks it Idle. */
     public fun cancel(key: TaskKey)
@@ -31,7 +35,11 @@ public interface TaskScope {
 /** Creates a [TaskScope] bound to [coroutineScope]. */
 public fun TaskScope(coroutineScope: CoroutineScope): TaskScope = DefaultTaskScope(coroutineScope)
 
-internal fun removeJobIfCurrent(jobs: MutableMap<TaskKey, Job>, key: TaskKey, completedJob: Job) {
+internal fun removeJobIfCurrent(
+    jobs: MutableMap<TaskKey, Job>,
+    key: TaskKey,
+    completedJob: Job,
+) {
     if (jobs[key] === completedJob) {
         jobs.remove(key)
     }
