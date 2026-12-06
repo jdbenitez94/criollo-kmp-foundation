@@ -1,9 +1,11 @@
 package dev.jdbenitez94.criollo.kryptostore.crypto
 
 import com.google.crypto.tink.Aead
+import com.google.crypto.tink.BinaryKeysetReader
+import com.google.crypto.tink.BinaryKeysetWriter
 import com.google.crypto.tink.KeysetHandle
-import com.google.crypto.tink.TinkProtoKeysetFormat
 import com.google.crypto.tink.aead.PredefinedAeadParameters
+import java.io.ByteArrayOutputStream
 
 /** Returns true when rotation is not due yet (period still active). */
 internal fun isWithinRotationPeriod(
@@ -68,4 +70,10 @@ internal fun KeysetHandle.withRotatedAes256GcmPrimary(): KeysetHandle {
 }
 
 internal fun KeysetHandle.serializeEncryptedKeyset(masterAead: Aead, associatedData: ByteArray): ByteArray =
-    TinkProtoKeysetFormat.serializeEncryptedKeyset(this, masterAead, associatedData)
+    ByteArrayOutputStream().use { out ->
+        writeWithAssociatedData(BinaryKeysetWriter.withOutputStream(out), masterAead, associatedData)
+        out.toByteArray()
+    }
+
+internal fun ByteArray.parseEncryptedKeyset(masterAead: Aead, associatedData: ByteArray): KeysetHandle =
+    KeysetHandle.readWithAssociatedData(BinaryKeysetReader.withBytes(this), masterAead, associatedData)

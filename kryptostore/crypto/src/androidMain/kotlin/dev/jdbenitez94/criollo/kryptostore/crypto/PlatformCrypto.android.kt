@@ -75,7 +75,7 @@ internal fun loadOrCreateKeyset(
     val encryptedKeysetHex = prefs.getString(keysetName, null)
     return if (encryptedKeysetHex != null) {
         val serialized = Hex.decode(encryptedKeysetHex)
-        TinkProtoKeysetFormat.parseEncryptedKeyset(serialized, masterAead, associatedData)
+        serialized.parseEncryptedKeyset(masterAead, associatedData)
     } else {
         val newHandle = KeysetHandle.newBuilder()
         .addEntry(
@@ -84,7 +84,7 @@ internal fun loadOrCreateKeyset(
                 .makePrimary(),
         )
         .build()
-        val encryptedKeyset = TinkProtoKeysetFormat.serializeEncryptedKeyset(newHandle, masterAead, associatedData)
+        val encryptedKeyset = newHandle.serializeEncryptedKeyset(masterAead, associatedData)
         prefs.editCommit { putString(keysetName, Hex.encode(encryptedKeyset)) }
         val now = Clock.System.now().toEpochMilliseconds()
         context.getSharedPreferences("$preferenceFile.rotation", Context.MODE_PRIVATE).editCommit {

@@ -52,7 +52,7 @@ private fun loadOrCreateJvmKeyset(
 ): KeysetHandle {
     if (keysetFile.exists() && keysetFile.length() > 0) {
         val serialized = keysetFile.readBytes()
-        return TinkProtoKeysetFormat.parseEncryptedKeyset(serialized, masterAead, associatedData)
+        return serialized.parseEncryptedKeyset(masterAead, associatedData)
     }
     val newHandle = KeysetHandle.newBuilder()
         .addEntry(
@@ -61,7 +61,7 @@ private fun loadOrCreateJvmKeyset(
                 .makePrimary(),
         )
         .build()
-    val encrypted = TinkProtoKeysetFormat.serializeEncryptedKeyset(newHandle, masterAead, associatedData)
+    val encrypted = newHandle.serializeEncryptedKeyset(masterAead, associatedData)
     writeBytesAtomically(keysetFile, encrypted)
     // Stamp creation time so the first initialize() does not treat "never rotated" as overdue.
     val now = Clock.System.now().toEpochMilliseconds()
