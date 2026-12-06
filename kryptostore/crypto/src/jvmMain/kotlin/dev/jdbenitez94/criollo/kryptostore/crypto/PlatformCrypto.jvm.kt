@@ -2,9 +2,9 @@ package dev.jdbenitez94.criollo.kryptostore.crypto
 
 import com.google.crypto.tink.Aead
 import com.google.crypto.tink.KeysetHandle
-import com.google.crypto.tink.TinkProtoKeysetFormat
 import com.google.crypto.tink.aead.AeadConfig
 import com.google.crypto.tink.aead.PredefinedAeadParameters
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import java.io.File
 import java.nio.file.Files
@@ -12,7 +12,11 @@ import java.nio.file.attribute.PosixFilePermission
 import java.util.EnumSet
 import kotlin.time.Clock
 
-internal fun createJvmTinkStack(appId: String, rotationConfig: KeyRotationConfig = KeyRotationConfig.DEFAULT): PlatformCryptoStack {
+internal fun createJvmTinkStack(
+    appId: String,
+    rotationConfig: KeyRotationConfig = KeyRotationConfig.DEFAULT,
+    dispatcher: CoroutineDispatcher = Dispatchers.Default,
+): PlatformCryptoStack {
     AeadConfig.register()
     val baseDir = File(System.getProperty("user.home"), ".kryptostore/$appId").apply {
         mkdirs()
@@ -26,7 +30,7 @@ internal fun createJvmTinkStack(appId: String, rotationConfig: KeyRotationConfig
 
     val keysetHandle = loadOrCreateJvmKeyset(keysetFile, rotationFile, masterAead, associatedData)
     val aeadProvider = TinkAeadProvider(keysetHandle)
-    val cipher = TinkCipher(aeadProvider, Dispatchers.Default)
+    val cipher = TinkCipher(aeadProvider, dispatcher)
     val keyRotator = JvmTimeBasedKeyRotator(
         keysetHandle = keysetHandle,
         aeadProvider = aeadProvider,

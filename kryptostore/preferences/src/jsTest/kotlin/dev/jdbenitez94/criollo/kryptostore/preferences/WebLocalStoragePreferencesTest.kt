@@ -15,7 +15,6 @@ import dev.jdbenitez94.criollo.kryptostore.serializers.EncryptedStoreOptions as 
 import dev.jdbenitez94.criollo.kryptostore.serializers.StoreLocator as WebPrefsLocator
 
 /** REQ-STO-03, REQ-STO-04 — web preferences via localStorage. */
-@OptIn(ExperimentalTime::class)
 class WebLocalStoragePreferencesTest {
     @Test
     fun plainPrefs_namedLocator_persistsAcrossRecreate() = runTest {
