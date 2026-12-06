@@ -16,16 +16,16 @@ All documentation in `docs/` follows the **Diátaxis** taxonomy and Obsidian-com
 
 ## Directory Taxonomy
 
-| Directory | Purpose |
-| :--- | :--- |
-| `adr/` | Architecture Decision Records (`0001-kebab-case.md`, 1 Mermaid diagram each) |
-| `rfc/` | Request for Comments (`0001-kebab-case.md`) |
-| `architecture/` | System design, module graphs, testing architecture, repository tree |
-| `features/` | Deep dives into each module's public API and invariants |
-| `guides/` | Task-oriented how-to guides (Quick Start, JS/Wasm, Publishing, Contributing) |
-| `reference/` | Artifact tables, Dokka API links, and specifications |
-| `canvas/` | Spatial JSON Canvas 1.0 maps (`.canvas`) |
-| `standards/` | Documentation and formatting standards |
+| Directory       | Purpose                                                                      |
+|:----------------|:-----------------------------------------------------------------------------|
+| `adr/`          | Architecture Decision Records (`0001-kebab-case.md`, 1 Mermaid diagram each) |
+| `rfc/`          | Request for Comments (`0001-kebab-case.md`)                                  |
+| `architecture/` | System design, module graphs, testing architecture, repository tree          |
+| `features/`     | Deep dives into each module's public API and invariants                      |
+| `guides/`       | Task-oriented how-to guides (Quick Start, JS/Wasm, Publishing, Contributing) |
+| `reference/`    | Artifact tables, Dokka API links, and specifications                         |
+| `canvas/`       | Spatial JSON Canvas 1.0 maps (`.canvas`)                                     |
+| `standards/`    | Documentation and formatting standards                                       |
 
 ## YAML Frontmatter
 

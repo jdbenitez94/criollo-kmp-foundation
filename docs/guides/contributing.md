@@ -80,24 +80,24 @@ If you modify any public API:
 After each push to `main`, [`sync-dev-to-main.yml`](../../.github/workflows/sync-dev-to-main.yml)
 force-aligns `origin/dev` to the same commit. It uses deploy key **`dev-tip-sync`** (write access to
 this repo only) stored as `DEV_SYNC_SSH_KEY`, with **ruleset Deploy Key bypass** so protected `dev`
-can be updated. The key must not be reused elsewhere; rotate by revoking the deploy key on GitHub,
+can be updated. The key must not be reused elsewhere; rotate by revoking the deployment key on GitHub,
 adding a new key pair, and updating the secret. Long-term direction is a dedicated GitHub App
-instead of a deploy key.
+instead of a deployment key.
 
 ## Commit Conventions
 
 All commits must follow **Conventional Commits** with imperative, present-tense verbs and no `Co-authored-by` trailers:
 
-| Type | When to use |
-| :--- | :--- |
-| `feat(scope): ...` | New public API or capability |
-| `fix(scope): ...` | Bug fix |
+| Type                    | When to use                                 |
+|:------------------------|:--------------------------------------------|
+| `feat(scope): ...`      | New public API or capability                |
+| `fix(scope): ...`       | Bug fix                                     |
 | `refactor(scope)!: ...` | Breaking or non-functional code restructure |
-| `docs: ...` | Documentation or Obsidian vault updates |
-| `test(scope): ...` | Test additions or coverage improvements |
-| `build(scope): ...` | Gradle, build-logic, or dependency updates |
-| `ci: ...` | GitHub Actions workflows |
-| `chore(scope): ...` | Maintenance tasks |
+| `docs: ...`             | Documentation or Obsidian vault updates     |
+| `test(scope): ...`      | Test additions or coverage improvements     |
+| `build(scope): ...`     | Gradle, build-logic, or dependency updates  |
+| `ci: ...`               | GitHub Actions workflows                    |
+| `chore(scope): ...`     | Maintenance tasks                           |
 
 Keep the subject line under **100 characters**.
 
