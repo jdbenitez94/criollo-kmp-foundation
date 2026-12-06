@@ -69,11 +69,13 @@ internal fun KeysetHandle.withRotatedAes256GcmPrimary(): KeysetHandle {
     return KeysetHandle.newBuilder(this).addEntry(newEntry).build()
 }
 
+@Suppress("DEPRECATION") // Tink 1.16+ deprecates both TinkProtoKeysetFormat and KeysetHandle.*WithAssociatedData.
 internal fun KeysetHandle.serializeEncryptedKeyset(masterAead: Aead, associatedData: ByteArray): ByteArray =
     ByteArrayOutputStream().use { out ->
         writeWithAssociatedData(BinaryKeysetWriter.withOutputStream(out), masterAead, associatedData)
         out.toByteArray()
     }
 
+@Suppress("DEPRECATION") // Tink 1.16+ deprecates both TinkProtoKeysetFormat and KeysetHandle.*WithAssociatedData.
 internal fun ByteArray.parseEncryptedKeyset(masterAead: Aead, associatedData: ByteArray): KeysetHandle =
     KeysetHandle.readWithAssociatedData(BinaryKeysetReader.withBytes(this), masterAead, associatedData)
