@@ -58,7 +58,9 @@ private open class IndexedDbReadScope<T : Any>(private val serializer: OkioSeria
     override fun close() = Unit
 }
 
-private class IndexedDbWriteScope<T : Any>(private val serializer: OkioSerializer<T>, private val name: String) : IndexedDbReadScope<T>(serializer, name), WriteScope<T> {
+private class IndexedDbWriteScope<T : Any>(private val serializer: OkioSerializer<T>, private val name: String) :
+    IndexedDbReadScope<T>(serializer, name),
+    WriteScope<T> {
     override suspend fun writeData(value: T) {
         validateStoreName(name)
         ensureIndexedDbHelpersInstalled()

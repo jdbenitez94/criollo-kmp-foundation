@@ -167,9 +167,11 @@ class AndroidDelegateTest {
 }
 
 private suspend fun withTempContext(block: suspend (Context) -> Unit) {
-    val files = File.createTempFile("ks-delegate", null).apply {
-        delete()
-        mkdirs()
+    val files = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        File.createTempFile("ks-delegate", null).apply {
+            delete()
+            mkdirs()
+        }
     }
     try {
         val ctx = object : ContextWrapper(null) {

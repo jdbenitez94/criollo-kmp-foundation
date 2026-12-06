@@ -83,33 +83,31 @@ public fun <T> LoadFlow<T>.asLoadable(): Flow<Loadable<T>> = map<LoadEvent<T>, L
     }
 
 /** Converts to [Outcome]; progress information is dropped. */
-public fun <T> Loadable<T>.toOutcome(): Outcome<T> =
-    when (this) {
-        is Loadable.Loading -> {
-            Outcome.Loading
-        }
-
-        is Loadable.Success -> {
-            Outcome.Success(data)
-        }
-
-        else -> {
-            Outcome.Error((this as Loadable.Error).exception)
-        }
+public fun <T> Loadable<T>.toOutcome(): Outcome<T> = when (this) {
+    is Loadable.Loading -> {
+        Outcome.Loading
     }
+
+    is Loadable.Success -> {
+        Outcome.Success(data)
+    }
+
+    else -> {
+        Outcome.Error((this as Loadable.Error).exception)
+    }
+}
 
 /** Converts to [Loadable]; [Outcome.Loading] becomes an indeterminate [Loadable.Loading]. */
-public fun <T> Outcome<T>.toLoadable(): Loadable<T> =
-    when (this) {
-        is Outcome.Loading -> {
-            Loadable.Loading()
-        }
-
-        is Outcome.Success -> {
-            Loadable.Success(data)
-        }
-
-        else -> {
-            Loadable.Error((this as Outcome.Error).exception)
-        }
+public fun <T> Outcome<T>.toLoadable(): Loadable<T> = when (this) {
+    is Outcome.Loading -> {
+        Loadable.Loading()
     }
+
+    is Outcome.Success -> {
+        Loadable.Success(data)
+    }
+
+    else -> {
+        Loadable.Error((this as Outcome.Error).exception)
+    }
+}
