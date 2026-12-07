@@ -3,7 +3,7 @@
 package dev.jdbenitez94.criollo.buildlogic
 
 object ProjectConfig {
-    const val version = "0.2.1" // x-release-please-version
+    const val version = "0.2.2" // x-release-please-version
     const val group = "dev.jdbenitez94.criollo"
 
     /** Must match `group` in `build-logic/convention/build.gradle.kts`. */
