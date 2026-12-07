@@ -22,7 +22,9 @@ object KlibModuleNaming {
                     compileTaskProvider.configure {
                         if (!supportsKlibDuplicatedUniqueNameStrategy(name)) return@configure
                         compilerOptions {
-                            freeCompilerArgs.add(KLIB_DUPLICATED_UNIQUE_NAME_STRATEGY_ARG)
+                            if (this !is KotlinJvmCompilerOptions) {
+                                freeCompilerArgs.add(KLIB_DUPLICATED_UNIQUE_NAME_STRATEGY_ARG)
+                            }
                         }
                     }
                 }
