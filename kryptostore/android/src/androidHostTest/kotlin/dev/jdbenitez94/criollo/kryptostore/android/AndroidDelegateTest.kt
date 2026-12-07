@@ -63,7 +63,7 @@ class AndroidDelegateTest {
         val threads = (1..8).map {
             Thread {
                 barrier.await()
-                delegate.getValue(FakeContext, TestProps::unused)
+                expectThat(delegate.getValue(FakeContext, TestProps::unused)).isSameInstanceAs(FakeDataStore)
             }.also(Thread::start)
         }
         threads.forEach { it.join() }

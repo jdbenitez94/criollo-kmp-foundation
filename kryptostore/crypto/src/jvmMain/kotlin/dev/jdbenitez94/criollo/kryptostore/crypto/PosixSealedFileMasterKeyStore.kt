@@ -17,7 +17,7 @@ internal class PosixSealedFileMasterKeyStore(private val appId: String) : JvmSec
     override fun readOrCreate(account: String): ByteArray {
         val baseDir = File(System.getProperty("user.home"), ".kryptostore/$appId/crypto").apply {
             mkdirs()
-            runCatching {
+            val _ = runCatching {
                 Files.setPosixFilePermissions(
                     toPath(),
                     EnumSet.of(
@@ -38,7 +38,7 @@ internal class PosixSealedFileMasterKeyStore(private val appId: String) : JvmSec
         }
         val generated = ByteArray(MASTER_KEY_BYTES).also { SecureRandom().nextBytes(it) }
         writeAtomically(keyFile, generated)
-        runCatching {
+        val _ = runCatching {
             Files.setPosixFilePermissions(
                 keyFile.toPath(),
                 EnumSet.of(

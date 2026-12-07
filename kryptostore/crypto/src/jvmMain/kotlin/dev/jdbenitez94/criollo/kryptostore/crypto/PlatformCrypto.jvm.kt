@@ -149,13 +149,13 @@ private val posixFilePermissions = EnumSet.of(
 )
 
 private fun sealPosixDirectory(directory: File) {
-    runCatching {
+    val _ = runCatching {
         Files.setPosixFilePermissions(directory.toPath(), posixDirectoryPermissions)
     }
 }
 
 private fun sealPosixFile(file: File) {
-    runCatching {
+    val _ = runCatching {
         Files.setPosixFilePermissions(file.toPath(), posixFilePermissions)
     }
 }

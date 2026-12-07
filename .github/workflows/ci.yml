@@ -390,6 +390,9 @@ jobs:
           cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
+      - name: Resolve build-logic plugins (retry transient repo failures)
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 6 help --no-daemon
+
       - name: Generate CycloneDX BOM
         # --no-parallel: CycloneDX 2.x + Gradle 9 multi-project config resolution needs an exclusive lock.
         run: ./gradlew cyclonedxBom --no-configuration-cache --no-parallel
