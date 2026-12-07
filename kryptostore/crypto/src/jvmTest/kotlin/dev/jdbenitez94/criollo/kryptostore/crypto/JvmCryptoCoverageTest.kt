@@ -338,7 +338,7 @@ class JvmCryptoCoverageTest {
             JvmCryptoTestSeams.windowsCrypt32Override = null
             // On non-Windows hosts Crypt32 is missing; on Windows this may succeed or fail closed.
             // Either way exercises the production Native.load path when no test seam is set.
-            runCatching { WindowsDpapiMasterKeyStore(appId).readOrCreate("master") }
+            val _ = runCatching { WindowsDpapiMasterKeyStore(appId).readOrCreate("master") }
         } finally {
             JvmCryptoTestSeams.windowsCrypt32Override = previous
             keyDir.deleteRecursively()

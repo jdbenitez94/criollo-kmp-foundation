@@ -63,7 +63,7 @@ internal fun quarantineCorruptFile(path: Path, fileSystem: FileSystem? = kryptos
     }
     if (!fileSystem.exists(path)) return
     val corruptPath = "${path}$CORRUPT_SUFFIX".toPath()
-    runCatching {
+    val _ = runCatching {
         if (fileSystem.exists(corruptPath)) {
             fileSystem.delete(corruptPath, mustExist = false)
         }
