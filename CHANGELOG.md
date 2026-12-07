@@ -2,7 +2,6 @@
 
 ## [0.2.3](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.2...v0.2.3) (2026-12-07)
 
-
 ### Bug Fixes
 
 * eliminate Kotlin 2.5.0 compiler warnings and harden sbom CI job ([#82](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/82)) ([042615d](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/042615d39f0ab85efd12b04f768189e6d12e6d49))
