@@ -19,10 +19,10 @@ import kotlin.properties.ReadOnlyProperty
 import kotlin.reflect.KProperty
 
 /**
- * Singleton encrypted proto [DataStore] per [fileName] (REQ-AND-01).
+ * Singleton encrypted proto [DataStore] per [fileName].
  *
  * Builds [StoreLocator.Platform] with an app-files path and [fileName] as the web store id.
- * Never constructs EncryptedFile / MasterKeys (REQ-AND-04).
+ * Never constructs EncryptedFile / MasterKeys.
  */
 public fun <T : Any> encryptedProtoDataStore(
     fileName: String,
@@ -51,7 +51,7 @@ public fun <T : Any> encryptedProtoDataStore(
 }
 
 /**
- * Singleton encrypted Preferences [DataStore] (REQ-AND-02).
+ * Singleton encrypted Preferences [DataStore].
  * File is stored as `{name}.preferences_pb`; [name] is the web/localStorage id.
  */
 public fun encryptedPreferencesDataStore(
@@ -80,7 +80,7 @@ public fun encryptedPreferencesDataStore(
 }
 
 /**
- * Singleton plain Preferences [DataStore] (REQ-AND-03).
+ * Singleton plain Preferences [DataStore].
  */
 public fun plainPreferencesDataStore(
     name: String,

@@ -24,10 +24,10 @@ import java.io.File
 import java.util.concurrent.CyclicBarrier
 import java.util.concurrent.atomic.AtomicInteger
 
-/** REQ-AND-01..04 — Context delegate singleton semantics (androidHostTest). */
+/** Context delegate singleton semantics (androidHostTest). */
 class AndroidDelegateTest {
     @Test
-    fun encryptedProtoDataStore_delegateKeysByFileName() {
+    fun `when encrypted proto data store then delegate keys by file name`() {
         val cipher = IdentityCipher()
         val delegate = encryptedProtoDataStore(
             fileName = "settings.pb",
@@ -39,7 +39,7 @@ class AndroidDelegateTest {
     }
 
     @Test
-    fun contextDataStoreSingleton_returnsSameInstance() {
+    fun `when context data store singleton then returns same instance`() {
         var creates = 0
         val delegate = ContextDataStoreSingleton("key") {
             creates++
@@ -52,7 +52,7 @@ class AndroidDelegateTest {
     }
 
     @Test
-    fun contextDataStoreSingleton_concurrentGet_createsOnce() {
+    fun `when context data store singleton concurrent get then creates once`() {
         val creates = AtomicInteger(0)
         val delegate = ContextDataStoreSingleton("concurrent-key") {
             Thread.sleep(5)
@@ -71,7 +71,7 @@ class AndroidDelegateTest {
     }
 
     @Test
-    fun encryptedPreferencesDataStore_usesPreferencesPbSuffix() {
+    fun `when encrypted preferences data store then uses preferences pb suffix`() {
         val delegate = encryptedPreferencesDataStore(
             name = "secure",
             cipher = { IdentityCipher() },
@@ -80,13 +80,13 @@ class AndroidDelegateTest {
     }
 
     @Test
-    fun plainPreferencesDataStore_usesPreferencesPbSuffix() {
+    fun `when plain preferences data store then uses preferences pb suffix`() {
         val delegate = plainPreferencesDataStore(name = "plain")
         expectThat(delegate.toString()).isEqualTo("ContextDataStoreSingleton(plain.preferences_pb)")
     }
 
     @Test
-    fun kryptostoreAndroid_initialize_enables_kryptostorePaths() {
+    fun `when kryptostore android initialize enables then kryptostore paths`() {
         val files = File.createTempFile("ks-files", null).apply {
             delete()
             mkdirs()
@@ -115,7 +115,7 @@ class AndroidDelegateTest {
     }
 
     @Test
-    fun encryptedProtoDataStore_readsAndWritesEndToEnd() = runTest {
+    fun `when encrypted proto data store then reads and writes end to end`() = runTest {
         withTempContext { ctx ->
             val delegate = encryptedProtoDataStore(
                 fileName = "enc_proto.pb",
@@ -130,7 +130,7 @@ class AndroidDelegateTest {
     }
 
     @Test
-    fun encryptedPreferencesDataStore_readsAndWritesEndToEnd() = runTest {
+    fun `when encrypted preferences data store then reads and writes end to end`() = runTest {
         withTempContext { ctx ->
             val key = stringPreferencesKey("token")
             val delegate = encryptedPreferencesDataStore(
@@ -144,7 +144,7 @@ class AndroidDelegateTest {
     }
 
     @Test
-    fun plainPreferencesDataStore_readsAndWritesEndToEnd() = runTest {
+    fun `when plain preferences data store then reads and writes end to end`() = runTest {
         withTempContext { ctx ->
             val key = stringPreferencesKey("mode")
             val delegate = plainPreferencesDataStore(name = "plain_prefs")
@@ -155,7 +155,7 @@ class AndroidDelegateTest {
     }
 
     @Test
-    fun plainProtoDataStore_readsAndWritesEndToEnd() = runTest {
+    fun `when plain proto data store then reads and writes end to end`() = runTest {
         withTempContext { ctx ->
             val delegate = plainProtoDataStore(
                 fileName = "plain_proto.pb",

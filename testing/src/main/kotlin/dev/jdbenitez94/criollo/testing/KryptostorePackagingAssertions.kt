@@ -5,7 +5,7 @@ import kotlin.test.assertTrue
 
 /**
  * Shared classpath / package smoke checks for KryptoStore packaging requirements
- * (REQ-PKG-04). Kept here so module jvmTests do not clone the same asserts.
+ *. Kept here so module jvmTests do not clone the same asserts.
  */
 public object KryptostorePackagingAssertions {
     private val forbiddenClasspathTokens = listOf(

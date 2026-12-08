@@ -7,17 +7,17 @@ CI for the Criollo KMP Foundation monorepo.
 Three layers: **gate → platform → supply**. Platform and supply jobs `needs` the gate (`build`) so
 quality fails fast before emulator/macOS/Windows/SBOM/OWASP spend.
 
-| Job | Layer | Purpose |
-| ----- | ----- | --------- |
-| `changes` | — | Path filters (`dorny/paths-filter`) for Kryptostore + `supply` paths. |
-| `build` | Gate | `qualityCheck` + `jvmLibraryTests` + `koverXmlReport`; required Codecov + Codacy coverage uploads (`fetch-depth: 0` for Codacy git path matching). Static analysis on Codacy is the GitHub App check (`Codacy Static Code Analysis`); Diff Coverage / Variation are **not** required status checks. |
-| `kryptostore-android-host-test` | Platform | `testAndroidHostTest` when `kryptostore/**` (or shared build deps) changes; waits for gate. |
-| `kryptostore-crypto-android-device-test` | Platform | Emulator Keystore when `kryptostore/crypto/**` changes; waits for gate. |
-| `kryptostore-crypto-macos-jvm-test` | Platform | `:kryptostore:crypto:jvmTest` on **macos-15**; waits for gate. |
-| `kryptostore-crypto-windows-jvm-test` | Platform | `:kryptostore:crypto:jvmTest` on **windows-2025** (DPAPI); waits for gate. |
-| `sbom` | Supply | CycloneDX BOM on push `main`/`dev`; on PRs when `supply` paths change or base is `main`. |
-| `dependency-review` | — | GitHub **Dependency Review** on PRs (`fail-on-severity: high`). |
-| `security` | Supply | OWASP `dependencyCheckAnalyze` (`failBuildOnCVSS=7.0`); same cadence as SBOM; skipped Dependabot/forks. |
+| Job                                      | Layer    | Purpose                                                                                                                                                                                                                                                                                             |
+| ---------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `changes`                                | —        | Path filters (`dorny/paths-filter`) for Kryptostore + `supply` paths.                                                                                                                                                                                                                               |
+| `build`                                  | Gate     | `qualityCheck` + `jvmLibraryTests` + `koverXmlReport`; required Codecov + Codacy coverage uploads (`fetch-depth: 0` for Codacy git path matching). Static analysis on Codacy is the GitHub App check (`Codacy Static Code Analysis`); Diff Coverage / Variation are **not** required status checks. |
+| `kryptostore-android-host-test`          | Platform | `testAndroidHostTest` when `kryptostore/**` (or shared build deps) changes; waits for gate.                                                                                                                                                                                                         |
+| `kryptostore-crypto-android-device-test` | Platform | Emulator Keystore when `kryptostore/crypto/**` changes; waits for gate.                                                                                                                                                                                                                             |
+| `kryptostore-crypto-macos-jvm-test`      | Platform | `:kryptostore:crypto:jvmTest` on **macos-15**; waits for gate.                                                                                                                                                                                                                                      |
+| `kryptostore-crypto-windows-jvm-test`    | Platform | `:kryptostore:crypto:jvmTest` on **windows-2025** (DPAPI); waits for gate.                                                                                                                                                                                                                          |
+| `sbom`                                   | Supply   | CycloneDX BOM on push `main`/`dev`; on PRs when `supply` paths change or base is `main`.                                                                                                                                                                                                            |
+| `dependency-review`                      | —        | GitHub **Dependency Review** on PRs (`fail-on-severity: high`).                                                                                                                                                                                                                                     |
+| `security`                               | Supply   | OWASP `dependencyCheckAnalyze` (`failBuildOnCVSS=7.0`); same cadence as SBOM; skipped Dependabot/forks.                                                                                                                                                                                             |
 
 Required secrets: `CODECOV_TOKEN`, `CODACY_API_TOKEN` (or `CODACY_PROJECT_TOKEN`),
 `GRADLE_ENCRYPTION_KEY`, `NVD_API_KEY`.
@@ -27,10 +27,10 @@ changes are skipped via `paths-ignore`).
 
 ### Gradle cache policy
 
-| Ref | Cache |
-| ----- | -------- |
-| Push to `main` / `dev` | Read + **write** (seeds shared cache) |
-| PRs into `main` / `dev`, `feature/*`, other branches, tags | **Read-only** |
+| Ref                                                        | Cache                                 |
+| ---------------------------------------------------------- | ------------------------------------- |
+| Push to `main` / `dev`                                     | Read + **write** (seeds shared cache) |
+| PRs into `main` / `dev`, `feature/*`, other branches, tags | **Read-only**                         |
 
 NVD data is **not** stored in Gradle User Home. The security job uses a separate
 `actions/cache` keyed by UTC day (`owasp-nvd-<os>-<date>`) and **saves on PRs**, so the
@@ -42,18 +42,18 @@ cache; after release squash, `main` also writes a cache line.
 
 ## Release automation
 
-| Workflow | Trigger | Role |
-| ---------- | --------- | ------ |
-| [`release-please.yml`](release-please.yml) | push to `release` | Alignment gate (`origin/main`), release PR; on merge → tag `vX.Y.Z`, `release/X.Y.Z` branch, Maven publish, linear sync |
-| [`release.yml`](release.yml) | push tag `v*` | Manual tag escape hatch → Maven publish (+ GitHub Release if missing) |
-| [`publish-snapshots.yml`](publish-snapshots.yml) | push to `*_snapshot` / `workflow_dispatch` | Next-patch `-SNAPSHOT` → Central Portal snapshots (no tag / no finalize) |
-| [`publish-maven-central.yml`](publish-maven-central.yml) | `workflow_call` on **macos-15** | Shared quality + publish incl. **iOS klibs** (`-Pcriollo.requireAppleTargets=true`; + Portal finalize for releases) |
-| [`sync-dev-to-main.yml`](sync-dev-to-main.yml) | `workflow_call` / manual | Fast-forward `origin/main` and `origin/dev` (or open cherry-pick PR `sync/release-<version> → dev` without force-push) |
+| Workflow                                                 | Trigger                                    | Role                                                                                                                    |
+| -------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| [`release-please.yml`](release-please.yml)               | push to `release`                          | Alignment gate (`origin/main`), release PR; on merge → tag `vX.Y.Z`, `release/X.Y.Z` branch, Maven publish, linear sync |
+| [`release.yml`](release.yml)                             | push tag `v*`                              | Manual tag escape hatch → Maven publish (+ GitHub Release if missing)                                                   |
+| [`publish-snapshots.yml`](publish-snapshots.yml)         | push to `*_snapshot` / `workflow_dispatch` | Next-patch `-SNAPSHOT` → Central Portal snapshots (no tag / no finalize)                                                |
+| [`publish-maven-central.yml`](publish-maven-central.yml) | `workflow_call` on **macos-15**            | Shared quality + publish incl. **iOS klibs** (`-Pcriollo.requireAppleTargets=true`; + Portal finalize for releases)     |
+| [`sync-dev-to-main.yml`](sync-dev-to-main.yml)           | `workflow_call` / manual                   | Fast-forward `origin/main` and `origin/dev` (or open cherry-pick PR `sync/release-<version> → dev` without force-push)  |
 
 `dev` never tags releases and does **not** auto-publish SNAPSHOTs (use `*_snapshot` branches).
 After each `main` push, `dev` is reset to that SHA. Version sources for releases:
 `version.txt`, `ProjectConfig.version` (`x-release-please-version`), `.release-please-manifest.json`,
-and the install snippet BOM version in `README.md` (`x-release-please-version`).
+and the installation snippet BOM version in `README.md` (`x-release-please-version`).
 SNAPSHOT override: `-Pcriollo.version` / next patch from `ProjectConfig.version`.
 
 See [`docs/publishing.md`](../../docs/guides/publishing.md).
@@ -65,15 +65,15 @@ Other workflows:
 
 ## Aggregated Gradle tasks
 
-| Task | CI job |
-| ------ | -------- |
-| `qualityCheck` | `ci.yml`, publish workflow (also runs `installGitHooks`) |
-| `jvmLibraryTests` | `ci.yml`, publish workflow |
-| `installGitHooks` | local DX / dependency of `qualityCheck` |
-| `formatAndCheck` | local DX (`ktlintFormat` then `qualityCheck`) |
-| `localCloudParity` | optional Markdownlint + jscpd; with `-PlocalCloudParity.coverage=true` also tests + `koverXmlReport` + best-effort Codecov/Codacy CLI uploads (complexity via Detekt/`qualityCheck`) |
-| `preparePullRequest` | runs `localCloudParity` (invoked by manual `gradle/hooks/pre-pr` before `gh pr create`) |
-| `publishToMavenLocal` | root aggregator for `bom`, library modules, and `project-conventions` |
+| Task                  | CI job                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `qualityCheck`        | `ci.yml`, publish workflow (also runs `installGitHooks`)                                                                                                                             |
+| `jvmLibraryTests`     | `ci.yml`, publish workflow                                                                                                                                                           |
+| `installGitHooks`     | local DX / dependency of `qualityCheck`                                                                                                                                              |
+| `formatAndCheck`      | local DX (`ktlintFormat` then `qualityCheck`)                                                                                                                                        |
+| `localCloudParity`    | optional Markdownlint + jscpd; with `-PlocalCloudParity.coverage=true` also tests + `koverXmlReport` + best-effort Codecov/Codacy CLI uploads (complexity via Detekt/`qualityCheck`) |
+| `preparePullRequest`  | runs `localCloudParity` (invoked by manual `gradle/hooks/pre-pr` before `gh pr create`)                                                                                              |
+| `publishToMavenLocal` | root aggregator for `bom`, library modules, and `project-conventions`                                                                                                                |
 
 ## Action pinning
 
@@ -82,17 +82,17 @@ Third-party actions use immutable commit SHAs with a version comment for humans,
 
 ## Secrets (release)
 
-| Secret | Description |
-| -------- | ------------- |
-| `OSSRH_USERNAME` / `OSSRH_PASSWORD` | Central Publisher Portal **user token** (not legacy OSSRH) |
-| `SIGNING_KEY_ID` / `SIGNING_KEY` / `SIGNING_PASSWORD` | In-memory PGP signing for publications |
-| `CODECOV_TOKEN` | Codecov upload (required by `ci.yml`) |
-| `CODACY_API_TOKEN` | Codacy account API token (preferred; analysis + coverage) |
-| `CODACY_PROJECT_TOKEN` | Codacy project token (fallback if `CODACY_API_TOKEN` is unset) |
-| `GRADLE_ENCRYPTION_KEY` | Encrypts Gradle configuration-cache entries in Actions cache (required for warm CC) |
-| `NVD_API_KEY` | NIST NVD API key for OWASP Dependency Check (required; avoids multi-minute rate limits) |
-| `GEMINI_API_KEY` | Google AI Studio key for `suggest-squash-message.yml` (only when `SUGGEST_SQUASH_ENABLED=true`) |
-| `DEV_SYNC_SSH_KEY` | Private half of write Deploy Key `dev-tip-sync` (ruleset DeployKey bypass) to force-align `dev` → `main` tip |
+| Secret                                                | Description                                                                                                  |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `OSSRH_USERNAME` / `OSSRH_PASSWORD`                   | Central Publisher Portal **user token** (not legacy OSSRH)                                                   |
+| `SIGNING_KEY_ID` / `SIGNING_KEY` / `SIGNING_PASSWORD` | In-memory PGP signing for publications                                                                       |
+| `CODECOV_TOKEN`                                       | Codecov upload (required by `ci.yml`)                                                                        |
+| `CODACY_API_TOKEN`                                    | Codacy account API token (preferred; analysis + coverage)                                                    |
+| `CODACY_PROJECT_TOKEN`                                | Codacy project token (fallback if `CODACY_API_TOKEN` is unset)                                               |
+| `GRADLE_ENCRYPTION_KEY`                               | Encrypts Gradle configuration-cache entries in Actions cache (required for warm CC)                          |
+| `NVD_API_KEY`                                         | NIST NVD API key for OWASP Dependency Check (required; avoids multi-minute rate limits)                      |
+| `GEMINI_API_KEY`                                      | Google AI Studio key for `suggest-squash-message.yml` (only when `SUGGEST_SQUASH_ENABLED=true`)              |
+| `DEV_SYNC_SSH_KEY`                                    | Private half of write Deploy Key `dev-tip-sync` (ruleset DeployKey bypass) to force-align `dev` → `main` tip |
 
 ### Deploy Key scope (`dev-tip-sync`)
 
@@ -110,10 +110,10 @@ waits for **Approve deployment**. `snapshots` stays unattended. See [Publishing]
 Advisory (never required). Proposes a Conventional Commits squash title/body via Gemini
 (Google AI Studio) and can apply it with `/accept-squash-message`.
 
-| Gate | Value |
-| ---- | ----- |
-| Variable `SUGGEST_SQUASH_ENABLED` | Must be exact `true` (shipped `false`) |
-| Secret `GEMINI_API_KEY` | Google AI Studio API key (only needed when enabled) |
+| Gate                              | Value                                               |
+| --------------------------------- | --------------------------------------------------- |
+| Variable `SUGGEST_SQUASH_ENABLED` | Must be exact `true` (shipped `false`)              |
+| Secret `GEMINI_API_KEY`           | Google AI Studio API key (only needed when enabled) |
 
 Commands on PRs targeting `main`/`dev`: `/suggest-squash`, `/accept-squash-message`.
 Auto-suggest on large PRs into `main` (≥15 commits) when enabled.
@@ -122,10 +122,10 @@ Squash merge uses **PR title + PR body** (`PR_TITLE` / `PR_BODY`). See [Contribu
 
 ## Variables (release)
 
-| Variable | Description |
-| ---------- | ------------- |
+| Variable                  | Description                                                 |
+| ------------------------- | ----------------------------------------------------------- |
 | `MAVEN_CENTRAL_NAMESPACE` | Portal namespace for finalize step (e.g. `dev.jdbenitez94`) |
-| `SUGGEST_SQUASH_ENABLED` | `true` to enable suggest-squash workflow; otherwise off |
+| `SUGGEST_SQUASH_ENABLED`  | `true` to enable suggest-squash workflow; otherwise off     |
 
 Publish URL is the Portal OSSRH staging API
 (`ossrh-staging-api.central.sonatype.com`) for **snapshots only**. Releases publish to a

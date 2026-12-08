@@ -5,7 +5,7 @@ import kotlinx.coroutines.sync.withLock
 
 /**
  * Handle for an encrypted store that can rewrite ciphertext under the current [Cipher]
- * after key rotation (REQ-ROT-01).
+ * after key rotation.
  */
 public fun interface EncryptedStoreHandle {
     /** Rewrites this store's ciphertext under the current cipher/key material. */
@@ -17,7 +17,7 @@ public fun interface EncryptedStoreHandle {
  *
  * Register stores during app startup (before concurrent [CryptoRuntime.initialize]).
  * Contended [register] / [unregister] fail fast instead of racing under rotation.
- * [reEncryptAll] runs handles sequentially so a failure fails closed (REQ-ROT-03).
+ * [reEncryptAll] runs handles sequentially so a failure fails closed.
  */
 public class StoreRegistry {
     private val mutex = Mutex()

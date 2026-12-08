@@ -31,12 +31,12 @@ implementation("dev.jdbenitez94.criollo:kryptostore-crypto")
 
 ## Platform Stacks
 
-| Target | Key Storage | Cipher Backend |
-| :-------------- | :---------------------------------------------------------------------------------------------------------- | :---------------------------------- |
-| **Android** | Android Keystore master key + encrypted keyset | Google Tink AEAD / StreamingAEAD |
-| **JVM** | macOS Keychain master key, else owner-only sealed file under `~/.kryptostore/<appId>/` + encrypted keyset | Google Tink AEAD / StreamingAEAD |
-| **iOS** | Apple Keychain | Native iOS crypto |
-| **JS / Wasm** | IndexedDB (`app-crypto` object store) | Browser WebCrypto API (`AES-GCM`) |
+| Target        | Key Storage                                                                                                               | Cipher Backend                    |
+| :------------ | :------------------------------------------------------------------------------------------------------------------------ | :-------------------------------- |
+| **Android**   | Android Keystore master key + encrypted keyset                                                                            | Google Tink AEAD / StreamingAEAD  |
+| **JVM**       | macOS Keychain / Windows DPAPI master key, else owner-only sealed file under `~/.kryptostore/<appId>/` + encrypted keyset | Google Tink AEAD / StreamingAEAD  |
+| **iOS**       | Apple Keychain                                                                                                            | Native iOS crypto                 |
+| **JS / Wasm** | IndexedDB (`app-crypto` object store)                                                                                     | Browser WebCrypto API (`AES-GCM`) |
 
 > [!IMPORTANT]
 > On JS/Wasm, cryptographic keys stay in IndexedDB (`app-crypto`) and are **never** written to `localStorage`.
@@ -49,7 +49,7 @@ val runtime = CryptoRuntime(stack)
 runtime.initialize() // Transitions state to Ready before encrypted DataStore access
 ```
 
-- **State Machine:** `CryptoRuntime` tracks initialization state (`Uninitialized` → `Ready` or `Error`),
+- **State Machine:** `CryptoRuntime` tracks initialization state (`Initializing` → `Ready` or `Error`),
   surfacing initialization failures cleanly instead of silently falling back to plaintext.
 - **Cancellation:** `CancellationException` during `initialize()` propagates (not mapped to `Error`).
 - **Key Rotation:** `KeyRotator` coordinates multi-key rotation and calls `reEncryptAll()` across
@@ -59,5 +59,5 @@ runtime.initialize() // Transitions state to Ready before encrypted DataStore ac
 - **Windows DPAPI:** on Windows the JVM master-key path seals a 32-byte key with
   `CryptProtectData` into `~/.kryptostore/<appId>/crypto/*.dpapi` (same Windows user profile).
   Linux still uses the POSIX owner-only sealed-file fallback (not Keychain-equivalent isolation).
-- **iOS legacy key (C-10):** `readKey()` is fail-closed; uninitialized legacy material is created only
+- **iOS legacy key:** `readKey()` is fail-closed; uninitialized legacy material is created only
   via `readActiveKeyId()` during `CryptoRuntime.initialize`, matching versioned-key decrypt expectations.
