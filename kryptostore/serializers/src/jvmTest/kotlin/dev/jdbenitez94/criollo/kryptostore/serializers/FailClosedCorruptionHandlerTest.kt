@@ -6,11 +6,11 @@ import okio.Path.Companion.toPath
 import okio.fakefilesystem.FakeFileSystem
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** REQ-COR-01 */
 class FailClosedCorruptionHandlerTest {
     private val fakeFileSystem = FakeFileSystem()
     private val path = "/tmp/settings.pb".toPath()
@@ -21,7 +21,7 @@ class FailClosedCorruptionHandlerTest {
     }
 
     @Test
-    fun handleCorruption_quarantinesFileAndRethrows() = runTest {
+    fun `when handle corruption then quarantines file and rethrows`() = runTest {
         fakeFileSystem.createDirectories(path.parent!!)
         fakeFileSystem.write(path) { writeUtf8("corrupt-bytes") }
 
@@ -34,42 +34,42 @@ class FailClosedCorruptionHandlerTest {
         val thrown = assertFailsWith<CorruptionException> {
             handler.handleCorruption(original)
         }
-        assertTrue(thrown.message == original.message)
+        assertEquals(thrown.message, original.message)
         assertFalse(fakeFileSystem.exists(path))
         assertTrue(fakeFileSystem.exists("/tmp/settings.pb.corrupt".toPath()))
     }
 
     @Test
-    fun omitsFileSystemArg_usesPlatformFs() = runTest {
+    fun `when omits file system arg then uses platform fs`() = runTest {
         val handler = failClosedCorruptionHandler<Unit>(producePath = { path })
         // Handler is created with default fileSystem lambda; invoking with missing file is a no-op quarantine.
         val original = CorruptionException("missing")
         val thrown = assertFailsWith<CorruptionException> {
             handler.handleCorruption(original)
         }
-        assertTrue(thrown.message == original.message)
+        assertEquals(thrown.message, original.message)
     }
 
     @Test
-    fun nullFileSystem_noOp() {
+    fun `when null file system then no op`() {
         quarantineCorruptFile(path, fileSystem = null)
         // no throw
     }
 
     @Test
-    fun missingFile_noOp() {
+    fun `when missing file then no op`() {
         quarantineCorruptFile(path, fakeFileSystem)
         assertFalse(fakeFileSystem.exists(path))
     }
 
     @Test
-    fun missingFile_defaultFileSystemArg_noOp() {
+    fun `when missing file default file system arg then no op`() {
         // Exercises default fileSystem= parameter and early-return when path is absent.
         quarantineCorruptFile("/tmp/definitely-missing-kryptostore.pb".toPath())
     }
 
     @Test
-    fun replacesExistingCorruptFile() {
+    fun `when replaces existing corrupt file then passes`() {
         fakeFileSystem.createDirectories(path.parent!!)
         fakeFileSystem.write(path) { writeUtf8("corrupt-bytes") }
         fakeFileSystem.write("/tmp/settings.pb.corrupt".toPath()) { writeUtf8("old-corrupt") }
@@ -79,7 +79,7 @@ class FailClosedCorruptionHandlerTest {
     }
 
     @Test
-    fun swallowsAtomicMoveFailure() {
+    fun `when swallows atomic move failure then passes`() {
         fakeFileSystem.createDirectories(path.parent!!)
         fakeFileSystem.write(path) { writeUtf8("corrupt-bytes") }
         val failingMoveFs = object : okio.ForwardingFileSystem(fakeFileSystem) {

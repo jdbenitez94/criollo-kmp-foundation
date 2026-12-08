@@ -34,7 +34,7 @@ private val POM_DESCRIPTIONS = mapOf(
     ProjectConfig.Artifacts.coroutinesViewmodel to
         "ViewModel taskScope() property delegate for Criollo TaskScope.",
     ProjectConfig.Artifacts.result to
-        "Flow Result triad (Loading / Success / Error) and asResult() for Kotlin Multiplatform.",
+        "Flow Outcome triad (Loading / Success / Error), Loadable<T>, and asOutcome() for Kotlin Multiplatform.",
     ProjectConfig.Artifacts.runtime to
         "Shared runtime helpers for Criollo KMP (cancellable runCatching, Result extensions, retry with backoff).",
     ProjectConfig.Artifacts.kryptostore to

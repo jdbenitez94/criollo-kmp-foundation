@@ -28,11 +28,11 @@ Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal
 
 Release and snapshot publishes run through reusable [`publish-maven-central.yml`](../../.github/workflows/publish-maven-central.yml), which targets GitHub Environments:
 
-| Environment | When |
-| :---------------- | :------------------------------------------------------------------------------------------------ |
+| Environment     | When                                                                                            |
+| :-------------- | :---------------------------------------------------------------------------------------------- |
 | `maven-central` | Release tags / release-please (`snapshot: false`) — **Required reviewers** (Approve deployment) |
-| `snapshots` | `*_snapshot` branches and snapshot `workflow_dispatch` — unattended |
-| `github-pages` | Docs deploy from `main` ([`docs.yml`](../../.github/workflows/docs.yml)) |
+| `snapshots`     | `*_snapshot` branches and snapshot `workflow_dispatch` — unattended                             |
+| `github-pages`  | Docs deploy from `main` ([`docs.yml`](../../.github/workflows/docs.yml))                        |
 
 Repository Environments **`maven-central`** and **`snapshots`** must exist
 (Settings → Environments). **`maven-central`** uses Required reviewers so the publish job waits for

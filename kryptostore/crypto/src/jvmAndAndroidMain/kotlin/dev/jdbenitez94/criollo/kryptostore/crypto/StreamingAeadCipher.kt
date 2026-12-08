@@ -12,7 +12,7 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 
 /**
- * Optional [Cipher] backed by Tink [StreamingAead] for large payloads (REQ-HRD-03).
+ * Optional [Cipher] backed by Tink [StreamingAead] for large payloads.
  *
  * Compatible with the KryptoStore envelope when used from `EncryptedProtoSerializer` /
  * `EncryptedPreferencesSerializer`: the envelope still wraps the StreamingAead ciphertext.
@@ -40,7 +40,7 @@ public class StreamingAeadCipher(private val streamingAead: StreamingAead, priva
 }
 
 /**
- * Creates a standalone, **in-memory** [StreamingAeadCipher] with `AES256_GCM_HKDF_1MB` (REQ-HRD-03).
+ * Creates a standalone, **in-memory** [StreamingAeadCipher] with `AES256_GCM_HKDF_1MB`.
  *
  * **Warning:** This helper generates a fresh ephemeral keyset in memory on every call. Do not pass it
  * to a persistent `DataStore` across process restarts; for persistent stores, construct

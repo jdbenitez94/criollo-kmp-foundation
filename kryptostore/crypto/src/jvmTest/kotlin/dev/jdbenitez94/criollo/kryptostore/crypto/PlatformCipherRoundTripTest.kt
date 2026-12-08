@@ -8,10 +8,10 @@ import strikt.assertions.isFalse
 import java.nio.file.Files
 import kotlin.test.assertFails
 
-/** REQ-CRY-01, REQ-CRY-05 (permissions best-effort), REQ-CRY-07 (DB name constant). */
+/** Permissions best-effort and DB name constant checks. */
 class PlatformCipherRoundTripTest {
     @Test
-    fun jvmCipher_roundTripsWithAad_andRejectsWrongAad() = runTest {
+    fun `when jvm cipher round trips with aad then and rejects wrong aad`() = runTest {
         val home = Files.createTempDirectory("kryptostore-crypto-test").toFile()
         val previousHome = System.getProperty("user.home")
         System.setProperty("user.home", home.absolutePath)
@@ -42,7 +42,7 @@ class PlatformCipherRoundTripTest {
     }
 
     @Test
-    fun webCryptoDbName_isIndexedDbNotLocalStorage() {
+    fun `when web crypto db name then is indexed db not local storage`() {
         expectThat(WEB_CRYPTO_DB_NAME).isEqualTo("app-crypto")
         val workerSource = javaClass.classLoader
             .getResourceAsStream("crypto-worker-source.js")

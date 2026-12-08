@@ -12,10 +12,9 @@ import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
-/** REQ-CRY-02, REQ-CRY-03 */
 class CryptoRuntimeStateTest {
     @Test
-    fun initialize_isIdempotentAndMutexSafe() = runTest {
+    fun `when initialize then is idempotent and mutex safe`() = runTest {
         var rotateCalls = 0
         val stack = PlatformCryptoStack(
             cipher = IdentityCipher(),
@@ -40,7 +39,7 @@ class CryptoRuntimeStateTest {
     }
 
     @Test
-    fun initialize_failureSurfacesErrorNotReady() = runTest {
+    fun `when initialize then failure surfaces error not ready`() = runTest {
         val boom = IllegalStateException("keystore unavailable")
         val runtime = CryptoRuntime(
             PlatformCryptoStack(
@@ -56,7 +55,7 @@ class CryptoRuntimeStateTest {
     }
 
     @Test
-    fun initialize_cancellationPropagates() = runTest {
+    fun `when initialize then cancellation propagates`() = runTest {
         val runtime = CryptoRuntime(
             PlatformCryptoStack(
                 cipher = IdentityCipher(),
@@ -71,7 +70,7 @@ class CryptoRuntimeStateTest {
     }
 
     @Test
-    fun defaultKryptoLog_isNoOp() = runTest {
+    fun `when default krypto log then is no op`() = runTest {
         val runtime = CryptoRuntime(
             PlatformCryptoStack(
                 cipher = IdentityCipher(),

@@ -19,7 +19,7 @@ class MainTestDispatcherExtensionTest {
     inner class AnnotationInstallsMain {
 
         @Test
-        fun main_isAvailable() {
+        fun `when main then is available`() {
             expectCatching { Dispatchers.Main.toString() }.isSuccess()
         }
     }
@@ -32,14 +32,14 @@ class MainTestDispatcherExtensionTest {
         val main = MainTestDispatcherExtension { UnconfinedTestDispatcher() }
 
         @Test
-        fun dispatcher_isExposedAndMainInstalled() {
+        fun `when dispatcher then is exposed and main installed`() {
             // Touch the lateinit property after BeforeEachCallback ran.
             expectThat(main.dispatcher.toString()).isEqualTo(main.dispatcher.toString())
             expectCatching { Dispatchers.Main.toString() }.isSuccess()
         }
 
         @Test
-        fun dispatcher_throwsBeforeBeforeEach() {
+        fun `when dispatcher then throws before before each`() {
             val uninitialized = MainTestDispatcherExtension()
             org.junit.jupiter.api.assertThrows<UninitializedPropertyAccessException> {
                 uninitialized.dispatcher

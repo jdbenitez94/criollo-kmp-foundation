@@ -22,7 +22,7 @@ import dev.jdbenitez94.criollo.kryptostore.serializers.StoreLocator as PrefsStor
 /**
  * Encrypted Preferences [PrefsDataStore] over caller-supplied [storage].
  *
- * Ensure [dev.jdbenitez94.criollo.kryptostore.crypto.CryptoRuntime] is Ready before use (REQ-STO-05).
+ * Ensure [dev.jdbenitez94.criollo.kryptostore.crypto.CryptoRuntime] is Ready before use.
  */
 public fun createEncryptedPreferencesDataStore(
     storage: PrefsStorage<Preferences>,

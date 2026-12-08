@@ -13,10 +13,10 @@ import kotlin.test.assertTrue
 import java.nio.file.Files as PlainTempFiles
 import okio.Buffer as PlainProtoBuffer
 
-/** REQ-STO-01 (file path) + plain typed StoreLocator API. */
+/** File path and plain typed StoreLocator API checks. */
 class PlainProtoDataStoreFactoryTest {
     @Test
-    fun platformLocator_createAndUpdateData_roundTrip_withoutCipher() = runTest {
+    fun `when platform locator create and update data round trip then without cipher`() = runTest {
         val dir = PlainTempFiles.createTempDirectory("kryptostore-plain").toFile()
         try {
             val path = dir.resolve("ui-settings.pb").absolutePath.toPath()
@@ -34,7 +34,7 @@ class PlainProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun producePath_convenience_matches_file_locator() = runTest {
+    fun `when produce path convenience matches file then locator`() = runTest {
         val dir = PlainTempFiles.createTempDirectory("kryptostore-plain-path").toFile()
         try {
             val path = dir.resolve("ui-settings.pb").absolutePath.toPath()
@@ -51,7 +51,7 @@ class PlainProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun namedLocator_onJvm_failsClosed() {
+    fun `when named locator on jvm then fails closed`() {
         assertFails {
             createPlainProtoDataStore(
                 kSerializer = PlainSample.serializer(),
@@ -62,7 +62,7 @@ class PlainProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun plainProtoSerializer_roundTripsWithoutEnvelope() = runTest {
+    fun `when plain proto serializer then round trips without envelope`() = runTest {
         val serializer: ProtoOkioSerializer<PlainSample> = plainProtoSerializer(
             PlainSample.serializer(),
             PlainSample(),
@@ -75,7 +75,7 @@ class PlainProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun createPlain_storageOnly_usesDefaults() = runTest {
+    fun `when create plain storage only then uses defaults`() = runTest {
         val dir = PlainTempFiles.createTempDirectory("kryptostore-plain-storage").toFile()
         try {
             val path = dir.resolve("ui-settings.pb").absolutePath.toPath()

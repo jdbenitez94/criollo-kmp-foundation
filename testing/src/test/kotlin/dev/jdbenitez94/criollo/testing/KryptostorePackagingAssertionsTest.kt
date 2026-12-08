@@ -5,7 +5,7 @@ import org.junit.jupiter.api.assertThrows
 
 class KryptostorePackagingAssertionsTest {
     @Test
-    fun assertFoundationKryptostorePackage_acceptsValidAndRejectsInvalid() {
+    fun `when assert foundation kryptostore package then accepts valid and rejects invalid`() {
         KryptostorePackagingAssertions.assertFoundationKryptostorePackage(
             "dev.jdbenitez94.criollo.kryptostore.crypto",
         )
@@ -20,7 +20,7 @@ class KryptostorePackagingAssertionsTest {
     }
 
     @Test
-    fun assertJvmClasspathExcludesForbiddenArtifacts_acceptsCleanAndRejectsForbidden() {
+    fun `when assert jvm classpath excludes forbidden artifacts then accepts clean and rejects forbidden`() {
         KryptostorePackagingAssertions.assertJvmClasspathExcludesForbiddenArtifacts()
         KryptostorePackagingAssertions.assertJvmClasspathExcludesForbiddenArtifacts(
             classpath = "/some/clean/jar.jar",
@@ -33,14 +33,14 @@ class KryptostorePackagingAssertionsTest {
     }
 
     @Test
-    fun assertJvmClasspathExcludesForbiddenArtifacts_tokensOnlyUsesDefaultClasspath() {
+    fun `when assert jvm classpath excludes forbidden artifacts then tokens only uses default classpath`() {
         KryptostorePackagingAssertions.assertJvmClasspathExcludesForbiddenArtifacts(
             tokens = listOf("security-crypto", "datastore-tink"),
         )
     }
 
     @Test
-    fun assertJvmClasspathExcludesForbiddenArtifacts_rejectsDatastoreTink() {
+    fun `when assert jvm classpath excludes forbidden artifacts then rejects datastore tink`() {
         assertThrows<AssertionError> {
             KryptostorePackagingAssertions.assertJvmClasspathExcludesForbiddenArtifacts(
                 classpath = "/libs/datastore-tink-1.0.jar",
@@ -49,7 +49,7 @@ class KryptostorePackagingAssertionsTest {
     }
 
     @Test
-    fun assertJvmClasspathExcludesForbiddenArtifacts_defaultClasspathWhenPropertyMissing() {
+    fun `when assert jvm classpath excludes forbidden artifacts then default classpath when property missing`() {
         val key = "java.class.path"
         val previous = System.getProperty(key)
         try {

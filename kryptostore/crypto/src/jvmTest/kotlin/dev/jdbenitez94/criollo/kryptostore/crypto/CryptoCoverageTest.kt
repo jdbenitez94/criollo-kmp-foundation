@@ -13,7 +13,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 class CryptoCoverageTest {
     @Test
-    fun aesCipher_roundTrips_andCipherDefaultsPassNullAad() = runTest {
+    fun `when aes cipher round trips then and cipher defaults pass null aad`() = runTest {
         var keyReads = 0
         val cipher: Cipher = AesGcmCipher {
             keyReads++
@@ -30,7 +30,7 @@ class CryptoCoverageTest {
     }
 
     @Test
-    fun versionedCipher_handlesCurrentLegacyMalformedAndEmptyPayloads() = runTest {
+    fun `when versioned cipher then handles current legacy malformed and empty payloads`() = runTest {
         val store = RecordingKeyStore()
         val currentKey = ByteArray(32) { 11 }
         val legacyKey = ByteArray(32) { 19 }
@@ -67,7 +67,7 @@ class CryptoCoverageTest {
     }
 
     @Test
-    fun versionedCipher_rejectsOversizedKeyId() = runTest {
+    fun `when versioned cipher then rejects oversized key id`() = runTest {
         val store = RecordingKeyStore().apply {
             activeId = "x".repeat(65)
             keys[activeId] = ByteArray(32)
@@ -79,7 +79,7 @@ class CryptoCoverageTest {
     }
 
     @Test
-    fun versionedCipher_envelopeWithMissingKeyId_fallsBackToLegacyDecryptPath() = runTest {
+    fun `when versioned cipher envelope with missing key id then falls back to legacy decrypt path`() = runTest {
         val store = RecordingKeyStore()
         val currentKey = ByteArray(32) { 21 }
         val legacyKey = ByteArray(32) { 29 }
@@ -100,7 +100,7 @@ class CryptoCoverageTest {
     }
 
     @Test
-    fun secureStack_rotatesClearsCacheAndRemovesOldKeys() = runTest {
+    fun `when secure stack then rotates clears cache and removes old keys`() = runTest {
         val store = RecordingKeyStore().apply {
             activeId = "old"
             keys["old"] = ByteArray(32) { 3 }
@@ -125,7 +125,7 @@ class CryptoCoverageTest {
     }
 
     @Test
-    fun secureStack_defaultConfigurationStampsFirstInitialization() = runTest {
+    fun `when secure stack then default configuration stamps first initialization`() = runTest {
         val store = RecordingKeyStore()
         val stack = createAesPlatformStack(store)
         assertFalse(stack.keyRotator.rotateKeyIfNeeded())
@@ -133,7 +133,7 @@ class CryptoCoverageTest {
     }
 
     @Test
-    fun registry_unregisterAndRuntimeConvenienceConstructor() = runTest {
+    fun `when registry then unregister and runtime convenience constructor`() = runTest {
         val handle = EncryptedStoreHandle {}
         val registry = StoreRegistry()
         registry.register(handle)
@@ -181,7 +181,7 @@ class CryptoCoverageTest {
     }
 
     @Test
-    fun algorithmProvider_defaultGetterFailsBeforeInitialization() {
+    fun `when algorithm provider then default getter fails before initialization`() {
         val provider = object : AlgorithmProvider<String> {
             override suspend fun initialize() = Unit
         }
@@ -191,7 +191,7 @@ class CryptoCoverageTest {
     }
 
     @Test
-    fun versionedCipher_fallsBackToLegacyWhenParsedKeyIdMissing() = runTest {
+    fun `when versioned cipher then falls back to legacy when parsed key id missing`() = runTest {
         val store = RecordingKeyStore()
         val legacyKey = ByteArray(32) { 21 }
         store.legacy = legacyKey

@@ -5,10 +5,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** REQ-COR-01 — web preferences quarantine (A-05). */
+/** web preferences quarantine (A-05). */
 class WebStoreQuarantineJsTest {
     @Test
-    fun quarantineNamedWebStore_movesPayloadToCorruptSuffix() {
+    fun `when quarantine named web store then moves payload to corrupt suffix`() {
         val key = "kryptostore-quarantine-${kotlin.random.Random.nextInt()}"
         localStorage.setItem(key, "payload")
         quarantineNamedWebStore(key)

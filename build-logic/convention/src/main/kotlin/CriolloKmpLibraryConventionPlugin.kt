@@ -9,8 +9,6 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.withType
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
@@ -37,7 +35,6 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
         }
     }
 
-    @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalWasmDsl::class)
     private fun Project.configureKmpTargets() {
         val androidNamespace = when (path) {
             ":coroutines" -> ProjectConfig.Namespaces.coroutines
@@ -173,7 +170,7 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
         /** nonWebMain intermediate source set (android/jvm/ios share native-ish storage). */
         val NON_WEB_HIERARCHY_MODULES = setOf(":kryptostore", ":kryptostore:preferences")
 
-        /** Modules that run Karma Chrome Headless storage tests (REQ-STO-02..04). */
+        /** Modules that run Karma Chrome Headless storage tests. */
         val KRYPTOSTORE_JS_BROWSER_TEST_MODULES = setOf(
             ":kryptostore",
             ":kryptostore:preferences",

@@ -63,12 +63,12 @@ internal fun quarantineCorruptFile(path: Path, fileSystem: FileSystem? = kryptos
     }
     if (!fileSystem.exists(path)) return
     val corruptPath = "${path}$CORRUPT_SUFFIX".toPath()
-    val _ = runCatching {
+    runCatching {
         if (fileSystem.exists(corruptPath)) {
             fileSystem.delete(corruptPath, mustExist = false)
         }
         fileSystem.atomicMove(path, corruptPath)
-    }
+    }.let { }
 }
 
 private fun associatedDataCandidates(associatedData: ByteArray, legacyAssociatedData: ByteArray?): List<ByteArray> = buildList {
