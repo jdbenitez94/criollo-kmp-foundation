@@ -9,10 +9,9 @@ import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlin.test.assertContentEquals as assertBytesEqual
 
-/** REQ-ROT-01..05 */
 class StoreReEncryptTest {
     @Test
-    fun reEncryptAll_rewritesRegisteredHandles() = runTest {
+    fun `when re encrypt all then rewrites registered handles`() = runTest {
         var rewriteCount = 0
         val registry = StoreRegistry()
         registry.register { rewriteCount++ }
@@ -25,7 +24,7 @@ class StoreReEncryptTest {
     }
 
     @Test
-    fun initialize_callsReEncryptWhenRotationOccurs_thenReady() = runTest {
+    fun `when initialize calls re encrypt when rotation occurs then then ready`() = runTest {
         val order = mutableListOf<String>()
         val registry = StoreRegistry()
         registry.register {
@@ -54,7 +53,7 @@ class StoreReEncryptTest {
     }
 
     @Test
-    fun initialize_failsBeforeCommitStamp_whenReEncryptFails() = runTest {
+    fun `when initialize fails before commit stamp then when re encrypt fails`() = runTest {
         var stampCommitted = false
         val runtime = CryptoRuntime(
             stack = PlatformCryptoStack(
@@ -78,7 +77,7 @@ class StoreReEncryptTest {
     }
 
     @Test
-    fun initialize_commitsStampOnlyAfterSuccessfulReEncrypt() = runTest {
+    fun `when initialize then commits stamp only after successful re encrypt`() = runTest {
         var stampCommitted = false
         val runtime = CryptoRuntime(
             stack = PlatformCryptoStack(
@@ -102,7 +101,7 @@ class StoreReEncryptTest {
     }
 
     @Test
-    fun initialize_skipsReEncryptWhenNoRotation() = runTest {
+    fun `when initialize then skips re encrypt when no rotation`() = runTest {
         var reEncryptCalls = 0
         val registry = StoreRegistry()
         registry.register { reEncryptCalls++ }
@@ -123,7 +122,7 @@ class StoreReEncryptTest {
     }
 
     @Test
-    fun initialize_failedReEncrypt_surfacesErrorNotReady() = runTest {
+    fun `when initialize failed re encrypt then surfaces error not ready`() = runTest {
         val boom = IllegalStateException("re-encrypt failed")
         val registry = StoreRegistry()
         registry.register { throw boom }
@@ -142,7 +141,7 @@ class StoreReEncryptTest {
     }
 
     @Test
-    fun keyIdEnvelope_roundTripsAndRejectsInvalidHeaders() {
+    fun `when key id envelope then round trips and rejects invalid headers`() {
         val header = KeyIdEnvelope.encode("active-key")
         val message = header + byteArrayOf(1, 2, 3)
         val (keyId, payload) = KeyIdEnvelope.decode(message)
@@ -157,7 +156,7 @@ class StoreReEncryptTest {
     }
 
     @Test
-    fun parseJsonStringArray_readsWorkerListPayload() {
+    fun `when parse json string array then reads worker list payload`() {
         assertEquals(emptyList(), parseJsonStringArray("[]"))
         assertEquals(listOf("a", "b"), parseJsonStringArray("""["a","b"]"""))
         assertFailsWith<IllegalArgumentException> { parseJsonStringArray("not-json") }

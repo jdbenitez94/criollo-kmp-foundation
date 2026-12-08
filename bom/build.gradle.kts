@@ -28,7 +28,7 @@ dependencies {
         api(project(":testing"))
         api(project(":project-conventions"))
 
-        // Align transitive crypto / DataStore versions for kryptostore consumers (REQ-PKG-03).
+        // Align transitive crypto / DataStore versions for kryptostore consumers.
         api(libs.androidx.datastore.core.okio)
         api(libs.androidx.datastore.preferences.core)
         api(libs.com.google.crypto.tink)

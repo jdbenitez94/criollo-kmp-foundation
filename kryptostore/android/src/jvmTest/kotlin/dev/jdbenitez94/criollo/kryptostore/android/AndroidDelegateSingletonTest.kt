@@ -8,13 +8,13 @@ import java.util.concurrent.CyclicBarrier
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
- * REQ-AND-01 — singleton identity for Context delegates (logic under `ContextDataStoreSingleton`).
- * Full Context file round-trips (REQ-AND-02/03) need androidHostTest / device; covered by
+ * singleton identity for Context delegates (logic under `ContextDataStoreSingleton`).
+ * Full Context file round-trips (02/03) need androidHostTest / device; covered by
  * preferences/core jvmTest factories until host tests are wired in convention.
  */
 class AndroidDelegateSingletonTest {
     @Test
-    fun lazySingleton_returnsSameInstance() {
+    fun `when lazy singleton then returns same instance`() {
         var creates = 0
         val singleton = LazySingleton {
             creates++
@@ -27,7 +27,7 @@ class AndroidDelegateSingletonTest {
     }
 
     @Test
-    fun lazySingleton_concurrentGet_invokesFactoryOnce() {
+    fun `when lazy singleton concurrent get then invokes factory once`() {
         val creates = AtomicInteger(0)
         val singleton = LazySingleton {
             Thread.sleep(5)

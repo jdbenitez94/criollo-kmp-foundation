@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 
 class WindowWidthSizeClassCommonTest {
     @Test
-    fun `windowWidthSizeClassFromWidth maps breakpoints accurately`() {
+    fun `when window width size class from width maps breakpoints accurately then passes`() {
         assertEquals(WindowWidthSizeClass.Compact, windowWidthSizeClassFromWidth(0))
         assertEquals(WindowWidthSizeClass.Compact, windowWidthSizeClassFromWidth(599))
         assertEquals(WindowWidthSizeClass.Medium, windowWidthSizeClassFromWidth(600))

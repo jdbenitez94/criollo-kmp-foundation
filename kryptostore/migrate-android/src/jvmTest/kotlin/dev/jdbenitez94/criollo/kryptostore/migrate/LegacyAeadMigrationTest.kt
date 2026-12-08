@@ -12,10 +12,9 @@ import strikt.api.expectThat
 import strikt.api.expectThrows
 import strikt.assertions.isEqualTo
 
-/** REQ-MIG-02 */
 class LegacyAeadMigrationTest {
     @Test
-    fun decryptUnenveloped_roundTripsTinkAeadBlob() = runTest {
+    fun `when decrypt unenveloped then round trips tink aead blob`() = runTest {
         AeadConfig.register()
         val aead = KeysetHandle.newBuilder()
             .addEntry(KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM).withRandomId().makePrimary())
@@ -35,7 +34,7 @@ class LegacyAeadMigrationTest {
     }
 
     @Test
-    fun decryptUnenveloped_rejectsEnvelopeMagic() = runTest {
+    fun `when decrypt unenveloped then rejects envelope magic`() = runTest {
         val cipher = object : Cipher {
             override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
             override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
@@ -47,7 +46,7 @@ class LegacyAeadMigrationTest {
     }
 
     @Test
-    fun decryptUnenveloped_rejectsEmptyCiphertext() = runTest {
+    fun `when decrypt unenveloped then rejects empty ciphertext`() = runTest {
         val cipher = object : Cipher {
             override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
             override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
@@ -58,7 +57,7 @@ class LegacyAeadMigrationTest {
     }
 
     @Test
-    fun decryptUnenveloped_allowsShorterThanMagicPrefix() = runTest {
+    fun `when decrypt unenveloped then allows shorter than magic prefix`() = runTest {
         val cipher = object : Cipher {
             override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
             override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message

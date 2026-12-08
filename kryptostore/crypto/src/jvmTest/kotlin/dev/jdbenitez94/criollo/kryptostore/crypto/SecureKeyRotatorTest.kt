@@ -6,10 +6,10 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.days
 
-/** REQ-ROT-04 — SecureKeyRotator uses raw platform AES keys (non-web). */
+/** SecureKeyRotator uses raw platform AES keys (non-web). */
 class SecureKeyRotatorTest {
     @Test
-    fun secureKeyRotator_honorsRotationPeriod_withFakeClock() = runTest {
+    fun `when secure key rotator honors rotation period then with fake clock`() = runTest {
         val store = InMemorySecureKeyStore()
         var now = 1_000L
         val rotator = SecureKeyRotator(

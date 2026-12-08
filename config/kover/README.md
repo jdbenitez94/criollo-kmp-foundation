@@ -4,9 +4,9 @@ Coverage is configured via Gradle convention plugins (Kover 0.9.x DSL), not a ch
 
 ## Plugins
 
-| Plugin ID | Applied to | Role |
-| -------------------------------- | ------------------------------ | ------------------------------------------------------------------------ |
-| `convention.kover.library` | Published KMP/JVM libraries | Per-module reports + 100% LINE and BRANCH |
+| Plugin ID                      | Applied to                   | Role                                                                   |
+| ------------------------------ | ---------------------------- | ---------------------------------------------------------------------- |
+| `convention.kover.library`     | Published KMP/JVM libraries  | Per-module reports + 100% LINE and BRANCH                              |
 | `convention.kover.aggregation` | Root (via `convention.root`) | Merges all published library modules and enforces 100% LINE and BRANCH |
 
 Implementation: [`KoverLibraryConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverLibraryConventionPlugin.kt),
@@ -29,11 +29,11 @@ Implementation: [`KoverLibraryConventionPlugin.kt`](../../build-logic/convention
 
 ### Exclusion tiers
 
-| Tier | Allowed | Examples |
-| -------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| A – platform / generated | Yes | expect/actual stubs, `*_Generated*`, companions already filtered |
-| B – compiler IR | Thin Compose impl + tests first; function-level annotation only for residual unreachable edges | Compose `$changed` / restart / skip leftovers |
-| C – product logic | No | business / library API that tests can invoke |
+| Tier                     | Allowed                                                                                        | Examples                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| A – platform / generated | Yes                                                                                            | expect/actual stubs, `*_Generated*`, companions already filtered |
+| B – compiler IR          | Thin Compose impl + tests first; function-level annotation only for residual unreachable edges | Compose `$changed` / restart / skip leftovers                    |
+| C – product logic        | No                                                                                             | business / library API that tests can invoke                     |
 
 Compose guidance: thin implementation → behavioral tests → function-level `@CoverageExclude` last.
 Do **not** file-level exclude Compose facades. Do **not** adopt JaCoCo as the default KMP engine.

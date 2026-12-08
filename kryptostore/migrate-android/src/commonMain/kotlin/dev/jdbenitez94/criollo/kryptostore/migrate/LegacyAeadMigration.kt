@@ -4,10 +4,10 @@ import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher
 import dev.jdbenitez94.criollo.kryptostore.crypto.ENCRYPTED_BLOB_MAGIC
 
 /**
- * Best-effort helpers for migrating onto KryptoStore envelopes (REQ-MIG-02).
+ * Best-effort helpers for migrating onto KryptoStore envelopes.
  *
  * Prefer docs/features/kryptostore-migration.md for plaintext / unenveloped AEAD guidance
- * (REQ-MIG-03, REQ-MIG-04). Automatic decrypt of `security-crypto` or third-party encrypted DataStore formats is out of
+ *. Automatic decrypt of `security-crypto` or third-party encrypted DataStore formats is out of
  * scope without forbidden dependencies.
  */
 public object LegacyAeadMigration {

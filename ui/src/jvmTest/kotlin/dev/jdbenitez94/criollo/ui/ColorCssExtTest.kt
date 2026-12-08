@@ -7,7 +7,7 @@ import strikt.assertions.isEqualTo
 
 class ColorCssExtTest {
     @Test
-    fun `jvm smoke check for Color CSS and ARGB formatting`() {
+    fun `when jvm smoke check for color css and argb formatting then passes`() {
         expectThat(Color.Black.toCssHex()).isEqualTo("#000000")
         expectThat(Color.White.toCssHex(includeAlpha = true)).isEqualTo("#FFFFFFFF")
         expectThat(Color.White.toArgbHex()).isEqualTo("FFFFFFFF")

@@ -5,11 +5,11 @@ import kotlinx.browser.localStorage
 internal actual fun quarantineNamedWebStore(storeKey: String) {
     if (storeKey.isBlank()) return
     val corruptKey = "$storeKey$CORRUPT_SUFFIX"
-    val _ = runCatching {
+    runCatching {
         val payload = localStorage.getItem(storeKey) ?: return
         localStorage.setItem(corruptKey, payload)
         localStorage.removeItem(storeKey)
-    }
+    }.let { }
 }
 
 private const val CORRUPT_SUFFIX = ".corrupt"

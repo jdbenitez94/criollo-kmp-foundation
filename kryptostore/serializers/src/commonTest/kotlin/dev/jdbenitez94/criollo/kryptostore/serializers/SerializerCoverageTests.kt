@@ -19,13 +19,13 @@ import dev.jdbenitez94.criollo.kryptostore.crypto.ENCRYPTED_BLOB_MAGIC as CovMag
 /** Extra ProtoOkio / envelope / prefs branches for 100% serializers coverage. */
 class ProtoOkioSerializerCoverageTest {
     @Test
-    fun readFrom_empty_returnsDefault() = runTest {
+    fun `when read from empty then returns default`() = runTest {
         val serializer = ProtoOkioSerializer(CoverageSample.serializer(), CoverageSample())
         assertEquals(CoverageSample(), serializer.readFrom(Buffer()))
     }
 
     @Test
-    fun readFrom_invalidProto_corruption() = runTest {
+    fun `when read from invalid proto then corruption`() = runTest {
         val serializer = ProtoOkioSerializer(CoverageSample.serializer(), CoverageSample())
         assertFailsWith<CovCorruption> {
             serializer.readFrom(Buffer().write(byteArrayOf(0xFF.toByte(), 0x00)))
@@ -33,7 +33,7 @@ class ProtoOkioSerializerCoverageTest {
     }
 
     @Test
-    fun readFrom_ioException_corruption() = runTest {
+    fun `when read from io exception then corruption`() = runTest {
         val serializer = ProtoOkioSerializer(CoverageSample.serializer(), CoverageSample())
         val broken = object : okio.ForwardingSource(Buffer()) {
             override fun read(sink: Buffer, byteCount: Long): Long = throw IOException("disk fail")
@@ -44,7 +44,7 @@ class ProtoOkioSerializerCoverageTest {
     }
 
     @Test
-    fun writeTo_encodes() = runTest {
+    fun `when write to then encodes`() = runTest {
         val serializer = ProtoOkioSerializer(CoverageSample.serializer(), CoverageSample())
         val buffer = Buffer()
         serializer.writeTo(CoverageSample(flag = true), buffer)
@@ -55,7 +55,7 @@ class ProtoOkioSerializerCoverageTest {
 
 class EnvelopeEmptyPayloadTest {
     @Test
-    fun encryptedProto_emptyPayloadAfterMagic_throws() = runTest {
+    fun `when encrypted proto empty payload after magic then throws`() = runTest {
         val serializer = EncryptedProtoSerializer(
             inner = ProtoOkioSerializer(CoverageSample.serializer(), CoverageSample()),
             cipher = IdentityCipher(),
@@ -70,13 +70,13 @@ class EnvelopeEmptyPayloadTest {
 
 class EncryptedPreferencesCoverageTest {
     @Test
-    fun empty_returnsDefaultValue() = runTest {
+    fun `when empty then returns default value`() = runTest {
         val serializer = EncryptedPreferencesSerializer(cipher = ReversibleTestCipher(), associatedData = AAD)
         assertEquals(serializer.defaultValue, serializer.readFrom(Buffer()))
     }
 
     @Test
-    fun plaintext_rejected() = runTest {
+    fun `when plaintext then rejected`() = runTest {
         val flag = CovBoolKey("enabled")
         val sink = Buffer()
         CovPrefsSerializer.writeTo(CovMutablePrefs(flag to true), sink)
@@ -88,7 +88,7 @@ class EncryptedPreferencesCoverageTest {
     }
 
     @Test
-    fun plaintext_allowed() = runTest {
+    fun `when plaintext then allowed`() = runTest {
         val flag = CovBoolKey("enabled")
         val encoded = Buffer().also { CovPrefsSerializer.writeTo(CovMutablePrefs(flag to true), it) }.readByteArray()
         val prefs = EncryptedPreferencesSerializer(
@@ -100,7 +100,7 @@ class EncryptedPreferencesCoverageTest {
     }
 
     @Test
-    fun emptyEncryptedPayload_throws() = runTest {
+    fun `when empty encrypted payload then throws`() = runTest {
         val serializer = EncryptedPreferencesSerializer(cipher = ReversibleTestCipher(), associatedData = AAD)
         val bad = Buffer().writeUtf8(CovMagic).readByteArray()
         assertFailsWith<CovCorruption> {
@@ -109,7 +109,7 @@ class EncryptedPreferencesCoverageTest {
     }
 
     @Test
-    fun unknownEnvelopeVersion_throws() = runTest {
+    fun `when unknown envelope version then throws`() = runTest {
         val serializer = EncryptedPreferencesSerializer(cipher = ReversibleTestCipher(), associatedData = AAD)
         val bad = Buffer()
             .writeUtf8(CovMagic)
@@ -124,7 +124,7 @@ class EncryptedPreferencesCoverageTest {
 
 class DecryptAllAadsFailTest {
     @Test
-    fun allAadsFail_throwsCorruption() = runTest {
+    fun `when all aads fail then throws corruption`() = runTest {
         val cipher = object : CovCipher {
             override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
             override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = error("no aad works")
@@ -142,7 +142,7 @@ class DecryptAllAadsFailTest {
 
 class EncryptedStoreOptionsTest {
     @Test
-    fun resolvedAssociatedData_derivesWhenNull() {
+    fun `when resolved associated data then derives when null`() {
         val options = EncryptedStoreOptions().apply {
             storeName = "settings"
             schemaVersion = 2
@@ -152,14 +152,14 @@ class EncryptedStoreOptionsTest {
     }
 
     @Test
-    fun applyDefaultStoreName_setsWhenDefault() {
+    fun `when apply default store name then sets when default`() {
         val options = EncryptedStoreOptions()
         options.applyDefaultStoreName("web-store")
         assertEquals("web-store", options.storeName)
     }
 
     @Test
-    fun applyDefaultStoreName_keepsCustom() {
+    fun `when apply default store name then keeps custom`() {
         val options = EncryptedStoreOptions().apply { storeName = "custom" }
         options.applyDefaultStoreName("ignored")
         assertEquals("custom", options.storeName)
@@ -168,7 +168,7 @@ class EncryptedStoreOptionsTest {
 
 class KryptostoreFileSystemCoverageTest {
     @Test
-    fun requireKryptostoreFileSystem_throwsWhenNull() {
+    fun `when require kryptostore file system then throws when null`() {
         val error = assertFailsWith<IllegalStateException> {
             requireKryptostoreFileSystem(fileSystem = null)
         }
