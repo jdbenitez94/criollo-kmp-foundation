@@ -8,6 +8,7 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.withContext
 import platform.Security.SecRandomCopyBytes
 
 private class IosSecureKeyStore(appId: String) : SecureKeyStore {
@@ -151,9 +152,9 @@ internal actual suspend fun aesGcmEncrypt(
     plaintext: ByteArray,
     associatedData: ByteArray?,
     dispatcher: CoroutineDispatcher,
-): ByteArray {
+): ByteArray = withContext(dispatcher) {
     val cipher = decodeAesKey(key).cipher()
-    return cipher.encrypt(
+    cipher.encrypt(
         plaintext = plaintext,
         associatedData = associatedData ?: ByteArray(0),
     )
@@ -164,9 +165,9 @@ internal actual suspend fun aesGcmDecrypt(
     ciphertext: ByteArray,
     associatedData: ByteArray?,
     dispatcher: CoroutineDispatcher,
-): ByteArray {
+): ByteArray = withContext(dispatcher) {
     val cipher = decodeAesKey(key).cipher()
-    return cipher.decrypt(
+    cipher.decrypt(
         ciphertext = ciphertext,
         associatedData = associatedData ?: ByteArray(0),
     )
