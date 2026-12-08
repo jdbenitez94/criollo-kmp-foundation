@@ -8,7 +8,7 @@ public interface AlgorithmProvider<T> {
      * Returns the initialized primitive, or throws [IllegalStateException] if [initialize] has not completed.
      */
     public val algorithm: T
-        get() = error { "Algorithm has not been initialized yet." }
+        get() = error("Algorithm has not been initialized yet.")
 
     /**
      * Initializes or refreshes the underlying cryptographic primitive.

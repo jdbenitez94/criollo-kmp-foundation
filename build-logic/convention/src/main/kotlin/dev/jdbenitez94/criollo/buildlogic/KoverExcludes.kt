@@ -17,6 +17,7 @@ internal object KoverExcludes {
             // Linux Quality covers read/write/checkStatus via JvmCryptoTestSeams overrides.
             "dev.jdbenitez94.criollo.kryptostore.crypto.MacOsKeychainMasterKeyStore*",
             "dev.jdbenitez94.criollo.kryptostore.crypto.SecurityFunctionMapper*",
+            "dev.jdbenitez94.criollo.kryptostore.crypto.JvmCryptoTestSeams*",
             // Non-web quarantine actuals are intentional no-ops (JS owns localStorage quarantine).
             "dev.jdbenitez94.criollo.kryptostore.serializers.WebStoreQuarantine_jvmKt*",
             "dev.jdbenitez94.criollo.kryptostore.serializers.WebStoreQuarantine_androidKt*",

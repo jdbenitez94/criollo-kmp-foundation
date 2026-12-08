@@ -12,10 +12,10 @@ import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher as IdbTestCipher
 import dev.jdbenitez94.criollo.kryptostore.serializers.EncryptedStoreOptions as IdbEncOptions
 import dev.jdbenitez94.criollo.kryptostore.serializers.StoreLocator as IdbLocator
 
-/** REQ-STO-02 — web typed store uses IndexedDB via StoreLocator. */
+/** web typed store uses IndexedDB via StoreLocator. */
 class IndexedDbStorageTest {
     @Test
-    fun plainProto_platformLocator_persistsAcrossRecreate() = runTest {
+    fun `when plain proto platform locator then persists across recreate`() = runTest {
         val name = "plain-proto-${Uuid.random()}"
         val locator = IdbLocator.platform(
             producePath = { error("unused on web") },
@@ -39,7 +39,7 @@ class IndexedDbStorageTest {
     }
 
     @Test
-    fun encryptedProto_namedLocator_persistsAcrossRecreate() = runTest {
+    fun `when encrypted proto named locator then persists across recreate`() = runTest {
         val name = "enc-proto-${Uuid.random()}"
         val cipher = IndexedDbRotateCipher()
         val options = IdbEncOptions().apply { storeName = name }
@@ -64,7 +64,7 @@ class IndexedDbStorageTest {
     }
 
     @Test
-    fun producePath_encrypted_whenFileSystemNull_throws() {
+    fun `when produce path encrypted when file system null then throws`() {
         val error = assertFails {
             createEncryptedProtoDataStore(
                 cipher = IndexedDbRotateCipher(),
@@ -77,7 +77,7 @@ class IndexedDbStorageTest {
     }
 
     @Test
-    fun producePath_plain_whenFileSystemNull_throws() {
+    fun `when produce path plain when file system null then throws`() {
         val error = assertFails {
             createPlainProtoDataStore(
                 kSerializer = WebSample.serializer(),
@@ -86,6 +86,19 @@ class IndexedDbStorageTest {
             )
         }
         assertTrue(error.message!!.contains("FileSystem is not available"))
+    }
+
+    @Test
+    fun `when try lock then acquires runs block and unlocks without deadlock`() = runTest {
+        val name = "trylock-${Uuid.random()}"
+        val coordinator = WebIndexedDbCoordinator(name)
+        val result = coordinator.tryLock { acquired ->
+            assertTrue(acquired)
+            val nested = coordinator.tryLock { nestedAcquired -> nestedAcquired }
+            assertTrue(nested)
+            "ok"
+        }
+        assertEquals("ok", result)
     }
 }
 
