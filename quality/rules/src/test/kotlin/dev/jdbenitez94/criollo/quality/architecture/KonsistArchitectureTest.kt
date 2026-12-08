@@ -123,7 +123,9 @@ class KonsistArchitectureTest {
         fun isTestSourcePath(normalizedPath: String): Boolean = normalizedPath.contains("/src/test/") ||
             normalizedPath.contains("/src/commonTest/") ||
             normalizedPath.contains("/src/jvmTest/") ||
-            normalizedPath.contains("/src/androidHostTest/")
+            normalizedPath.contains("/src/androidHostTest/") ||
+            normalizedPath.contains("/src/jsTest/") ||
+            normalizedPath.contains("/src/wasmJsTest/")
 
         fun isPublishedMainFile(normalizedPath: String): Boolean {
             val isPublishedModule = publishedModulePathFragments.any { normalizedPath.contains(it) }

@@ -7,8 +7,6 @@ import java.io.File
 import java.security.SecureRandom
 
 internal class WindowsDpapiMasterKeyStore(private val appId: String) : JvmSecureMasterKeyStore {
-    private val createLock = Any()
-
     override fun readOrCreate(account: String): ByteArray = synchronized(createLock) {
         val crypt = JvmCryptoTestSeams.windowsCrypt32Override ?: loadCrypt32()
         val keyFile = File(System.getProperty("user.home"), ".kryptostore/$appId/crypto/$account.dpapi")
@@ -69,5 +67,6 @@ internal class WindowsDpapiMasterKeyStore(private val appId: String) : JvmSecure
 
     private companion object {
         const val CRYPTPROTECT_UI_FORBIDDEN = 0x1
+        val createLock = Any()
     }
 }

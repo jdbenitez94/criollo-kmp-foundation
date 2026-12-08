@@ -42,7 +42,9 @@ private class IndexedDbStorageConnection<T : Any>(private val serializer: OkioSe
         }
     }
 
-    override fun close() = Unit
+    override fun close() {
+        connectionCoordinator.close()
+    }
 }
 
 private open class IndexedDbReadScope<T : Any>(private val serializer: OkioSerializer<T>, private val name: String) : ReadScope<T> {
