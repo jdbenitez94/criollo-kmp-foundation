@@ -20,6 +20,6 @@ internal expect val platformKryptostoreFileSystem: FileSystem?
 
 /**
  * True when [StoreLocator.Platform] should use Okio paths; false on JS/Wasm (named web storage).
- * Independent of [kryptostoreFileSystem] so routing is an explicit platform contract (DEC-35).
+ * Independent of [kryptostoreFileSystem] so routing is an explicit platform contract.
  */
 internal expect val kryptostoreUsesFileStorage: Boolean

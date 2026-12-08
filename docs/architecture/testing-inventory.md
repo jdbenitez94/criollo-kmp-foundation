@@ -18,22 +18,22 @@ Two different questions: what **can** run locally on a given OS, and what **`ci.
 ## Local capability matrix
 
 | Module                         | `jvmTest` | `androidHostTest` | `jsBrowserTest` | `wasmJs` | `iosSimulatorArm64Test` |
-|:-------------------------------|:---------:|:-----------------:|:---------------:|:--------:|:-----------------------:|
-| `:coroutines`                  |    ✅     |         —         |       ✅        |    ✅    |           ✅            |
-| `:coroutines:compose`          |    ✅     |         —         |       ✅        |    ✅    |           ✅            |
-| `:coroutines:viewmodel`        |    ✅     |         —         |       ✅        |    ✅    |           ✅            |
-| `:result`                      |    ✅     |         —         |       ✅        |    ✅    |           ✅            |
-| `:runtime`                     |    ✅     |         —         |       ✅        |    ✅    |           ✅            |
-| `:kryptostore`                 |    ✅     |         —         |       ✅        |    ✅    |           ✅            |
-| `:kryptostore:crypto`          |    ✅     |        ✅         |       ✅        |    ✅    |           ✅            |
-| `:kryptostore:serializers`     |    ✅     |        ✅         |       ✅        |    ✅    |           ✅            |
-| `:kryptostore:preferences`     |    ✅     |         —         |       ✅        |    ✅    |           ✅            |
-| `:kryptostore:android`         |    ✅     |        ✅         |        —        |    —     |            —            |
-| `:kryptostore:migrate-android` |    ✅     |         —         |        —        |    —     |            —            |
-| `:ui`                          |    ✅     |         —         |       ✅        |    ✅    |           ✅            |
-| `:annotations`                 |    ✅     |         —         |       ✅        |    ✅    |           ✅            |
-| `:testing`                     |    ✅     |         —         |        —        |    —     |            —            |
-| `:project-conventions`         |    ✅     |         —         |        —        |    —     |            —            |
+| :----------------------------- | :-------- | :---------------- | :-------------- | :------- | :---------------------- |
+| `:coroutines`                  | Yes       | —                 | Yes             | Yes      | Yes                     |
+| `:coroutines:compose`          | Yes       | —                 | Yes             | Yes      | Yes                     |
+| `:coroutines:viewmodel`        | Yes       | —                 | Yes             | Yes      | Yes                     |
+| `:result`                      | Yes       | —                 | Yes             | Yes      | Yes                     |
+| `:runtime`                     | Yes       | —                 | Yes             | Yes      | Yes                     |
+| `:kryptostore`                 | Yes       | —                 | Yes             | Yes      | Yes                     |
+| `:kryptostore:crypto`          | Yes       | Yes               | Yes             | Yes      | Yes                     |
+| `:kryptostore:serializers`     | Yes       | Yes               | Yes             | Yes      | Yes                     |
+| `:kryptostore:preferences`     | Yes       | —                 | Yes             | Yes      | Yes                     |
+| `:kryptostore:android`         | Yes       | Yes               | —               | —        | —                       |
+| `:kryptostore:migrate-android` | Yes       | —                 | —               | —        | —                       |
+| `:ui`                          | Yes       | —                 | Yes             | Yes      | Yes                     |
+| `:annotations`                 | Yes       | —                 | Yes             | Yes      | Yes                     |
+| `:testing`                     | Yes       | —                 | —               | —        | —                       |
+| `:project-conventions`         | Yes       | —                 | —               | —        | —                       |
 
 Notes:
 

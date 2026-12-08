@@ -56,8 +56,8 @@ internal actual object IndexedDbBindings {
         return js("globalThis.__kryptostore_idb.unlock(name)")
     }
 
-    actual fun subscribe(name: String, onUpdate: () -> Unit) {
+    actual fun subscribe(name: String, onUpdate: () -> Unit): () -> Unit {
         ensureInitialized()
-        js("globalThis.__kryptostore_idb.subscribe(name, onUpdate)")
+        return js("globalThis.__kryptostore_idb.subscribe(name, onUpdate)")
     }
 }
