@@ -62,7 +62,7 @@ class TaskScopeTest {
     inner class SkipIfActive {
 
         @Test
-        fun skipIfActive_returnsSkipped() = runTest {
+        fun `when skip if active then returns skipped`() = runTest {
             val scope = TaskScope(backgroundScope)
             var executions = 0
 
@@ -80,7 +80,7 @@ class TaskScopeTest {
         }
 
         @Test
-        fun launch_usesDefaultSkipIfActivePolicy() = runTest {
+        fun `when launch then uses default skip if active policy`() = runTest {
             val scope = TaskScope(backgroundScope)
             var executions = 0
 
@@ -97,7 +97,7 @@ class TaskScopeTest {
         }
 
         @Test
-        fun invokeOnCompletion_allowsRelaunchAfterComplete() = runTest {
+        fun `when invoke on completion then allows relaunch after complete`() = runTest {
             val scope = TaskScope(backgroundScope)
             var executions = 0
 
@@ -120,7 +120,7 @@ class TaskScopeTest {
     inner class ReplaceActive {
 
         @Test
-        fun replaceActive_cancelsPrevious() = runTest {
+        fun `when replace active then cancels previous`() = runTest {
             val scope = TaskScope(backgroundScope)
             var lastCompleted = 0
 
@@ -141,7 +141,7 @@ class TaskScopeTest {
         }
 
         @Test
-        fun replaceActive_neverReportsIdleWhileReplacementRuns() = runTest {
+        fun `when replace active then never reports idle while replacement runs`() = runTest {
             val scope = TaskScope(backgroundScope)
             val state = scope.taskState(testKey)
             val observed = mutableListOf<TaskJobState>()
@@ -166,7 +166,7 @@ class TaskScopeTest {
         }
 
         @Test
-        fun invokeOnCompletion_doesNotRemoveReplacementJob() = runTest {
+        fun `when invoke on completion then does not remove replacement job`() = runTest {
             val scope = TaskScope(backgroundScope)
 
             scope.launch(testKey, TaskPolicy.ReplaceActive) {
@@ -189,7 +189,7 @@ class TaskScopeTest {
     inner class Debounce {
 
         @Test
-        fun debounce_delaysAndCoalesces() = runTest {
+        fun `when debounce then delays and coalesces`() = runTest {
             val scope = TaskScope(backgroundScope)
             var executions = 0
             var lastValue = 0
@@ -209,7 +209,7 @@ class TaskScopeTest {
         }
 
         @Test
-        fun debounce_cancellationDuringDelay() = runTest {
+        fun `when debounce then cancellation during delay`() = runTest {
             val scope = TaskScope(backgroundScope)
             var executions = 0
 
@@ -230,7 +230,7 @@ class TaskScopeTest {
     inner class Cancel {
 
         @Test
-        fun cancel_key_stopsJob() = runTest {
+        fun `when cancel key then stops job`() = runTest {
             val scope = TaskScope(backgroundScope)
             val completed = launchCancellableLongJob(scope)
             scope.cancel(testKey)
@@ -241,7 +241,7 @@ class TaskScopeTest {
         }
 
         @Test
-        fun cancelAll_clearsRegistry() = runTest {
+        fun `when cancel all then clears registry`() = runTest {
             val scope = TaskScope(backgroundScope)
             val completed = launchCancellableLongJob(scope)
             scope.cancelAll()
@@ -260,12 +260,12 @@ class TaskScopeTest {
         }
 
         @Test
-        fun cancel_missingKey_isNoOp() = runTest {
+        fun `when cancel missing key then is no op`() = runTest {
             TaskScope(backgroundScope).cancel(TaskKey.of("missing"))
         }
 
         @Test
-        fun parentScopeCancellation_cancelsChildTasks() = runTest {
+        fun `when parent scope cancellation then cancels child tasks`() = runTest {
             val dispatcher = StandardTestDispatcher(testScheduler)
             val parentJob = SupervisorJob()
             val parentScope = CoroutineScope(parentJob + dispatcher)
@@ -291,7 +291,7 @@ class TaskScopeTest {
     inner class TaskState {
 
         @Test
-        fun taskState_startsIdleAndTracksRunning() = runTest {
+        fun `when task state then starts idle and tracks running`() = runTest {
             val scope = TaskScope(backgroundScope)
             val state = scope.taskState(testKey)
 
@@ -309,7 +309,7 @@ class TaskScopeTest {
         }
 
         @Test
-        fun cancelAll_resetsTaskState() = runTest {
+        fun `when cancel all then resets task state`() = runTest {
             val scope = TaskScope(backgroundScope)
             val state = scope.taskState(testKey)
 
@@ -325,12 +325,12 @@ class TaskScopeTest {
         }
 
         @Test
-        fun isActive_missingKey_isFalse() = runTest {
+        fun `when is active missing key then is false`() = runTest {
             expectThat(TaskScope(backgroundScope).isActive(TaskKey.of("missing"))).isFalse()
         }
 
         @Test
-        fun isActive_falseWhenJobCancelledViaHandleBeforeCompletionCallback() = runTest {
+        fun `when is active then false when job cancelled via handle before completion callback`() = runTest {
             val (scope, started) = startLongSkipIfActiveJob()
             expectThat(scope.isActive(testKey)).isTrue()
             started.handle.cancel()
@@ -345,7 +345,7 @@ class TaskScopeTest {
         }
 
         @Test
-        fun taskState_requiresDefaultTaskScope() {
+        fun `when task state then requires default task scope`() {
             val unsupportedScope = object : TaskScope {
                 override fun launch(
                     key: TaskKey,
@@ -370,14 +370,14 @@ class TaskScopeTest {
     inner class KeysAndHandles {
 
         @Test
-        fun blankKey_throws() {
+        fun `when blank key then throws`() {
             expectThrows<IllegalArgumentException> {
                 TaskKey.of(" ")
             }
         }
 
         @Test
-        fun taskKey_equalityAndString() {
+        fun `when task key then equality and string`() {
             val first = TaskKey.of("feature.action")
             val same = TaskKey.of("feature.action")
             val other = TaskKey.of("other")
@@ -390,7 +390,7 @@ class TaskScopeTest {
         }
 
         @Test
-        fun taskHandle_exposesJobLifecycle() = runTest {
+        fun `when task handle then exposes job lifecycle`() = runTest {
             val (_, started) = startLongSkipIfActiveJob()
             expectThat(started.handle.isActive).isTrue()
             started.handle.cancel()
@@ -400,7 +400,7 @@ class TaskScopeTest {
         }
 
         @Test
-        fun taskHandle_equalityUsesJobIdentity() = runTest {
+        fun `when task handle then equality uses job identity`() = runTest {
             val scope = TaskScope(backgroundScope)
             val first = scope.launch(testKey, TaskPolicy.SkipIfActive) {
                 delay(1_000.milliseconds)
@@ -422,7 +422,7 @@ class TaskScopeTest {
     inner class Concurrency {
 
         @Test
-        fun concurrentLaunchCancel_survivesMultiThreadStress() = runTest {
+        fun `when concurrent launch cancel then survives multi thread stress`() = runTest {
             val scope = TaskScope(backgroundScope)
             val state = scope.taskState(testKey)
             val threads = 8

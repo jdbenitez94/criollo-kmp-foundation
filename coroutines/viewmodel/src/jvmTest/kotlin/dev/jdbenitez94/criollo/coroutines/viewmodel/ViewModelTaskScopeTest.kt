@@ -17,7 +17,7 @@ class ViewModelTaskScopeTest {
     inner class Delegate {
 
         @Test
-        fun taskScope_delegateCachesScope() {
+        fun `when task scope then delegate caches scope`() {
             val viewModel = TaskScopeViewModel()
             val first: TaskScope = viewModel.tasks
             val second: TaskScope = viewModel.tasks

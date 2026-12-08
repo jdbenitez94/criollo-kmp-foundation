@@ -12,11 +12,11 @@ import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.uuid.Uuid
 
-/** REQ-ROT-05 — Web multi-key WebCrypto keyring + re-encrypt cleanup. */
+/** Web multi-key WebCrypto keyring + re-encrypt cleanup. */
 @OptIn(ExperimentalWasmJsInterop::class)
 class WebCryptoKeyringTest {
     @Test
-    fun encryptDecrypt_roundTripsWithKeyIdHeader() = runTest {
+    fun `when encrypt decrypt then round trips with key id header`() = runTest {
         val appId = "web-roundtrip-${Uuid.random()}"
         val stack = createPlatformCryptoStack(appId)
         stack.postRotationInit()
@@ -29,7 +29,7 @@ class WebCryptoKeyringTest {
     }
 
     @Test
-    fun rotateIfNeeded_stampsThenRotates_andCleanupDropsOldKeys() = runTest {
+    fun `when rotate if needed stamps then rotates then and cleanup drops old keys`() = runTest {
         val appId = "web-rotate-${Uuid.random()}"
         ensureInstalled()
         CryptoBindings.ensureKeyring(appId).await()
@@ -60,7 +60,7 @@ class WebCryptoKeyringTest {
     }
 
     @Test
-    fun cryptoRuntime_reEncryptsRegisteredHandlesAfterRotation() = runTest {
+    fun `when crypto runtime then re encrypts registered handles after rotation`() = runTest {
         val appId = "web-reencrypt-${Uuid.random()}"
         ensureInstalled()
         CryptoBindings.ensureKeyring(appId).await()

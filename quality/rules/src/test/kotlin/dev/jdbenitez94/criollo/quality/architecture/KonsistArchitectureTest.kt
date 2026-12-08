@@ -72,6 +72,24 @@ class KonsistArchitectureTest {
         violatingImports.assertEmpty()
     }
 
+    @Test
+    fun `when checking unit tests then all test functions follow when-then naming`() {
+        val testFunctionNamePattern = Regex("^when .+ then .+$")
+        val nonConformingTests = Konsist.scopeFromProject()
+            .files
+            .filter { file ->
+                val normalizedPath = normalize(file.path)
+                isTestSourcePath(normalizedPath) &&
+                    !normalizedPath.contains("/androidDeviceTest/") &&
+                    !normalizedPath.contains("/build-logic/")
+            }
+            .flatMap { it.functions() }
+            .filter { fn -> fn.annotations.any { it.name == "Test" } }
+            .filterNot { fn -> testFunctionNamePattern.matches(fn.name) }
+
+        nonConformingTests.assertEmpty()
+    }
+
     private companion object {
         val publishedModulePathFragments = listOf(
             "/annotations/",

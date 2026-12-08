@@ -10,7 +10,7 @@ import kotlin.reflect.KClass
 
 class TestTagsTest {
     @Test
-    fun constantsHaveExpectedCanonicalValues() {
+    fun `when constants have expected canonical values then passes`() {
         expectThat(TestTags.ROBOLECTRIC).isEqualTo("robolectric")
         expectThat(TestTags.INTEGRATION).isEqualTo("integration")
         expectThat(TestTags.SLOW).isEqualTo("slow")
@@ -18,7 +18,7 @@ class TestTagsTest {
     }
 
     @Test
-    fun metaAnnotationsCarryExpectedJUnitTagsAndRuntimeRetention() {
+    fun `when meta annotations carry expected j unit tags and runtime retention then passes`() {
         assertMetaAnnotation(RobolectricTest::class, TestTags.ROBOLECTRIC)
         assertMetaAnnotation(IntegrationTest::class, TestTags.INTEGRATION)
         assertMetaAnnotation(SlowTest::class, TestTags.SLOW)

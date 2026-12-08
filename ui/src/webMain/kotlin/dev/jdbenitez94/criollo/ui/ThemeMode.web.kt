@@ -35,10 +35,10 @@ public actual fun rememberIsSystemInDarkTheme(themeMode: ThemeMode, webStorageKe
 
     if (webStorageKey != null) {
         LaunchedEffect(themeMode, webStorageKey) {
-            val _ = runCatching {
+            runCatching {
                 localStorage.setItem(webStorageKey, themeMode.name)
                 sessionStorage.setItem(webStorageKey, themeMode.name)
-            }
+            }.let { }
         }
     }
 

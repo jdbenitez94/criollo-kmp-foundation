@@ -38,11 +38,11 @@ The Android artifact is a thin publish target. The public helper lives in `commo
 
 ## Migration Paths
 
-| Legacy Store | Strategy | Notes |
-| :-------------------------------------------- | :------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Plaintext DataStore** | `EncryptedStoreOptions { allowPlaintextRead = true }` | One-shot opt-in. Next write seals Envelope v1. Snapshot options at serializer construction — mutating the builder later does not affect a live serializer. |
-| **Unenveloped Tink AEAD** | `LegacyAeadMigration.decryptUnenveloped` | Decrypts raw AEAD bytes **without** `SVBLENC1` magic; re-write with `EncryptedProtoSerializer` / `EncryptedPreferencesSerializer`. |
-| **`EncryptedSharedPreferences` / third-party wrappers** | App-owned | Documented as out of scope so the library never depends on `androidx.security:security-crypto` or third-party encrypted DataStore wrappers. Decrypt with those libraries in the app, then write through KryptoStore serializers. |
+| Legacy Store                                            | Strategy                                              | Notes                                                                                                                                                                                                                            |
+| :------------------------------------------------------ | :---------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Plaintext DataStore**                                 | `EncryptedStoreOptions { allowPlaintextRead = true }` | One-shot opt-in. Next write seals Envelope v1. Snapshot options at serializer construction — mutating the builder later does not affect a live serializer.                                                                       |
+| **Unenveloped Tink AEAD**                               | `LegacyAeadMigration.decryptUnenveloped`              | Decrypts raw AEAD bytes **without** `SVBLENC1` magic; re-write with `EncryptedProtoSerializer` / `EncryptedPreferencesSerializer`.                                                                                               |
+| **`EncryptedSharedPreferences` / third-party wrappers** | App-owned                                             | Documented as out of scope so the library never depends on `androidx.security:security-crypto` or third-party encrypted DataStore wrappers. Decrypt with those libraries in the app, then write through KryptoStore serializers. |
 
 ## Associated Data (AAD) Fallback
 

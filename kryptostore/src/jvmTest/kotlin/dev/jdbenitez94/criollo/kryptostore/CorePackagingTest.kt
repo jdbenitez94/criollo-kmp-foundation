@@ -6,10 +6,10 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
-/** REQ-PKG-04, REQ-PKG-05; IndexedDB resource sanity for REQ-STO-02. */
+/** Packaging and IndexedDB resource sanity checks. */
 class CorePackagingTest {
     @Test
-    fun publicApiPackage_isFoundationKryptostore() {
+    fun `when public api package then is foundation kryptostore`() {
         val pkg = Class.forName(
             "dev.jdbenitez94.criollo.kryptostore.EncryptedProtoDataStoreKt",
         ).packageName
@@ -17,12 +17,12 @@ class CorePackagingTest {
     }
 
     @Test
-    fun jvmClasspath_excludesForbiddenArtifacts() {
+    fun `when jvm classpath then excludes forbidden artifacts`() {
         KryptostorePackagingAssertions.assertJvmClasspathExcludesForbiddenArtifacts()
     }
 
     @Test
-    fun indexedDbResource_usesAppProtoDatabase() {
+    fun `when indexed db resource then uses app proto database`() {
         val stream = assertNotNull(
             javaClass.classLoader.getResourceAsStream("indexeddb.js"),
             "indexeddb.js must be on the jvmTest classpath",

@@ -14,13 +14,12 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
-/** REQ-SER-01, REQ-SER-04, REQ-SER-09 */
 class EnvelopeFormatTest {
     private val cipher = IdentityCipher()
     private val inner = ProtoOkioSerializer(Sample.serializer(), Sample())
 
     @Test
-    fun write_startsWithMagicAndVersionByteOne() = runTest {
+    fun `when write then starts with magic and version byte one`() = runTest {
         val serializer = EncryptedProtoSerializer(inner, cipher, associatedData = AAD)
         val buffer = Buffer()
         serializer.writeTo(Sample(enabled = true), buffer)
@@ -31,7 +30,7 @@ class EnvelopeFormatTest {
     }
 
     @Test
-    fun unknownEnvelopeVersion_throwsCorruption() = runTest {
+    fun `when unknown envelope version then throws corruption`() = runTest {
         val serializer = EncryptedProtoSerializer(inner, cipher, associatedData = AAD)
         val bad = Buffer()
             .writeUtf8(ENCRYPTED_BLOB_MAGIC)
@@ -44,18 +43,17 @@ class EnvelopeFormatTest {
     }
 
     @Test
-    fun emptyPayload_returnsDefaultValue() = runTest {
+    fun `when empty payload then returns default value`() = runTest {
         val serializer = EncryptedProtoSerializer(inner, cipher, associatedData = AAD)
         assertEquals(Sample(), serializer.readFrom(Buffer()))
     }
 }
 
-/** REQ-SER-02, REQ-SER-03, REQ-MIG-01 */
 class PlaintextMigrationOptionTest {
     private val inner = ProtoOkioSerializer(Sample.serializer(), Sample())
 
     @Test
-    fun missingMagic_allowPlaintextReadFalse_throws() = runTest {
+    fun `when missing magic allow plaintext read false then throws`() = runTest {
         val serializer = EncryptedProtoSerializer(
             inner = inner,
             cipher = IdentityCipher(),
@@ -68,7 +66,7 @@ class PlaintextMigrationOptionTest {
     }
 
     @Test
-    fun missingMagic_allowPlaintextReadTrue_decodesPlain() = runTest {
+    fun `when missing magic allow plaintext read true then decodes plain`() = runTest {
         val serializer = EncryptedProtoSerializer(
             inner = inner,
             cipher = IdentityCipher(),
@@ -82,7 +80,7 @@ class PlaintextMigrationOptionTest {
     }
 
     @Test
-    fun optionsMutation_afterConstruction_doesNotWeakenFailClosed() = runTest {
+    fun `when options mutation after construction then does not weaken fail closed`() = runTest {
         val options = EncryptedStoreOptions {
             associatedData = AAD
             allowPlaintextRead = false
@@ -99,7 +97,7 @@ class PlaintextMigrationOptionTest {
     }
 
     @Test
-    fun defaultOptions_constructors_failClosedOnPlaintext() = runTest {
+    fun `when default options constructors then fail closed on plaintext`() = runTest {
         val proto = EncryptedProtoSerializer(inner, IdentityCipher())
         assertFailsWith<CorruptionException> {
             proto.readFrom(Buffer().write(inner.encodeBytes(Sample(enabled = true))))
@@ -111,10 +109,9 @@ class PlaintextMigrationOptionTest {
     }
 }
 
-/** REQ-SER-05 */
 class AssociatedDataFallbackTest {
     @Test
-    fun legacyAad_decrypts_andRewriteUsesPrimary() = runTest {
+    fun `when legacy aad decrypts then and rewrite uses primary`() = runTest {
         val legacyAad = "legacy-aad".encodeToByteArray()
         val newAad = "new-aad".encodeToByteArray()
         val inner = ProtoOkioSerializer(Sample.serializer(), Sample())
@@ -145,7 +142,7 @@ class AssociatedDataFallbackTest {
     }
 
     @Test
-    fun legacyAadEqualToPrimary_skipsDuplicateCandidate() = runTest {
+    fun `when legacy aad equal to primary then skips duplicate candidate`() = runTest {
         val aad = "same-aad".encodeToByteArray()
         var decryptAttempts = 0
         val cipher = object : Cipher {
@@ -166,10 +163,9 @@ class AssociatedDataFallbackTest {
     }
 }
 
-/** REQ-SER-06 */
 class DecryptCancellationTest {
     @Test
-    fun cancellationDuringDecrypt_propagates() = runTest {
+    fun `when cancellation during decrypt then propagates`() = runTest {
         val cipher = object : Cipher {
             override suspend fun encrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = message
             override suspend fun decrypt(message: ByteArray, associatedData: ByteArray?): ByteArray = throw CancellationException("cancelled mid-decrypt")
@@ -184,10 +180,9 @@ class DecryptCancellationTest {
     }
 }
 
-/** REQ-SER-07 */
 class EncryptedPreferencesRoundTripTest {
     @Test
-    fun preferences_roundTrip() = runTest {
+    fun `when preferences then round trip`() = runTest {
         val key = booleanPreferencesKey("enabled")
         val serializer = EncryptedPreferencesSerializer(
             cipher = ReversibleTestCipher(),
@@ -204,10 +199,9 @@ class EncryptedPreferencesRoundTripTest {
     }
 }
 
-/** REQ-SER-08 */
 class EncryptedProtoRoundTripTest {
     @Test
-    fun proto_roundTrip() = runTest {
+    fun `when proto then round trip`() = runTest {
         val serializer = EncryptedProtoSerializer(
             inner = ProtoOkioSerializer(Sample.serializer(), Sample()),
             cipher = ReversibleTestCipher(),
@@ -221,7 +215,7 @@ class EncryptedProtoRoundTripTest {
     }
 
     @Test
-    fun deriveStoreAssociatedData_matchesSpec() {
+    fun `when derive store associated data then matches spec`() {
         assertEquals(
             "settings|v1".encodeToByteArray().toList(),
             deriveStoreAssociatedData("settings", 1).toList(),

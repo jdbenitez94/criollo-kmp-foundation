@@ -9,7 +9,7 @@ import kotlin.test.assertEquals
 import okio.Buffer as CompatBlobBuffer
 
 /**
- * REQ-HRD-01 — frozen envelope v1 fixture.
+ * frozen envelope v1 fixture.
  *
  * Hex was generated with [IdentityCompatCipher] (ciphertext == plaintext) so the fixture
  * stays stable across platforms without embedding a keyset. Do not change without bumping
@@ -17,7 +17,7 @@ import okio.Buffer as CompatBlobBuffer
  */
 class CompatBlobFixtureTest {
     @Test
-    fun frozenEnvelopeV1_proto_reads() = runTest {
+    fun `when frozen envelope v1 proto then reads`() = runTest {
         val bytes = hexToBytes(FROZEN_ENVELOPE_V1_HEX)
         assertEquals(ENCRYPTED_BLOB_MAGIC, bytes.decodeToString(0, ENCRYPTED_BLOB_MAGIC.length))
         assertEquals(ENCRYPTION_ENVELOPE_VERSION, bytes[ENCRYPTED_BLOB_MAGIC.length].toInt())
@@ -31,7 +31,7 @@ class CompatBlobFixtureTest {
     }
 
     @Test
-    fun regeneratingFixture_matchesFrozenHex() = runTest {
+    fun `when regenerating fixture then matches frozen hex`() = runTest {
         val serializer = EncryptedProtoSerializer(
             inner = ProtoOkioSerializer(CompatSample.serializer(), CompatSample()),
             cipher = IdentityCompatCipher,

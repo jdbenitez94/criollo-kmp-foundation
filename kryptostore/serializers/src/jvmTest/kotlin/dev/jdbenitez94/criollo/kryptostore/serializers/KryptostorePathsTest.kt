@@ -1,14 +1,14 @@
 package dev.jdbenitez94.criollo.kryptostore.serializers
 
-import okio.Path.Companion.toPath
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 class KryptostorePathsTest {
     @Test
-    fun file_resolves_under_home_datastore_on_jvm() {
+    fun `when file resolves under home datastore on then jvm`() {
         val path = KryptostorePaths.file("settings.pb")
         assertTrue(
             path.toString().endsWith("/.kryptostore/datastore/settings.pb") ||
@@ -18,21 +18,21 @@ class KryptostorePathsTest {
     }
 
     @Test
-    fun file_rejects_blank_and_nested_names() {
+    fun `when file rejects blank and nested then names`() {
         assertFailsWith<IllegalArgumentException> { KryptostorePaths.file("  ") }
         assertFailsWith<IllegalArgumentException> { KryptostorePaths.file("a/b.pb") }
     }
 
     @Test
-    fun platformFileSystem_isAvailableOnJvm() {
+    fun `when platform file system then is available on jvm`() {
         assertTrue(kryptostoreFileSystem != null)
         assertTrue(kryptostoreUsesFileStorage)
         val fs = requireKryptostoreFileSystem()
-        assertTrue(requireKryptostoreFileSystem(fileSystem = fs) === fs)
+        assertSame(requireKryptostoreFileSystem(fileSystem = fs), fs)
     }
 
     @Test
-    fun resolve_failsWhenUserHomeMissing() {
+    fun `when resolve then fails when user home missing`() {
         val previous = System.getProperty("user.home")
         try {
             System.clearProperty("user.home")
@@ -47,7 +47,7 @@ class KryptostorePathsTest {
     }
 
     @Test
-    fun quarantineNamedWebStore_isNoOpOnJvm() {
+    fun `when quarantine named web store then is no op on jvm`() {
         quarantineNamedWebStore("unused-on-jvm")
     }
 }

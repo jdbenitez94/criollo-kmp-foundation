@@ -2,7 +2,7 @@ package dev.jdbenitez94.criollo.kryptostore.preferences
 
 import okio.Path
 
-/** AndroidX Preferences DataStore requires the `.preferences_pb` file extension (REQ-STO-07). */
+/** AndroidX Preferences DataStore requires the `.preferences_pb` file extension. */
 public const val PREFERENCES_PB_EXTENSION: String = "preferences_pb"
 
 /**

@@ -22,7 +22,7 @@ import androidx.datastore.core.okio.OkioStorage as EncryptedOkioStorage
 /**
  * Creates a [DataStore] over a caller-supplied [storage] (Okio, IndexedDB, etc.).
  *
- * Callers must ensure [dev.jdbenitez94.criollo.kryptostore.crypto.CryptoRuntime] is Ready before reading/writing encrypted stores (REQ-STO-05).
+ * Callers must ensure [dev.jdbenitez94.criollo.kryptostore.crypto.CryptoRuntime] is Ready before reading/writing encrypted stores.
  */
 public fun <T : Any> createEncryptedProtoDataStore(
     storage: Storage<T>,

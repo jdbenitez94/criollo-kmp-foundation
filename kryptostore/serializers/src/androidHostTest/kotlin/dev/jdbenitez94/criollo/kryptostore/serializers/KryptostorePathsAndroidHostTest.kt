@@ -10,7 +10,7 @@ import kotlin.test.assertTrue
 /** Android host coverage for KryptostorePaths / FileSystem actuals. */
 class KryptostorePathsAndroidHostTest {
     @Test
-    fun resolveDataStoreFile_requiresInitialize() {
+    fun `when resolve data store file then requires initialize`() {
         kryptostoreAndroidFilesDir = null
         val error = assertFails {
             KryptostorePaths.file("settings.pb")
@@ -19,7 +19,7 @@ class KryptostorePathsAndroidHostTest {
     }
 
     @Test
-    fun resolveDataStoreFile_afterInstall() {
+    fun `when resolve data store file then after install`() {
         val dir = File.createTempFile("ks-ser-files", null).apply {
             delete()
             mkdirs()
@@ -36,12 +36,12 @@ class KryptostorePathsAndroidHostTest {
     }
 
     @Test
-    fun quarantineNamedWebStore_noOpOnAndroidHost() {
+    fun `when quarantine named web store then no op on android host`() {
         quarantineNamedWebStore("unused")
     }
 
     @Test
-    fun platformFileSystem_isSystem() {
+    fun `when platform file system then is system`() {
         assertTrue(kryptostoreFileSystem != null)
         assertTrue(kryptostoreUsesFileStorage)
     }

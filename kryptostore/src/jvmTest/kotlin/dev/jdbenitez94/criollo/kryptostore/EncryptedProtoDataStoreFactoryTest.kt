@@ -24,10 +24,9 @@ import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher as ProtoFactoryCipher
 import dev.jdbenitez94.criollo.kryptostore.serializers.EncryptedStoreOptions as ProtoFactoryOptions
 import dev.jdbenitez94.criollo.kryptostore.serializers.StoreLocator as ProtoFactoryLocator
 
-/** REQ-STO-01, REQ-STO-05, REQ-STO-06 */
 class EncryptedProtoDataStoreFactoryTest {
     @Test
-    fun platformLocator_createAndUpdateData_roundTrip() = runTest {
+    fun `when platform locator create and update data then round trip`() = runTest {
         withTempPb("kryptostore-core") { path ->
             val store = createEncryptedProtoDataStore(
                 cipher = ProtoReverseCipher(),
@@ -43,7 +42,7 @@ class EncryptedProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun migrations_areInvoked() = runTest {
+    fun `when migrations then are invoked`() = runTest {
         withTempPb("kryptostore-mig") { path ->
             var migrated = false
             val migration = object : DataMigration<Sample> {
@@ -67,7 +66,7 @@ class EncryptedProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun namedLocator_onJvm_failsClosed() {
+    fun `when named locator on jvm then fails closed`() {
         assertFails {
             createEncryptedProtoDataStore(
                 cipher = ProtoReverseCipher(),
@@ -79,7 +78,7 @@ class EncryptedProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun encryptedProtoSerializer_buildsUsableSerializer() = runTest {
+    fun `when encrypted proto serializer then builds usable serializer`() = runTest {
         val serializer: EncryptedProtoSerializer<Sample> = encryptedProtoSerializer(
             cipher = ProtoReverseCipher(),
             kSerializer = Sample.serializer(),
@@ -90,7 +89,7 @@ class EncryptedProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun encryptedProtoSerializer_omitsOptions_usesDefaults() = runTest {
+    fun `when encrypted proto serializer omits options then uses defaults`() = runTest {
         val serializer = encryptedProtoSerializer(
             cipher = ProtoReverseCipher(),
             kSerializer = Sample.serializer(),
@@ -100,7 +99,7 @@ class EncryptedProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun createEncrypted_storageOnly_usesDefaults() = runTest {
+    fun `when create encrypted storage only then uses defaults`() = runTest {
         withTempPb("kryptostore-storage-only") { path ->
             val serializer = encryptedProtoSerializer(
                 cipher = ProtoReverseCipher(),
@@ -121,7 +120,7 @@ class EncryptedProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun createEncrypted_producePath_omitsMigrations() = runTest {
+    fun `when create encrypted produce path then omits migrations`() = runTest {
         withTempPb("kryptostore-omit-mig") { path ->
             val store = createEncryptedProtoDataStore(
                 cipher = ProtoReverseCipher(),
@@ -134,7 +133,7 @@ class EncryptedProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun createEncrypted_withRegistry_registersHandle() = runTest {
+    fun `when create encrypted with registry then registers handle`() = runTest {
         withTempPb("kryptostore-registry") { path ->
             val registry = StoreRegistry()
             val store = createEncryptedProtoDataStore(
@@ -152,7 +151,7 @@ class EncryptedProtoDataStoreFactoryTest {
     }
 
     @Test
-    fun createEncrypted_explicitCorruptionHandler() = runTest {
+    fun `when create encrypted then explicit corruption handler`() = runTest {
         withTempPb("kryptostore-corrupt-h") { path ->
             var handled = false
             val store = createEncryptedProtoDataStore(

@@ -6,7 +6,7 @@ import kotlin.test.assertNotNull
 
 class CoverageExcludeTest {
     @Test
-    fun defaults_include_all_five_metrics() {
+    fun `when defaults include all five then metrics`() {
         val annotation = CoverageExclude(why = "platform-stub")
         assertEquals("platform-stub", annotation.why)
         assertEquals(
@@ -22,7 +22,7 @@ class CoverageExcludeTest {
     }
 
     @Test
-    fun supports_single_and_combined_metrics() {
+    fun `when supports single and combined then metrics`() {
         val single = CoverageExclude(why = "compose-ir-branches", CoverageMetric.BRANCH)
         assertEquals(listOf(CoverageMetric.BRANCH), single.metrics.toList())
 
@@ -38,7 +38,7 @@ class CoverageExcludeTest {
     }
 
     @Test
-    fun runtime_retention_exposes_annotation_and_metrics() {
+    fun `when runtime retention exposes annotation and then metrics`() {
         val annotation = SampleAnnotated::class.java.getAnnotation(CoverageExclude::class.java)
         assertNotNull(annotation)
         assertEquals("marker-class", annotation.why)

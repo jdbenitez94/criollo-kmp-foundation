@@ -18,7 +18,7 @@ import strikt.assertions.isSameInstanceAs
 
 class UiPrimitivesTest {
     @Test
-    fun `WindowSizeClassProvider provides LocalWindowWidthSizeClass`() = runComposeUiTest {
+    fun `when window size class provider provides local window width size class then passes`() = runComposeUiTest {
         var observedDefault: WindowWidthSizeClass? = null
         var observedProvided: WindowWidthSizeClass? = null
 
@@ -35,7 +35,7 @@ class UiPrimitivesTest {
     }
 
     @Test
-    fun `WindowSizeClassProvider maps width to LocalWindowWidthSizeClass`() = runComposeUiTest {
+    fun `when window size class provider maps width to local window width size class then passes`() = runComposeUiTest {
         var observed: WindowWidthSizeClass? = null
         setContent {
             Box(Modifier.size(1000.dp, 400.dp)) {
@@ -49,7 +49,7 @@ class UiPrimitivesTest {
     }
 
     @Test
-    fun `PlatformSystemBarStyle renders without error on JVM`() = runComposeUiTest {
+    fun `when platform system bar style renders without error on jvm then passes`() = runComposeUiTest {
         setContent {
             PlatformSystemBarStyle(
                 darkTheme = false,
@@ -63,7 +63,7 @@ class UiPrimitivesTest {
     }
 
     @Test
-    fun `withNativeTextInput and authFieldAutofill are identity on JVM`() {
+    fun `when with native text input and auth field autofill are identity on jvm then passes`() {
         val options = KeyboardOptions.Default
         expectThat(options.withNativeTextInput()).isSameInstanceAs(options)
 
@@ -74,7 +74,7 @@ class UiPrimitivesTest {
     }
 
     @Test
-    fun `SelectableTextScope composes children`() = runComposeUiTest {
+    fun `when selectable text scope composes children then passes`() = runComposeUiTest {
         setContent {
             SelectableTextScope {
                 BasicText("selectable")
@@ -84,7 +84,7 @@ class UiPrimitivesTest {
     }
 
     @Test
-    fun `SelectableTextScope recomposes with stable content lambda`() = runComposeUiTest {
+    fun `when selectable text scope recomposes with stable content lambda then passes`() = runComposeUiTest {
         val generation = mutableStateOf(0)
         val stableChild: @Composable () -> Unit = @Composable { BasicText("selectable") }
         setContent {
@@ -97,7 +97,7 @@ class UiPrimitivesTest {
     }
 
     @Test
-    fun `WindowSizeClassProvider recomposes with stable content lambda`() = runComposeUiTest {
+    fun `when window size class provider recomposes with stable content lambda then passes`() = runComposeUiTest {
         val generation = mutableStateOf(0)
         val stableChild: @Composable () -> Unit = @Composable { BasicText("window") }
         setContent {
@@ -110,7 +110,7 @@ class UiPrimitivesTest {
     }
 
     @Test
-    fun `PlatformSystemBarStyle skips restart group on unchanged recomposition`() = runComposeUiTest {
+    fun `when platform system bar style skips restart group on unchanged recomposition then passes`() = runComposeUiTest {
         val tick = mutableStateOf(0)
         setContent {
             tick.value
@@ -127,7 +127,7 @@ class UiPrimitivesTest {
     }
 
     @Test
-    fun `ThemeMode and WebSplash helpers work on JVM`() = runComposeUiTest {
+    fun `when theme mode and web splash helpers work on jvm then passes`() = runComposeUiTest {
         var light: Boolean? = null
         var dark: Boolean? = null
         var system: Boolean? = null

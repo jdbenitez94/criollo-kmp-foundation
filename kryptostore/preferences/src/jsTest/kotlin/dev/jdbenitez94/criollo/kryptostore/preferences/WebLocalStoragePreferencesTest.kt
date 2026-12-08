@@ -13,10 +13,10 @@ import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher as WebPrefsCipher
 import dev.jdbenitez94.criollo.kryptostore.serializers.EncryptedStoreOptions as WebPrefsOptions
 import dev.jdbenitez94.criollo.kryptostore.serializers.StoreLocator as WebPrefsLocator
 
-/** REQ-STO-03, REQ-STO-04 — web preferences via localStorage. */
+/** web preferences via localStorage. */
 class WebLocalStoragePreferencesTest {
     @Test
-    fun plainPrefs_namedLocator_persistsAcrossRecreate() = runTest {
+    fun `when plain prefs named locator then persists across recreate`() = runTest {
         val name = "plain-prefs-${Clock.System.now().toEpochMilliseconds()}"
         val emailKey = stringPreferencesKey("email")
         val first = createPlainPreferencesDataStore(locator = WebPrefsLocator.named(name))
@@ -28,7 +28,7 @@ class WebLocalStoragePreferencesTest {
     }
 
     @Test
-    fun encryptedPrefs_platformLocator_persistsAcrossRecreate() = runTest {
+    fun `when encrypted prefs platform locator then persists across recreate`() = runTest {
         val name = "enc-prefs-${Clock.System.now().toEpochMilliseconds()}"
         val cipher = WebPrefsIdentityCipher()
         val key = stringPreferencesKey("token")
@@ -53,7 +53,7 @@ class WebLocalStoragePreferencesTest {
     }
 
     @Test
-    fun producePath_encrypted_whenFileSystemNull_throws() {
+    fun `when produce path encrypted when file system null then throws`() {
         val error = assertFails {
             createEncryptedPreferencesDataStore(
                 cipher = WebPrefsIdentityCipher(),
