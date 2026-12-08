@@ -20,6 +20,15 @@ internal class WebIndexedDbCoordinator(private val name: String) : InterProcessC
     override val updateNotifications: SharedFlow<Unit>
         field = MutableSharedFlow<Unit>(extraBufferCapacity = 64)
 
+    init {
+        if (name.isNotBlank()) {
+            ensureIndexedDbHelpersInstalled()
+            IndexedDbBindings.subscribe(name) {
+                updateNotifications.tryEmit(Unit)
+            }
+        }
+    }
+
     override suspend fun <T> lock(block: suspend () -> T): T = WebIndexedDbLockRegistry.withLock(name) {
         block()
     }

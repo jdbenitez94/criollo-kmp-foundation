@@ -10,6 +10,7 @@ import java.lang.ref.WeakReference
  * Initialized automatically by `KryptostoreAndroid.initialize(context)` or directly via [init].
  */
 public object AndroidCryptoContextHolder {
+    @Volatile
     private var contextRef: WeakReference<Context>? = null
 
     public val applicationContext: Context

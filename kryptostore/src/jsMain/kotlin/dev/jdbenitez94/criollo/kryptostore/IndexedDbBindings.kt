@@ -11,14 +11,9 @@ internal actual object IndexedDbBindings {
 
     private fun ensureInitialized() {
         if (!initialized) {
-            evalScript(INDEXED_DB_INIT_SCRIPT)
+            js(INDEXED_DB_INIT_SCRIPT)
             initialized = true
         }
-    }
-
-    @Suppress("unused")
-    private fun evalScript(script: String) {
-        js("eval(script)")
     }
 
     actual fun install() {
@@ -59,5 +54,10 @@ internal actual object IndexedDbBindings {
     actual fun unlock(name: String): Promise<JsAny?> {
         ensureInitialized()
         return js("globalThis.__kryptostore_idb.unlock(name)")
+    }
+
+    actual fun subscribe(name: String, onUpdate: () -> Unit) {
+        ensureInitialized()
+        js("globalThis.__kryptostore_idb.subscribe(name, onUpdate)")
     }
 }
