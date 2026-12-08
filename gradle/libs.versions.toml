@@ -54,6 +54,7 @@ convention-junit5 = { id = "convention.junit5" }
 convention-kover-library = { id = "convention.kover.library" }
 convention-kover-aggregation = { id = "convention.kover.aggregation" }
 criollo-kmp-library = { id = "criollo.kmp-library" }
+criollo-compose-library = { id = "criollo.compose-library" }
 criollo-maven-publish = { id = "criollo.maven-publish" }
 criollo-project-conventions = { id = "dev.jdbenitez94.criollo.project-conventions" }
 org-owasp-dependencycheck = { id = "org.owasp.dependencycheck", version.ref = "dependencycheck" }
