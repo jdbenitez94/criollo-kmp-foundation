@@ -11,14 +11,9 @@ internal actual object CryptoBindings {
 
     private fun ensureInitialized() {
         if (!initialized) {
-            evalScript(CRYPTO_INIT_SCRIPT)
+            js(CRYPTO_INIT_SCRIPT)
             initialized = true
         }
-    }
-
-    @Suppress("unused")
-    private fun evalScript(script: String) {
-        js("eval(script)")
     }
 
     actual fun install() {
