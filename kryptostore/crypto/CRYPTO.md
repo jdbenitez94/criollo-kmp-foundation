@@ -41,9 +41,8 @@ Small settings should keep the default platform [Cipher].
 Master AES keys live in the iOS Keychain (`kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly`). Sandbox-file master keys are not used.
 `readKey()` does not create-on-read; use `readActiveKeyId()` bootstrap during initialize.
 
-## JVM Windows master key (P2)
+## JVM Windows master key
 
 Windows seals the master key with **DPAPI** (`CryptProtectData` / `CryptUnprotectData`) into
 `~/.kryptostore/<appId>/crypto/*.dpapi` (same user profile). Linux keeps the POSIX owner-only
 sealed-file fallback.
-Do not add a broken CryptoAPI stub — track full `CryptProtectData` integration separately.

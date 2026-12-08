@@ -376,6 +376,7 @@ class JvmCryptoCoverageTest {
     @Test
     fun `when windows dpapi without override then attempts native crypt32 load`() {
         val previous = JvmCryptoTestSeams.windowsCrypt32Override
+        val previousLocalFree = JvmCryptoTestSeams.windowsLocalFreeOverride
         val appId = "dpapi-native-load-${System.nanoTime()}"
         val keyDir = File(System.getProperty("user.home"), ".kryptostore/$appId")
         keyDir.deleteRecursively()
@@ -388,6 +389,7 @@ class JvmCryptoCoverageTest {
             runCatching { JvmCryptoTestSeams.freeLocalMemory(Pointer.NULL) }.let { }
         } finally {
             JvmCryptoTestSeams.windowsCrypt32Override = previous
+            JvmCryptoTestSeams.windowsLocalFreeOverride = previousLocalFree
             keyDir.deleteRecursively()
         }
     }

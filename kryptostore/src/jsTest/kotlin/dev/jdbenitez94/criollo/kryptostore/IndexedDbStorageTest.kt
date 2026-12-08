@@ -100,6 +100,23 @@ class IndexedDbStorageTest {
         }
         assertEquals("ok", result)
     }
+
+    @Test
+    fun `when closing IndexedDbStorage connection then close is safe and idempotent`() = runTest {
+        val name = "close-conn-${Uuid.random()}"
+        val serializer = object : androidx.datastore.core.okio.OkioSerializer<WebSample> {
+            override val defaultValue: WebSample = WebSample()
+            override suspend fun readFrom(source: okio.BufferedSource): WebSample = defaultValue
+            override suspend fun writeTo(t: WebSample, sink: okio.BufferedSink) = Unit
+        }
+        val storage = IndexedDbStorage(
+            serializer = serializer,
+            name = name,
+        )
+        val connection = storage.createConnection()
+        connection.close()
+        connection.close()
+    }
 }
 
 @Serializable
