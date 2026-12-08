@@ -14,7 +14,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -26,7 +25,6 @@ import org.junit.jupiter.api.condition.OS
 import java.io.File
 import java.nio.file.Files
 import java.util.concurrent.CyclicBarrier
-import kotlin.concurrent.thread
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFails
@@ -38,7 +36,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 class JvmCryptoCoverageTest {
     @Test
-    fun rawAes_helpersCoverAadAndNoAad() = runTest {
+    fun `when raw aes then helpers cover aad and no aad`() = runTest {
         val key = randomAes256Key()
         assertEquals(32, key.size)
         val plain = "raw-aes".encodeToByteArray()
@@ -51,7 +49,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun tinkHelpers_providerAndCipherExerciseAllInitializationPaths() = runTest {
+    fun `when tink helpers then provider and cipher exercise all initialization paths`() = runTest {
         AeadConfig.register()
         val first = KeysetHandle.newBuilder()
             .addEntry(
@@ -84,14 +82,14 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun streamingCipher_roundTripsWithoutAssociatedData() = runTest {
+    fun `when streaming cipher then round trips without associated data`() = runTest {
         val cipher = createStreamingAeadCipher(StandardTestDispatcher(testScheduler))
         val plain = ByteArray(8_193) { it.toByte() }
         assertContentEquals(plain, cipher.decrypt(cipher.encrypt(plain, null), null))
     }
 
     @Test
-    fun posixStore_createsReadsAndFailsClosedOnMalformedKey() = runTest {
+    fun `when posix store then creates reads and fails closed on malformed key`() = runTest {
         withTemporaryHome("posix") {
             val store = PosixSealedFileMasterKeyStore("coverage")
             val first = store.readOrCreate("master")
@@ -104,7 +102,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun jvmStack_coversCreateLoadStampAndRotationPaths() = runTest {
+    fun `when jvm stack then covers create load stamp and rotation paths`() = runTest {
         withTemporaryHome("stack") {
             val appId = "coverage"
             val fresh = createJvmTinkStack(appId)
@@ -139,7 +137,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun masterKeySelection_coversPosixMacAndWindowsSelection() {
+    fun `when master key selection then covers posix mac and windows selection`() {
         val original = System.getProperty("os.name")
         try {
             System.setProperty("os.name", "Linux")
@@ -154,13 +152,17 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun windowsDpapi_roundTripsThroughSealedBlob() {
+    fun `when windows dpapi then round trips through sealed blob`() {
         val previous = JvmCryptoTestSeams.windowsCrypt32Override
+        val previousLocalFree = JvmCryptoTestSeams.windowsLocalFreeOverride
         val appId = "dpapi-coverage-${System.nanoTime()}"
         val account = "roundtrip"
         val keyFile = File(System.getProperty("user.home"), ".kryptostore/$appId/crypto/$account.dpapi")
         keyFile.parentFile?.deleteRecursively()
+        val freedPointers = mutableListOf<Pointer>()
+        var unprotectOutMemory: Memory? = null
         try {
+            JvmCryptoTestSeams.windowsLocalFreeOverride = { ptr -> freedPointers.add(ptr) }
             JvmCryptoTestSeams.windowsCrypt32Override =
                 @Suppress("TestFunctionName")
                 object : WindowsCrypt32Library {
@@ -173,6 +175,7 @@ class JvmCryptoCoverageTest {
                         dwFlags: Int,
                         pDataOut: WinCrypt.DATA_BLOB,
                     ): Boolean {
+                        assertEquals(0x1, dwFlags)
                         val plain = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
                         val sealed = byteArrayOf(0x44, 0x50) + plain // "DP" + plaintext (test-only)
                         val memory = Memory(sealed.size.toLong()).also { it.write(0, sealed, 0, sealed.size) }
@@ -190,10 +193,12 @@ class JvmCryptoCoverageTest {
                         dwFlags: Int,
                         pDataOut: WinCrypt.DATA_BLOB,
                     ): Boolean {
+                        assertEquals(0x1, dwFlags)
                         val sealed = pDataIn.pbData.getByteArray(0, pDataIn.cbData)
                         require(sealed.size >= 2 && sealed[0] == 0x44.toByte() && sealed[1] == 0x50.toByte())
                         val plain = sealed.copyOfRange(2, sealed.size)
                         val memory = Memory(plain.size.toLong()).also { it.write(0, plain, 0, plain.size) }
+                        unprotectOutMemory = memory
                         pDataOut.cbData = plain.size
                         pDataOut.pbData = memory
                         return true
@@ -203,16 +208,21 @@ class JvmCryptoCoverageTest {
             val first = store.readOrCreate(account)
             assertEquals(32, first.size)
             assertTrue(keyFile.exists())
+            assertEquals(1, freedPointers.size)
             val second = store.readOrCreate(account)
             assertContentEquals(first, second)
+            assertEquals(2, freedPointers.size)
+            val zeroed = unprotectOutMemory!!.getByteArray(0, 32)
+            assertTrue(zeroed.all { it == 0.toByte() })
         } finally {
             JvmCryptoTestSeams.windowsCrypt32Override = previous
+            JvmCryptoTestSeams.windowsLocalFreeOverride = previousLocalFree
             keyFile.parentFile?.deleteRecursively()
         }
     }
 
     @Test
-    fun windowsDpapi_protectFailure_failClosed() {
+    fun `when windows dpapi protect failure then fail closed`() {
         val previous = JvmCryptoTestSeams.windowsCrypt32Override
         val appId = "dpapi-protect-fail-${System.nanoTime()}"
         val account = "master"
@@ -253,14 +263,16 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun windowsDpapi_unprotectFailureAndWrongLength_failClosed() {
+    fun `when windows dpapi unprotect failure and wrong length then fail closed`() {
         val previous = JvmCryptoTestSeams.windowsCrypt32Override
+        val previousLocalFree = JvmCryptoTestSeams.windowsLocalFreeOverride
         val appId = "dpapi-unprotect-fail-${System.nanoTime()}"
         val account = "master"
         val keyFile = File(System.getProperty("user.home"), ".kryptostore/$appId/crypto/$account.dpapi")
         keyFile.parentFile.mkdirs()
         keyFile.writeBytes(byteArrayOf(1, 2, 3))
         try {
+            JvmCryptoTestSeams.windowsLocalFreeOverride = {}
             JvmCryptoTestSeams.windowsCrypt32Override =
                 @Suppress("TestFunctionName")
                 object : WindowsCrypt32Library {
@@ -322,23 +334,58 @@ class JvmCryptoCoverageTest {
                 WindowsDpapiMasterKeyStore(appId).readOrCreate(account)
             }
             assertTrue(lengthError.message!!.contains("DPAPI master key must be 32 bytes"))
+
+            JvmCryptoTestSeams.windowsCrypt32Override =
+                @Suppress("TestFunctionName")
+                object : WindowsCrypt32Library {
+                    override fun CryptProtectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        szDataDescr: String?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean = error("unused")
+
+                    override fun CryptUnprotectData(
+                        pDataIn: WinCrypt.DATA_BLOB,
+                        ppszDataDescr: PointerByReference?,
+                        pOptionalEntropy: WinCrypt.DATA_BLOB?,
+                        pvReserved: Pointer?,
+                        pPromptStruct: Pointer?,
+                        dwFlags: Int,
+                        pDataOut: WinCrypt.DATA_BLOB,
+                    ): Boolean {
+                        pDataOut.cbData = 0
+                        pDataOut.pbData = Memory(1)
+                        return true
+                    }
+                }
+            val zeroLengthError = assertFailsWith<IllegalArgumentException> {
+                WindowsDpapiMasterKeyStore(appId).readOrCreate(account)
+            }
+            assertTrue(zeroLengthError.message!!.contains("got 0"))
         } finally {
             JvmCryptoTestSeams.windowsCrypt32Override = previous
+            JvmCryptoTestSeams.windowsLocalFreeOverride = previousLocalFree
             keyFile.parentFile?.deleteRecursively()
         }
     }
 
     @Test
-    fun windowsDpapi_withoutOverride_attemptsNativeCrypt32Load() {
+    fun `when windows dpapi without override then attempts native crypt32 load`() {
         val previous = JvmCryptoTestSeams.windowsCrypt32Override
         val appId = "dpapi-native-load-${System.nanoTime()}"
         val keyDir = File(System.getProperty("user.home"), ".kryptostore/$appId")
         keyDir.deleteRecursively()
         try {
             JvmCryptoTestSeams.windowsCrypt32Override = null
-            // On non-Windows hosts Crypt32 is missing; on Windows this may succeed or fail closed.
-            // Either way exercises the production Native.load path when no test seam is set.
-            val _ = runCatching { WindowsDpapiMasterKeyStore(appId).readOrCreate("master") }
+            JvmCryptoTestSeams.windowsLocalFreeOverride = null
+            // On non-Windows hosts Crypt32/Kernel32 are missing; on Windows this may succeed or fail closed.
+            // Either way exercises the production Native.load paths when no test seam is set.
+            runCatching { WindowsDpapiMasterKeyStore(appId).readOrCreate("master") }.let { }
+            runCatching { JvmCryptoTestSeams.freeLocalMemory(Pointer.NULL) }.let { }
         } finally {
             JvmCryptoTestSeams.windowsCrypt32Override = previous
             keyDir.deleteRecursively()
@@ -346,7 +393,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun registry_contentionFailsFastForLifecycleMutations() = runTest {
+    fun `when registry then contention fails fast for lifecycle mutations`() = runTest {
         val registry = StoreRegistry()
         val mutexField = StoreRegistry::class.java.getDeclaredField("mutex").apply { isAccessible = true }
         val mutex = mutexField.get(registry) as Mutex
@@ -362,7 +409,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun jvmStack_loadsExistingNonemptyKeyset() = runTest {
+    fun `when jvm stack then loads existing nonempty keyset`() = runTest {
         withTemporaryHome("reload") {
             val appId = "reload-coverage"
             val first = createJvmTinkStack(appId)
@@ -377,7 +424,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun jvmRotation_missingRotationFile_treatsLastRotationAsZero() = runTest {
+    fun `when jvm rotation missing rotation file then treats last rotation as zero`() = runTest {
         withTemporaryHome("rotation-missing") {
             val appId = "rotation-missing"
             val stack = createJvmTinkStack(
@@ -394,7 +441,7 @@ class JvmCryptoCoverageTest {
 
     @Test
     @EnabledOnOs(OS.MAC)
-    fun macKeychain_roundTripsOnMacOs() {
+    fun `when mac keychain then round trips on mac os`() {
         val account = "kryptostore-crypto-coverage-test"
         val first = MacOsKeychainMasterKeyStore.readOrCreate(account)
         assertEquals(32, first.size)
@@ -414,7 +461,7 @@ class JvmCryptoCoverageTest {
 
     @Test
     @EnabledOnOs(OS.MAC)
-    fun macKeychain_concurrentReadOrCreate_toleratesDuplicate() {
+    fun `when mac keychain concurrent read or create then tolerates duplicate`() {
         val account = "kryptostore-crypto-coverage-dup-${System.nanoTime()}"
         val barrier = CyclicBarrier(2)
         val results = arrayOfNulls<ByteArray>(2)
@@ -437,7 +484,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun macKeychain_lookupBeforeWriteError_viaSecurityOverride() {
+    fun `when mac keychain lookup before write error then via security override`() {
         val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
             var findCalls = 0
@@ -492,7 +539,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun macKeychain_duplicateAddStatus_isToleratedViaOverride() {
+    fun `when mac keychain duplicate add status then is tolerated via override`() {
         val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         val stored = ByteArray(32) { 7 }
         try {
@@ -548,7 +595,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun jvmStack_emptyExistingKeysetFile_recreates() = runTest {
+    fun `when jvm stack empty existing keyset file then recreates`() = runTest {
         withTemporaryHome("empty-keyset") {
             val appId = "empty-keyset"
             val first = createJvmTinkStack(appId)
@@ -565,7 +612,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun jvmRotation_pendingResumeCommit_andPropertiesFormat() = runTest {
+    fun `when jvm rotation pending resume commit then and properties format`() = runTest {
         withTemporaryHome("pending-rotation") {
             val appId = "pending-rotation"
             val stack = createJvmTinkStack(
@@ -588,7 +635,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun parseJvmRotationFileText_coversAllBranches() {
+    fun `when parse jvm rotation file text then covers all branches`() {
         assertEquals(JvmRotationState(0L, 0L), parseJvmRotationFileText(""))
         assertEquals(JvmRotationState(42L, 0L), parseJvmRotationFileText("42"))
         assertEquals(JvmRotationState(0L, 0L), parseJvmRotationFileText("bad"))
@@ -618,7 +665,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun jvmRotation_propertiesFile_coversElvisBranches() = runTest {
+    fun `when jvm rotation properties file then covers elvis branches`() = runTest {
         withTemporaryHome("rotation-props") {
             val appId = "rotation-props"
             val stack = createJvmTinkStack(appId, KeyRotationConfig(rotationPeriod = 1.milliseconds))
@@ -640,7 +687,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun jvmStack_invalidRotationStamp_defaultsToZero() = runTest {
+    fun `when jvm stack invalid rotation stamp then defaults to zero`() = runTest {
         withTemporaryHome("bad-rotation") {
             val appId = "bad-rotation"
             val stack = createJvmTinkStack(appId)
@@ -654,7 +701,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun tinkAeadProvider_innerDoubleCheck_underContention() = runTest {
+    fun `when tink aead provider inner double check then under contention`() = runTest {
         AeadConfig.register()
         val handle = KeysetHandle.newBuilder()
             .addEntry(
@@ -684,7 +731,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun macKeychain_readAndUpdate_releaseItemRefViaOverride() {
+    fun `when mac keychain read and update then release item ref via override`() {
         val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         val fakePtr = Pointer.createConstant(0xABC)
         try {
@@ -761,7 +808,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun macKeychain_noErrWithNullItemRef_fallsThroughToAdd() {
+    fun `when mac keychain no err with null item ref then falls through to add`() {
         val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
             var added = false
@@ -818,7 +865,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun macKeychain_readThrows_stillReleasesItemRef() {
+    fun `when mac keychain read throws then still releases item ref`() {
         val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         val fakePtr = Pointer.createConstant(0xDEF)
         var released = false
@@ -875,7 +922,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun macKeychain_readThrows_withNullItemRef() {
+    fun `when mac keychain read throws then with null item ref`() {
         val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
             JvmCryptoTestSeams.macOsKeychainSecurityOverride = object : SecurityLibrary {
@@ -926,7 +973,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun macKeychain_rejectsWrongPasswordLength() {
+    fun `when mac keychain then rejects wrong password length`() {
         val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
             JvmCryptoTestSeams.macOsKeychainSecurityOverride = object : SecurityLibrary {
@@ -978,7 +1025,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun macKeychain_unreadableAfterWrite_errors() {
+    fun `when mac keychain unreadable after write then errors`() {
         val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
             var finds = 0
@@ -1030,7 +1077,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun posixStore_nonAtomicMoveFallback() = runTest {
+    fun `when posix store then non atomic move fallback`() = runTest {
         val previous = AtomicFileIo.forceNonAtomicMove
         AtomicFileIo.forceNonAtomicMove = true
         try {
@@ -1046,7 +1093,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun jvmStack_nonAtomicMoveFallback() = runTest {
+    fun `when jvm stack then non atomic move fallback`() = runTest {
         val previous = AtomicFileIo.forceNonAtomicMove
         AtomicFileIo.forceNonAtomicMove = true
         try {
@@ -1062,7 +1109,7 @@ class JvmCryptoCoverageTest {
     }
 
     @Test
-    fun macKeychain_successfulRead_withNullItemRef() {
+    fun `when mac keychain successful read then with null item ref`() {
         val previous = JvmCryptoTestSeams.macOsKeychainSecurityOverride
         try {
             var mode = "miss"
@@ -1145,17 +1192,17 @@ private suspend inline fun withTemporaryHome(
 
 internal class JsonStringArrayCoverageTest {
     @Test
-    fun parseJsonStringArray_rejectsNonStringElement() {
+    fun `when parse json string array then rejects non string element`() {
         assertThrows<IllegalArgumentException> { parseJsonStringArray("[123]") }
     }
 
     @Test
-    fun parseJsonStringArray_rejectsUnquotedToken() {
+    fun `when parse json string array then rejects unquoted token`() {
         assertThrows<IllegalArgumentException> { parseJsonStringArray("[a]") }
     }
 
     @Test
-    fun parseJsonStringArray_rejectsUnclosedQuote() {
+    fun `when parse json string array then rejects unclosed quote`() {
         assertThrows<IllegalArgumentException> { parseJsonStringArray("""["x]""") }
         assertThrows<IllegalArgumentException> { parseJsonStringArray("""[1"]""") }
     }

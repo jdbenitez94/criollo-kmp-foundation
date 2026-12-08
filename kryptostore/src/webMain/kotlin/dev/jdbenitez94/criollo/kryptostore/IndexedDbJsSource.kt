@@ -88,83 +88,98 @@ internal const val INDEXED_DB_INIT_FUNCTION: String = """() => {
 
     globalThis.__kryptostore_idb = {
         install: function() {},
-        read: async function(name) {
-            const db = await openProtoDb();
-            const record = await idbGet(db, PROTO_STORE_NAME, name);
-            return recordToBase64(record);
+        read: function(name) {
+            return openProtoDb()
+                .then((db) => idbGet(db, PROTO_STORE_NAME, name))
+                .then((record) => recordToBase64(record));
         },
-        write: async function(name, payloadBase64) {
-            const db = await openProtoDb();
-            const record = await idbGet(db, PROTO_STORE_NAME, name);
-            const currentVersion = (record && record.version !== undefined) ? record.version : 0;
-            await idbPut(db, PROTO_STORE_NAME, {
-                id: name,
-                version: currentVersion,
-                bytes: base64ToBytes(payloadBase64),
-                updatedAt: Date.now(),
-            });
-            return currentVersion;
+        write: function(name, payloadBase64) {
+            return openProtoDb().then((db) =>
+                idbGet(db, PROTO_STORE_NAME, name).then((record) => {
+                    const currentVersion = (record && record.version !== undefined) ? record.version : 0;
+                    return idbPut(db, PROTO_STORE_NAME, {
+                        id: name,
+                        version: currentVersion,
+                        bytes: base64ToBytes(payloadBase64),
+                        updatedAt: Date.now(),
+                    }).then(() => currentVersion);
+                })
+            );
         },
-        version: async function(name) {
-            const db = await openProtoDb();
-            const record = await idbGet(db, PROTO_STORE_NAME, name);
-            return (record && record.version !== undefined) ? record.version : 0;
+        version: function(name) {
+            return openProtoDb()
+                .then((db) => idbGet(db, PROTO_STORE_NAME, name))
+                .then((record) => (record && record.version !== undefined) ? record.version : 0);
         },
-        incrementVersion: async function(name) {
-            const db = await openProtoDb();
-            const record = await idbGet(db, PROTO_STORE_NAME, name);
-            const currentVersion = (record && record.version !== undefined) ? record.version : 0;
-            const nextVersion = currentVersion + 1;
-            const bytes = (record && record.bytes !== undefined)
-                ? record.bytes
-                : ((record && record.bytesBase64 !== undefined) ? base64ToBytes(record.bytesBase64) : null);
-            await idbPut(db, PROTO_STORE_NAME, {
-                id: name,
-                version: nextVersion,
-                bytes: bytes,
-                updatedAt: Date.now(),
-            });
-            protoBroadcast(name, nextVersion);
-            return nextVersion;
+        incrementVersion: function(name) {
+            return openProtoDb().then((db) =>
+                idbGet(db, PROTO_STORE_NAME, name).then((record) => {
+                    const currentVersion = (record && record.version !== undefined) ? record.version : 0;
+                    const nextVersion = currentVersion + 1;
+                    const bytes = (record && record.bytes !== undefined)
+                        ? record.bytes
+                        : ((record && record.bytesBase64 !== undefined) ? base64ToBytes(record.bytesBase64) : null);
+                    return idbPut(db, PROTO_STORE_NAME, {
+                        id: name,
+                        version: nextVersion,
+                        bytes: bytes,
+                        updatedAt: Date.now(),
+                    }).then(() => {
+                        protoBroadcast(name, nextVersion);
+                        return nextVersion;
+                    });
+                })
+            );
         },
-        lock: async function(name) {
+        lock: function(name) {
             const lockName = 'app-proto:' + name;
-            if (!globalThis.navigator || !globalThis.navigator.locks) return true;
+            if (!globalThis.navigator || !globalThis.navigator.locks) return Promise.resolve(true);
             const resolvers = lockResolvers();
-            await new Promise((resolve, reject) => {
+            return new Promise((resolve, reject) => {
                 navigator.locks.request(lockName, { mode: 'exclusive' }, () => {
-                    resolve();
+                    resolve(true);
                     return new Promise((release) => {
                         resolvers[lockName] = release;
                     });
                 }).catch(reject);
             });
-            return true;
         },
-        tryLock: async function(name) {
+        tryLock: function(name) {
             const lockName = 'app-proto:' + name;
-            if (!globalThis.navigator || !globalThis.navigator.locks) return true;
+            if (!globalThis.navigator || !globalThis.navigator.locks) return Promise.resolve(true);
             const resolvers = lockResolvers();
-            let acquired = false;
-            await navigator.locks.request(lockName, { mode: 'exclusive', ifAvailable: true }, (lock) => {
-                if (lock == null) return Promise.resolve(false);
-                acquired = true;
-                return new Promise((release) => {
-                    resolvers[lockName] = release;
-                });
+            return new Promise((resolve, reject) => {
+                navigator.locks.request(lockName, { mode: 'exclusive', ifAvailable: true }, (lock) => {
+                    if (lock == null) {
+                        resolve(false);
+                        return;
+                    }
+                    resolve(true);
+                    return new Promise((release) => {
+                        resolvers[lockName] = release;
+                    });
+                }).catch(reject);
             });
-            return acquired;
         },
-        unlock: async function(name) {
+        unlock: function(name) {
             const lockName = 'app-proto:' + name;
             const resolvers = globalThis.__appProtoLockResolvers;
-            if (!resolvers) return true;
+            if (!resolvers) return Promise.resolve(true);
             const resolver = resolvers[lockName];
             if (resolver) {
                 resolver(true);
                 delete resolvers[lockName];
             }
-            return true;
+            return Promise.resolve(true);
+        },
+        subscribe: function(name, onUpdate) {
+            if (typeof BroadcastChannel === 'undefined') return;
+            const channel = new BroadcastChannel('app-proto-sync');
+            channel.onmessage = function(event) {
+                if (event && event.data && event.data.name === name) {
+                    onUpdate();
+                }
+            };
         }
     };
 }"""

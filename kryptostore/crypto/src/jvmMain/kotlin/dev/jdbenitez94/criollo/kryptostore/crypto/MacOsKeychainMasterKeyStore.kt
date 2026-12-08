@@ -120,7 +120,7 @@ internal object MacOsKeychainMasterKeyStore : JvmSecureMasterKeyStore {
 
     private fun checkStatus(status: Int, operation: String) {
         if (status != NO_ERR) {
-            error { "macOS Keychain $operation failed with OSStatus=$status" }
+            error("macOS Keychain $operation failed with OSStatus=$status")
         }
     }
 }
