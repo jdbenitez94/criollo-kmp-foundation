@@ -8,6 +8,7 @@ import com.google.crypto.tink.subtle.AesGcmJce
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertSame
@@ -16,7 +17,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 class AndroidCryptoCoverageTest {
     @Test
-    fun applicationContext_beforeInit_throws() {
+    fun `when application context before init then throws`() {
         val field = AndroidCryptoContextHolder::class.java.getDeclaredField("contextRef").apply {
             isAccessible = true
         }
@@ -38,7 +39,7 @@ class AndroidCryptoCoverageTest {
     }
 
     @Test
-    fun applicationContext_nullFallsBackToContext() {
+    fun `when application context then null falls back to context`() {
         val context = object : ContextWrapper(null) {
             override fun getApplicationContext(): Context? = null
             override fun getSharedPreferences(name: String, mode: Int) = MemoryContext().getSharedPreferences(name, mode)
@@ -48,7 +49,7 @@ class AndroidCryptoCoverageTest {
     }
 
     @Test
-    fun contextHolder_keepsApplicationContext() {
+    fun `when context holder then keeps application context`() {
         val context = MemoryContext()
         AndroidCryptoContextHolder.init(context)
         val held = AndroidCryptoContextHolder.applicationContext
@@ -62,7 +63,7 @@ class AndroidCryptoCoverageTest {
      * Android Keystore (`AndroidKeystoreMasterAeadFactory`); real Keystore paths belong on device.
      */
     @Test
-    fun tinkPrefsKeysetPersistence_roundTripsWithInjectedMasterAead() = runTest {
+    fun `when tink prefs keyset persistence then round trips with injected master aead`() = runTest {
         AeadConfig.register()
         val context = MemoryContext()
         val master = AesGcmJce(ByteArray(32) { 6 })
@@ -91,7 +92,7 @@ class AndroidCryptoCoverageTest {
     }
 
     @Test
-    fun androidRotation_coversStampAndWithinPeriodPaths() = runTest {
+    fun `when android rotation then covers stamp and within period paths`() = runTest {
         AeadConfig.register()
         val context = MemoryContext()
         val master = AesGcmJce(ByteArray(32) { 6 })
@@ -195,12 +196,13 @@ private class MemoryEditor(private val values: MutableMap<String, Any?>) : Share
 
 class AlgorithmProviderCoverageTest {
     @Test
-    fun algorithmProvider_defaultGetterThrowsBeforeInitialize() {
+    fun `when algorithm provider then default getter throws before initialize`() {
         val provider = object : AlgorithmProvider<String> {
             override suspend fun initialize() = Unit
         }
-        assertFailsWith<IllegalStateException> {
+        val error = assertFailsWith<IllegalStateException> {
             provider.algorithm
         }
+        assertEquals("Algorithm has not been initialized yet.", error.message)
     }
 }

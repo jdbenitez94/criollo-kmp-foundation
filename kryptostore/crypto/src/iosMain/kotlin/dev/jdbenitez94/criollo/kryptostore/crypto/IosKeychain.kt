@@ -92,7 +92,7 @@ internal class IosKeychain(private val service: String) {
         forAdd: Boolean,
     ): CFDictionaryRef? {
         val capacity = BASE_ENTRIES +
-            (if (returnData) 1 else 0) +
+            (if (returnData) 2 else 0) +
             (if (includeValue != null) 1 else 0) +
             (if (forAdd) 1 else 0)
         val dictionary = CFDictionaryCreateMutable(
@@ -106,6 +106,7 @@ internal class IosKeychain(private val service: String) {
         val accountRef = account.toKeychainCfString()
         if (serviceRef == null || accountRef == null) {
             serviceRef?.let { CFRelease(it) }
+            accountRef?.let { CFRelease(it) }
             CFRelease(dictionary)
             return null
         }
@@ -113,8 +114,8 @@ internal class IosKeychain(private val service: String) {
         CFDictionaryAddValue(dictionary, kSecClass, kSecClassGenericPassword)
         CFDictionaryAddValue(dictionary, kSecAttrService, serviceRef)
         CFDictionaryAddValue(dictionary, kSecAttrAccount, accountRef)
-        CFDictionaryAddValue(dictionary, kSecMatchLimit, kSecMatchLimitOne)
         if (returnData) {
+            CFDictionaryAddValue(dictionary, kSecMatchLimit, kSecMatchLimitOne)
             CFDictionaryAddValue(dictionary, kSecReturnData, kCFBooleanTrue)
         }
         if (includeValue != null) {
@@ -145,7 +146,7 @@ internal class IosKeychain(private val service: String) {
     }
 
     private companion object {
-        const val BASE_ENTRIES = 4
+        const val BASE_ENTRIES = 3
         const val NO_ERR = 0
     }
 }

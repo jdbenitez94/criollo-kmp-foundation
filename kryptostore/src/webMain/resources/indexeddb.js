@@ -120,17 +120,22 @@ async function tryLock(name) {
     }
 
     const resolvers = lockResolvers();
-    let acquired = false;
-    await navigator.locks.request(lockName, { mode: 'exclusive', ifAvailable: true }, (lock) => {
-        if (lock == null) {
-            return Promise.resolve(false);
-        }
-        acquired = true;
-        return new Promise((release) => {
-            resolvers[lockName] = release;
-        });
+    return await new Promise((resolve, reject) => {
+        navigator.locks
+            .request(lockName, { mode: 'exclusive', ifAvailable: true }, (lock) => {
+                if (lock == null) {
+                    resolve(false);
+                    return;
+                }
+                resolve(true);
+                return new Promise((release) => {
+                    resolvers[lockName] = release;
+                });
+            })
+            .catch((error) => {
+                reject(error);
+            });
     });
-    return acquired;
 }
 
 async function unlock(name) {
@@ -147,6 +152,18 @@ async function unlock(name) {
     return true;
 }
 
+function subscribe(name, onUpdate) {
+    if (typeof BroadcastChannel === 'undefined') {
+        return;
+    }
+    const channel = new BroadcastChannel('app-proto-sync');
+    channel.onmessage = (event) => {
+        if (event?.data?.name === name) {
+            onUpdate();
+        }
+    };
+}
+
 function install() {}
 
 module.exports = {
@@ -158,4 +175,5 @@ module.exports = {
     lock,
     tryLock,
     unlock,
+    subscribe,
 };
