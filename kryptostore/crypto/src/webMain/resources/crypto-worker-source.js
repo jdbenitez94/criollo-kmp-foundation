@@ -1,6 +1,6 @@
 /**
  * Classic-script body for the WebCrypto worker.
- * Kept as a string array so edits do not require backtick escaping (L-APP-04).
+ * Kept as a string array so edits do not require backtick escaping.
  * Consumed by crypto-worker.js → Blob URL Worker from crypto.js.
  *
  * Keyring schema (IDB v1, single `keys` store): CryptoKey rows + meta row per appId.

@@ -23,5 +23,5 @@ internal expect object IndexedDbBindings {
 
     fun unlock(name: String): Promise<JsAny?>
 
-    fun subscribe(name: String, onUpdate: () -> Unit)
+    fun subscribe(name: String, onUpdate: () -> Unit): () -> Unit
 }
