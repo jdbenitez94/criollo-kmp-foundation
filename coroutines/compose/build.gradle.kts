@@ -1,7 +1,5 @@
 plugins {
-    alias(libs.plugins.criollo.kmp.library)
-    alias(libs.plugins.org.jetbrains.compose)
-    alias(libs.plugins.org.jetbrains.kotlin.plugin.compose)
+    alias(libs.plugins.criollo.compose.library)
 }
 
 kotlin {
