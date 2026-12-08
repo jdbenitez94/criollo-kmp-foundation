@@ -5,10 +5,10 @@ import org.junit.jupiter.api.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertFalse
 
-/** REQ-HRD-03 — Streaming AEAD round-trip (large payload). */
+/** Streaming AEAD round-trip (large payload). */
 class StreamingAeadCipherTest {
     @Test
-    fun streamingAead_roundTripsLargePayload() = runTest {
+    fun `when streaming aead then round trips large payload`() = runTest {
         val cipher = createStreamingAeadCipher()
         val aad = "kryptostore-stream".encodeToByteArray()
         val plain = ByteArray(256 * 1024) { (it % 251).toByte() }

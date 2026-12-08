@@ -40,10 +40,10 @@ flowchart TD
 
 ## Assurance (P2)
 
-| Area | Behavior |
-| :--------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **File quarantine** | `failClosedCorruptionHandler` moves unreadable Okio files to `*.corrupt` and rethrows (no silent defaults). |
-| **Web preferences (A-05)** | On JS/Wasm, the same handler copies the `localStorage` entry to `{name}.corrupt` and removes the live key before rethrowing. |
+| Area                       | Behavior                                                                                                                                                                                                                       |
+| :------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **File quarantine**        | `failClosedCorruptionHandler` moves unreadable Okio files to `*.corrupt` and rethrows (no silent defaults).                                                                                                                    |
+| **Web preferences (A-05)** | On JS/Wasm, the same handler copies the `localStorage` entry to `{name}.corrupt` and removes the live key before rethrowing.                                                                                                   |
 | **Web typed proto (A-04)** | IndexedDB payloads cannot be quarantined synchronously inside the DataStore corruption callback (async storage). Corruption still **fails closed** (rethrow); recovery is explicit (manual export/delete or a custom handler). |
-| **`StoreRegistry`** | Registration is single-threaded startup only; contention throws. Rotation re-encrypts registered stores sequentially; any failure aborts the chain. |
-| **Versioned legacy keys (C-10)** | iOS `readKey()` does **not** create-on-read; first-run bootstrap runs through `readActiveKeyId()`. Legacy decrypt without a stored key throws instead of minting material. |
+| **`StoreRegistry`**        | Registration is single-threaded startup only; contention throws. Rotation re-encrypts registered stores sequentially; any failure aborts the chain.                                                                            |
+| **Versioned legacy keys**  | iOS `readKey()` does **not** create-on-read; first-run bootstrap runs through `readActiveKeyId()`. Legacy decrypt without a stored key throws instead of minting material.                                                     |

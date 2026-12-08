@@ -9,7 +9,7 @@ import strikt.assertions.isEmpty
 class RemoveJobIfCurrentTest {
 
     @Test
-    fun removeJobIfCurrent_removesMatchingJob() {
+    fun `when remove job if current then removes matching job`() {
         val jobs = mutableMapOf<TaskKey, Job>()
         val key = TaskKey.of("cleanup")
         val job = Job()
@@ -21,7 +21,7 @@ class RemoveJobIfCurrentTest {
     }
 
     @Test
-    fun removeJobIfCurrent_skipsStaleJob() {
+    fun `when remove job if current then skips stale job`() {
         val jobs = mutableMapOf<TaskKey, Job>()
         val key = TaskKey.of("cleanup")
         jobs[key] = Job()

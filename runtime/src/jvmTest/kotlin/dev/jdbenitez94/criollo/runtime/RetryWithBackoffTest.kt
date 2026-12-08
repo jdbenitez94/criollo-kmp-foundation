@@ -11,7 +11,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 class RetryWithBackoffTest {
     @Test
-    fun succeedsOnFirstAttempt() = runTest {
+    fun `when succeeds on first attempt then passes`() = runTest {
         var calls = 0
         val value = retryWithBackoff(RetryPolicy(maxAttempts = 3, jitterFactor = 0.0)) {
             calls++
@@ -22,13 +22,13 @@ class RetryWithBackoffTest {
     }
 
     @Test
-    fun usesDefaultPolicyWhenOmitted() = runTest {
+    fun `when uses default policy when omitted then passes`() = runTest {
         val value = retryWithBackoff { "ok-default" }
         expectThat(value).isEqualTo("ok-default")
     }
 
     @Test
-    fun retriesUntilSuccess() = runTest {
+    fun `when retries until success then passes`() = runTest {
         var calls = 0
         val value = retryWithBackoff(
             policy = RetryPolicy(
@@ -48,7 +48,7 @@ class RetryWithBackoffTest {
     }
 
     @Test
-    fun throwsAfterExhaustingAttempts() = runTest {
+    fun `when throws after exhausting attempts then passes`() = runTest {
         var calls = 0
         expectThrows<IllegalStateException> {
             retryWithBackoff(
@@ -67,7 +67,7 @@ class RetryWithBackoffTest {
     }
 
     @Test
-    fun doesNotRetryWhenShouldRetryIsFalse() = runTest {
+    fun `when does not retry when should retry is false then passes`() = runTest {
         var calls = 0
         expectThrows<IllegalArgumentException> {
             retryWithBackoff(
@@ -84,7 +84,7 @@ class RetryWithBackoffTest {
     }
 
     @Test
-    fun doesNotRetryCancellation() = runTest {
+    fun `when does not retry cancellation then passes`() = runTest {
         var calls = 0
         expectThrows<CancellationException> {
             retryWithBackoff(RetryPolicy(maxAttempts = 5)) {
@@ -96,13 +96,13 @@ class RetryWithBackoffTest {
     }
 
     @Test
-    fun backoffWithJitter_zeroFactorReturnsBase() {
+    fun `when backoff with jitter then zero factor returns base`() {
         val base = 100.milliseconds
         expectThat(backoffWithJitter(base, 0.0, Random(1))).isEqualTo(base)
     }
 
     @Test
-    fun retryPolicy_rejectsInvalidMaxAttempts() {
+    fun `when retry policy then rejects invalid max attempts`() {
         expectThrows<IllegalArgumentException> {
             RetryPolicy(maxAttempts = 0)
         }

@@ -9,7 +9,7 @@ import kotlin.test.assertTrue
 
 class StoreLocatorTest {
     @Test
-    fun platform_file_and_named_factories() {
+    fun `when platform file and named then factories`() {
         val path = "/tmp/settings.pb".toPath()
         val platform = StoreLocator.platform(producePath = { path }, name = "settings")
         val file = StoreLocator.file { path }
@@ -22,7 +22,7 @@ class StoreLocatorTest {
     }
 
     @Test
-    fun platform_and_named_reject_blank_name() {
+    fun `when platform and named reject blank then name`() {
         assertFailsWith<IllegalArgumentException> {
             StoreLocator.platform(producePath = { "/tmp/x".toPath() }, name = "   ")
         }
@@ -32,7 +32,7 @@ class StoreLocatorTest {
     }
 
     @Test
-    fun resolve_platform_uses_file_when_usesFileStorage() {
+    fun `when resolve platform uses file when then uses file storage`() {
         val path = "/tmp/settings.pb".toPath()
         val locator = StoreLocator.platform(producePath = { path }, name = "settings")
         val resolved = locator.resolve(
@@ -47,7 +47,7 @@ class StoreLocatorTest {
     }
 
     @Test
-    fun resolve_named_escape_hatch() {
+    fun `when resolve named escape then hatch`() {
         val resolved = StoreLocator.named("settings").resolve(
             onFile = { "file" },
             onNamed = { name -> "named:$name" },
@@ -56,7 +56,7 @@ class StoreLocatorTest {
     }
 
     @Test
-    fun resolve_file_escape_hatch() {
+    fun `when resolve file escape then hatch`() {
         val path = "/tmp/settings.pb".toPath()
         val resolved = StoreLocator.file { path }.resolve(
             onFile = { producePath -> "file:${producePath()}" },
@@ -66,7 +66,7 @@ class StoreLocatorTest {
     }
 
     @Test
-    fun resolve_platform_named_whenUsesFileStorageFalse() {
+    fun `when resolve platform named then when uses file storage false`() {
         val path = "/tmp/settings.pb".toPath()
         val resolved = StoreLocator.platform(producePath = { path }, name = "settings").resolve(
             usesFileStorage = false,
@@ -77,7 +77,7 @@ class StoreLocatorTest {
     }
 
     @Test
-    fun applyDefaultStoreNameTo_adoptsNameFromPlatformAndNamedOnlyWhenDefault() {
+    fun `when apply default store name to then adopts name from platform and named only when default`() {
         val path = "/tmp/settings.pb".toPath()
 
         val platformOpts = EncryptedStoreOptions()

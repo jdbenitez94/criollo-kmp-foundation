@@ -17,7 +17,7 @@ import kotlin.time.Duration.Companion.seconds
 class RememberTaskScopeTest {
 
     @Test
-    fun rememberTaskScope_returnsScope() = runComposeUiTest {
+    fun `when remember task scope then returns scope`() = runComposeUiTest {
         var scope: TaskScope? = null
         setContent {
             scope = rememberTaskScope()
@@ -27,7 +27,7 @@ class RememberTaskScopeTest {
     }
 
     @Test
-    fun rememberTaskScope_cancelsTasksOnDispose() = runComposeUiTest {
+    fun `when remember task scope then cancels tasks on dispose`() = runComposeUiTest {
         val visibility = mutableStateOf(true)
         val key = TaskKey.of("compose.dispose")
         var scopeHolder: TaskScope? = null

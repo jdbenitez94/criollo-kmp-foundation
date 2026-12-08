@@ -9,7 +9,7 @@ import java.lang.annotation.RetentionPolicy
 class InternalCriolloApiTest {
 
     @Test
-    fun annotationRetentionIsBinary() {
+    fun `when annotation retention is binary then passes`() {
         val retention =
             InternalCriolloApi::class.java.getAnnotation(java.lang.annotation.Retention::class.java)
         expectThat(retention).isNotNull()

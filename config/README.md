@@ -2,13 +2,13 @@
 
 ## Detekt
 
-Shared static-analysis policy lives under [`detekt/`](detekt/):
+Shared static-analysis policy lives under [`detekt/README.md`](detekt/README.md):
 
-| File | Role |
-| ------------------------------------------------ | ---------------------------------------------------------- |
-| [`detekt/detekt.yml`](detekt/detekt.yml) | Detekt 1 (`io.gitlab.arturbosch.detekt`) |
+| File                                           | Role                                                     |
+| ---------------------------------------------- | -------------------------------------------------------- |
+| [`detekt/detekt.yml`](detekt/detekt.yml)       | Detekt 1 (`io.gitlab.arturbosch.detekt`)                 |
 | [`detekt/detekt-v2.yml`](detekt/detekt-v2.yml) | Detekt 2 (`dev.detekt`, default via `convention.detekt`) |
-| [`detekt/baseline.xml`](detekt/baseline.xml) | Shared baseline (project-local suppressions) |
+| [`detekt/baseline.xml`](detekt/baseline.xml)   | Shared baseline (project-local suppressions)             |
 
 Consumer repos can sync these files with the [`project-conventions`](../docs/features/project-conventions.md) Gradle plugin.
 

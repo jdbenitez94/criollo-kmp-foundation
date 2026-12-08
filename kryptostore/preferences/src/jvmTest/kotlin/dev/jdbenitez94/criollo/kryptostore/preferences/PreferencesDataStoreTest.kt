@@ -17,10 +17,9 @@ import dev.jdbenitez94.criollo.kryptostore.crypto.Cipher as PrefsTestCipher
 import dev.jdbenitez94.criollo.kryptostore.serializers.EncryptedStoreOptions as PrefsTestOptions
 import dev.jdbenitez94.criollo.kryptostore.serializers.StoreLocator as PrefsTestLocator
 
-/** REQ-STO-04, REQ-STO-07 */
 class PlainPreferencesDataStoreTest {
     @Test
-    fun plainPrefs_roundTripWithoutCipher() = runTest {
+    fun `when plain prefs then round trip without cipher`() = runTest {
         val dir = Files.createTempDirectory("kryptostore-plain-prefs").toFile()
         try {
             val path = dir.resolve("remember.preferences_pb").absolutePath.toPath()
@@ -44,7 +43,7 @@ class PlainPreferencesDataStoreTest {
     }
 
     @Test
-    fun plainPrefs_pathValidation_onAccess() = runTest {
+    fun `when plain prefs path validation then on access`() = runTest {
         val store = createPlainPreferencesDataStore(producePath = { "/tmp/not-prefs-ext".toPath() })
         assertFailsWith<IllegalArgumentException> {
             store.data.first()
@@ -52,24 +51,24 @@ class PlainPreferencesDataStoreTest {
     }
 
     @Test
-    fun namedLocator_onJvm_failsClosed() {
+    fun `when named locator on jvm then fails closed`() {
         assertFails {
             createPlainPreferencesDataStore(locator = PrefsTestLocator.named("remember-email"))
         }
     }
 
     @Test
-    fun requirePreferencesPbExtension_rejectsBadName() {
+    fun `when require preferences pb extension then rejects bad name`() {
         assertFailsWith<IllegalArgumentException> {
             "/tmp/settings.pb".toPath().requirePreferencesPbExtension()
         }
     }
 }
 
-/** REQ-STO-03 (Named fail-closed off-web), encrypted prefs file round-trip. */
+/** Named fail-closed off-web and encrypted prefs file round-trip. */
 class EncryptedPreferencesDataStoreTest {
     @Test
-    fun encryptedPrefs_fileRoundTrip() = runTest {
+    fun `when encrypted prefs then file round trip`() = runTest {
         val dir = Files.createTempDirectory("kryptostore-enc-prefs").toFile()
         try {
             val path = dir.resolve("secure.preferences_pb").absolutePath.toPath()
@@ -87,7 +86,7 @@ class EncryptedPreferencesDataStoreTest {
     }
 
     @Test
-    fun namedLocator_onJvm_failsClosed() {
+    fun `when named locator on jvm then fails closed 2`() {
         assertFails {
             createEncryptedPreferencesDataStore(
                 cipher = PreferencesXorCipher(),
@@ -97,7 +96,7 @@ class EncryptedPreferencesDataStoreTest {
     }
 
     @Test
-    fun createEncrypted_storageOnly_usesDefaults() = runTest {
+    fun `when create encrypted storage only then uses defaults`() = runTest {
         val dir = Files.createTempDirectory("kryptostore-prefs-storage").toFile()
         try {
             val path = dir.resolve("secure.preferences_pb").absolutePath.toPath()
@@ -118,7 +117,7 @@ class EncryptedPreferencesDataStoreTest {
     }
 
     @Test
-    fun createEncrypted_producePath_omitsOptionalArgs() = runTest {
+    fun `when create encrypted produce path then omits optional args`() = runTest {
         val dir = Files.createTempDirectory("kryptostore-prefs-omit").toFile()
         try {
             val path = dir.resolve("secure.preferences_pb").absolutePath.toPath()
@@ -135,7 +134,7 @@ class EncryptedPreferencesDataStoreTest {
     }
 
     @Test
-    fun createEncrypted_withRegistry_reEncrypts() = runTest {
+    fun `when create encrypted with registry then re encrypts`() = runTest {
         val dir = Files.createTempDirectory("kryptostore-prefs-reg").toFile()
         try {
             val path = dir.resolve("secure.preferences_pb").absolutePath.toPath()
@@ -157,7 +156,7 @@ class EncryptedPreferencesDataStoreTest {
     }
 
     @Test
-    fun defaultCorruptionHandler_quarantinesOnCorruption() = runTest {
+    fun `when default corruption handler then quarantines on corruption`() = runTest {
         val dir = Files.createTempDirectory("kryptostore-prefs-corrupt").toFile()
         try {
             val path = dir.resolve("secure.preferences_pb").absolutePath.toPath()
@@ -178,7 +177,7 @@ class EncryptedPreferencesDataStoreTest {
     }
 
     @Test
-    fun createEncrypted_producePath_respectsCustomCorruptionHandler() = runTest {
+    fun `when create encrypted produce path then respects custom corruption handler`() = runTest {
         val dir = Files.createTempDirectory("kryptostore-prefs-custom-corrupt").toFile()
         try {
             val path = dir.resolve("secure.preferences_pb").absolutePath.toPath()
@@ -201,7 +200,7 @@ class EncryptedPreferencesDataStoreTest {
     }
 
     @Test
-    fun encryptedPreferencesSerializer_omitsOptions() = runTest {
+    fun `when encrypted preferences serializer then omits options`() = runTest {
         val serializer = encryptedPreferencesSerializer(cipher = PreferencesXorCipher())
         val buffer = okio.Buffer()
         val empty = serializer.defaultValue

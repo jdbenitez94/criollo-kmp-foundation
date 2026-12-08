@@ -92,6 +92,7 @@ class RootPlugin : Plugin<Project> {
         target.pluginManager.apply("convention.dokka")
         val dokkaDeps = target.dependencies
         listOf(
+            ":annotations",
             ":coroutines",
             ":coroutines:compose",
             ":coroutines:viewmodel",
@@ -362,6 +363,9 @@ class RootPlugin : Plugin<Project> {
                 ":kryptostore:serializers:jvmTest",
                 ":kryptostore:preferences:jvmTest",
                 ":kryptostore:android:jvmTest",
+                ":kryptostore:crypto:testAndroidHostTest",
+                ":kryptostore:serializers:testAndroidHostTest",
+                ":kryptostore:android:testAndroidHostTest",
                 ":kryptostore:migrate-android:jvmTest",
                 ":ui:jvmTest",
                 ":testing:test",
@@ -373,7 +377,7 @@ class RootPlugin : Plugin<Project> {
         tasks.register("kryptostoreJsBrowserTests") {
             group = "verification"
             description =
-                "Runs kryptostore JS browser tests (IndexedDB / localStorage / WebCrypto; REQ-STO-02..04, REQ-ROT-05)."
+                "Runs kryptostore JS browser tests (IndexedDB / localStorage / WebCrypto)."
             dependsOn(
                 ":kryptostore:jsBrowserTest",
                 ":kryptostore:preferences:jsBrowserTest",

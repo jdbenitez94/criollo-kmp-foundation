@@ -16,13 +16,13 @@ All Criollo KMP Foundation artifacts live under **`dev.jdbenitez94.criollo`** an
 
 > [!TIP]
 > Add `implementation(platform("dev.jdbenitez94.criollo:bom:<version>"))` once and omit versions on all individual Criollo module dependencies.
-> Keep the catalog version aligned with `ProjectConfig.version` / the root README install snippet (currently **0.2.1**).
+> Keep the catalog version aligned with `ProjectConfig.version` / the root README install snippet (currently **0.2.3**).
 
 ## 1. Version Catalog (`gradle/libs.versions.toml`)
 
 ```toml
 [versions]
-criollo = "0.2.1" # match ProjectConfig.version / README BOM snippet
+criollo = "0.2.3" # match ProjectConfig.version / README BOM snippet
 
 [libraries]
 criollo-bom = { module = "dev.jdbenitez94.criollo:bom", version.ref = "criollo" }
@@ -89,7 +89,7 @@ class ProfileViewModel(
 
 ```kotlin
 val stack = createPlatformCryptoStack("my.app")
-val runtime = CryptoRuntime(stack).apply { initialize() }
+val runtime = CryptoRuntime(stack)
 
 val settingsStore = createEncryptedProtoDataStore(
     cipher = runtime.cipher,
@@ -101,6 +101,7 @@ val settingsStore = createEncryptedProtoDataStore(
     ),
     registry = runtime.registry,
 )
+runtime.initialize()
 ```
 
 > [!NOTE]

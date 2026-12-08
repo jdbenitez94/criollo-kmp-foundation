@@ -13,7 +13,7 @@ import kotlin.coroutines.cancellation.CancellationException
 
 class AsOutcomeTest {
     @Test
-    fun asOutcome_emitsLoadingThenSuccess() = runTest {
+    fun `when as outcome then emits loading then success`() = runTest {
         val values = flow {
             emit(1)
             emit(2)
@@ -27,7 +27,7 @@ class AsOutcomeTest {
     }
 
     @Test
-    fun asOutcome_emitsLoadingThenError() = runTest {
+    fun `when as outcome then emits loading then error`() = runTest {
         val boom = IllegalStateException("boom")
         val values = flow<Int> {
             throw boom
@@ -43,7 +43,7 @@ class AsOutcomeTest {
     }
 
     @Test
-    fun asOutcome_rethrowsCancellationException() = runTest {
+    fun `when as outcome then rethrows cancellation exception`() = runTest {
         expectThrows<CancellationException> {
             flow<Int> {
                 throw CancellationException("stop")
@@ -52,18 +52,18 @@ class AsOutcomeTest {
     }
 
     @Test
-    fun resultToOutcome_mapsSuccess() {
+    fun `when result to outcome then maps success`() {
         expectThat(Result.success(42).toOutcome()).isEqualTo(Outcome.Success(42))
     }
 
     @Test
-    fun resultToOutcome_mapsFailure() {
+    fun `when result to outcome then maps failure`() {
         val boom = IllegalStateException("boom")
         expectThat(Result.failure<Int>(boom).toOutcome()).isEqualTo(Outcome.Error(boom))
     }
 
     @Test
-    fun resultToOutcome_rethrowsCancellationException() {
+    fun `when result to outcome then rethrows cancellation exception`() {
         expectThrows<CancellationException> {
             Result.failure<Int>(CancellationException("cancelled")).toOutcome()
         }

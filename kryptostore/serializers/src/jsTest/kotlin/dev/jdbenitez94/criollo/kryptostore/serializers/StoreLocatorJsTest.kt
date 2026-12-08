@@ -5,10 +5,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 
-/** REQ-STO — Platform routing uses Named when file storage is unavailable (JS/Wasm). */
+/** Platform routing uses Named when file storage is unavailable (JS/Wasm). */
 class StoreLocatorJsTest {
     @Test
-    fun resolve_platform_usesNamed_whenNotFileStorage() {
+    fun `when resolve platform uses named then when not file storage`() {
         assertFalse(kryptostoreUsesFileStorage)
         val locator = StoreLocator.platform(
             producePath = { "/unused".toPath() },

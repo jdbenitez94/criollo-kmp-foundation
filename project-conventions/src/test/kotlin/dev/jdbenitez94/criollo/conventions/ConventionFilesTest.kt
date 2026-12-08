@@ -6,7 +6,7 @@ import kotlin.test.assertTrue
 
 class ConventionFilesTest {
     @Test
-    fun packagedEditorconfigMatchesFoundationStylePolicy() {
+    fun `when packaged editorconfig matches foundation style policy then passes`() {
         val text = ConventionFiles.read(ConventionFiles.Kind.EDITORCONFIG).decodeToString()
         assertContains(text, "ktlint_code_style = intellij_idea")
         assertContains(text, "max_line_length = 180")
@@ -15,7 +15,7 @@ class ConventionFilesTest {
     }
 
     @Test
-    fun packagedDetektConfigsIncludeComposeSaverNaming() {
+    fun `when packaged detekt configs include compose saver naming then passes`() {
         val v1 = ConventionFiles.read(ConventionFiles.Kind.DETEKT_V1).decodeToString()
         val v2 = ConventionFiles.read(ConventionFiles.Kind.DETEKT_V2).decodeToString()
         assertContains(v1, "*Saver")
