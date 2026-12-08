@@ -66,6 +66,10 @@ gradlePlugin {
             id = "criollo.kmp-library"
             implementationClass = "CriolloKmpLibraryConventionPlugin"
         }
+        register("criolloComposeLibrary") {
+            id = "criollo.compose-library"
+            implementationClass = "CriolloComposeLibraryConventionPlugin"
+        }
         register("criolloMavenPublish") {
             id = "criollo.maven-publish"
             implementationClass = "MavenPublishConventionPlugin"
