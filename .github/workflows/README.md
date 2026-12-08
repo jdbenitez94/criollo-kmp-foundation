@@ -44,11 +44,11 @@ cache; after release squash, `main` also writes a cache line.
 
 | Workflow | Trigger | Role |
 | ---------- | --------- | ------ |
-| [`release-please.yml`](release-please.yml) | push to `main` | Conventional-commit release PR; on merge → tag `vX.Y.Z` + GitHub Release + Maven publish |
+| [`release-please.yml`](release-please.yml) | push to `release` | Alignment gate (`origin/main`), release PR; on merge → tag `vX.Y.Z`, `release/X.Y.Z` branch, Maven publish, linear sync |
 | [`release.yml`](release.yml) | push tag `v*` | Manual tag escape hatch → Maven publish (+ GitHub Release if missing) |
 | [`publish-snapshots.yml`](publish-snapshots.yml) | push to `*_snapshot` / `workflow_dispatch` | Next-patch `-SNAPSHOT` → Central Portal snapshots (no tag / no finalize) |
 | [`publish-maven-central.yml`](publish-maven-central.yml) | `workflow_call` on **macos-15** | Shared quality + publish incl. **iOS klibs** (`-Pcriollo.requireAppleTargets=true`; + Portal finalize for releases) |
-| [`sync-dev-to-main.yml`](sync-dev-to-main.yml) | push to `main` | Force `origin/dev` to the same tip as `main` (misma punta) |
+| [`sync-dev-to-main.yml`](sync-dev-to-main.yml) | `workflow_call` / manual | Fast-forward `origin/main` and `origin/dev` (or open cherry-pick PR `sync/release-<version> → dev` without force-push) |
 
 `dev` never tags releases and does **not** auto-publish SNAPSHOTs (use `*_snapshot` branches).
 After each `main` push, `dev` is reset to that SHA. Version sources for releases:
@@ -96,7 +96,7 @@ Third-party actions use immutable commit SHAs with a version comment for humans,
 
 ### Deploy Key scope (`dev-tip-sync`)
 
-- **Purpose only:** `git push --force` to update `refs/heads/dev` after `main` moves ([`sync-dev-to-main.yml`](sync-dev-to-main.yml)).
+- **Purpose only:** fast-forward `refs/heads/main` and `refs/heads/dev` (or push `sync/release-<version>`) after a release ([`sync-dev-to-main.yml`](sync-dev-to-main.yml)).
 - **Access:** read/write on **this repository**; must **not** be granted org-wide or reused for other automation.
 - **Ruleset:** deploy key is allow-listed for Deploy Key bypass on the branch protection ruleset protecting `dev`.
 - **Rotation:** revoke the key under repo Settings → Deploy keys, generate a new pair, update `DEV_SYNC_SSH_KEY`. See [Contributing](../../docs/guides/contributing.md#dev-tip-sync-maintainers).
