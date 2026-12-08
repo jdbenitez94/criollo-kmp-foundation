@@ -2,6 +2,7 @@ package dev.jdbenitez94.criollo.kryptostore.crypto
 
 import com.google.crypto.tink.Aead
 import com.google.crypto.tink.subtle.AesGcmJce
+import java.util.logging.Logger
 
 internal class JvmMasterKeyAead(private val appId: String) : Aead {
     private val delegate: Aead by lazy {
@@ -27,8 +28,8 @@ internal interface JvmSecureMasterKeyStore {
                 os.contains("win") -> WindowsDpapiMasterKeyStore(appId)
 
                 else -> {
-                    System.err.println(
-                        "[kryptostore-crypto] WARNING: JVM secure master-key storage for '$os' uses a " +
+                    Logger.getLogger("dev.jdbenitez94.criollo.kryptostore.crypto").warning(
+                        "JVM secure master-key storage for '$os' uses a " +
                             "POSIX-sealed file under ~/.kryptostore/$appId (reduced security vs Keychain). " +
                             "Do not use this for production secrets on shared machines.",
                     )
