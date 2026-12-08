@@ -173,12 +173,15 @@ internal const val INDEXED_DB_INIT_FUNCTION: String = """() => {
             return Promise.resolve(true);
         },
         subscribe: function(name, onUpdate) {
-            if (typeof BroadcastChannel === 'undefined') return;
+            if (typeof BroadcastChannel === 'undefined') return function() {};
             const channel = new BroadcastChannel('app-proto-sync');
             channel.onmessage = function(event) {
                 if (event && event.data && event.data.name === name) {
                     onUpdate();
                 }
+            };
+            return function() {
+                channel.close();
             };
         }
     };

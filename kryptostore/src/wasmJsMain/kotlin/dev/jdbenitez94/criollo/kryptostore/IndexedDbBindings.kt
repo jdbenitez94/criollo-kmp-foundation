@@ -34,7 +34,7 @@ private external fun jsTryLock(name: String): Promise<JsAny?>
 private external fun jsUnlock(name: String): Promise<JsAny?>
 
 @JsFun("(name, onUpdate) => globalThis.__kryptostore_idb.subscribe(name, onUpdate)")
-private external fun jsSubscribe(name: String, onUpdate: () -> Unit)
+private external fun jsSubscribe(name: String, onUpdate: () -> Unit): () -> Unit
 
 internal actual object IndexedDbBindings {
     private var initialized = false
@@ -86,8 +86,8 @@ internal actual object IndexedDbBindings {
         return jsUnlock(name)
     }
 
-    actual fun subscribe(name: String, onUpdate: () -> Unit) {
+    actual fun subscribe(name: String, onUpdate: () -> Unit): () -> Unit {
         ensureInitialized()
-        jsSubscribe(name, onUpdate)
+        return jsSubscribe(name, onUpdate)
     }
 }

@@ -154,13 +154,16 @@ async function unlock(name) {
 
 function subscribe(name, onUpdate) {
     if (typeof BroadcastChannel === 'undefined') {
-        return;
+        return () => {};
     }
     const channel = new BroadcastChannel('app-proto-sync');
     channel.onmessage = (event) => {
         if (event?.data?.name === name) {
             onUpdate();
         }
+    };
+    return () => {
+        channel.close();
     };
 }
 
