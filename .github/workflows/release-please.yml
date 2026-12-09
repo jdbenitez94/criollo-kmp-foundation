@@ -38,17 +38,11 @@ jobs:
           git fetch origin main
           MAIN_SHA="$(git rev-parse origin/main)"
           HEAD_SHA="$(git rev-parse HEAD)"
-          PARENT_SHA="$(git rev-parse HEAD~1 2>/dev/null || true)"
-          if [ "$HEAD_SHA" = "$MAIN_SHA" ]; then
-            echo "Gate OK: origin/release matches origin/main ($MAIN_SHA)."
-            exit 0
+          if ! git merge-base --is-ancestor "$MAIN_SHA" "$HEAD_SHA"; then
+            echo "::error::origin/main ($MAIN_SHA) is not an ancestor of origin/release ($HEAD_SHA); refusing non-linear release."
+            exit 1
           fi
-          if [ "$PARENT_SHA" = "$MAIN_SHA" ]; then
-            echo "Gate OK: HEAD ($HEAD_SHA) is directly on top of origin/main ($MAIN_SHA)."
-            exit 0
-          fi
-          echo "::error::origin/release ($HEAD_SHA) must match origin/main ($MAIN_SHA) or be the release-please commit directly on top of origin/main."
-          exit 1
+          echo "Gate OK: origin/main ($MAIN_SHA) is an ancestor of origin/release ($HEAD_SHA)."
 
       - name: Release Please
         id: release
