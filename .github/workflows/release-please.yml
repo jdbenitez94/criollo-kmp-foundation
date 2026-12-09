@@ -98,13 +98,13 @@ jobs:
           fetch-depth: 0
           token: ${{ github.token }}
 
-      - name: Create release/<version> branch from tag
+      - name: Create support/<version> branch from tag
         env:
           TAG: ${{ needs.release-please.outputs.tag_name }}
         run: |
           set -euo pipefail
           VERSION="${TAG#v}"
-          BRANCH="release/${VERSION}"
+          BRANCH="support/${VERSION}"
           git fetch origin tag "$TAG"
           if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
             echo "Maintenance branch $BRANCH already exists; skipping."
