@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.3...v0.3.0) (2026-12-09)
+
+
+### Features
+
+* **ci,docs:** migrate to Gitflow-Linear release flow and refresh project tree ([9fc9af4](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/9fc9af4d6602289fb36bd7d2086cc363289636fd))
+* **kryptostore:** remove jsMain eval for strict CSP and wire BroadcastChannel sync ([0931a19](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/0931a19c8bb1e1888f2b8c657ae9de7fbb09a708))
+
+
+### Bug Fixes
+
+* **ci:** check origin/main ancestry instead of HEAD~1 in release-please gate ([e9d2f5c](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/e9d2f5cf4d394c8315cb858a86058cfd3b33b766))
+* **ci:** remove workflow_dispatch inputs in sync-dev-to-main for Checkov ([43abfa7](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/43abfa74b53195f6ea9b8af661f7950aef29e2da))
+* **kryptostore:** resolve web tryLock deadlock, iOS keychain, DPAPI leak, and error messages ([79a184d](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/79a184dbe06aa0dd7ec5ae14fd1a07fffcc48fd2))
+
 ## [0.2.3](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.2...v0.2.3) (2026-12-07)
 
 ### Bug Fixes
