@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.3.0...v0.3.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **ci:** use support/&lt;version&gt; for maintenance branches to avoid ref conflict ([88bfece](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/88bfece26c149e768d76801fc5472cc960d0cb30))
+
 ## [0.3.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.3...v0.3.0) (2026-12-09)
 
 ### Features
