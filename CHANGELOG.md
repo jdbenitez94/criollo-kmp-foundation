@@ -2,12 +2,10 @@
 
 ## [0.3.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.3...v0.3.0) (2026-12-09)
 
-
 ### Features
 
 * **ci,docs:** migrate to Gitflow-Linear release flow and refresh project tree ([9fc9af4](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/9fc9af4d6602289fb36bd7d2086cc363289636fd))
 * **kryptostore:** remove jsMain eval for strict CSP and wire BroadcastChannel sync ([0931a19](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/0931a19c8bb1e1888f2b8c657ae9de7fbb09a708))
-
 
 ### Bug Fixes
 
