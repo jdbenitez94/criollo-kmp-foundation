@@ -72,7 +72,7 @@ flowchart TD
 
 ```kotlin
 dependencies {
-    implementation(platform("dev.jdbenitez94.criollo:bom:0.2.3")) // x-release-please-version
+    implementation(platform("dev.jdbenitez94.criollo:bom:0.3.0")) // x-release-please-version
     implementation("dev.jdbenitez94.criollo:coroutines")
     implementation("dev.jdbenitez94.criollo:result")
     implementation("dev.jdbenitez94.criollo:runtime")
