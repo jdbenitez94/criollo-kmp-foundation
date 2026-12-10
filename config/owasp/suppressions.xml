@@ -34,7 +34,7 @@
         <cve>CVE-2026-53914</cve>
     </suppress>
     <!--
-      Dokka 2.3.0 pulls older protobuf-java (2.6.1) transitively via its internal
+      Dokka 2.3.x pulls older protobuf-java (2.6.1) transitively via its internal
       analysis engine (analysis-kotlin-symbols). Dokka is purely a documentation tool,
       and these classes are never bundled into runtime or published artifacts.
     -->
@@ -50,7 +50,7 @@
     </suppress>
     <suppress>
         <notes><![CDATA[
-        Kotlin 2.4.10 compiler and build-tools-api are build-time tooling only; not shipped in published artifacts.
+        Kotlin compiler and build-tools-api are build-time tooling only; not shipped in published artifacts.
         ]]></notes>
         <packageUrl regex="true">^pkg:maven/org\.jetbrains\.kotlin/kotlin-(compiler|build-tools-api)@.*$</packageUrl>
         <cve>CVE-2026-53914</cve>
