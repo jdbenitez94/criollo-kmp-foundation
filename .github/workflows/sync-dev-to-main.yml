@@ -77,6 +77,9 @@ jobs:
             git push "git@github.com:${GITHUB_REPOSITORY}.git" "${RELEASE_SHA}:refs/heads/dev"
             echo "Fast-forwarded origin/dev -> ${RELEASE_SHA}"
             exit 0
+          elif git merge-base --is-ancestor "$RELEASE_SHA" origin/dev; then
+            echo "origin/dev already contains $RELEASE_SHA; nothing to sync."
+            exit 0
           fi
 
           SYNC_BRANCH="sync/release-${VERSION}"
