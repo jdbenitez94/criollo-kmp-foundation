@@ -79,8 +79,8 @@ If a project already applies `io.gitlab.arturbosch.detekt`, the convention confi
 
 Both share [`config/detekt/baseline.xml`](../config/detekt/baseline.xml).
 
-- Detekt 1 still wires `detekt-formatting` (legacy path).
-- Detekt 2 leaves formatting to `convention.ktlint` (no ktlint-wrapper in Detekt).
+- Both Detekt lines leave formatting to `convention.ktlint` (no `detekt-formatting` /
+  `detekt-rules-ktlint-wrapper` on the build-logic classpath).
 - KtLint engine version follows the Detekt line (`ktlint-engine` vs `ktlint-engine-legacy`).
 
 ## Verify locally
