@@ -4,6 +4,11 @@ site_url: https://criollo-kmp-foundation.jdbenitez94.dev/
 repo_url: https://github.com/jdbenitez94/criollo-kmp-foundation
 repo_name: jdbenitez94/criollo-kmp-foundation
 
+exclude_docs: |
+  README.md
+  architecture/repository-structure.md
+  owner/
+
 theme:
   name: material
   language: en
@@ -32,7 +37,6 @@ nav:
   - Getting Started:
       - Home: index.md
       - Quick Start: guides/quick-start.md
-      - Knowledge Base MOC: README.md
   - Features:
       - Managed Tasks (TaskScope): features/managed-tasks.md
       - Outcome & Loadable: features/outcome-and-loadable.md
@@ -59,7 +63,6 @@ nav:
       - KryptoStore Architecture: architecture/kryptostore-architecture.md
       - Testing Strategy: architecture/testing.md
       - Testing Inventory: architecture/testing-inventory.md
-      - Repository Structure: architecture/repository-structure.md
   - ADRs & RFCs:
       - "ADR 0001 · Domain & Outcome": adr/0001-domain-migration-and-outcome-rename.md
       - "ADR 0002 · KryptoStore Envelope": adr/0002-kryptostore-envelope-encryption-and-key-rotation.md
