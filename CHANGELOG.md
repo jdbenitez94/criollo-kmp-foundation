@@ -2,7 +2,6 @@
 
 ## [0.2.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.3.1...v0.2.0) (2026-12-10)
 
-
 ### Features
 
 * **build:** add local cloud parity and clear jscpd clones ([#18](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/18)) ([f3ee96e](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/f3ee96e2a77990c9c327e11d5682cd8c62f7a940))
@@ -15,7 +14,6 @@
 * initial Criollo KMP Foundation release (0.1.0) ([ea37b83](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/ea37b831896a8a989dd51ecf54843faf944a6464))
 * **kryptostore:** remove jsMain eval for strict CSP and wire BroadcastChannel sync ([525bc3e](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/525bc3eddc9409a956c867e1e2fcf412f192a1bb))
 * publish kryptostore, result, runtime, and testing ([a25b0b1](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/a25b0b144ce2fc8cde4f8efed785fdba5932e05f))
-
 
 ### Bug Fixes
 
