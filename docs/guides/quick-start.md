@@ -16,13 +16,13 @@ All Criollo KMP Foundation artifacts live under **`dev.jdbenitez94.criollo`** an
 
 > [!TIP]
 > Add `implementation(platform("dev.jdbenitez94.criollo:bom:<version>"))` once and omit versions on all individual Criollo module dependencies.
-> Keep the catalog version aligned with `ProjectConfig.version` / the root README install snippet (currently **0.2.3**).
+> Keep the catalog version aligned with `ProjectConfig.version` / `version.txt` (see the root README install snippet).
 
 ## 1. Version Catalog (`gradle/libs.versions.toml`)
 
 ```toml
 [versions]
-criollo = "0.2.3" # match ProjectConfig.version / README BOM snippet
+criollo = "0.3.1" # x-release-please-version
 
 [libraries]
 criollo-bom = { module = "dev.jdbenitez94.criollo:bom", version.ref = "criollo" }

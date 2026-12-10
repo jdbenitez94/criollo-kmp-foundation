@@ -17,7 +17,7 @@ Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal
 - **Local unsigned publish:** `./gradlew publishToMavenLocal -Psigning.required=false`
 - **Local bundle assertion:** `./scripts/maven-central/assert-local-bundle.sh`
 - **Apple targets:** CI enforces `-Pcriollo.requireAppleTargets=true` on macOS runners so `iosArm64` and `iosSimulatorArm64` variants are never omitted.
-- **Releases:** `release-please` on `main` → tag `vX.Y.Z` + GitHub Release → `publish-maven-central.yml`
+- **Releases:** promote `dev` → `release` (Rebase and merge) → `release-please` on `release` → tag `vX.Y.Z` + GitHub Release + `support/X.Y.Z` maintenance branch + fast-forward `main` & sync `dev` → `publish-maven-central.yml`
   on macOS enters **Waiting** until a maintainer **Approves** the `maven-central` Environment
   deployment, then Portal upload + verify run.
 - **SNAPSHOTs:** `publish-snapshots.yml` on `*_snapshot` branches (not automatic from
