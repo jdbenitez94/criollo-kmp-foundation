@@ -18,6 +18,7 @@ gradle.beforeProject {
                 }
             }
             mavenCentral()
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
             gradlePluginPortal()
         }
         dependencies {
@@ -38,6 +39,7 @@ pluginManagement {
             }
         }
         mavenCentral()
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         gradlePluginPortal()
     }
 }
@@ -53,6 +55,7 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         ivy {
             name = "Node.js"
             url = uri("https://nodejs.org/dist/")
