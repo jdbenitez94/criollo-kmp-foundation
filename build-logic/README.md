@@ -37,17 +37,20 @@ Catalog aliases in [`gradle/libs.versions.toml`](../gradle/libs.versions.toml) u
 
 ## Registered plugins
 
-| Plugin ID                      | Catalog alias                  | Implementation                      |
-| ------------------------------ | ------------------------------ | ----------------------------------- |
-| `convention.root`              | `convention-root`              | `RootPlugin`                        |
-| `convention.kover.library`     | `convention-kover-library`     | `KoverLibraryConventionPlugin`      |
-| `convention.kover.aggregation` | `convention-kover-aggregation` | `KoverAggregationConventionPlugin`  |
-| `convention.ktlint`            | `convention-ktlint`            | `KtLintConventionPlugin`            |
-| `convention.detekt`            | `convention-detekt`            | `DetektConventionPlugin`            |
-| `convention.dokka`             | `convention-dokka`             | `DokkaConventionPlugin`             |
-| `convention.junit5`            | `convention-junit5`            | `Junit5ConventionPlugin`            |
-| `criollo.kmp-library`          | `criollo-kmp-library`          | `CriolloKmpLibraryConventionPlugin` |
-| `criollo.maven-publish`        | `criollo-maven-publish`        | `MavenPublishConventionPlugin`      |
+| Plugin ID                      | Catalog alias                  | Implementation                           |
+| :----------------------------- | :----------------------------- | :--------------------------------------- |
+| `convention.root`              | `convention-root`              | `RootPlugin`                             |
+| `convention.kover.library`     | `convention-kover-library`     | `KoverLibraryConventionPlugin`           |
+| `convention.kover.aggregation` | `convention-kover-aggregation` | `KoverAggregationConventionPlugin`       |
+| `convention.ktlint`            | `convention-ktlint`            | `KtLintConventionPlugin`                 |
+| `convention.detekt`            | `convention-detekt`            | `DetektConventionPlugin`                 |
+| `convention.dokka`             | `convention-dokka`             | `DokkaConventionPlugin`                  |
+| `convention.junit5`            | `convention-junit5`            | `Junit5ConventionPlugin`                 |
+| `convention.cyclonedx`         | `convention-cyclonedx`         | `CycloneDxConventionPlugin`              |
+| `convention.owasp`             | `convention-owasp`             | `OwaspConventionPlugin`                  |
+| `criollo.kmp-library`          | `criollo-kmp-library`          | `CriolloKmpLibraryConventionPlugin`      |
+| `criollo.compose-library`      | `criollo-compose-library`      | `CriolloComposeLibraryConventionPlugin`  |
+| `criollo.maven-publish`        | `criollo-maven-publish`        | `MavenPublishConventionPlugin`           |
 
 ## Adding a new convention plugin
 
