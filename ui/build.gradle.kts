@@ -3,10 +3,6 @@ plugins {
 }
 
 kotlin {
-    android {
-        // commonTest exists; without host tests AGP warns on every sync/assemble.
-        withHostTest {}
-    }
     sourceSets {
         commonMain.dependencies {
             api(libs.org.jetbrains.compose.runtime)

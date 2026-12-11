@@ -6,7 +6,6 @@ plugins {
 
 kotlin {
     android {
-        withHostTest {}
         withDeviceTest {
             instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         }
