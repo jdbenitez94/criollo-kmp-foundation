@@ -74,13 +74,7 @@ printf '%s\n' "${EXPECTED_URLS[@]}" >"$URLS_FILE"
 while true; do
   : >"$MISSING_FILE"
   # Parallel HEAD checks (Central returns quickly; sequential HEADs exceed CI patience).
-  xargs -P 16 -I{} bash -c '
-    code=$(curl --silent --show-error --connect-timeout 15 --max-time 60 \
-      --output /dev/null --write-out "%{http_code}" --head "$1" || echo ERR)
-    if [ "$code" != "200" ]; then
-      printf "%s %s\n" "$code" "$1"
-    fi
-  ' _ {} <"$URLS_FILE" >"$MISSING_FILE" || true
+  xargs -P 16 -n1 "${SCRIPT_DIR}/head-url.sh" <"$URLS_FILE" >"$MISSING_FILE" || true
 
   missing_count="$(wc -l <"$MISSING_FILE" | tr -d ' ')"
   if [ "$missing_count" = "0" ]; then
