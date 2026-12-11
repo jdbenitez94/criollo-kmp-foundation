@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.4.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.3.1...v0.4.0) (2026-12-11)
+
+### ⚠ BREAKING CHANGES
+
+* **kryptostore:** Android SPI (`AndroidCryptoContextHolder`, `installKryptostoreAndroidFilesDir`) is now `@InternalCriolloApi`; apps must call `KryptostoreAndroid.initialize` (artifact `kryptostore-android-delegates`).
+* **testing:** `KryptostorePackagingAssertions` moved out of the published `:testing` artifact into monorepo `:quality:rules`.
+
+### Features
+
+* **kryptostore:** public Android facade `KryptostoreAndroid.initialize` with OptIn-gated SPI
+* **ci:** full JS / Wasm browser + iOS simulator test matrix (`allJsBrowserTests`, `allWasmJsBrowserTests`, `allIosSimulatorTests`)
+* **publish:** complete Central asserts (jar/aar/klib + sources + javadoc/metadata + `.asc`), human-readable POM names, HTTPS/SSH SCM URLs
+* **docs:** SECURITY 0.4.x line, composite-build guide, honest testing inventory
+
+### Bug Fixes
+
+* **docs:** MkDocs home no longer links to excluded `README.md`; composite/quick-start catalogs aligned to 0.4.0
+
 ## [0.3.1](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.3.0...v0.3.1) (2026-12-09)
 
 ### Bug Fixes

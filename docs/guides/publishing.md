@@ -6,7 +6,7 @@ tags:
   - "guides"
   - "publishing"
   - "maven-central"
-updated: "2026-12-01"
+updated: "2026-12-11"
 ---
 
 ## Publishing
@@ -15,9 +15,13 @@ Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal
 **Apache License 2.0** (POM + `META-INF/LICENSE.txt` / `NOTICE.txt` in jars).
 
 - **Local unsigned publish:** `./gradlew publishToMavenLocal -Psigning.required=false`
-- **Local bundle assertion:** `./scripts/maven-central/assert-local-bundle.sh`
+- **Local bundle assertion:** `RELEASE_VERSION=… ./scripts/maven-central/assert-local-bundle.sh`
+  (expects `.pom`, main `.jar` / `.aar` / `.klib`, `-sources.jar`, `-javadoc.jar` or
+  `-metadata.jar` where Central publishes them, `.module`, and matching `.asc` signatures).
+- **Javadoc jars on KMP roots/JVM:** empty classifier jars are intentional Portal placeholders;
+  Apple/JS/Wasm platform publications ship `-metadata.jar` or `.klib` instead of javadoc.
 - **Apple targets:** CI enforces `-Pcriollo.requireAppleTargets=true` on macOS runners so `iosArm64` and `iosSimulatorArm64` variants are never omitted.
-- **Releases:** promote `dev` → `release` (Rebase and merge) → `release-please` on `release` → tag `vX.Y.Z` + GitHub Release + `support/X.Y.Z` maintenance branch + fast-forward `main` & sync `dev` → `publish-maven-central.yml`
+- **Releases:** promote `dev` → `release` (Rebase and merge) → `release-please` on `release` → tag `vX.Y.Z` + GitHub Release (with CycloneDX SBOM) + `support/X.Y.Z` maintenance branch + fast-forward `main` & sync `dev` → `publish-maven-central.yml`
   on macOS enters **Waiting** until a maintainer **Approves** the `maven-central` Environment
   deployment, then Portal upload + verify run.
 - **SNAPSHOTs:** `publish-snapshots.yml` on `*_snapshot` branches (not automatic from

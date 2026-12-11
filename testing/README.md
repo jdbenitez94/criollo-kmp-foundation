@@ -4,7 +4,6 @@ JUnit 5 helpers under `dev.jdbenitez94.criollo.testing`:
 
 - `MainTestDispatcherExtension`
 - `TestTags` + meta-annotations (`@RobolectricTest`, `@IntegrationTest`, `@SlowTest`, `@DockerTest`)
-- `KryptostorePackagingAssertions`
 
 ## Docs
 

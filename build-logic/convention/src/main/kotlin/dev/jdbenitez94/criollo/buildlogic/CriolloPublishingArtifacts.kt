@@ -22,6 +22,25 @@ private val CANONICAL_IDS = mapOf(
 internal fun canonicalArtifactId(projectPath: String, projectName: String): String =
     CANONICAL_IDS[projectPath] ?: projectName
 
+private val POM_NAMES = mapOf(
+    ProjectConfig.Artifacts.bom to "Criollo KMP Foundation BOM",
+    ProjectConfig.Artifacts.annotations to "Criollo Annotations",
+    ProjectConfig.Artifacts.coroutines to "Criollo Coroutines (TaskScope)",
+    ProjectConfig.Artifacts.coroutinesCompose to "Criollo Coroutines Compose",
+    ProjectConfig.Artifacts.coroutinesViewmodel to "Criollo Coroutines ViewModel",
+    ProjectConfig.Artifacts.result to "Criollo Result (Outcome & Loadable)",
+    ProjectConfig.Artifacts.runtime to "Criollo Runtime",
+    ProjectConfig.Artifacts.kryptostore to "Criollo KryptoStore",
+    ProjectConfig.Artifacts.kryptostoreCrypto to "Criollo KryptoStore Crypto",
+    ProjectConfig.Artifacts.kryptostoreSerializers to "Criollo KryptoStore Serializers",
+    ProjectConfig.Artifacts.kryptostorePreferences to "Criollo KryptoStore Preferences",
+    ProjectConfig.Artifacts.kryptostoreAndroid to "Criollo KryptoStore Android Delegates",
+    ProjectConfig.Artifacts.kryptostoreMigrateAndroid to "Criollo KryptoStore Android Migration",
+    ProjectConfig.Artifacts.ui to "Criollo UI",
+    ProjectConfig.Artifacts.testing to "Criollo Testing",
+    ProjectConfig.Artifacts.projectConventions to "Criollo Project Conventions",
+)
+
 private val POM_DESCRIPTIONS = mapOf(
     ProjectConfig.Artifacts.bom to
         "Bill of Materials for Criollo KMP Foundation artifacts.",
@@ -56,6 +75,9 @@ private val POM_DESCRIPTIONS = mapOf(
     ProjectConfig.Artifacts.projectConventions to
         "Gradle plugin that syncs Criollo .editorconfig and Detekt configs into consumer projects.",
 )
+
+internal fun pomNameFor(artifactId: String): String =
+    POM_NAMES[artifactId] ?: "Criollo ($artifactId)"
 
 internal fun pomDescriptionFor(artifactId: String): String =
     POM_DESCRIPTIONS[artifactId] ?: "Criollo KMP Foundation library module."
