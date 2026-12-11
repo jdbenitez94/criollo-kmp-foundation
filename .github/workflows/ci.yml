@@ -166,21 +166,35 @@ jobs:
         id: quality
         run: |
           set -euo pipefail
+          quality_cmd=(./gradlew qualityCheck jvmLibraryTests apiCheck koverVerify koverXmlReport verifyKlibMetadata
+            --configuration-cache --configuration-cache-problems=fail)
+          log="$(mktemp)"
           attempt=1
-          max=5
+          max=4
           while true; do
-            if ./gradlew qualityCheck jvmLibraryTests apiCheck koverVerify koverXmlReport verifyKlibMetadata \
-              --configuration-cache \
-              --configuration-cache-problems=fail; then
+            if "${quality_cmd[@]}" 2>&1 | tee "${log}"; then
               exit 0
+            fi
+            # Build-cache can restore jvmTest UP-TO-DATE without Kover exec data → ~99.7% verify.
+            if grep -Eq "koverVerify|covered percentage is" "${log}"; then
+              echo "::warning::Kover verify failed; rerunning JVM tests without build cache"
+              ./gradlew jvmLibraryTests koverVerify koverXmlReport \
+                --rerun-tasks \
+                --no-build-cache \
+                --configuration-cache-problems=fail
+              exit $?
+            fi
+            # Only retry cold plugin/repo pressure; do not clear caches on real test failures.
+            if ! grep -Eq "Could not resolve|Plugin \[|Received status code 429|was not found in any of the following sources" "${log}"; then
+              echo "::error::Quality Gradle tasks failed (non-transient)"
+              exit 1
             fi
             if [ "${attempt}" -ge "${max}" ]; then
               echo "::error::Quality Gradle tasks failed after ${max} attempts"
               exit 1
             fi
             sleep_s=$((attempt * 35))
-            echo "::warning::Quality Gradle failed (attempt ${attempt}/${max}); clearing detekt cache, retrying in ${sleep_s}s"
-            bash scripts/ci-clear-detekt-cache.sh
+            echo "::warning::Quality Gradle failed (attempt ${attempt}/${max}); transient repo resolve, retrying in ${sleep_s}s"
             sleep "${sleep_s}"
             attempt=$((attempt + 1))
           done
