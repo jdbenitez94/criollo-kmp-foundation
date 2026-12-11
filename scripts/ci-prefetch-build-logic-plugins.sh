@@ -7,7 +7,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091
 bash "${SCRIPT_DIR}/ci-prefetch-detekt.sh"
 
-mirror="${MAVEN_CENTRAL_MIRROR:-https://maven-central.storage-download.googleapis.com/maven2}"
 portal="${GRADLE_PLUGIN_PORTAL:-https://plugins.gradle.org/m2}"
 m2="${HOME}/.m2/repository"
 
