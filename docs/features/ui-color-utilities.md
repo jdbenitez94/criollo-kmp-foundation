@@ -41,7 +41,7 @@ import dev.jdbenitez94.criollo.ui.toCssRgba
 val hex = Color(0.5f, 0f, 1f).toCssHex() // "#8000FF"
 val hexAlpha = Color(1f, 0f, 0f, 0.5f).toCssHex(includeAlpha = true) // "#FF000080"
 val argb = Color.Black.toArgbHex() // "FF000000"
-val rgba = Color(1f, 0f, 0f, 0.5f).toCssRgba() // "rgba(255, 0, 0, 0.5019608)"
+val rgba = Color(1f, 0f, 0f, 0.5f).toCssRgba() // "rgba(255, 0, 0, 0.501961)"
 ```
 
 ## Multiplatform UI Primitives

@@ -13,10 +13,10 @@ updated: "2026-12-01"
 
 Group: **`dev.jdbenitez94.criollo`**
 
-Kover column means the published library enforces **100% LINE and BRANCH** (`koverVerify`). Host/CI caveats: [Testing Inventory](../architecture/testing-inventory.md).
+Kover column means the published library enforces **100% LINE, BRANCH, and INSTRUCTION** (`koverVerify`). Host/CI caveats: [Testing Inventory](../architecture/testing-inventory.md).
 
 | Artifact ID                     | Gradle Path                    | Targets                           | ABI | Kover |
-|:--------------------------------|:-------------------------------|:----------------------------------|:---:|:-----:|
+| :------------------------------ | :----------------------------- | :-------------------------------- | :-: | :---: |
 | `bom`                           | `:bom`                         | Java Platform                     |  —  |   —   |
 | `coroutines`                    | `:coroutines`                  | KMP (Android, JVM, JS, Wasm, iOS) | ✅  | 100%  |
 | `coroutines-compose`            | `:coroutines:compose`          | KMP                               | ✅  | 100%  |

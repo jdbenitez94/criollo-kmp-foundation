@@ -30,9 +30,9 @@ class ColorCssExtCommonTest {
 
     @Test
     fun `when calling toCssRgba then formats opaque transparent and Unspecified`() {
-        // Half-alpha float stringification differs by platform; covered in ColorCssExtTest (JVM).
         assertEquals("rgba(0, 0, 0, 1.0)", Color.Black.toCssRgba())
         assertEquals("rgba(255, 255, 255, 0.0)", Color(1f, 1f, 1f, 0f).toCssRgba())
         assertEquals("rgba(0, 0, 0, 0.0)", Color.Unspecified.toCssRgba())
+        assertEquals("rgba(255, 0, 0, 0.501961)", Color(1f, 0f, 0f, 0.5f).toCssRgba())
     }
 }
