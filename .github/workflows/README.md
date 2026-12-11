@@ -23,8 +23,9 @@ quality fails fast before emulator/macOS/Windows/SBOM/OWASP spend.
 Required secrets: `CODECOV_TOKEN`, `CODACY_API_TOKEN` (or `CODACY_PROJECT_TOKEN`),
 `GRADLE_ENCRYPTION_KEY`, `NVD_API_KEY`.
 
-Triggers: push and pull_request to **`main`**, **`dev`**, and **`release`** (docs-only / markdown-only
-changes are skipped via `paths-ignore`).
+Triggers: push to **`main`** / **`dev`**, and pull_request into **`main`** / **`dev`** / **`release`**
+(docs-only / markdown-only changes are skipped via `paths-ignore`). Push to **`release`** does
+**not** re-run the Gate — the promote PR already did; `release-please.yml` owns that branch tip.
 
 ### Gradle cache policy
 

@@ -109,6 +109,8 @@ Keep the subject line under **100 characters**.
 
 - **PRs into `dev`:** Allow **Squash and merge** (or **Rebase and merge**). Keep a Conventional Commits title (`feat` / `fix` when a Maven Central release is intended) and a curated `## Summary` in the PR body.
 - **PRs into `release` (and `main`):** Restricted to **Rebase and merge** only so `origin/main` remains an ancestor of `origin/release` and Release Please scans every Conventional Commit.
+  The Gate / Docs / CodeQL run on the **promote PR**; merging into `release` does **not** re-run that Gate on push
+  (`release-please.yml` + publish own the branch tip).
 - To force a version, add a `Release-As: x.y.z` footer in the commit/PR body when needed.
 - Optional maintainer squash-message assist (off by default) is documented in
   [`.github/workflows/README.md`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/README.md) — not part of the consumer docs surface.
