@@ -89,6 +89,7 @@ jobs:
               - '.github/actions/setup-gradle-ci/**'
               - 'scripts/ci-resolve-build-logic-plugins.sh'
               - 'scripts/ci-prefetch-detekt.sh'
+              - 'scripts/ci-prefetch-build-logic-plugins.sh'
               - 'scripts/ci-clear-detekt-cache.sh'
             kryptostore-crypto:
               - 'kryptostore/crypto/**'
@@ -100,6 +101,7 @@ jobs:
               - 'scripts/ci-connected-android-device-test.sh'
               - 'scripts/ci-resolve-build-logic-plugins.sh'
               - 'scripts/ci-prefetch-detekt.sh'
+              - 'scripts/ci-prefetch-build-logic-plugins.sh'
               - 'scripts/ci-clear-detekt-cache.sh'
             supply:
               - 'build-logic/**'
@@ -109,6 +111,7 @@ jobs:
               - '.github/workflows/**'
               - 'scripts/ci-resolve-build-logic-plugins.sh'
               - 'scripts/ci-prefetch-detekt.sh'
+              - 'scripts/ci-prefetch-build-logic-plugins.sh'
               - 'scripts/ci-clear-detekt-cache.sh'
 
   # Gate layer: quality + coverage before platform/supply spend.
