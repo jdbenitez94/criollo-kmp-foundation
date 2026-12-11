@@ -18,22 +18,10 @@ else
   gradle_args=(help)
 fi
 
-gradle_home="${GRADLE_USER_HOME:-${HOME}/.gradle}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-clear_detekt_resolve_cache() {
-  # Drop descriptors/files that may pin a 429-shaped "not found" miss across retries.
-  shopt -s nullglob
-  local paths=(
-    "${gradle_home}/caches/modules-2/metadata-"*/descriptors/dev.detekt
-    "${gradle_home}/caches/modules-2/metadata-"*/descriptors/io.gitlab.arturbosch.detekt
-    "${gradle_home}/caches/modules-2/files-2.1/dev.detekt"
-    "${gradle_home}/caches/modules-2/files-2.1/io.gitlab.arturbosch.detekt"
-  )
-  if [[ "${#paths[@]}" -gt 0 ]]; then
-    rm -rf "${paths[@]}"
-  fi
-  shopt -u nullglob
-}
+# Seed ~/.m2 from the Google Cloud mirror before the first Gradle resolve.
+bash "${SCRIPT_DIR}/ci-prefetch-detekt.sh"
 
 attempt=1
 while true; do
@@ -45,8 +33,12 @@ while true; do
     exit 1
   fi
   sleep_s=$((attempt * 35))
-  echo "::warning::Plugin resolve failed (attempt ${attempt}/${max}); clearing detekt resolve cache and retrying in ${sleep_s}s"
-  clear_detekt_resolve_cache
+  echo "::warning::Plugin resolve failed (attempt ${attempt}/${max}); clearing detekt resolve cache, re-prefetching, retrying in ${sleep_s}s"
+  bash "${SCRIPT_DIR}/ci-clear-detekt-cache.sh"
+  # Force re-download into m2 on retry (partial/corrupt prefetch).
+  rm -rf "${HOME}/.m2/repository/dev/detekt/detekt-gradle-plugin" \
+    "${HOME}/.m2/repository/dev/detekt/dev.detekt.gradle.plugin" || true
+  bash "${SCRIPT_DIR}/ci-prefetch-detekt.sh"
   sleep "${sleep_s}"
   attempt=$((attempt + 1))
 done

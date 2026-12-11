@@ -95,8 +95,7 @@ jobs:
         run: |
           set -euo pipefail
           attempt=1
-          max=5
-          gradle_home="${GRADLE_USER_HOME:-${HOME}/.gradle}"
+          max=6
           while true; do
             if ./gradlew dokkaGenerateHtml --configuration-cache --configuration-cache-problems=fail; then
               exit 0
@@ -105,12 +104,9 @@ jobs:
               echo "::error::dokkaGenerateHtml failed after ${max} attempts"
               exit 1
             fi
-            sleep_s=$((attempt * 30))
+            sleep_s=$((attempt * 35))
             echo "::warning::Dokka failed (attempt ${attempt}/${max}); clearing detekt cache, retrying in ${sleep_s}s"
-            rm -rf \
-              "${gradle_home}"/caches/modules-2/metadata-*/descriptors/dev.detekt \
-              "${gradle_home}"/caches/modules-2/files-2.1/dev.detekt \
-              2>/dev/null || true
+            bash scripts/ci-clear-detekt-cache.sh
             sleep "${sleep_s}"
             attempt=$((attempt + 1))
           done
