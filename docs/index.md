@@ -6,7 +6,7 @@ tags:
   - "criollo"
   - "kmp"
   - "home"
-updated: "2026-12-01"
+updated: "2026-12-11"
 ---
 
 ## Criollo KMP Foundation
@@ -22,4 +22,5 @@ Kotlin Multiplatform building blocks for the Criollo architecture under **`dev.j
 - **UI (`:ui`):** Compose Multiplatform `Color` CSS/ARGB helpers, `WindowSizeClassProvider`, `PlatformSystemBarStyle`, `SelectableTextScope`, and theme/splash bootstrap.
 - **Tooling (`:testing`, `:project-conventions`):** JUnit 5 `@Tag` filtering, `MainTestDispatcherExtension`, and shared `.editorconfig` / Detekt policy sync.
 
-Browse the [Knowledge Base MOC](README.md), start with the [Quick Start](guides/quick-start.md), or inspect the [Artifact Matrix](reference/artifact-matrix.md).
+Start with the [Quick Start](guides/quick-start.md), review the [Artifact Matrix](reference/artifact-matrix.md),
+or jump to [Testing Inventory](architecture/testing-inventory.md) for Declared / Compiled / Tested-in-CI columns.
