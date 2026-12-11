@@ -9,4 +9,4 @@ Multiplatform building blocks under `dev.jdbenitez94.criollo`:
 - **`:kryptostore`** (`dev.jdbenitez94.criollo.kryptostore*`): encrypted multiplatform storage (`kryptostore`, `crypto`, `serializers`, `preferences`, `android-delegates`, `migrate-android`).
 - **`:ui`** (`dev.jdbenitez94.criollo.ui`): Compose Multiplatform UI utilities (`Color` CSS/ARGB
   helpers, `WindowSizeClassProvider`, `PlatformSystemBarStyle`, `SelectableTextScope`).
-- **`:testing`** (`dev.jdbenitez94.criollo.testing`): `TestTags`, JUnit 5 meta-annotations, `MainTestDispatcherExtension`, and `KryptostorePackagingAssertions`.
+- **`:testing`** (`dev.jdbenitez94.criollo.testing`): `TestTags`, JUnit 5 meta-annotations, and `MainTestDispatcherExtension`.

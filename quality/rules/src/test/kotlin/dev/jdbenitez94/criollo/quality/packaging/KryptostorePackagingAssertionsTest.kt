@@ -1,4 +1,4 @@
-package dev.jdbenitez94.criollo.testing
+package dev.jdbenitez94.criollo.quality.packaging
 
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows

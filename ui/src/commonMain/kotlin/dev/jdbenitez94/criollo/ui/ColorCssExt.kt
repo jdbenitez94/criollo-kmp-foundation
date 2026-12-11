@@ -62,7 +62,7 @@ public fun Color.toArgbHex(): String {
  *
  * Examples:
  * - `Color.Black.toCssRgba()` -> `"rgba(0, 0, 0, 1.0)"`
- * - `Color(1f, 0f, 0f, 0.5f).toCssRgba()` -> `"rgba(255, 0, 0, 0.5019608)"`
+ * - `Color(1f, 0f, 0f, 0.5f).toCssRgba()` -> `"rgba(255, 0, 0, 0.501960)"`
  */
 public fun Color.toCssRgba(): String {
     if (this == Color.Unspecified) {
@@ -71,10 +71,27 @@ public fun Color.toCssRgba(): String {
     val r = red.toChannelInt()
     val g = green.toChannelInt()
     val b = blue.toChannelInt()
-    val a = alpha.coerceIn(0f, 1f)
-    return "rgba($r, $g, $b, $a)"
+    return "rgba($r, $g, $b, ${alpha.toCssAlphaComponent()})"
 }
 
 private fun Float.toChannelInt(): Int = (coerceIn(0f, 1f) * CHANNEL_MAX).roundToInt()
 
 private fun Float.toHexByte(): String = toChannelInt().toString(HEX_RADIX).uppercase().padStart(HEX_PAD_LENGTH, HEX_PAD_CHAR)
+
+/**
+ * Formats an alpha float for CSS using the 8-bit channel so JVM/JS/Wasm agree
+ * (Kotlin/JS `Float.toString(1f)` omits `.0`).
+ */
+private fun Float.toCssAlphaComponent(): String {
+    val channel = toChannelInt()
+    return when (channel) {
+        0 -> "0.0"
+
+        255 -> "1.0"
+
+        else -> {
+            val micros = channel * 1_000_000L / 255L
+            "0." + micros.toString().padStart(6, '0')
+        }
+    }
+}

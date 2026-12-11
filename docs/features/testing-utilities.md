@@ -1,6 +1,6 @@
 ---
 title: "Testing Utilities"
-description: "MainTestDispatcherExtension, TestTags, JUnit 5 meta-annotations, and packaging assertions."
+description: "MainTestDispatcherExtension, TestTags, and JUnit 5 meta-annotations."
 category: "features"
 tags:
   - "testing"
@@ -12,7 +12,7 @@ updated: "2026-12-01"
 ## Testing Utilities
 
 `dev.jdbenitez94.criollo:testing` provides JUnit 5 extensions, `@Tag` constants, meta-annotations,
-packaging assertions, and the `@CoverageExclude` toolkit for Kover.
+and (via `:annotations`) the `@CoverageExclude` toolkit for Kover.
 
 ## Dependency
 
@@ -73,6 +73,6 @@ See [Annotations](annotations.md) for the full `CoverageMetric` API (`CLASS`, `M
 
 Prefer thinning Compose APIs and behavioral tests before annotating. Never exclude product/business logic (tier C).
 
-## `KryptostorePackagingAssertions`
-
-Verifies that JVM/consumer test classpaths exclude forbidden Android-only or legacy artifacts (`assertJvmClasspathExcludesForbiddenArtifacts`).
+Monorepo-only KryptoStore classpath packaging asserts live in `:quality:rules`
+(`dev.jdbenitez94.criollo.quality.packaging.KryptostorePackagingAssertions`) and are **not**
+published on the `:testing` Maven artifact.

@@ -1,6 +1,6 @@
 package dev.jdbenitez94.criollo.kryptostore.crypto
 
-import dev.jdbenitez94.criollo.testing.KryptostorePackagingAssertions
+import dev.jdbenitez94.criollo.quality.packaging.KryptostorePackagingAssertions
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 

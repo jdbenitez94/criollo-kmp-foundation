@@ -57,6 +57,11 @@ internal fun ThinWrapper() { /* ... */ }
 Marks internal-facing APIs shared across Criollo modules that require `@OptIn(InternalCriolloApi::class)`
 and are not covered by semantic compatibility guarantees.
 
+On Android KryptoStore, prefer the public facade
+`KryptostoreAndroid.initialize(context)`. Cross-module holders such as
+`AndroidCryptoContextHolder` and `installKryptostoreAndroidFilesDir` are annotated with
+`@InternalCriolloApi` and excluded from ABI dumps.
+
 ## See also
 
 - [Testing Strategy](../architecture/testing.md)
