@@ -73,7 +73,7 @@ flowchart TD
 ### Library consumers
 
 1. [Quick Start](guides/quick-start.md)
-2. Feature deep-dives under [features/](features/) for the modules you depend on
+2. Feature deep-dives under [`features/`](features/managed-tasks.md) for the modules you depend on
 3. [Artifact Matrix](reference/artifact-matrix.md) + [API Reference](reference/api-reference.md)
 
 ### Contributors

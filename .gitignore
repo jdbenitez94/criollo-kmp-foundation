@@ -99,6 +99,7 @@ site/
 # =============================================================================
 docs/owner/
 .vault/docs/owner/
+internal/
 AGENTS.md
 dryrun.xml
 

@@ -1,6 +1,7 @@
 # Detekt configuration
 
-Static analysis is configured via [`DetektConventionPlugin`](../../build-logic/convention/src/main/kotlin/DetektConventionPlugin.kt),
+Static analysis is configured via
+[`DetektConventionPlugin`](../../build-logic/convention/src/main/kotlin/DetektConventionPlugin.kt),
 supporting both Detekt 2.x (active in Gradle) and Detekt 1.x (IDE plugins).
 
 ## Plugins & wiring

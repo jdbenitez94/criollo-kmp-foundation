@@ -50,7 +50,9 @@ abstract class SyncObsidianDocsFilterTask @Inject constructor(private val execOp
     private fun syncVaultMirrorSymlinks(rootDir: File, vaultFiles: List<String>) {
         val vaultDir = File(rootDir, ".vault")
         vaultDir.mkdirs()
-        val mirroredDirRoots = listOf("docs", "assets", "config")
+        // Include build-logic so vault-relative links from config/*/README.md resolve
+        // when the IDE opens files via `.vault/config/...` instead of `config/...`.
+        val mirroredDirRoots = listOf("docs", "assets", "config", "build-logic")
         val expectedPaths = mutableSetOf<java.nio.file.Path>()
         for (dirRel in mirroredDirRoots) {
             if (!File(rootDir, dirRel).exists()) continue

@@ -83,8 +83,7 @@ private fun Float.toHexByte(): String = toChannelInt().toString(HEX_RADIX).upper
  * (Kotlin/JS `Float.toString(1f)` omits `.0`).
  */
 private fun Float.toCssAlphaComponent(): String {
-    val channel = toChannelInt()
-    return when (channel) {
+    return when (val channel = toChannelInt()) {
         0 -> "0.0"
 
         255 -> "1.0"

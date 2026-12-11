@@ -9,7 +9,8 @@ Coverage is configured via Gradle convention plugins (Kover 0.9.x DSL), not a ch
 | `convention.kover.library`     | Published KMP/JVM libraries  | Per-module reports + 100% LINE and BRANCH                              |
 | `convention.kover.aggregation` | Root (via `convention.root`) | Merges all published library modules and enforces 100% LINE and BRANCH |
 
-Implementation: [`KoverLibraryConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverLibraryConventionPlugin.kt),
+Implementation:
+[`KoverLibraryConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverLibraryConventionPlugin.kt),
 [`KoverAggregationConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/KoverAggregationConventionPlugin.kt),
 [`CriolloKoverPolicy.kt`](../../build-logic/convention/src/main/kotlin/dev/jdbenitez94/criollo/buildlogic/CriolloKoverPolicy.kt).
 
