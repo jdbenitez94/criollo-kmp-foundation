@@ -3,10 +3,11 @@ name: Docs
 
 on:
   push:
+    # Pages deploy is main-only (job filter below). Skip Docs re-run on push to release;
+    # promote PRs already ran Docs via pull_request.
     branches:
       - main
       - dev
-      - release
   pull_request:
     branches:
       - main

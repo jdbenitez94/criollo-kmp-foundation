@@ -3,10 +3,12 @@ name: CI
 
 on:
   push:
+    # Gate on branch tips for main/dev only. `release` is verified on the promote PR
+    # (pull_request below); push to release must not re-run the full Gate — release-please
+    # + publish already own that path.
     branches:
       - main
       - dev
-      - release
     paths-ignore:
       - 'docs/**'
       - '**/*.md'
@@ -32,10 +34,10 @@ env:
   JDK_VERSION: '21'
   JDK_DISTRIBUTION: temurin
   GRADLE_MEMORY: 3072M
-  # Write Gradle User Home cache on main/dev pushes and on PRs targeting those branches.
+  # Write Gradle User Home cache on main/dev pushes and on PRs targeting main/dev/release.
   # Cold PR runners were failing transient Maven/Plugin Portal resolves ("Could not find"
   # artifacts that exist) under cache-read-only; feature branches stay read-only.
-  GRADLE_CACHE_READ_ONLY: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' && github.base_ref != 'main' && github.base_ref != 'dev' }}
+  GRADLE_CACHE_READ_ONLY: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/dev' && github.base_ref != 'main' && github.base_ref != 'dev' && github.base_ref != 'release' }}
   OWASP_NVD_DIR: ${{ github.workspace }}/.owasp-nvd
   # Secrets are available on same-repo maintainer PRs and pushes, not Dependabot/forks.
   HAS_REPO_SECRETS: ${{ github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]') }}
