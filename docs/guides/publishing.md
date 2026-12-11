@@ -32,10 +32,10 @@ Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal
 
 Release and snapshot publishes run through reusable [`publish-maven-central.yml`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/publish-maven-central.yml), which targets GitHub Environments:
 
-| Environment     | When                                                                                            |
-| :-------------- | :---------------------------------------------------------------------------------------------- |
-| `maven-central` | Release tags / release-please (`snapshot: false`) — **Required reviewers** (Approve deployment) |
-| `snapshots`     | `*_snapshot` branches and snapshot `workflow_dispatch` — unattended                             |
+| Environment     | When                                                                                                                               |
+| :-------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
+| `maven-central` | Release tags / release-please (`snapshot: false`) — **Required reviewers** (Approve deployment)                                    |
+| `snapshots`     | `*_snapshot` branches and snapshot `workflow_dispatch` — unattended                                                                |
 | `github-pages`  | Docs deploy from `main` ([`docs.yml`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/docs.yml)) |
 
 Repository Environments **`maven-central`** and **`snapshots`** must exist
