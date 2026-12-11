@@ -16,6 +16,7 @@ kotlin {
         }
         jvmTest.dependencies {
             implementation(libs.com.google.crypto.tink)
+            implementation(project(":quality:rules"))
         }
         named("androidHostTest") {
             dependencies {

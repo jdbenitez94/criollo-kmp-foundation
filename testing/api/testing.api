@@ -4,13 +4,6 @@ public abstract interface annotation class dev/jdbenitez94/criollo/testing/Docke
 public abstract interface annotation class dev/jdbenitez94/criollo/testing/IntegrationTest : java/lang/annotation/Annotation {
 }
 
-public final class dev/jdbenitez94/criollo/testing/KryptostorePackagingAssertions {
-	public static final field INSTANCE Ldev/jdbenitez94/criollo/testing/KryptostorePackagingAssertions;
-	public final fun assertFoundationKryptostorePackage (Ljava/lang/String;)V
-	public final fun assertJvmClasspathExcludesForbiddenArtifacts (Ljava/lang/String;Ljava/util/List;)V
-	public static synthetic fun assertJvmClasspathExcludesForbiddenArtifacts$default (Ldev/jdbenitez94/criollo/testing/KryptostorePackagingAssertions;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)V
-}
-
 public abstract interface annotation class dev/jdbenitez94/criollo/testing/MainTestDispatcher : java/lang/annotation/Annotation {
 }
 

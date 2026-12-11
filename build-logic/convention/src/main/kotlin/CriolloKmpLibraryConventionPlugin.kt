@@ -64,6 +64,11 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
                 // disabled), retain their declarations from the committed .klib.api reference dump
                 // so Linux `checkKotlinAbi` does not drop iosArm64/iosSimulatorArm64 from Targets.
                 keepLocallyUnsupportedTargets.set(true)
+                filters {
+                    exclude {
+                        annotatedWith.add("dev.jdbenitez94.criollo.annotations.InternalCriolloApi")
+                    }
+                }
             }
             applyDefaultHierarchyTemplate()
 
@@ -81,6 +86,20 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
                 }
             }
 
+            jvm {
+                compilerOptions {
+                    freeCompilerArgs.add("-jvm-default=no-compatibility")
+                }
+            }
+        }
+        configureAppleTargets()
+        configureBrowserTargets()
+        configureNonWebHierarchy()
+        configureDefaultSourceSetDependencies()
+    }
+
+    private fun Project.configureAppleTargets() {
+        extensions.configure<KotlinMultiplatformExtension> {
             // Always declare Apple targets so klib ABI dumps include iosArm64/iosSimulatorArm64.
             // Linux CI cross-compiles Apple klibs (`kotlin.native.enableKlibsCrossCompilation`
             // defaults to true). Skipping registration made Ubuntu `checkKotlinAbi` emit
@@ -92,20 +111,20 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
             if (requireAppleTargets && !xcodeAvailable) {
                 error(
                     "criollo.requireAppleTargets=true but Xcode is not available. " +
-                        "Publish Apple klibs from a macOS runner (see docs/publishing.md).",
+                        "Publish Apple klibs from a macOS runner (see docs/guides/publishing.md).",
                 )
             }
             iosArm64()
             iosSimulatorArm64()
+        }
+    }
 
-            jvm {
-                compilerOptions {
-                    freeCompilerArgs.add("-jvm-default=no-compatibility")
-                }
-            }
+    private fun Project.configureBrowserTargets() {
+        extensions.configure<KotlinMultiplatformExtension> {
+            val enableBrowserTests = path !in ANDROID_ONLY_KMP_MODULES
             js {
                 browser {
-                    if (path in KRYPTOSTORE_JS_BROWSER_TEST_MODULES) {
+                    if (enableBrowserTests) {
                         testTask {
                             useKarma {
                                 useChromeHeadless()
@@ -114,17 +133,34 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
                     }
                 }
             }
-            wasmJs { browser() }
-
-            if (path in NON_WEB_HIERARCHY_MODULES) {
-                val nonWebMain = sourceSets.create("nonWebMain") {
-                    dependsOn(sourceSets.getByName("commonMain"))
+            wasmJs {
+                browser {
+                    if (enableBrowserTests) {
+                        testTask {
+                            useKarma {
+                                useChromeHeadless()
+                            }
+                        }
+                    }
                 }
-                sourceSets.getByName("androidMain").dependsOn(nonWebMain)
-                sourceSets.getByName("jvmMain").dependsOn(nonWebMain)
-                sourceSets.findByName("iosMain")?.dependsOn(nonWebMain)
             }
+        }
+    }
 
+    private fun Project.configureNonWebHierarchy() {
+        if (path !in NON_WEB_HIERARCHY_MODULES) return
+        extensions.configure<KotlinMultiplatformExtension> {
+            val nonWebMain = sourceSets.create("nonWebMain") {
+                dependsOn(sourceSets.getByName("commonMain"))
+            }
+            sourceSets.getByName("androidMain").dependsOn(nonWebMain)
+            sourceSets.getByName("jvmMain").dependsOn(nonWebMain)
+            sourceSets.findByName("iosMain")?.dependsOn(nonWebMain)
+        }
+    }
+
+    private fun Project.configureDefaultSourceSetDependencies() {
+        extensions.configure<KotlinMultiplatformExtension> {
             val exposeCoroutinesApi = path in COROUTINES_API_MODULES
             val kryptostoreModule = path.startsWith(":kryptostore")
             val testingProject = rootProject.project(":testing")
@@ -170,11 +206,10 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
         /** nonWebMain intermediate source set (android/jvm/ios share native-ish storage). */
         val NON_WEB_HIERARCHY_MODULES = setOf(":kryptostore", ":kryptostore:preferences")
 
-        /** Modules that run Karma Chrome Headless storage tests. */
-        val KRYPTOSTORE_JS_BROWSER_TEST_MODULES = setOf(
-            ":kryptostore",
-            ":kryptostore:preferences",
-            ":kryptostore:crypto",
+        /** Android-only DX modules — no JS/Wasm browser test matrix. */
+        val ANDROID_ONLY_KMP_MODULES = setOf(
+            ":kryptostore:android",
+            ":kryptostore:migrate-android",
         )
     }
 }
