@@ -39,21 +39,10 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        // Same order as pluginManagement, without exclusiveContent (plugin resolve is the
+        // flaky path). Mirror stays ahead of Central for detekt runtime artifacts.
         gradlePluginPortal()
         mavenLocal()
-        exclusiveContent {
-            forRepository {
-                maven {
-                    name = "MavenCentralGoogleMirror"
-                    url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
-                }
-            }
-            filter {
-                includeGroup("dev.detekt")
-                includeGroupByRegex("io\\.gitlab\\.arturbosch\\.detekt.*")
-                includeGroupByRegex("io\\.github\\.detekt(\\..*)?")
-            }
-        }
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         mavenCentral()
         google()
