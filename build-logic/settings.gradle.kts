@@ -10,10 +10,25 @@ pluginManagement {
         }
     }
     repositories {
-        // Maven Central first; keep Portal as fallback (CI 429s on Central show up as
-        // "Plugin was not found"). Marker POM variants are trusted in verification-metadata.
-        mavenCentral()
+        // Prefer a CI-prefetched ~/.m2 copy when present (see scripts/ci-prefetch-detekt.sh).
+        mavenLocal()
+        // Keep detekt off repo.maven.apache.org: GH Actions 429s disable MavenRepo and
+        // still report "plugin was not found" even when the googleapis mirror is listed.
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = "MavenCentralGoogleMirror"
+                    url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+                }
+            }
+            filter {
+                includeGroup("dev.detekt")
+                includeGroupByRegex("io\\.gitlab\\.arturbosch\\.detekt.*")
+                includeGroupByRegex("io\\.github\\.detekt(\\..*)?")
+            }
+        }
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
+        mavenCentral()
         google()
         gradlePluginPortal()
     }
@@ -22,8 +37,22 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        mavenCentral()
+        mavenLocal()
+        exclusiveContent {
+            forRepository {
+                maven {
+                    name = "MavenCentralGoogleMirror"
+                    url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+                }
+            }
+            filter {
+                includeGroup("dev.detekt")
+                includeGroupByRegex("io\\.gitlab\\.arturbosch\\.detekt.*")
+                includeGroupByRegex("io\\.github\\.detekt(\\..*)?")
+            }
+        }
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
+        mavenCentral()
         google()
         gradlePluginPortal()
     }

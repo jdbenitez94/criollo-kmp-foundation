@@ -17,8 +17,9 @@ gradle.beforeProject {
                     includeGroupAndSubgroups("com.google")
                 }
             }
+            // Mirror before Central — GH Actions 429s disable MavenRepo for the whole resolve.
+            maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
             mavenCentral()
-        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
             gradlePluginPortal()
         }
         dependencies {
@@ -38,8 +39,8 @@ pluginManagement {
                 includeGroupAndSubgroups("com.google")
             }
         }
-        mavenCentral()
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
+        mavenCentral()
         gradlePluginPortal()
     }
 }
@@ -54,8 +55,8 @@ dependencyResolutionManagement {
                 includeGroupAndSubgroups("com.google")
             }
         }
-        mavenCentral()
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
+        mavenCentral()
         ivy {
             name = "Node.js"
             url = uri("https://nodejs.org/dist/")
