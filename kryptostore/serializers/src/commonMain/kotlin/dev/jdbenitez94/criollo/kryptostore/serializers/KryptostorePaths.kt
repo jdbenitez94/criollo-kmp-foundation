@@ -5,7 +5,7 @@ import okio.Path
 /**
  * Default on-disk locations for [StoreLocator.Platform] / file-backed factories from commonMain.
  *
- * On Android call [dev.jdbenitez94.criollo.kryptostore.android.KryptostoreAndroid.initialize]
+ * On Android call `KryptostoreAndroid.initialize`
  * once before [file]. JS/Wasm throws — use the [StoreLocator.Platform] name branch instead.
  */
 public object KryptostorePaths {

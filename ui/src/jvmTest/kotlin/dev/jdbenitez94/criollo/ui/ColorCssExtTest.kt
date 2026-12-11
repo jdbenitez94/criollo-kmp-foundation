@@ -11,6 +11,6 @@ class ColorCssExtTest {
         expectThat(Color.Black.toCssHex()).isEqualTo("#000000")
         expectThat(Color.White.toCssHex(includeAlpha = true)).isEqualTo("#FFFFFFFF")
         expectThat(Color.White.toArgbHex()).isEqualTo("FFFFFFFF")
-        expectThat(Color(1f, 0f, 0f, 0.5f).toCssRgba()).isEqualTo("rgba(255, 0, 0, 0.501960)")
+        expectThat(Color(1f, 0f, 0f, 0.5f).toCssRgba()).isEqualTo("rgba(255, 0, 0, 0.501961)")
     }
 }

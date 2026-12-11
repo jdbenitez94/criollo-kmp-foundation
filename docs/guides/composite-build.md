@@ -12,16 +12,16 @@ updated: "2026-12-11"
 ## Consuming Criollo via Composite Build
 
 To dogfood unpublished Criollo APIs **before** a Maven Central release (for example while
-integrating Saveable against a local `0.4.0` build):
+integrating Saveable against a local build of the current catalog version):
 
 ## Option 1 — `mavenLocal()` (default)
 
 ```bash
 # In criollo-kmp-foundation
-./gradlew publishToMavenLocal -Pcriollo.version=0.4.0 -Psigning.required=false
+./gradlew publishToMavenLocal -Pcriollo.version=0.4.0 -Psigning.required=false # x-release-please-version
 ```
 
-Then depend on `dev.jdbenitez94.criollo:*:0.4.0` (or the BOM) from the consumer with
+Then depend on `dev.jdbenitez94.criollo:*` at that same version (or the BOM) from the consumer with
 `mavenLocal()` ahead of Maven Central in `repositories { }`.
 
 Published coordinates include `:annotations` (`dev.jdbenitez94.criollo:annotations`) which ships
@@ -69,5 +69,8 @@ if (!criolloComposite.isNullOrBlank()) {
 Run the consumer with `-Pcriollo.composite.path=/absolute/path/to/criollo-kmp-foundation`.
 
 For Saveable, keep the composite path in a local Gradle property (or `~/.gradle/gradle.properties`)
-and pin `criollo = "0.4.0"` in the Version Catalog so BOM/module resolution stays aligned when the
-composite is disabled.
+and pin the Version Catalog so BOM/module resolution stays aligned when the composite is disabled:
+
+```toml
+criollo = "0.4.0" # x-release-please-version
+```

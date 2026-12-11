@@ -74,7 +74,7 @@ printf '%s\n' "${EXPECTED_URLS[@]}" >"$URLS_FILE"
 while true; do
   : >"$MISSING_FILE"
   # Parallel HEAD checks (Central returns quickly; sequential HEADs exceed CI patience).
-  xargs -P 16 -n1 "${SCRIPT_DIR}/head-url.sh" <"$URLS_FILE" >"$MISSING_FILE" || true
+  xargs -P 16 -n1 bash "${SCRIPT_DIR}/head-url.sh" <"$URLS_FILE" >"$MISSING_FILE"
 
   missing_count="$(wc -l <"$MISSING_FILE" | tr -d ' ')"
   if [ "$missing_count" = "0" ]; then
