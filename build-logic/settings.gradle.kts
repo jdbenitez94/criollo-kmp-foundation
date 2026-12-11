@@ -1,18 +1,21 @@
 @file:Suppress("UnstableApiUsage")
 
 pluginManagement {
+    resolutionStrategy {
+        eachPlugin {
+            // Bypass plugin-marker POM (Central vs Portal republish + CI 429→"not found").
+            if (requested.id.id == "dev.detekt") {
+                useModule("dev.detekt:detekt-gradle-plugin:${requested.version}")
+            }
+        }
+    }
     repositories {
-        // Maven Central first: Plugin Portal republishes a different detekt plugin-marker POM.
-        // Exclude detekt from the Portal so resolution never picks the thin republish.
+        // Maven Central first; keep Portal as fallback (CI 429s on Central show up as
+        // "Plugin was not found"). Marker POM variants are trusted in verification-metadata.
         mavenCentral()
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         google()
-        gradlePluginPortal {
-            content {
-                excludeGroup("dev.detekt")
-                excludeGroupByRegex("io\\.gitlab\\.arturbosch\\.detekt.*")
-            }
-        }
+        gradlePluginPortal()
     }
 }
 
@@ -22,12 +25,7 @@ dependencyResolutionManagement {
         mavenCentral()
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         google()
-        gradlePluginPortal {
-            content {
-                excludeGroup("dev.detekt")
-                excludeGroupByRegex("io\\.gitlab\\.arturbosch\\.detekt.*")
-            }
-        }
+        gradlePluginPortal()
     }
     versionCatalogs {
         create("libs") {
