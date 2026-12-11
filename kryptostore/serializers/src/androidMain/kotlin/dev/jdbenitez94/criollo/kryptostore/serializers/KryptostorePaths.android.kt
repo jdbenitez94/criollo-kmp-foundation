@@ -5,7 +5,7 @@ import okio.FileSystem
 import okio.Path
 
 /**
- * Application [filesDir] root set by kryptostore-android [dev.jdbenitez94.criollo.kryptostore.android.KryptostoreAndroid.initialize].
+ * Application `filesDir` root set by kryptostore-android `KryptostoreAndroid.initialize`.
  *
  * Public across modules for the android-delegates artifact; marked [InternalCriolloApi] so
  * consumers must use the facade instead of installing paths directly.

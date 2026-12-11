@@ -8,7 +8,7 @@ import java.lang.ref.WeakReference
  * Holds the application [Context] required by Android's [createPlatformCryptoStack]
  * to access Keystore-backed `SharedPreferences`.
  *
- * **Not** stable end-user API. Call [dev.jdbenitez94.criollo.kryptostore.android.KryptostoreAndroid.initialize]
+ * **Not** stable end-user API. Call `KryptostoreAndroid.initialize`
  * from `Application.onCreate` instead of using this holder directly.
  */
 @InternalCriolloApi
