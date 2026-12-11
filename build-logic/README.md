@@ -31,7 +31,7 @@ The main repo resolves these plugins via `pluginManagement { includeBuild("build
 | `convention.*` | Reusable monorepo engineering (formatting, static analysis, coverage, root wiring) | `convention.ktlint`, `convention.kover.library` |
 | `criollo.*`    | Product policy for this foundation (KMP library targets, Maven publish)            | `criollo.kmp-library`, `criollo.maven-publish`  |
 
-Catalog aliases in [`gradle/libs.versions.toml`](../gradle/libs.versions.toml) use kebab-case
+Catalog aliases in [`gradle/libs.versions.toml`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/gradle/libs.versions.toml) use kebab-case
 (e.g. `convention-ktlint`), which Gradle exposes as dot-nested properties
 (e.g. `libs.plugins.convention.ktlint`).
 

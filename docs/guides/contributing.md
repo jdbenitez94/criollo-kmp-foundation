@@ -78,14 +78,19 @@ If you modify any public API:
 
   Commit the updated `gradle/verification-metadata.xml` with the dependency change.
 
+<a id="dev-tip-sync-maintainers"></a>
+
 ## Release & branch sync (maintainers)
 
 Criollo KMP Foundation uses a **Gitflow-Linear** release flow (`dev` → `release` → `main`):
 
 1. Feature PRs target `dev` (using **Squash and merge** with Conventional Commits).
 2. To cut a release, promote `dev` → `release` via PR using **Rebase and merge** (preserving linear history and all Conventional Commits).
-3. [`release-please.yml`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/release-please.yml) runs on `release`, verifies `origin/main` ancestry, and opens the release PR.
-4. Merging the Release Please PR creates tag `vX.Y.Z`, creates a `support/X.Y.Z` maintenance branch from the tag, and calls [`sync-dev-to-main.yml`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/sync-dev-to-main.yml) to fast-forward `origin/main` and level `origin/dev` (or open a `sync/release-X.Y.Z -> dev` PR if `dev` advanced).
+3. [`release-please.yml`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/release-please.yml) runs on `release`, verifies `origin/main` ancestry,
+  and opens the release PR.
+4. Merging the Release Please PR creates tag `vX.Y.Z`, creates a `support/X.Y.Z` maintenance branch from the tag, and calls
+  [`sync-dev-to-main.yml`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/sync-dev-to-main.yml) to fast-forward `origin/main` and level
+  `origin/dev` (or open a `sync/release-X.Y.Z -> dev` PR if `dev` advanced).
    `sync-dev-to-main.yml` uses deploy key **`dev-tip-sync`** (`DEV_SYNC_SSH_KEY`, with **ruleset Deploy Key bypass**). Do not reuse this key elsewhere.
 
 ## Commit Conventions
@@ -105,10 +110,14 @@ All commits must follow **Conventional Commits** with imperative, present-tense 
 
 Keep the subject line under **100 characters**.
 
+<a id="merging-to-main"></a>
+
 ## Merging to `dev` & `release`
 
-- **PRs into `dev`:** Allow **Squash and merge** (or **Rebase and merge**). Keep a Conventional Commits title (`feat` / `fix` when a Maven Central release is intended) and a curated `## Summary` in the PR body.
-- **PRs into `release` (and `main`):** Restricted to **Rebase and merge** only so `origin/main` remains an ancestor of `origin/release` and Release Please scans every Conventional Commit.
+- **PRs into `dev`:** Allow **Squash and merge** (or **Rebase and merge**). Keep a Conventional Commits title (`feat` / `fix` when a Maven Central release is intended) and a
+  curated `## Summary` in the PR body.
+- **PRs into `release` (and `main`):** Restricted to **Rebase and merge** only so `origin/main` remains an ancestor of `origin/release` and Release Please scans every Conventional
+  Commit.
 - To force a version, add a `Release-As: x.y.z` footer in the commit/PR body when needed.
 - Optional maintainer squash-message assist (off by default) is documented in
   [`.github/workflows/README.md`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/README.md) — not part of the consumer docs surface.

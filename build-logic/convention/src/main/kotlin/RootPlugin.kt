@@ -177,15 +177,20 @@ class RootPlugin : Plugin<Project> {
     }
 
     private fun Project.configureKmpTestAndMetadataSafeguards() {
-        val transformedMetadataDir = layout.buildDirectory.dir("kotlinTransformedMetadataLibraries")
+        val kotlinTransformedMetadata =
+            layout.buildDirectory.dir("kotlinTransformedMetadataLibraries")
         tasks.matching { task ->
             task.name.startsWith("transform") && task.name.endsWith("DependenciesMetadata")
         }.configureEach {
             outputs.upToDateWhen {
-                !AndroidxMetadataStubKlibs.areStubsMarkedStripped(transformedMetadataDir.get().asFile)
+                !AndroidxMetadataStubKlibs.areStubsMarkedStripped(
+                    kotlinTransformedMetadata.get().asFile,
+                )
             }
             doFirst {
-                AndroidxMetadataStubKlibs.clearStubsStrippedMarker(transformedMetadataDir.get().asFile)
+                AndroidxMetadataStubKlibs.clearStubsStrippedMarker(
+                    kotlinTransformedMetadata.get().asFile,
+                )
             }
         }
         tasks.withType<KotlinJsTest>().configureEach {
@@ -411,20 +416,20 @@ class RootPlugin : Plugin<Project> {
         tasks.register("allJsBrowserTests") {
             group = "verification"
             description = "Runs jsBrowserTest for every published multiplatform library module."
-            dependsOn(kmpBrowserTestModules.map { "$it:jsBrowserTest" })
+            dependsOn(kmpBrowserTestModules.map { modulePath -> "$modulePath:jsBrowserTest" })
         }
 
         tasks.register("allWasmJsBrowserTests") {
             group = "verification"
             description = "Runs wasmJsBrowserTest for every published multiplatform library module."
-            dependsOn(kmpBrowserTestModules.map { "$it:wasmJsBrowserTest" })
+            dependsOn(kmpBrowserTestModules.map { modulePath -> "$modulePath:wasmJsBrowserTest" })
         }
 
         tasks.register("allIosSimulatorTests") {
             group = "verification"
             description =
                 "Runs iosSimulatorArm64Test for every published multiplatform library module (macOS/Xcode)."
-            dependsOn(kmpBrowserTestModules.map { "$it:iosSimulatorArm64Test" })
+            dependsOn(kmpBrowserTestModules.map { modulePath -> "$modulePath:iosSimulatorArm64Test" })
         }
     }
 

@@ -6,11 +6,6 @@ object ProjectConfig {
     const val version = "0.4.0" // x-release-please-version
     const val group = "dev.jdbenitez94.criollo"
 
-    /** Must match `group` in `build-logic/convention/build.gradle.kts`. */
-    object BuildLogic {
-        const val group = "dev.jdbenitez94.criollo.buildlogic"
-    }
-
     object Artifacts {
         const val bom = "bom"
         const val annotations = "annotations"

@@ -17,7 +17,7 @@ import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional, Tuple
 from urllib.parse import urlparse
 
 MARKER = "<!-- criollo-squash-suggest -->"
@@ -76,7 +76,7 @@ def run_cmd(argv: list[str]) -> str:
     return result.stdout.strip()
 
 
-def gh_api_json(method: str, api_path: str, payload: dict[str, Any] | None = None) -> Any:
+def gh_api_json(method: str, api_path: str, payload: Optional[dict[str, Any]] = None) -> Any:
     argv = [gh_bin(), "api", "-X", method, api_path]
     if payload is None:
         out = run_cmd(argv)
@@ -183,7 +183,7 @@ def format_comment(title: str, body: str, model: str) -> str:
     )
 
 
-def find_sticky_comment_id(owner: str, repo: str, pr_number: int) -> int | None:
+def find_sticky_comment_id(owner: str, repo: str, pr_number: int) -> Optional[int]:
     result = subprocess.run(  # noqa: S603
         [
             gh_bin(),
@@ -221,7 +221,7 @@ def upsert_comment(owner: str, repo: str, pr_number: int, body: str) -> None:
     )
 
 
-def parse_proposal_from_comment(body: str) -> tuple[str, str] | None:
+def parse_proposal_from_comment(body: str) -> Optional[Tuple[str, str]]:
     title_m = re.search(
         r"\*\*Proposed title\*\*\s*```(?:\w*)\n(.*?)```",
         body,

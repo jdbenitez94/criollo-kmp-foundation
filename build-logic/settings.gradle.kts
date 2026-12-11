@@ -3,7 +3,7 @@
 pluginManagement {
     resolutionStrategy {
         eachPlugin {
-            // Bypass plugin-marker POM (Central vs Portal republish + CI 429→"not found").
+            // Bypass plugin-marker POM (Central vs Portal republish + CI 429 → "not found").
             if (requested.id.id == "dev.detekt") {
                 useModule("dev.detekt:detekt-gradle-plugin:${requested.version}")
             }

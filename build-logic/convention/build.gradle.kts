@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.dev.detekt)
 }
 
-// Must match ProjectConfig.BuildLogic.group
+// Included-build Maven coordinates for convention plugins.
 group = "dev.jdbenitez94.criollo.buildlogic"
 version = "0.1.0"
 

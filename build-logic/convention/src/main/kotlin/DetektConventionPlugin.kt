@@ -57,7 +57,7 @@ class DetektConventionPlugin : Plugin<Project> {
     }
 
     /**
-     * Hand-written Kotlin only. Omitting `build/` keeps generated trees out of Detekt
+     * Handwritten Kotlin only. Omitting `build/` keeps generated trees out of Detekt
      * (stronger than YAML excludes alone).
      */
     private fun detektSourceFiles(target: Project) = target.files(

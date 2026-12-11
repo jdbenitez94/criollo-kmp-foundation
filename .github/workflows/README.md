@@ -7,24 +7,25 @@ CI for the Criollo KMP Foundation monorepo.
 Three layers: **gate → platform → supply**. Platform and supply jobs `needs` the gate (`build`) so
 quality fails fast before emulator/macOS/Windows/SBOM/OWASP spend.
 
-| Job                                      | Layer    | Purpose                                                                                                                                                                                                                                                                                             |
-| ---------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `changes`                                | —        | Path filters (`dorny/paths-filter`) for Kryptostore + `supply` paths.                                                                                                                                                                                                                               |
-| `build`                                  | Gate     | `qualityCheck` + `jvmLibraryTests` + `apiCheck` + `koverVerify` + `allJsBrowserTests` + `allWasmJsBrowserTests` (+ Codecov/Codacy). Chrome Headless installed on the Ubuntu runner.                                                                                                                                                                                   |
-| `ios-simulator-tests`                    | Gate     | `allIosSimulatorTests` on **macos-15** after gate.                                                                                                                                                                                                                                                  |
-| `kryptostore-android-host-test`          | Platform | `testAndroidHostTest` when `kryptostore/**` (or shared build deps) changes; waits for gate.                                                                                                                                                                                                         |
-| `kryptostore-crypto-android-device-test` | Platform | Emulator Keystore when `kryptostore/crypto/**` changes; waits for gate.                                                                                                                                                                                                                             |
-| `kryptostore-crypto-macos-jvm-test`      | Platform | `:kryptostore:crypto:jvmTest` on **macos-15**; waits for gate.                                                                                                                                                                                                                                      |
-| `kryptostore-crypto-windows-jvm-test`    | Platform | `:kryptostore:crypto:jvmTest` on **windows-2025** (DPAPI); waits for gate.                                                                                                                                                                                                                          |
-| `sbom`                                   | Supply   | CycloneDX BOM on push `main`/`dev`; on PRs when `supply` paths change or base is `main`. Also attached to GitHub Releases.                                                                                                                                                                          |
-| `dependency-review`                      | —        | GitHub **Dependency Review** on PRs (`fail-on-severity: high`).                                                                                                                                                                                                                                     |
-| `security`                               | Supply   | OWASP `dependencyCheckAnalyze` (`failBuildOnCVSS=7.0`); same cadence as SBOM; skipped Dependabot/forks.                                                                                                                                                                                             |
+| Job                                      | Layer    | Purpose                                                                                                                                                                             |
+|------------------------------------------|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `changes`                                | —        | Path filters (`dorny/paths-filter`) for Kryptostore + `supply` paths.                                                                                                               |
+| `build`                                  | Gate     | `qualityCheck` + `jvmLibraryTests` + `apiCheck` + `koverVerify` + `allJsBrowserTests` + `allWasmJsBrowserTests` (+ Codecov/Codacy). Chrome Headless installed on the Ubuntu runner. |
+| `ios-simulator-tests`                    | Gate     | `allIosSimulatorTests` on **macos-15** after gate.                                                                                                                                  |
+| `kryptostore-android-host-test`          | Platform | `testAndroidHostTest` when `kryptostore/**` (or shared build deps) changes; waits for gate.                                                                                         |
+| `kryptostore-crypto-android-device-test` | Platform | Emulator Keystore when `kryptostore/crypto/**` changes; waits for gate.                                                                                                             |
+| `kryptostore-crypto-macos-jvm-test`      | Platform | `:kryptostore:crypto:jvmTest` on **macos-15**; waits for gate.                                                                                                                      |
+| `kryptostore-crypto-windows-jvm-test`    | Platform | `:kryptostore:crypto:jvmTest` on **windows-2025** (DPAPI); waits for gate.                                                                                                          |
+| `sbom`                                   | Supply   | CycloneDX BOM on push `main`/`dev`; on PRs when `supply` paths change or base is `main`. Also attached to GitHub Releases.                                                          |
+| `dependency-review`                      | —        | GitHub **Dependency Review** on PRs (`fail-on-severity: high`).                                                                                                                     |
+| `security`                               | Supply   | OWASP `dependencyCheckAnalyze` (`failBuildOnCVSS=7.0`); same cadence as SBOM; skipped Dependabot/forks.                                                                             |
 
 Required secrets: `CODECOV_TOKEN`, `CODACY_API_TOKEN` (or `CODACY_PROJECT_TOKEN`),
 `GRADLE_ENCRYPTION_KEY`, `NVD_API_KEY`.
 
-Triggers: push and pull_request to **`main`** and **`dev`** (docs-only / markdown-only
-changes are skipped via `paths-ignore`).
+Triggers: push to **`main`** / **`dev`**, and pull_request into **`main`** / **`dev`** / **`release`**
+(docs-only / markdown-only changes are skipped via `paths-ignore`). Push to **`release`** does
+**not** re-run the Gate — the promote PR already did; `release-please.yml` owns that branch tip.
 
 ### Gradle cache policy
 
@@ -43,20 +44,25 @@ cache; after release squash, `main` also writes a cache line.
 
 ## Release automation
 
-| Workflow                                                 | Trigger                                    | Role                                                                                                                    |
-| -------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| [`release-please.yml`](release-please.yml)               | push to `release`                          | Alignment gate (`origin/main`), release PR; on merge → tag `vX.Y.Z`, `support/X.Y.Z` branch, Maven publish, SBOM attach, linear sync |
-| [`release.yml`](release.yml)                             | push tag `v*`                              | Manual tag escape hatch → Maven publish (+ GitHub Release if missing) + CycloneDX SBOM asset                            |
-| [`dco.yml`](dco.yml)                                     | pull_request                               | Developer Certificate of Origin (`Signed-off-by`) check                                                                 |
-| [`publish-snapshots.yml`](publish-snapshots.yml)         | push to `*_snapshot` / `workflow_dispatch` | Next-patch `-SNAPSHOT` → Central Portal snapshots (no tag / no finalize)                                                |
-| [`publish-maven-central.yml`](publish-maven-central.yml) | `workflow_call` on **macos-15**            | Shared quality + publish incl. **iOS klibs** (`-Pcriollo.requireAppleTargets=true`; + Portal finalize for releases)     |
-| [`sync-dev-to-main.yml`](sync-dev-to-main.yml)           | `workflow_call` / manual                   | Fast-forward `origin/main` and `origin/dev` (or open cherry-pick PR `sync/release-<version> → dev` without force-push)  |
+| Workflow                                                 | Trigger                                    | Role                                                                                                                                     |
+|----------------------------------------------------------|--------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| [`release-please.yml`](release-please.yml)               | push to `release`                          | Gates: `origin/main` ancestor + manifest tag `vX.Y.Z` on lineage; release PR; on merge → tag, `support/X.Y.Z`, Maven publish, SBOM, sync |
+| [`release.yml`](release.yml)                             | push tag `v*`                              | Manual tag escape hatch → Maven publish (+ GitHub Release if missing) + CycloneDX SBOM asset                                             |
+| [`dco.yml`](dco.yml)                                     | pull_request                               | Developer Certificate of Origin (`Signed-off-by`) check                                                                                  |
+| [`publish-snapshots.yml`](publish-snapshots.yml)         | push to `*_snapshot` / `workflow_dispatch` | Next-patch `-SNAPSHOT` → Central Portal snapshots (no tag / no finalize)                                                                 |
+| [`publish-maven-central.yml`](publish-maven-central.yml) | `workflow_call` on **macos-15**            | Shared quality + publish incl. **iOS klibs** (`-Pcriollo.requireAppleTargets=true`; + Portal finalize for releases)                      |
+| [`sync-dev-to-main.yml`](sync-dev-to-main.yml)           | `workflow_call` / manual                   | Fast-forward `origin/main` and `origin/dev` (or open cherry-pick PR `sync/release-<version> → dev` without force-push)                   |
 
 `dev` never tags releases and does **not** auto-publish SNAPSHOTs (use `*_snapshot` branches).
-After each `main` push, `dev` is reset to that SHA. Version sources for releases:
+`main` advances **only** via post-release fast-forward (`sync-dev-to-main.yml`); never push
+hotfixes to `main` and `dev` as separate commits (that forks history). Version sources for releases:
 `version.txt`, `ProjectConfig.version` (`x-release-please-version`), `.release-please-manifest.json`,
 and the installation snippet BOM version in `README.md` (`x-release-please-version`).
 SNAPSHOT override: `-Pcriollo.version` / next patch from `ProjectConfig.version`.
+
+After any history rewrite, retarget every release tag (`v0.1.0`…) onto a commit that is an
+ancestor of `origin/release`. Orphaned tags make Release Please ignore the manifest and open a
+bogus `0.2.0` PR from `initial-version`.
 
 See [`docs/publishing.md`](../../docs/guides/publishing.md).
 
@@ -67,18 +73,18 @@ Other workflows:
 
 ## Aggregated Gradle tasks
 
-| Task                  | CI job                                                                                                                                                                               |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `qualityCheck`           | `ci.yml`, publish workflow (also runs `installGitHooks`)                                                                                                                             |
-| `jvmLibraryTests`        | `ci.yml`, publish workflow                                                                                                                                                           |
-| `allJsBrowserTests`      | `ci.yml` gate (Chrome Headless)                                                                                                                                                      |
-| `allWasmJsBrowserTests`  | `ci.yml` gate (Chrome Headless)                                                                                                                                                      |
-| `allIosSimulatorTests`   | `ci.yml` `ios-simulator-tests` on macos-15                                                                                                                                           |
-| `installGitHooks`        | local DX / dependency of `qualityCheck`                                                                                                                                              |
-| `formatAndCheck`         | local DX (`ktlintFormat` then `qualityCheck`)                                                                                                                                        |
-| `localCloudParity`       | optional Markdownlint + jscpd; with `-PlocalCloudParity.coverage=true` also tests + `koverXmlReport` + best-effort Codecov/Codacy CLI uploads (complexity via Detekt/`qualityCheck`) |
-| `preparePullRequest`     | runs `localCloudParity` (invoked by manual `gradle/hooks/pre-pr` before `gh pr create`)                                                                                              |
-| `publishToMavenLocal`    | root aggregator for `bom`, library modules, and `project-conventions`                                                                                                                |
+| Task                    | CI job                                                                                                                                                                               |
+|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `qualityCheck`          | `ci.yml`, publish workflow (also runs `installGitHooks`)                                                                                                                             |
+| `jvmLibraryTests`       | `ci.yml`, publish workflow                                                                                                                                                           |
+| `allJsBrowserTests`     | `ci.yml` gate (Chrome Headless)                                                                                                                                                      |
+| `allWasmJsBrowserTests` | `ci.yml` gate (Chrome Headless)                                                                                                                                                      |
+| `allIosSimulatorTests`  | `ci.yml` `ios-simulator-tests` on macos-15                                                                                                                                           |
+| `installGitHooks`       | local DX / dependency of `qualityCheck`                                                                                                                                              |
+| `formatAndCheck`        | local DX (`ktlintFormat` then `qualityCheck`)                                                                                                                                        |
+| `localCloudParity`      | optional Markdownlint + jscpd; with `-PlocalCloudParity.coverage=true` also tests + `koverXmlReport` + best-effort Codecov/Codacy CLI uploads (complexity via Detekt/`qualityCheck`) |
+| `preparePullRequest`    | runs `localCloudParity` (invoked by manual `gradle/hooks/pre-pr` before `gh pr create`)                                                                                              |
+| `publishToMavenLocal`   | root aggregator for `bom`, library modules, and `project-conventions`                                                                                                                |
 
 ## Action pinning
 

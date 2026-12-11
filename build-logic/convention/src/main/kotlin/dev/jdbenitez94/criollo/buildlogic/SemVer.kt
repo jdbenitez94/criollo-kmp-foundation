@@ -27,18 +27,3 @@ fun Project.criolloResolvedVersion(): String {
     val override = readCriolloProperty("criollo.version")
     return override?.also { validateSemVer(it) } ?: ProjectConfig.version
 }
-
-/**
- * Next patch SNAPSHOT for [releaseVersion] (e.g. `0.1.4` → `0.1.5-SNAPSHOT`).
- * Ignores any existing pre-release / build metadata on the base.
- */
-fun nextPatchSnapshotVersion(releaseVersion: String): String {
-    validateSemVer(releaseVersion)
-    val core = releaseVersion.substringBefore('-').substringBefore('+')
-    val parts = core.split('.')
-    require(parts.size == 3) { "Expected MAJOR.MINOR.PATCH, got: $releaseVersion" }
-    val major = parts[0].toInt()
-    val minor = parts[1].toInt()
-    val patch = parts[2].toInt()
-    return "$major.$minor.${patch + 1}-SNAPSHOT"
-}

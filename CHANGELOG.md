@@ -4,7 +4,8 @@
 
 ### ⚠ BREAKING CHANGES
 
-* **kryptostore:** Android SPI (`AndroidCryptoContextHolder`, `installKryptostoreAndroidFilesDir`) is now `@InternalCriolloApi`; apps must call `KryptostoreAndroid.initialize` (artifact `kryptostore-android-delegates`).
+* **kryptostore:** Android SPI (`AndroidCryptoContextHolder`, `installKryptostoreAndroidFilesDir`) is now `@InternalCriolloApi`; apps must call `KryptostoreAndroid.initialize`
+  (artifact `kryptostore-android-delegates`).
 * **testing:** `KryptostorePackagingAssertions` moved out of the published `:testing` artifact into monorepo `:quality:rules`.
 
 ### Features
@@ -22,39 +23,48 @@
 
 ### Bug Fixes
 
-* **ci:** use support/&lt;version&gt; for maintenance branches to avoid ref conflict ([88bfece](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/88bfece26c149e768d76801fc5472cc960d0cb30))
+* **ci:** use support/&lt;version&gt; for maintenance branches to avoid ref conflict
+  ([88bfece](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/88bfece26c149e768d76801fc5472cc960d0cb30))
 
 ## [0.3.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.3...v0.3.0) (2026-12-09)
 
 ### Features
 
-* **ci,docs:** migrate to Gitflow-Linear release flow and refresh project tree ([9fc9af4](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/9fc9af4d6602289fb36bd7d2086cc363289636fd))
-* **kryptostore:** remove jsMain eval for strict CSP and wire BroadcastChannel sync ([0931a19](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/0931a19c8bb1e1888f2b8c657ae9de7fbb09a708))
+* **ci,docs:** migrate to Gitflow-Linear release flow and refresh project tree
+  ([9fc9af4](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/9fc9af4d6602289fb36bd7d2086cc363289636fd))
+* **kryptostore:** remove jsMain eval for strict CSP and wire BroadcastChannel sync
+  ([0931a19](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/0931a19c8bb1e1888f2b8c657ae9de7fbb09a708))
 
 ### Bug Fixes
 
-* **ci:** check origin/main ancestry instead of HEAD~1 in release-please gate ([e9d2f5c](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/e9d2f5cf4d394c8315cb858a86058cfd3b33b766))
-* **ci:** remove workflow_dispatch inputs in sync-dev-to-main for Checkov ([43abfa7](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/43abfa74b53195f6ea9b8af661f7950aef29e2da))
-* **kryptostore:** resolve web tryLock deadlock, iOS keychain, DPAPI leak, and error messages ([79a184d](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/79a184dbe06aa0dd7ec5ae14fd1a07fffcc48fd2))
+* **ci:** check origin/main ancestry instead of HEAD~1 in release-please gate
+  ([e9d2f5c](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/e9d2f5cf4d394c8315cb858a86058cfd3b33b766))
+* **ci:** remove workflow_dispatch inputs in sync-dev-to-main for Checkov
+  ([43abfa7](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/43abfa74b53195f6ea9b8af661f7950aef29e2da))
+* **kryptostore:** resolve web tryLock deadlock, iOS keychain, DPAPI leak, and error messages
+  ([79a184d](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/79a184dbe06aa0dd7ec5ae14fd1a07fffcc48fd2))
 
 ## [0.2.3](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.2...v0.2.3) (2026-12-07)
 
 ### Bug Fixes
 
-* eliminate Kotlin 2.5.0 compiler warnings and harden sbom CI job ([#82](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/82)) ([042615d](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/042615d39f0ab85efd12b04f768189e6d12e6d49))
+* eliminate Kotlin 2.5.0 compiler warnings and harden sbom CI job ([#82](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/82))
+  ([042615d](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/042615d39f0ab85efd12b04f768189e6d12e6d49))
 
 ## [0.2.2](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.1...v0.2.2) (2026-12-07)
 
 ### Features
 
 * coverage toolkit, crypto hardening, and CI polish ([2f5eed8](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/2f5eed85f172a3a3281454d918240bf2659ddf66))
-* crypto hardening, coverage toolkit, and CI polish ([#78](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/78)) ([3305585](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/3305585bd5d3050381f243f6c47d64fc3a0fa06f))
+* crypto hardening, coverage toolkit, and CI polish ([#78](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/78))
+  ([3305585](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/3305585bd5d3050381f243f6c47d64fc3a0fa06f))
 
 ## [0.2.1](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.2.0...v0.2.1) (2026-11-12)
 
 ### Bug Fixes
 
-* **kryptostore:** replace relative js modules with zero-config web interop ([#61](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/61)) ([a1ebfc8](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/a1ebfc8c05e22ad9b5dfb840131b6df929223b18))
+* **kryptostore:** replace relative js modules with zero-config web interop ([#61](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/61))
+  ([a1ebfc8](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/a1ebfc8c05e22ad9b5dfb840131b6df929223b18))
 * **kryptostore:** zero-config js interop and sync stabilization ([a1ebfc8](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/a1ebfc8c05e22ad9b5dfb840131b6df929223b18))
 
 ## [0.2.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.1.9...v0.2.0) (2026-08-23)
@@ -74,45 +84,54 @@
 
 ### Bug Fixes
 
-* **publish:** upload atomic Portal release bundles ([#37](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/37)) ([a1873eb](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/a1873ebe419e6e05f3e0f7aa9c704f32064067f8))
+* **publish:** upload atomic Portal release bundles ([#37](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/37))
+  ([a1873eb](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/a1873ebe419e6e05f3e0f7aa9c704f32064067f8))
 
 ## [0.1.8](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.1.7...v0.1.8) (2026-08-22)
 
 ### Bug Fixes
 
-* **publish:** gate releases on full Central set ([#34](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/34)) ([6cc2c91](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/6cc2c9167a1af9ec3caa323a4c24480ec0971bfa))
-* **release:** repair release-please workflow YAML ([#35](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/35)) ([5b2ffbd](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/5b2ffbdd5963cd05efb4654f565d87ea77b9534d))
+* **publish:** gate releases on full Central set ([#34](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/34))
+  ([6cc2c91](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/6cc2c9167a1af9ec3caa323a4c24480ec0971bfa))
+* **release:** repair release-please workflow YAML ([#35](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/35))
+  ([5b2ffbd](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/5b2ffbdd5963cd05efb4654f565d87ea77b9534d))
 
 ## [0.1.7](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.1.6...v0.1.7) (2026-08-22)
 
 ### Bug Fixes
 
-* **publish:** auto-publish full Central deployments ([#31](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/31)) ([f1dc417](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/f1dc417070013cb8b7b1af1aabf5b8aeebfd0a4a))
+* **publish:** auto-publish full Central deployments ([#31](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/31))
+  ([f1dc417](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/f1dc417070013cb8b7b1af1aabf5b8aeebfd0a4a))
 
 ## [0.1.6](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.1.5...v0.1.6) (2026-08-22)
 
 ### Bug Fixes
 
-* **publish:** include iOS klibs on Maven Central ([#27](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/27)) ([db66088](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/db660889283c50abc745cbfba826577f35fb4b3c))
+* **publish:** include iOS klibs on Maven Central ([#27](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/27))
+  ([db66088](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/db660889283c50abc745cbfba826577f35fb4b3c))
 
 ## [0.1.5](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.1.4...v0.1.5) (2026-08-21)
 
 ### Features
 
-* **ci:** hard ruleset sync via Deploy Key bypass ([#26](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/26)) ([bfb219b](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/bfb219b0b8abd3946b998be433939ba0ad2761ab))
-* **ci:** snapshots from dev and keep tips aligned ([#23](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/23)) ([57c4b84](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/57c4b84dcbecc4d1166891d6d6ae98f503ec15a4))
+* **ci:** hard ruleset sync via Deploy Key bypass ([#26](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/26))
+  ([bfb219b](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/bfb219b0b8abd3946b998be433939ba0ad2761ab))
+* **ci:** snapshots from dev and keep tips aligned ([#23](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/23))
+  ([57c4b84](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/57c4b84dcbecc4d1166891d6d6ae98f503ec15a4))
 
 ## [0.1.4](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.1.3...v0.1.4) (2026-08-21)
 
 ### Features
 
-* **build:** run Detekt on build-logic ([#20](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/20)) ([9ed9374](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/9ed9374811fe318069f74eaba5e0e9f70263b989))
+* **build:** run Detekt on build-logic ([#20](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/20))
+  ([9ed9374](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/9ed9374811fe318069f74eaba5e0e9f70263b989))
 
 ## [0.1.3](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.1.2...v0.1.3) (2026-08-21)
 
 ### Features
 
-* **build:** add local cloud parity and clear jscpd clones ([#18](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/18)) ([5f163b3](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/5f163b3f81fdaf5efb651eca836897ecf060ea06))
+* **build:** add local cloud parity and clear jscpd clones ([#18](https://github.com/jdbenitez94/criollo-kmp-foundation/issues/18))
+  ([5f163b3](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/5f163b3f81fdaf5efb651eca836897ecf060ea06))
 
 ## [0.1.2](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.1.1...v0.1.2) (2026-08-21)
 

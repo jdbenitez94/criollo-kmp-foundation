@@ -21,7 +21,8 @@ Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal
 - **Javadoc jars on KMP roots/JVM:** empty classifier jars are intentional Portal placeholders;
   Apple/JS/Wasm platform publications ship `-metadata.jar` or `.klib` instead of javadoc.
 - **Apple targets:** CI enforces `-Pcriollo.requireAppleTargets=true` on macOS runners so `iosArm64` and `iosSimulatorArm64` variants are never omitted.
-- **Releases:** promote `dev` → `release` (Rebase and merge) → `release-please` on `release` → tag `vX.Y.Z` + GitHub Release (with CycloneDX SBOM) + `support/X.Y.Z` maintenance branch + fast-forward `main` & sync `dev` → `publish-maven-central.yml`
+- **Releases:** promote `dev` → `release` (Rebase and merge) → `release-please` on `release` → tag `vX.Y.Z` + GitHub Release (with CycloneDX SBOM) + `support/X.Y.Z` maintenance
+  branch + fast-forward `main` & sync `dev` → `publish-maven-central.yml`
   on macOS enters **Waiting** until a maintainer **Approves** the `maven-central` Environment
   deployment, then Portal upload + verify run.
 - **SNAPSHOTs:** `publish-snapshots.yml` on `*_snapshot` branches (not automatic from
@@ -30,7 +31,8 @@ Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal
 
 ## GitHub Environments (maintainers)
 
-Release and snapshot publishes run through reusable [`publish-maven-central.yml`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/publish-maven-central.yml), which targets GitHub Environments:
+Release and snapshot publishes run through reusable
+  [`publish-maven-central.yml`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/publish-maven-central.yml), which targets GitHub Environments:
 
 | Environment     | When                                                                                            |
 | :-------------- | :---------------------------------------------------------------------------------------------- |
@@ -47,4 +49,5 @@ rotation policy. Reject cancels that publish attempt; retry via re-run or the ta
 
 Publish workflows run self-contained from repository scripts and CI secrets.
 
-See also [`.github/workflows/README.md`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/README.md) and [SECURITY.md](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/SECURITY.md).
+See also [`.github/workflows/README.md`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/README.md) and
+  [SECURITY.md](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/SECURITY.md).
