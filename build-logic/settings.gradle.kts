@@ -10,6 +10,9 @@ pluginManagement {
         }
     }
     repositories {
+        // Portal first: `kotlin-dsl` / ktlint markers are not on Maven Central. Putting
+        // Central/mirror ahead of Portal made cold CI burn 404s then fail Portal under load.
+        gradlePluginPortal()
         // Prefer a CI-prefetched ~/.m2 copy when present (see scripts/ci-prefetch-detekt.sh).
         mavenLocal()
         // Keep detekt off repo.maven.apache.org: GH Actions 429s disable MavenRepo and
@@ -30,13 +33,13 @@ pluginManagement {
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         mavenCentral()
         google()
-        gradlePluginPortal()
     }
 }
 
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        gradlePluginPortal()
         mavenLocal()
         exclusiveContent {
             forRepository {
@@ -54,7 +57,6 @@ dependencyResolutionManagement {
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         mavenCentral()
         google()
-        gradlePluginPortal()
     }
     versionCatalogs {
         create("libs") {
