@@ -4,9 +4,6 @@ plugins {
 }
 
 kotlin {
-    android {
-        withHostTest {}
-    }
     sourceSets {
         commonMain.dependencies {
             api(project(":kryptostore:crypto"))
