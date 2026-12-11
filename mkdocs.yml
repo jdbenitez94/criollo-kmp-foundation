@@ -4,6 +4,7 @@ site_url: https://criollo-kmp-foundation.jdbenitez94.dev/
 repo_url: https://github.com/jdbenitez94/criollo-kmp-foundation
 repo_name: jdbenitez94/criollo-kmp-foundation
 
+# docs_dir defaults to docs/ — never point it at .vault/ (Obsidian .obsidian lives there).
 exclude_docs: |
   README.md
   architecture/repository-structure.md

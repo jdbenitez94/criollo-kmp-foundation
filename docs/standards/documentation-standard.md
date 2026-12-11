@@ -7,7 +7,7 @@ tags:
   - "diataxis"
   - "obsidian"
   - "mermaid"
-updated: "2026-12-01"
+updated: "2026-12-11"
 ---
 
 ## Documentation Standard
@@ -43,3 +43,8 @@ Every Markdown file under `docs/` MUST start with YAML frontmatter containing:
 - Quote Mermaid node labels containing `<`, `>`, `(`, `)`, `[`, `]`, `:`, or `/` (`id["Label (Detail)"]`).
 - Keep Mermaid labels concise and wrap with `<br/>` for 900px viewports.
 - Run `./gradlew syncObsidianDocsFilter` after adding or moving docs so `.vault/` symlinks stay in sync.
+- The Obsidian vault lives in `.vault/` (docs are symlinked). Community
+  **plugins** and **themes** under `.vault/.obsidian/` are tracked so clones share
+  the same Mermaid/image tooling; see `.vault/.obsidian/THIRD_PARTY.md` (tracked notices; not part of the MkDocs site).
+  Workspace layout files stay gitignored. MkDocs and Docs CI use `docs/` only —
+  never publish `.obsidian` to the site.
