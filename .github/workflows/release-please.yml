@@ -30,6 +30,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          fetch-tags: true
           token: ${{ github.token }}
 
       - name: Verify release branch aligns with main
@@ -43,6 +44,23 @@ jobs:
             exit 1
           fi
           echo "Gate OK: origin/main ($MAIN_SHA) is an ancestor of origin/release ($HEAD_SHA)."
+
+      # After history rewrites, force-pushed tags can sit off the release lineage.
+      # Release Please then ignores the manifest and invents 0.2.0 from initial-version.
+      - name: Verify manifest tag is on the release lineage
+        run: |
+          set -euo pipefail
+          VERSION="$(python3 -c 'import json; print(json.load(open(".release-please-manifest.json"))["."])')"
+          TAG="v${VERSION}"
+          if ! git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "::error::Missing tag ${TAG} for manifest version ${VERSION}."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$TAG" HEAD; then
+            echo "::error::Tag ${TAG} ($(git rev-parse --short "${TAG}^{}")) is not an ancestor of origin/release. Retarget release tags onto this lineage before running Release Please."
+            exit 1
+          fi
+          echo "Gate OK: ${TAG} ($(git rev-parse --short "${TAG}^{}")) is an ancestor of HEAD."
 
       - name: Release Please
         id: release
