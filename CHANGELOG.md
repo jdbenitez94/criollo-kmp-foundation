@@ -2,6 +2,36 @@
 
 ## [0.4.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.3.1...v0.4.0) (2026-12-11)
 
+
+### ⚠ BREAKING CHANGES
+
+* Android SPI requires @InternalCriolloApi; use KryptostoreAndroid.initialize. KryptostorePackagingAssertions moved out of published :testing into :quality:rules.
+
+### Features
+
+* harden 0.4.0 for Saveable (OptIn SPI, full JS/Wasm/iOS CI, publish asserts) ([e27a2b7](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/e27a2b7b19504f7f0b9f3f60f10d842363f921dd))
+
+
+### Bug Fixes
+
+* **build:** enable androidHostTest in KMP convention and fix testing dep ([1c40529](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/1c405297abe86b6b31ea19df3381f38f8ef172ed))
+* **ci:** add missing Dokka/detekt POM checksums for OWASP and Docs ([1ab14b8](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/1ab14b83c9d4541f9209f8d5dc4ba9841acc1f79))
+* **ci:** complete verification metadata and pin detekt to Maven Central ([33b8bb1](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/33b8bb1b6bd16b57c0b4d948afbc1f84e391e55e))
+* **ci:** drop unused mirror var and dedupe build-logic repos ([9d352f6](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/9d352f6441a17694fcad9485b9b9d28968d0b70b))
+* **ci:** keep Plugin Portal from proxying Central under 429s ([022f137](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/022f137fd62ee63b36370c1fd9bd9bbf71ab4495))
+* **ci:** make detekt plugin resolve resilient under Central 429s ([a452a1d](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/a452a1dda86a04cc757e6d0d00c9ce5098ae8540))
+* **ci:** prefer Google Maven mirror and prefetch detekt ([397e9b0](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/397e9b00b93ae8e3d9cee47b6682c91151d0ed3e))
+* **ci:** rerun JVM tests without build cache on Kover miss ([ed210ce](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/ed210ceb4bd603d7b64e40edfd1ceb7f43acb449))
+* **ci:** resolve build-logic plugins via Portal first ([80cc703](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/80cc703a4cb7815f8233c3309b0ff94587848e65))
+* **ci:** skip dev back-sync when origin/dev already contains release ([1af171a](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/1af171a69ed77ff59a44ed15f0bc681e7fd0701e))
+* **ci:** unblock PR checks (DCO, Codacy, verification, detekt) ([a1b47e1](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/a1b47e194f47fb064b306eae0d8865cc5c43b2fc))
+* **docs:** remove broken Knowledge Base MOC link from MkDocs home ([8146db7](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/8146db75064cd495be07838dd8de7d79f7e15309))
+* **docs:** remove broken Knowledge Base MOC link from MkDocs home ([92adc6b](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/92adc6b968607f3f145df4fa925712084b69278e))
+* harden pre-v0.4.0 remediations for Central, Color CSS, and docs ([3cefd28](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/3cefd28e7b46bbdbbfdbb6625a251789133d8e8e))
+* **release:** restore release-please manifest to last tag 0.3.1 ([9687f0d](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/9687f0dae171e3b0272edc4c864a6b809d50c793))
+
+## [0.4.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.3.1...v0.4.0) (2026-12-11)
+
 ### ⚠ BREAKING CHANGES
 
 * **kryptostore:** Android SPI (`AndroidCryptoContextHolder`, `installKryptostoreAndroidFilesDir`) is now `@InternalCriolloApi`; apps must call `KryptostoreAndroid.initialize` (artifact `kryptostore-android-delegates`).
