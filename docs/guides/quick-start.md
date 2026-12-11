@@ -22,7 +22,7 @@ All Criollo KMP Foundation artifacts live under **`dev.jdbenitez94.criollo`** an
 
 ```toml
 [versions]
-criollo = "0.3.1" # x-release-please-version
+criollo = "0.2.0" # x-release-please-version
 
 [libraries]
 criollo-bom = { module = "dev.jdbenitez94.criollo:bom", version.ref = "criollo" }
