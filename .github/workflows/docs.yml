@@ -83,15 +83,20 @@ jobs:
           cache-read-only: ${{ env.GRADLE_CACHE_READ_ONLY }}
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
-      # Cold Docs runners hit transient Maven Central / Plugin Portal resolve flakes
-      # (kotlin-stdlib / KGP "Could not find" while artifacts exist). Retry the full Dokka
-      # invocation so warm + generate share one backoff loop.
+      # Cold Docs runners hit Maven Central 429s reported as "Plugin was not found"
+      # (same path as CycloneDX). Reuse the build-logic warm script so each retry clears
+      # the cached detekt miss before dokkaGenerateHtml.
+      - name: Resolve build-logic plugins (retry transient repo failures)
+        if: steps.gradle.outputs.present == 'true'
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 6 help --no-daemon
+
       - name: Generate Dokka HTML
         if: steps.gradle.outputs.present == 'true'
         run: |
           set -euo pipefail
           attempt=1
           max=5
+          gradle_home="${GRADLE_USER_HOME:-${HOME}/.gradle}"
           while true; do
             if ./gradlew dokkaGenerateHtml --configuration-cache --configuration-cache-problems=fail; then
               exit 0
@@ -101,7 +106,11 @@ jobs:
               exit 1
             fi
             sleep_s=$((attempt * 30))
-            echo "::warning::Dokka failed (attempt ${attempt}/${max}); retrying in ${sleep_s}s (transient repo resolve)"
+            echo "::warning::Dokka failed (attempt ${attempt}/${max}); clearing detekt cache, retrying in ${sleep_s}s"
+            rm -rf \
+              "${gradle_home}"/caches/modules-2/metadata-*/descriptors/dev.detekt \
+              "${gradle_home}"/caches/modules-2/files-2.1/dev.detekt \
+              2>/dev/null || true
             sleep "${sleep_s}"
             attempt=$((attempt + 1))
           done
