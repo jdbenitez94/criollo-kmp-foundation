@@ -24,6 +24,10 @@
         {
           "type": "generic",
           "path": "docs/guides/quick-start.md"
+        },
+        {
+          "type": "generic",
+          "path": "docs/guides/composite-build.md"
         }
       ]
     }

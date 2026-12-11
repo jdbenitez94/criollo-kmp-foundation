@@ -7,7 +7,7 @@ tags:
   - "contributing"
   - "git-hooks"
   - "quality"
-updated: "2026-12-01"
+updated: "2026-12-11"
 ---
 
 ## Contributing
@@ -21,7 +21,10 @@ Criollo KMP Foundation is licensed under the **Apache License, Version 2.0** (se
 - **Inbound = Outbound (Apache 2.0 Section 5):** Any contribution intentionally submitted for inclusion is licensed under the Apache License, Version 2.0, without any additional
   terms or conditions.
 - **Developer Certificate of Origin (DCO 1.1):** By submitting a pull request, you certify that you have the right to submit the code under the Apache License 2.0.
-  Sign off every commit with `git commit -s` (adds `Signed-off-by: Your Name <you@example.com>`). The repository enables `web_commit_signoff_required` on GitHub.
+  Sign off every commit with `git commit -s` (adds `Signed-off-by: Your Name <you@example.com>`).
+  The repository enables `web_commit_signoff_required` on GitHub, and CI runs the
+  [`probot/dco`](https://github.com/probot/dco) check on pull requests (see `.github/workflows/dco.yml`).
+  Do not add `Co-authored-by` / AI attribution trailers to commits.
 
 ## Prerequisites
 
@@ -41,7 +44,7 @@ Install the repository hooks once per clone:
 
 This sets `core.hooksPath=gradle/hooks` and configures a local alias `git pr` → `./bin/pr`:
 
-- **`pre-commit`:** Runs `ktlintFormat` (re-staging formatted Kotlin files), `ktlintCheck`, `detekt`, and `syncObsidianDocsFilter` when Markdown files are staged.
+- **`pre-commit`:** Runs `ktlintFormat` (re-staging formatted Kotlin files), `ktlintCheck`, `detekt`, and docs symlink sync when Markdown files are staged.
 - **`pre-push`:** Runs `qualityCheck` and `jvmLibraryTests`.
 
 ## Quality Gates
@@ -94,7 +97,7 @@ All commits must follow **Conventional Commits** with imperative, present-tense 
 | `feat(scope): ...`      | New public API or capability                |
 | `fix(scope): ...`       | Bug fix                                     |
 | `refactor(scope)!: ...` | Breaking or non-functional code restructure |
-| `docs: ...`             | Documentation or Obsidian vault updates     |
+| `docs: ...`             | Documentation updates                       |
 | `test(scope): ...`      | Test additions or coverage improvements     |
 | `build(scope): ...`     | Gradle, build-logic, or dependency updates  |
 | `ci: ...`               | GitHub Actions workflows                    |
@@ -107,7 +110,5 @@ Keep the subject line under **100 characters**.
 - **PRs into `dev`:** Allow **Squash and merge** (or **Rebase and merge**). Keep a Conventional Commits title (`feat` / `fix` when a Maven Central release is intended) and a curated `## Summary` in the PR body.
 - **PRs into `release` (and `main`):** Restricted to **Rebase and merge** only so `origin/main` remains an ancestor of `origin/release` and Release Please scans every Conventional Commit.
 - To force a version, add a `Release-As: x.y.z` footer in the commit/PR body when needed.
-- Optional AI assist (off by default): when repository variable `SUGGEST_SQUASH_ENABLED=true` and
-  secret `GEMINI_API_KEY` (Google AI Studio) are set, comment **`/suggest-squash`** on the PR for a
-  proposed title/body, then **`/accept-squash-message`** to apply them. See
-  [`.github/workflows/README.md`](../../.github/workflows/README.md).
+- Optional maintainer squash-message assist (off by default) is documented in
+  [`.github/workflows/README.md`](../../.github/workflows/README.md) — not part of the consumer docs surface.

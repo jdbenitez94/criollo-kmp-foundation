@@ -50,10 +50,12 @@ nav:
       - Project Conventions: features/project-conventions.md
   - Guides:
       - JS & Wasm: guides/js-and-wasm.md
+      - Composite Build: guides/composite-build.md
       - Adding a Module: guides/adding-a-module.md
       - Publishing: guides/publishing.md
       - Contributing: guides/contributing.md
       - Scripts & Tooling: guides/scripts-and-tooling.md
+
   - Reference:
       - Artifact Matrix: reference/artifact-matrix.md
       - API Reference: reference/api-reference.md

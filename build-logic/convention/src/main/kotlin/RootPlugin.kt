@@ -348,6 +348,12 @@ class RootPlugin : Plugin<Project> {
             }
         }
 
+        registerJvmLibraryTestsAggregator()
+        registerBrowserAndIosTestAggregators()
+        registerPublishToMavenLocalAggregator()
+    }
+
+    private fun Project.registerJvmLibraryTestsAggregator() {
         tasks.register("jvmLibraryTests") {
             group = "verification"
             description = "Runs JVM unit tests for all library modules."
@@ -373,6 +379,22 @@ class RootPlugin : Plugin<Project> {
                 "verifyKlibMetadata",
             )
         }
+    }
+
+    private fun Project.registerBrowserAndIosTestAggregators() {
+        val kmpBrowserTestModules = listOf(
+            ":annotations",
+            ":coroutines",
+            ":coroutines:compose",
+            ":coroutines:viewmodel",
+            ":result",
+            ":runtime",
+            ":kryptostore",
+            ":kryptostore:crypto",
+            ":kryptostore:serializers",
+            ":kryptostore:preferences",
+            ":ui",
+        )
 
         tasks.register("kryptostoreJsBrowserTests") {
             group = "verification"
@@ -382,9 +404,31 @@ class RootPlugin : Plugin<Project> {
                 ":kryptostore:jsBrowserTest",
                 ":kryptostore:preferences:jsBrowserTest",
                 ":kryptostore:crypto:jsBrowserTest",
+                ":kryptostore:serializers:jsBrowserTest",
             )
         }
 
+        tasks.register("allJsBrowserTests") {
+            group = "verification"
+            description = "Runs jsBrowserTest for every published multiplatform library module."
+            dependsOn(kmpBrowserTestModules.map { "$it:jsBrowserTest" })
+        }
+
+        tasks.register("allWasmJsBrowserTests") {
+            group = "verification"
+            description = "Runs wasmJsBrowserTest for every published multiplatform library module."
+            dependsOn(kmpBrowserTestModules.map { "$it:wasmJsBrowserTest" })
+        }
+
+        tasks.register("allIosSimulatorTests") {
+            group = "verification"
+            description =
+                "Runs iosSimulatorArm64Test for every published multiplatform library module (macOS/Xcode)."
+            dependsOn(kmpBrowserTestModules.map { "$it:iosSimulatorArm64Test" })
+        }
+    }
+
+    private fun Project.registerPublishToMavenLocalAggregator() {
         tasks.register("publishToMavenLocal") {
             group = "publishing"
             description = "Publishes the BOM, library modules, and the project-conventions plugin locally."
