@@ -56,7 +56,7 @@ class SignInViewModelTest {
 
 ## `@CoverageExclude`
 
-Surgical Kover exclusions with a required `why` justification (see [`config/kover/README.md`](../../config/kover/README.md)):
+Surgical Kover exclusions with a required `why` justification (see [`config/kover/README.md`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/config/kover/README.md)):
 
 ```kotlin
 @CoverageExclude(why = "compose-ir residual after thin syncWith")

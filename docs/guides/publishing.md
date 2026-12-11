@@ -30,13 +30,13 @@ Artifacts publish under **`dev.jdbenitez94.criollo`** to Sonatype Central Portal
 
 ## GitHub Environments (maintainers)
 
-Release and snapshot publishes run through reusable [`publish-maven-central.yml`](../../.github/workflows/publish-maven-central.yml), which targets GitHub Environments:
+Release and snapshot publishes run through reusable [`publish-maven-central.yml`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/publish-maven-central.yml), which targets GitHub Environments:
 
 | Environment     | When                                                                                            |
 | :-------------- | :---------------------------------------------------------------------------------------------- |
 | `maven-central` | Release tags / release-please (`snapshot: false`) — **Required reviewers** (Approve deployment) |
 | `snapshots`     | `*_snapshot` branches and snapshot `workflow_dispatch` — unattended                             |
-| `github-pages`  | Docs deploy from `main` ([`docs.yml`](../../.github/workflows/docs.yml))                        |
+| `github-pages`  | Docs deploy from `main` ([`docs.yml`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/docs.yml)) |
 
 Repository Environments **`maven-central`** and **`snapshots`** must exist
 (Settings → Environments). **`maven-central`** uses Required reviewers so the publish job waits for
@@ -47,4 +47,4 @@ rotation policy. Reject cancels that publish attempt; retry via re-run or the ta
 
 Publish workflows run self-contained from repository scripts and CI secrets.
 
-See also [`.github/workflows/README.md`](../../.github/workflows/README.md) and [SECURITY.md](../../SECURITY.md).
+See also [`.github/workflows/README.md`](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/.github/workflows/README.md) and [SECURITY.md](https://github.com/jdbenitez94/criollo-kmp-foundation/blob/main/SECURITY.md).

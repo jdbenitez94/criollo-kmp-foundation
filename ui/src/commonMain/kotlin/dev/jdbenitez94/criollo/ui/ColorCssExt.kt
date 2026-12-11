@@ -62,7 +62,7 @@ public fun Color.toArgbHex(): String {
  *
  * Examples:
  * - `Color.Black.toCssRgba()` -> `"rgba(0, 0, 0, 1.0)"`
- * - `Color(1f, 0f, 0f, 0.5f).toCssRgba()` -> `"rgba(255, 0, 0, 0.501960)"`
+ * - `Color(1f, 0f, 0f, 0.5f).toCssRgba()` -> `"rgba(255, 0, 0, 0.501961)"`
  */
 public fun Color.toCssRgba(): String {
     if (this == Color.Unspecified) {
@@ -90,7 +90,7 @@ private fun Float.toCssAlphaComponent(): String {
         255 -> "1.0"
 
         else -> {
-            val micros = channel * 1_000_000L / 255L
+            val micros = (channel * 1_000_000L + 127L) / 255L
             "0." + micros.toString().padStart(6, '0')
         }
     }
