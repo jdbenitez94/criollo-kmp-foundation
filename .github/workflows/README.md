@@ -110,7 +110,7 @@ Third-party actions use immutable commit SHAs with a version comment for humans,
 - **Purpose only:** fast-forward `refs/heads/main` and `refs/heads/dev` (or push `sync/release-<version>`) after a release ([`sync-dev-to-main.yml`](sync-dev-to-main.yml)).
 - **Access:** read/write on **this repository**; must **not** be granted org-wide or reused for other automation.
 - **Ruleset:** deploy key is allow-listed for Deploy Key bypass on the branch protection ruleset protecting `dev`.
-- **Rotation:** revoke the key under repo Settings → Deploy keys, generate a new pair, update `DEV_SYNC_SSH_KEY`. See [Contributing](../../docs/guides/contributing.md#dev-tip-sync-maintainers).
+- **Rotation:** revoke the key under repo Settings → Deploy keys, generate a new pair, update `DEV_SYNC_SSH_KEY`. See [Contributing](../../docs/guides/contributing.md#release-branch-sync-maintainers).
 
 Publish jobs use GitHub Environments **`maven-central`** (releases) and **`snapshots`** (SNAPSHOT branches).
 **`maven-central`** has Required reviewers: after release-please creates the tag/Release, the publish job
@@ -129,7 +129,7 @@ Advisory (never required). Proposes a Conventional Commits squash title/body via
 Commands on PRs targeting `main`/`dev`: `/suggest-squash`, `/accept-squash-message`.
 Auto-suggest on large PRs into `main` (≥15 commits) when enabled.
 
-Squash merge uses **PR title + PR body** (`PR_TITLE` / `PR_BODY`). See [Contributing — Merging to main](../../docs/guides/contributing.md#merging-to-main).
+Squash merge uses **PR title + PR body** (`PR_TITLE` / `PR_BODY`). See [Contributing — Merging to dev & release](../../docs/guides/contributing.md#merging-to-dev-release).
 
 ## Variables (release)
 

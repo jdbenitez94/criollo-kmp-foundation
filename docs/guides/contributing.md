@@ -78,8 +78,6 @@ If you modify any public API:
 
   Commit the updated `gradle/verification-metadata.xml` with the dependency change.
 
-<a id="dev-tip-sync-maintainers"></a>
-
 ## Release & branch sync (maintainers)
 
 Criollo KMP Foundation uses a **Gitflow-Linear** release flow (`dev` → `release` → `main`):
@@ -109,8 +107,6 @@ All commits must follow **Conventional Commits** with imperative, present-tense 
 | `chore(scope): ...`     | Maintenance tasks                           |
 
 Keep the subject line under **100 characters**.
-
-<a id="merging-to-main"></a>
 
 ## Merging to `dev` & `release`
 
