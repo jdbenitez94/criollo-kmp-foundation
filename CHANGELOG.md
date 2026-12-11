@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.4.0...v0.4.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **ci:** allow missing current tag in Release Please lineage gate ([2d488cd](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/2d488cd7d6401b76abe92b22b66b73e5af81cc04))
+
 ## [0.4.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.3.1...v0.4.0) (2026-12-11)
 
 ### ⚠ BREAKING CHANGES
