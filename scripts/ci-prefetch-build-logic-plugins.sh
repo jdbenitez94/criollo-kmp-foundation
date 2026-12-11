@@ -45,3 +45,11 @@ prefetch_maven "org/jlleitschuh/gradle/ktlint" "org.jlleitschuh.gradle.ktlint.gr
 prefetch_maven "org/jlleitschuh/gradle" "ktlint-gradle" "15.0.1" "pom" "${portal}"
 prefetch_maven "org/jlleitschuh/gradle" "ktlint-gradle" "15.0.1" "module" "${portal}"
 prefetch_maven "org/jlleitschuh/gradle" "ktlint-gradle" "15.0.1" "jar" "${portal}"
+
+# Kotlin artifacts that Portal would otherwise proxy from Central (429 → disables Portal).
+mirror="${MAVEN_CENTRAL_MIRROR:-https://maven-central.storage-download.googleapis.com/maven2}"
+prefetch_maven "org/jetbrains/kotlin" "kotlin-gradle-plugins-bom" "2.4.21" "pom" "${mirror}"
+prefetch_maven "org/jetbrains/kotlin" "kotlin-gradle-plugins-bom" "2.4.21" "module" "${mirror}"
+prefetch_maven "org/jetbrains/kotlin" "kotlin-stdlib" "2.4.21" "pom" "${mirror}"
+prefetch_maven "org/jetbrains/kotlin" "kotlin-stdlib" "2.4.21" "module" "${mirror}"
+prefetch_maven "org/jetbrains/kotlin" "kotlin-stdlib" "2.4.21" "jar" "${mirror}"

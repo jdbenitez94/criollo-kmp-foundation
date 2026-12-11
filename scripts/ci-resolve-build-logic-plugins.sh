@@ -38,6 +38,8 @@ while true; do
     "${HOME}/.m2/repository/dev/detekt" \
     "${HOME}/.m2/repository/org/gradle/kotlin" \
     "${HOME}/.m2/repository/org/jlleitschuh/gradle" \
+    "${HOME}/.m2/repository/org/jetbrains/kotlin/kotlin-stdlib/2.4.21" \
+    "${HOME}/.m2/repository/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.21" \
     || true
   bash "${SCRIPT_DIR}/ci-prefetch-build-logic-plugins.sh"
   sleep "${sleep_s}"
