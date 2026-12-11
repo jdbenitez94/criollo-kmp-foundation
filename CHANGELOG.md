@@ -2,7 +2,6 @@
 
 ## [0.4.0](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.3.1...v0.4.0) (2026-12-11)
 
-
 ### ⚠ BREAKING CHANGES
 
 * Android SPI requires @InternalCriolloApi; use KryptostoreAndroid.initialize. KryptostorePackagingAssertions moved out of published :testing into :quality:rules.
@@ -10,7 +9,6 @@
 ### Features
 
 * harden 0.4.0 for Saveable (OptIn SPI, full JS/Wasm/iOS CI, publish asserts) ([e27a2b7](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/e27a2b7b19504f7f0b9f3f60f10d842363f921dd))
-
 
 ### Bug Fixes
 
