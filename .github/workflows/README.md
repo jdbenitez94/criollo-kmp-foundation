@@ -23,7 +23,7 @@ quality fails fast before emulator/macOS/Windows/SBOM/OWASP spend.
 Required secrets: `CODECOV_TOKEN`, `CODACY_API_TOKEN` (or `CODACY_PROJECT_TOKEN`),
 `GRADLE_ENCRYPTION_KEY`, `NVD_API_KEY`.
 
-Triggers: push and pull_request to **`main`** and **`dev`** (docs-only / markdown-only
+Triggers: push and pull_request to **`main`**, **`dev`**, and **`release`** (docs-only / markdown-only
 changes are skipped via `paths-ignore`).
 
 ### Gradle cache policy
@@ -53,7 +53,8 @@ cache; after release squash, `main` also writes a cache line.
 | [`sync-dev-to-main.yml`](sync-dev-to-main.yml)           | `workflow_call` / manual                   | Fast-forward `origin/main` and `origin/dev` (or open cherry-pick PR `sync/release-<version> → dev` without force-push)  |
 
 `dev` never tags releases and does **not** auto-publish SNAPSHOTs (use `*_snapshot` branches).
-After each `main` push, `dev` is reset to that SHA. Version sources for releases:
+`main` advances **only** via post-release fast-forward (`sync-dev-to-main.yml`); never push
+hotfixes to `main` and `dev` as separate commits (that forks history). Version sources for releases:
 `version.txt`, `ProjectConfig.version` (`x-release-please-version`), `.release-please-manifest.json`,
 and the installation snippet BOM version in `README.md` (`x-release-please-version`).
 SNAPSHOT override: `-Pcriollo.version` / next patch from `ProjectConfig.version`.
