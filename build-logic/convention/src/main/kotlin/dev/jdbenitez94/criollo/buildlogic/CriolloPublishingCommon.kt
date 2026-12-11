@@ -120,7 +120,7 @@ private fun Project.configureMavenPublications(
     extensions.configure<PublishingExtension> {
         publications.withType<MavenPublication>().configureEach {
             pom {
-                name.set(baseArtifactId)
+                name.set(pomNameFor(baseArtifactId))
                 description.set(pomDescriptionFor(baseArtifactId))
                 url.set(ProjectConfig.Publishing.websiteUrl)
                 inceptionYear.set(ProjectConfig.Publishing.inceptionYear)
@@ -140,9 +140,9 @@ private fun Project.configureMavenPublications(
                 }
                 scm {
                     url.set(ProjectConfig.Publishing.repoUrl)
-                    connection.set("scm:git:git://${ProjectConfig.Publishing.repoUrl.removePrefix("https://")}.git")
+                    connection.set("scm:git:https://github.com/jdbenitez94/criollo-kmp-foundation.git")
                     developerConnection.set(
-                        "scm:git:ssh://${ProjectConfig.Publishing.repoUrl.removePrefix("https://")}.git",
+                        "scm:git:ssh://git@github.com/jdbenitez94/criollo-kmp-foundation.git",
                     )
                     tag.set(
                         if (versionString.endsWith("SNAPSHOT")) {

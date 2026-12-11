@@ -13,6 +13,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.org.jetbrains.kotlin.test)
     testImplementation(project(":annotations"))
     testImplementation(libs.com.lemonappdev.konsist)
 }

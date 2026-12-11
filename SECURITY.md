@@ -6,7 +6,9 @@ Security fixes are published for the latest SemVer release line on Maven Central
 
 | Version | Supported                      |
 | ------- | ------------------------------ |
-| 0.2.x   | :white_check_mark:             |
+| 0.4.x   | :white_check_mark:             |
+| 0.3.x   | :x: (superseded)               |
+| 0.2.x   | :x: (superseded)               |
 | 0.1.x   | :x: (superseded)               |
 | < 0.1   | :x: (unreleased / pre-Central) |
 
@@ -24,7 +26,7 @@ on this repository. GitHub notifies maintainers and supports coordinated disclos
 Please include:
 
 - Maven coordinates and version(s) affected, for example
-  `dev.jdbenitez94.criollo:coroutines:0.1.0`,
+  `dev.jdbenitez94.criollo:coroutines:0.4.0`,
   `:coroutines-compose`, `:coroutines-viewmodel`, `:bom`, or `:project-conventions`
 - Description and impact (confidentiality / integrity / availability)
 - Reproduction steps or a minimal proof of concept

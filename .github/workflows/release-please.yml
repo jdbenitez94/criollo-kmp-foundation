@@ -1,6 +1,6 @@
 # release-please on release: opens/updates a release PR from conventional commits.
 # Requires origin/release HEAD to match origin/main (or be the release-please commit on top of origin/main).
-# When that PR merges, it creates tag vX.Y.Z + GitHub Release, creates maintenance branch release/X.Y.Z,
+# When that PR merges, it creates tag vX.Y.Z + GitHub Release, creates maintenance branch support/X.Y.Z,
 # publishes to Maven Central, and non-destructively syncs main & dev.
 name: Release Please
 
@@ -121,6 +121,46 @@ jobs:
     secrets: inherit
     with:
       ref: ${{ needs.release-please.outputs.tag_name }}
+
+  attach-sbom:
+    name: Attach CycloneDX SBOM to GitHub Release
+    needs: [release-please, publish]
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      JDK_VERSION: '21'
+      JDK_DISTRIBUTION: temurin
+      GRADLE_MEMORY: 3072M
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+          fetch-depth: 0
+
+      - name: Setup Gradle for CI
+        uses: ./.github/actions/setup-gradle-ci
+        with:
+          jdk-version: ${{ env.JDK_VERSION }}
+          jdk-distribution: ${{ env.JDK_DISTRIBUTION }}
+          gradle-memory: ${{ env.GRADLE_MEMORY }}
+          cache-read-only: 'true'
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: Generate CycloneDX SBOM
+        run: ./gradlew cyclonedxBom --no-configuration-cache --no-parallel
+
+      - name: Upload SBOM to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          set -euo pipefail
+          test -f build/reports/sbom/bom.json
+          cp build/reports/sbom/bom.json "cyclonedx-sbom-${TAG}.json"
+          gh release upload "$TAG" "cyclonedx-sbom-${TAG}.json" --clobber
 
   sync-release-to-main-and-dev:
     name: Sync release to main and dev

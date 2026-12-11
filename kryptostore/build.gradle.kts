@@ -16,6 +16,7 @@ kotlin {
         }
         jvmTest.dependencies {
             implementation(libs.com.squareup.okio.fakefilesystem)
+            implementation(project(":quality:rules"))
         }
     }
 }

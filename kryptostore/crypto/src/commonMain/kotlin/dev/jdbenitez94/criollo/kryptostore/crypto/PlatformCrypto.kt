@@ -20,8 +20,8 @@ public data class PlatformCryptoStack(
 /**
  * Creates the default platform [PlatformCryptoStack] for [appId].
  *
- * On Android, call `KryptostoreAndroid.initialize(context)` (or `AndroidCryptoContextHolder.init(context)`)
- * in `Application.onCreate` before invoking this function.
+ * On Android, call `KryptostoreAndroid.initialize(context)` in `Application.onCreate` before
+ * invoking this function (do not use internal Android holders directly).
  *
  * [rotationConfig] controls time-based key rotation on Android/JVM/iOS/Web.
  * Web uses a multi-key WebCrypto keyring in IndexedDB (non-extractable keys + key-id envelope).
