@@ -47,20 +47,29 @@ jobs:
 
       # After history rewrites, force-pushed tags can sit off the release lineage.
       # Release Please then ignores the manifest and invents 0.2.0 from initial-version.
-      - name: Verify manifest tag is on the release lineage
+      # The manifest tag is often missing right after the release PR merges — RP creates
+      # it in this same job — so absence of v${manifest} is OK; orphaned tags are not.
+      - name: Verify release tags are on the release lineage
         run: |
           set -euo pipefail
           VERSION="$(python3 -c 'import json; print(json.load(open(".release-please-manifest.json"))["."])')"
           TAG="v${VERSION}"
-          if ! git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
-            echo "::error::Missing tag ${TAG} for manifest version ${VERSION}."
+          orphans=()
+          while IFS= read -r t; do
+            [ -z "$t" ] && continue
+            if ! git merge-base --is-ancestor "$t" HEAD; then
+              orphans+=("$t")
+            fi
+          done < <(git tag -l 'v[0-9]*' --sort=v:refname)
+          if [ "${#orphans[@]}" -gt 0 ]; then
+            echo "::error::Release tag(s) not ancestors of origin/release: ${orphans[*]}. Retarget them onto this lineage before running Release Please."
             exit 1
           fi
-          if ! git merge-base --is-ancestor "$TAG" HEAD; then
-            echo "::error::Tag ${TAG} ($(git rev-parse --short "${TAG}^{}")) is not an ancestor of origin/release. Retarget release tags onto this lineage before running Release Please."
-            exit 1
+          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "Gate OK: ${TAG} ($(git rev-parse --short "${TAG}^{}")) is an ancestor of HEAD."
+          else
+            echo "Gate OK: ${TAG} not present yet (expected after merging the release PR); no orphaned v* tags."
           fi
-          echo "Gate OK: ${TAG} ($(git rev-parse --short "${TAG}^{}")) is an ancestor of HEAD."
 
       - name: Release Please
         id: release
