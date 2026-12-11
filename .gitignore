@@ -90,9 +90,11 @@ site/
 .harper-dictionary.txt
 .ssh/
 
-# Third-party Obsidian plugins/themes (local vault only)
-.vault/.obsidian/plugins/
-.vault/.obsidian/themes/
+# Obsidian personal UI state (never commit); plugins/themes are tracked
+.vault/.obsidian/workspace.json
+.vault/.obsidian/workspace-mobile.json
+.vault/.obsidian/cache/
+.vault/.obsidian/*.bak
 
 # =============================================================================
 # Maintainer-only / machine-local notes (never publish)
