@@ -7,7 +7,7 @@ tags:
   - "quickstart"
   - "bom"
   - "kmp"
-updated: "2026-12-01"
+updated: "2026-12-11"
 ---
 
 ## Quick Start
@@ -22,17 +22,22 @@ All Criollo KMP Foundation artifacts live under **`dev.jdbenitez94.criollo`** an
 
 ```toml
 [versions]
-criollo = "0.3.1" # x-release-please-version
+criollo = "0.4.0" # x-release-please-version
 
 [libraries]
 criollo-bom = { module = "dev.jdbenitez94.criollo:bom", version.ref = "criollo" }
+criollo-annotations = { module = "dev.jdbenitez94.criollo:annotations" }
 criollo-coroutines = { module = "dev.jdbenitez94.criollo:coroutines" }
 criollo-coroutines-viewmodel = { module = "dev.jdbenitez94.criollo:coroutines-viewmodel" }
 criollo-coroutines-compose = { module = "dev.jdbenitez94.criollo:coroutines-compose" }
 criollo-result = { module = "dev.jdbenitez94.criollo:result" }
 criollo-runtime = { module = "dev.jdbenitez94.criollo:runtime" }
 criollo-kryptostore = { module = "dev.jdbenitez94.criollo:kryptostore" }
+criollo-kryptostore-crypto = { module = "dev.jdbenitez94.criollo:kryptostore-crypto" }
+criollo-kryptostore-serializers = { module = "dev.jdbenitez94.criollo:kryptostore-serializers" }
 criollo-kryptostore-preferences = { module = "dev.jdbenitez94.criollo:kryptostore-preferences" }
+criollo-kryptostore-android-delegates = { module = "dev.jdbenitez94.criollo:kryptostore-android-delegates" }
+criollo-kryptostore-migrate-android = { module = "dev.jdbenitez94.criollo:kryptostore-migrate-android" }
 criollo-ui = { module = "dev.jdbenitez94.criollo:ui" }
 criollo-testing = { module = "dev.jdbenitez94.criollo:testing" }
 
@@ -48,6 +53,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project.dependencies.platform(libs.criollo.bom))
+            implementation(libs.criollo.annotations)
             implementation(libs.criollo.coroutines)
             implementation(libs.criollo.result)
             implementation(libs.criollo.runtime)
@@ -106,9 +112,11 @@ runtime.initialize()
 
 > [!NOTE]
 > On Android, call `KryptostoreAndroid.initialize(applicationContext)` once in `Application.onCreate()` before accessing `KryptostorePaths` or encrypted stores from `commonMain`.
+> That facade is the only public Android entry point; SPI holders require `@OptIn(InternalCriolloApi::class)`.
 
 ## Next Steps
 
 - Explore [Managed Tasks (`TaskScope`)](../features/managed-tasks.md)
 - Read [Outcome & Loadable](../features/outcome-and-loadable.md)
-- Review [Artifact Matrix](../reference/artifact-matrix.md) for all 16 Maven coordinates
+- Review [Artifact Matrix](../reference/artifact-matrix.md) for all Maven coordinates
+- Dogfood unpublished builds via [Composite Build](composite-build.md)

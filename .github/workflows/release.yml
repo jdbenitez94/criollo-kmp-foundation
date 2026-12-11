@@ -10,6 +10,11 @@ on:
 permissions:
   contents: write
 
+env:
+  JDK_VERSION: '21'
+  JDK_DISTRIBUTION: temurin
+  GRADLE_MEMORY: 3072M
+
 jobs:
   publish:
     name: Publish Maven Central
@@ -17,22 +22,43 @@ jobs:
     secrets: inherit
 
   github-release:
-    name: GitHub Release notes
+    name: GitHub Release notes + SBOM
     needs: publish
     runs-on: ubuntu-24.04
-    # Skip if release-please (or a human) already created this release.
+    # Skip if release-please (or a human) already created this release — still attach SBOM.
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
+      - name: Setup Gradle for CI
+        uses: ./.github/actions/setup-gradle-ci
+        with:
+          jdk-version: ${{ env.JDK_VERSION }}
+          jdk-distribution: ${{ env.JDK_DISTRIBUTION }}
+          gradle-memory: ${{ env.GRADLE_MEMORY }}
+          cache-read-only: 'true'
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: Generate CycloneDX SBOM
+        run: ./gradlew cyclonedxBom --no-configuration-cache --no-parallel
+
       - name: Create GitHub Release if missing
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            echo "GitHub Release $GITHUB_REF_NAME already exists; skipping."
+            echo "GitHub Release $GITHUB_REF_NAME already exists; skipping create."
             exit 0
           fi
           gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
+
+      - name: Attach CycloneDX SBOM to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -f build/reports/sbom/bom.json
+          cp build/reports/sbom/bom.json "cyclonedx-sbom-${GITHUB_REF_NAME}.json"
+          gh release upload "$GITHUB_REF_NAME" "cyclonedx-sbom-${GITHUB_REF_NAME}.json" --clobber

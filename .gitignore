@@ -93,3 +93,14 @@ site/
 # Third-party Obsidian plugins/themes (local vault only)
 .vault/.obsidian/plugins/
 .vault/.obsidian/themes/
+
+# =============================================================================
+# Maintainer-only / machine-local notes (never publish)
+# =============================================================================
+docs/owner/
+.vault/docs/owner/
+AGENTS.md
+dryrun.xml
+
+# Gradle verification dry-run output
+gradle/verification-metadata.dryrun.xml

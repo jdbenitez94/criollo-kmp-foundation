@@ -20,6 +20,9 @@ kotlin {
                 compileOnly(libs.com.google.crypto.tink)
             }
         }
+        commonMain.dependencies {
+            api(project(":annotations"))
+        }
         androidMain {
             dependsOn(jvmAndAndroidMain)
             dependencies {
@@ -37,6 +40,9 @@ kotlin {
         iosMain.dependencies {
             implementation(libs.dev.whyoleg.cryptography.core)
             implementation(libs.dev.whyoleg.cryptography.provider.apple)
+        }
+        jvmTest.dependencies {
+            implementation(project(":quality:rules"))
         }
         // Device tests are Android-instrumented (JUnit4); Jupiter is not dex-compatible here.
         named("androidDeviceTest") {

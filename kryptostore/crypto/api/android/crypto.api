@@ -3,12 +3,6 @@ public abstract interface class dev/jdbenitez94/criollo/kryptostore/crypto/Algor
 	public abstract fun initialize (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
-public final class dev/jdbenitez94/criollo/kryptostore/crypto/AndroidCryptoContextHolder {
-	public static final field INSTANCE Ldev/jdbenitez94/criollo/kryptostore/crypto/AndroidCryptoContextHolder;
-	public final fun getApplicationContext ()Landroid/content/Context;
-	public final fun init (Landroid/content/Context;)V
-}
-
 public abstract interface class dev/jdbenitez94/criollo/kryptostore/crypto/Cipher {
 	public abstract fun decrypt ([B[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun decrypt$default (Ldev/jdbenitez94/criollo/kryptostore/crypto/Cipher;[B[BLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;

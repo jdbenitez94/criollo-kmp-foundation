@@ -1,3 +1,5 @@
+@file:OptIn(dev.jdbenitez94.criollo.annotations.InternalCriolloApi::class)
+
 package dev.jdbenitez94.criollo.kryptostore.serializers
 
 import okio.Path.Companion.toPath
