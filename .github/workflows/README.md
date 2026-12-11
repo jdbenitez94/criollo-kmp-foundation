@@ -46,7 +46,7 @@ cache; after release squash, `main` also writes a cache line.
 
 | Workflow                                                 | Trigger                                    | Role                                                                                                                    |
 | -------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| [`release-please.yml`](release-please.yml)               | push to `release`                          | Alignment gate (`origin/main`), release PR; on merge → tag `vX.Y.Z`, `support/X.Y.Z` branch, Maven publish, SBOM attach, linear sync |
+| [`release-please.yml`](release-please.yml)               | push to `release`                          | Gates: `origin/main` ancestor + manifest tag `vX.Y.Z` on lineage; release PR; on merge → tag, `support/X.Y.Z`, Maven publish, SBOM, sync |
 | [`release.yml`](release.yml)                             | push tag `v*`                              | Manual tag escape hatch → Maven publish (+ GitHub Release if missing) + CycloneDX SBOM asset                            |
 | [`dco.yml`](dco.yml)                                     | pull_request                               | Developer Certificate of Origin (`Signed-off-by`) check                                                                 |
 | [`publish-snapshots.yml`](publish-snapshots.yml)         | push to `*_snapshot` / `workflow_dispatch` | Next-patch `-SNAPSHOT` → Central Portal snapshots (no tag / no finalize)                                                |
@@ -59,6 +59,10 @@ hotfixes to `main` and `dev` as separate commits (that forks history). Version s
 `version.txt`, `ProjectConfig.version` (`x-release-please-version`), `.release-please-manifest.json`,
 and the installation snippet BOM version in `README.md` (`x-release-please-version`).
 SNAPSHOT override: `-Pcriollo.version` / next patch from `ProjectConfig.version`.
+
+After any history rewrite, retarget every release tag (`v0.1.0`…) onto a commit that is an
+ancestor of `origin/release`. Orphaned tags make Release Please ignore the manifest and open a
+bogus `0.2.0` PR from `initial-version`.
 
 See [`docs/publishing.md`](../../docs/guides/publishing.md).
 
