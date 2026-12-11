@@ -4,9 +4,6 @@ plugins {
 }
 
 kotlin {
-    android {
-        withHostTest {}
-    }
     sourceSets {
         val jvmAndAndroidMain = create("jvmAndAndroidMain") {
             dependsOn(commonMain.get())
