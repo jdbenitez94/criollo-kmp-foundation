@@ -84,6 +84,10 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
                     jvmTarget.set(JvmTarget.JVM_11)
                     freeCompilerArgs.add("-jvm-default=no-compatibility")
                 }
+                // commonTest exists for all published KMP modules; without host tests AGP warns
+                // on every sync/assemble. Modules may still call withHostTest {} locally for
+                // instrumentation options — enabling here is idempotent for the source set.
+                withHostTest {}
             }
 
             jvm {
@@ -163,7 +167,6 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
         extensions.configure<KotlinMultiplatformExtension> {
             val exposeCoroutinesApi = path in COROUTINES_API_MODULES
             val kryptostoreModule = path.startsWith(":kryptostore")
-            val testingProject = rootProject.project(":testing")
             sourceSets.configureEach {
                 when (name) {
                     "commonMain" -> {
@@ -190,7 +193,7 @@ class CriolloKmpLibraryConventionPlugin : Plugin<Project> {
                             )
                             implementation(libs.findLibrary("io-strikt-core").get())
                             if (kryptostoreModule) {
-                                implementation(testingProject)
+                                implementation(project(":testing"))
                             }
                         }
                     }
