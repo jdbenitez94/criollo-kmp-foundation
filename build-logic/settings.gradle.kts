@@ -10,13 +10,9 @@ pluginManagement {
         }
     }
     repositories {
-        // Portal first: `kotlin-dsl` / ktlint markers are not on Maven Central. Putting
-        // Central/mirror ahead of Portal made cold CI burn 404s then fail Portal under load.
-        gradlePluginPortal()
-        // Prefer a CI-prefetched ~/.m2 copy when present (see scripts/ci-prefetch-detekt.sh).
+        // Prefer a CI-prefetched ~/.m2 copy when present.
         mavenLocal()
-        // Keep detekt off repo.maven.apache.org: GH Actions 429s disable MavenRepo and
-        // still report "plugin was not found" even when the googleapis mirror is listed.
+        // Keep detekt off repo.maven.apache.org (GH Actions 429s disable MavenRepo).
         exclusiveContent {
             forRepository {
                 maven {
@@ -30,22 +26,33 @@ pluginManagement {
                 includeGroupByRegex("io\\.github\\.detekt(\\..*)?")
             }
         }
+        // Mirror before Central/Portal for Kotlin and other Maven artifacts. Plugin Portal
+        // proxies Central; a 429 there disables the whole Portal repo and breaks kotlin-dsl.
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         mavenCentral()
         google()
+        gradlePluginPortal {
+            content {
+                // Plugin markers / Gradle plugin artifacts only — never proxy Central.
+                includeGroupByRegex("org\\.gradle(\\..*)?")
+                includeGroupByRegex("org\\.jlleitschuh\\.gradle(\\..*)?")
+                includeGroup("com.gradle")
+                includeGroup("com.gradle.plugin-publish")
+            }
+        }
     }
 }
 
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        // Same order as pluginManagement, without exclusiveContent (plugin resolve is the
-        // flaky path). Mirror stays ahead of Central for detekt runtime artifacts.
-        gradlePluginPortal()
+        // Mirror first so Kotlin/stdlib never hit Portal→Central (429 disables Portal).
+        // Portal stays last and unfiltered for compile deps (CycloneDX, OWASP, …).
         mavenLocal()
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         mavenCentral()
         google()
+        gradlePluginPortal()
     }
     versionCatalogs {
         create("libs") {
