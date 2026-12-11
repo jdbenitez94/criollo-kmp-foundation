@@ -284,7 +284,7 @@ jobs:
       # Cold runners sometimes fail to resolve included-build classpath (Kotlin 2.4.x /
       # detekt) under Maven Central pressure before androidHostTest even starts.
       - name: Resolve build-logic plugins (retry transient repo failures)
-        run: bash scripts/ci-resolve-build-logic-plugins.sh 5 help
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 6 help
 
       - name: androidHostTest (crypto, serializers, android)
         run: |
@@ -340,7 +340,7 @@ jobs:
 
       # Warm plugins before UTP/device-test resolve; avoids competing cold-configure with SBOM/OWASP.
       - name: Resolve build-logic plugins (retry transient repo failures)
-        run: bash scripts/ci-resolve-build-logic-plugins.sh 5 help
+        run: bash scripts/ci-resolve-build-logic-plugins.sh 6 help
 
       # AGP UTP pulls junit-platform-* from Maven Central; PR runners under load hit 429s.
       # Warm the device-test configuration before paying for emulator boot.
