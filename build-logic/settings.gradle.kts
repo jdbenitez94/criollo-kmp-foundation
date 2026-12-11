@@ -3,11 +3,16 @@
 pluginManagement {
     repositories {
         // Maven Central first: Plugin Portal republishes a different detekt plugin-marker POM.
-        // verification-metadata trusts that marker file so either origin still verifies.
+        // Exclude detekt from the Portal so resolution never picks the thin republish.
         mavenCentral()
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         google()
-        gradlePluginPortal()
+        gradlePluginPortal {
+            content {
+                excludeGroup("dev.detekt")
+                excludeGroupByRegex("io\\.gitlab\\.arturbosch\\.detekt.*")
+            }
+        }
     }
 }
 
@@ -17,7 +22,12 @@ dependencyResolutionManagement {
         mavenCentral()
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2/") }
         google()
-        gradlePluginPortal()
+        gradlePluginPortal {
+            content {
+                excludeGroup("dev.detekt")
+                excludeGroupByRegex("io\\.gitlab\\.arturbosch\\.detekt.*")
+            }
+        }
     }
     versionCatalogs {
         create("libs") {
