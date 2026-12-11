@@ -46,7 +46,7 @@ cache; after release squash, `main` also writes a cache line.
 
 | Workflow                                                 | Trigger                                    | Role                                                                                                                    |
 | -------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| [`release-please.yml`](release-please.yml)               | push to `release`                          | Gates: `origin/main` ancestor + manifest tag `vX.Y.Z` on lineage; release PR; on merge → tag, `support/X.Y.Z`, Maven publish, SBOM, sync |
+| [`release-please.yml`](release-please.yml)               | push to `release`                          | Gates: `origin/main` ancestor + existing `v*` tags on lineage (missing current OK post-merge); release PR; on merge → tag, `support/X.Y.Z`, Maven publish, SBOM, sync |
 | [`release.yml`](release.yml)                             | push tag `v*`                              | Manual tag escape hatch → Maven publish (+ GitHub Release if missing) + CycloneDX SBOM asset                            |
 | [`dco.yml`](dco.yml)                                     | pull_request                               | Developer Certificate of Origin (`Signed-off-by`) check                                                                 |
 | [`publish-snapshots.yml`](publish-snapshots.yml)         | push to `*_snapshot` / `workflow_dispatch` | Next-patch `-SNAPSHOT` → Central Portal snapshots (no tag / no finalize)                                                |
