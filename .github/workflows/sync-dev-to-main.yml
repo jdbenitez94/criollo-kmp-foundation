@@ -1,23 +1,37 @@
-# Non-destructive linear sync after a release on `origin/release`:
-# 1. Fast-forward `origin/main` to `release_sha`.
-# 2. Fast-forward `origin/dev` to `release_sha` if possible; otherwise open an automatic
-#    cherry-pick PR (`sync/release-<version> -> dev`) so `dev` history is never overwritten.
+# Post-release topology sync (Gitflow-Linear contract):
+# After a successful cut, origin/main and origin/dev must equal the release tag commit.
+# 1. Resolve SHA from tag^{} (preferred) — never rely on a push tip alone.
+# 2. Fast-forward origin/main to that SHA (refuse non-FF).
+# 3. Fast-forward origin/dev when possible; otherwise force-with-lease to the tag SHA
+#    (deploy key with ruleset bypass). WIP on diverged dev must be replayed after the cut.
 #
-# Secret: DEV_SYNC_SSH_KEY (write Deploy Key with ruleset bypass).
+# Secret: DEV_SYNC_SSH_KEY (private half of write Deploy Key with ruleset bypass).
 name: Sync release to `main` and `dev`
 
 on:
   workflow_call:
     inputs:
       release_sha:
-        description: Commit SHA on origin/release to sync
-        required: true
+        description: Optional commit SHA (ignored when tag_name resolves)
+        required: false
         type: string
+        default: ''
       tag_name:
-        description: Release tag name (e.g. v1.0.0)
+        description: Release tag name (e.g. v1.0.0) — preferred source of truth
         required: true
         type: string
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: Release tag (e.g. v0.4.2). Empty → sync origin/release tip.
+        required: false
+        type: string
+        default: ''
+      release_sha:
+        description: Optional SHA override (only if tag_name empty)
+        required: false
+        type: string
+        default: ''
 
 concurrency:
   group: sync-dev-to-main
@@ -25,11 +39,10 @@ concurrency:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   sync:
-    name: Fast-forward main and sync dev
+    name: Align main and dev to release tag
     runs-on: ubuntu-24.04
     steps:
       - name: Require DEV_SYNC_SSH_KEY
@@ -45,6 +58,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          fetch-tags: true
           persist-credentials: false
 
       - name: Start ssh-agent with Deploy Key
@@ -52,77 +66,56 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.DEV_SYNC_SSH_KEY }}
 
-      - name: Fast-forward main and level dev
+      - name: Align origin/main and origin/dev to tag (or release tip)
         env:
           INPUT_SHA: ${{ inputs.release_sha }}
           INPUT_TAG: ${{ inputs.tag_name }}
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git fetch origin main dev release
-          RELEASE_SHA="${INPUT_SHA:-$(git rev-parse origin/release)}"
-          TAG="${INPUT_TAG:-$(git describe --tags --exact-match "$RELEASE_SHA" 2>/dev/null || echo "$RELEASE_SHA")}"
-          VERSION="${TAG#v}"
+          git fetch origin main dev release --tags --force
 
-          # 1. Fast-forward origin/main
+          TAG="${INPUT_TAG:-}"
+          RELEASE_SHA="${INPUT_SHA:-}"
+
+          if [ -n "$TAG" ]; then
+            if ! git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+              echo "::error::Tag ${TAG} not found after fetch."
+              exit 1
+            fi
+            RELEASE_SHA="$(git rev-parse "${TAG}^{}")"
+            echo "Resolved ${TAG} -> ${RELEASE_SHA}"
+          elif [ -z "$RELEASE_SHA" ]; then
+            RELEASE_SHA="$(git rev-parse origin/release)"
+            echo "No tag_name; using origin/release tip ${RELEASE_SHA}"
+          else
+            echo "Using explicit release_sha ${RELEASE_SHA}"
+          fi
+
+          # 1. Fast-forward origin/main (never force main)
           if ! git merge-base --is-ancestor origin/main "$RELEASE_SHA"; then
-            echo "::error::origin/main is not an ancestor of $RELEASE_SHA; refusing non-fast-forward update."
+            echo "::error::origin/main is not an ancestor of ${RELEASE_SHA}; refusing non-fast-forward update of main."
             exit 1
           fi
-          git push "git@github.com:${GITHUB_REPOSITORY}.git" "${RELEASE_SHA}:refs/heads/main"
-          echo "Fast-forwarded origin/main -> ${RELEASE_SHA}"
+          if [ "$(git rev-parse origin/main)" = "$RELEASE_SHA" ]; then
+            echo "origin/main already at ${RELEASE_SHA}"
+          else
+            git push "git@github.com:${GITHUB_REPOSITORY}.git" "${RELEASE_SHA}:refs/heads/main"
+            echo "Fast-forwarded origin/main -> ${RELEASE_SHA}"
+          fi
 
-          # 2. Fast-forward origin/dev, or open cherry-pick PR if dev has moved ahead
+          # 2. Align origin/dev: FF when possible, else force-with-lease to release SHA
+          if [ "$(git rev-parse origin/dev)" = "$RELEASE_SHA" ]; then
+            echo "origin/dev already at ${RELEASE_SHA}"
+            exit 0
+          fi
           if git merge-base --is-ancestor origin/dev "$RELEASE_SHA"; then
             git push "git@github.com:${GITHUB_REPOSITORY}.git" "${RELEASE_SHA}:refs/heads/dev"
             echo "Fast-forwarded origin/dev -> ${RELEASE_SHA}"
             exit 0
-          elif git merge-base --is-ancestor "$RELEASE_SHA" origin/dev; then
-            echo "origin/dev already contains $RELEASE_SHA; nothing to sync."
-            exit 0
           fi
 
-          SYNC_BRANCH="sync/release-${VERSION}"
-          echo "origin/dev has advanced ahead of $RELEASE_SHA; opening back-sync PR via ${SYNC_BRANCH}."
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$SYNC_BRANCH" origin/dev
-
-          # Prefer a clean cherry-pick of the release tip. After squash/promote, tip-only
-          # picks (e.g. CHANGELOG blank-line normalize) often conflict — fall back to
-          # taking release-owned version sources from RELEASE_SHA so the PR still opens.
-          if git cherry-pick "$RELEASE_SHA"; then
-            echo "Cherry-picked ${RELEASE_SHA} onto ${SYNC_BRANCH}."
-          else
-            echo "::warning::Cherry-pick of ${RELEASE_SHA} conflicted; applying release-owned paths from that commit."
-            git cherry-pick --abort || true
-            git checkout "$RELEASE_SHA" -- \
-              version.txt \
-              .release-please-manifest.json \
-              CHANGELOG.md \
-              README.md \
-              docs/guides/quick-start.md \
-              docs/guides/composite-build.md \
-              build-logic/convention/src/main/kotlin/dev/jdbenitez94/criollo/buildlogic/ProjectConfig.kt \
-              .github/workflows/release-please.yml \
-              .github/workflows/README.md \
-              || true
-            if git diff --cached --quiet && git diff --quiet; then
-              echo "::error::Back-sync produced no changes after cherry-pick conflict; refusing empty PR."
-              exit 1
-            fi
-            git add -A
-            git commit -m "chore(sync): back-sync ${TAG} version sources onto dev"
-          fi
-
-          git push "git@github.com:${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${SYNC_BRANCH}"
-
-          if gh pr list --base dev --head "$SYNC_BRANCH" --state open --json number --jq 'length' | grep -qv '^0$'; then
-            echo "Open back-sync PR already exists for ${SYNC_BRANCH}."
-            exit 0
-          fi
-          gh pr create \
-            --base dev \
-            --head "$SYNC_BRANCH" \
-            --title "chore(sync): back-sync release ${TAG} to dev" \
-            --body "Automated linear back-sync of release commit \`${RELEASE_SHA}\` (${TAG}) onto \`dev\` without force-push."
+          echo "::warning::origin/dev diverged from ${RELEASE_SHA}; force-with-lease aligning to release tag (post-cut contract). Replay any WIP from the previous tip if needed."
+          DEV_TIP="$(git rev-parse origin/dev)"
+          git push --force-with-lease="refs/heads/dev:${DEV_TIP}" \
+            "git@github.com:${GITHUB_REPOSITORY}.git" "${RELEASE_SHA}:refs/heads/dev"
+          echo "Force-aligned origin/dev ${DEV_TIP} -> ${RELEASE_SHA}"
