@@ -72,6 +72,7 @@ jobs:
       kryptostore-android: ${{ steps.filter.outputs.kryptostore-android }}
       kryptostore-crypto: ${{ steps.filter.outputs.kryptostore-crypto }}
       supply: ${{ steps.filter.outputs.supply }}
+      ios: ${{ steps.filter.outputs.ios }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -117,6 +118,16 @@ jobs:
               - 'scripts/ci-prefetch-detekt.sh'
               - 'scripts/ci-prefetch-build-logic-plugins.sh'
               - 'scripts/ci-clear-detekt-cache.sh'
+            # Apple simulator matrix — skip for workflow/docs-only PRs.
+            ios:
+              - '**/*.kt'
+              - '**/build.gradle.kts'
+              - 'settings.gradle.kts'
+              - 'gradle/**'
+              - 'build-logic/**'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/**'
+              - 'scripts/ci-*.sh'
 
   # Gate layer: quality + coverage before platform/supply spend.
   # Independent of OWASP: a 60-minute NVD timeout must not skip tests.
@@ -464,6 +475,7 @@ jobs:
   ios-simulator-tests:
     name: iOS simulator tests (all KMP libraries)
     needs: [changes, build]
+    if: needs.changes.outputs.ios == 'true'
     runs-on: macos-15
     timeout-minutes: 90
     steps:

@@ -1,7 +1,7 @@
 # release-please on release: opens/updates a release PR from conventional commits.
 # Requires origin/release HEAD to match origin/main (or be the release-please commit on top of origin/main).
 # When that PR merges, it creates tag vX.Y.Z + GitHub Release, creates maintenance branch support/X.Y.Z,
-# publishes to Maven Central, and non-destructively syncs main & dev.
+# publishes to Maven Central, and aligns main & dev to the tag commit (post-cut topology contract).
 name: Release Please
 
 on:
@@ -13,6 +13,9 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  # Needed so create-maintenance-branch can push support/* when the tag tree
+  # updates .github/workflows/** relative to the default branch.
+  workflows: write
 
 env:
   # Prefer Node.js 24 LTS for JS actions; release-please-action@v5 already declares node24.
@@ -25,6 +28,7 @@ jobs:
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
+      tag_sha: ${{ steps.tag_sha.outputs.sha }}
     steps:
       - name: Checkout for main alignment gate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -113,11 +117,28 @@ jobs:
           git commit -m "chore(changelog): collapse consecutive blank lines"
           git push origin "HEAD:$BRANCH"
 
+      # Prefer the peeled tag commit for every fan-out job — never github.sha
+      # (often a follow-up CHANGELOG normalize tip, which breaks sync).
+      - name: Resolve release tag SHA
+        id: tag_sha
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          set -euo pipefail
+          git fetch origin tag "$TAG" --force
+          SHA="$(git rev-parse "${TAG}^{}")"
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+          echo "Resolved ${TAG} -> ${SHA}"
+
   create-maintenance-branch:
     name: Create maintenance branch
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      workflows: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -196,5 +217,5 @@ jobs:
     uses: ./.github/workflows/sync-dev-to-main.yml
     secrets: inherit
     with:
-      release_sha: ${{ github.sha }}
       tag_name: ${{ needs.release-please.outputs.tag_name }}
+      release_sha: ${{ needs.release-please.outputs.tag_sha }}
