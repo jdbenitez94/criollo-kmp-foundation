@@ -18,7 +18,7 @@ integrating Saveable against a local build of the current catalog version):
 
 ```bash
 # In criollo-kmp-foundation
-./gradlew publishToMavenLocal -Pcriollo.version=0.4.0 -Psigning.required=false # x-release-please-version
+./gradlew publishToMavenLocal -Pcriollo.version=0.4.1 -Psigning.required=false # x-release-please-version
 ```
 
 Then depend on `dev.jdbenitez94.criollo:*` at that same version (or the BOM) from the consumer with
@@ -72,5 +72,5 @@ For Saveable, keep the composite path in a local Gradle property (or `~/.gradle/
 and pin the Version Catalog so BOM/module resolution stays aligned when the composite is disabled:
 
 ```toml
-criollo = "0.4.0" # x-release-please-version
+criollo = "0.4.1" # x-release-please-version
 ```
