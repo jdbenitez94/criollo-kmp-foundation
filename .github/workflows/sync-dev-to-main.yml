@@ -20,18 +20,9 @@ on:
         description: Release tag name (e.g. v1.0.0) — preferred source of truth
         required: true
         type: string
+  # No inputs: Codacy/script-injection policy. Manual runs always level to origin/release tip.
+  # For a specific tag, call via workflow_call (Release Please) or re-run after tagging.
   workflow_dispatch:
-    inputs:
-      tag_name:
-        description: Release tag (e.g. v0.4.2). Empty → sync origin/release tip.
-        required: false
-        type: string
-        default: ''
-      release_sha:
-        description: Optional SHA override (only if tag_name empty)
-        required: false
-        type: string
-        default: ''
 
 concurrency:
   group: sync-dev-to-main
