@@ -2,7 +2,6 @@
 
 ## [0.4.2](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.4.1...v0.4.2) (2026-12-12)
 
-
 ### Bug Fixes
 
 * **ci:** fall back when release→dev cherry-pick conflicts ([8765e93](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/8765e9343d02a47b64ba34d56564b31ebfb0effb))
