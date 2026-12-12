@@ -87,7 +87,34 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$SYNC_BRANCH" origin/dev
-          git cherry-pick "$RELEASE_SHA"
+
+          # Prefer a clean cherry-pick of the release tip. After squash/promote, tip-only
+          # picks (e.g. CHANGELOG blank-line normalize) often conflict — fall back to
+          # taking release-owned version sources from RELEASE_SHA so the PR still opens.
+          if git cherry-pick "$RELEASE_SHA"; then
+            echo "Cherry-picked ${RELEASE_SHA} onto ${SYNC_BRANCH}."
+          else
+            echo "::warning::Cherry-pick of ${RELEASE_SHA} conflicted; applying release-owned paths from that commit."
+            git cherry-pick --abort || true
+            git checkout "$RELEASE_SHA" -- \
+              version.txt \
+              .release-please-manifest.json \
+              CHANGELOG.md \
+              README.md \
+              docs/guides/quick-start.md \
+              docs/guides/composite-build.md \
+              build-logic/convention/src/main/kotlin/dev/jdbenitez94/criollo/buildlogic/ProjectConfig.kt \
+              .github/workflows/release-please.yml \
+              .github/workflows/README.md \
+              || true
+            if git diff --cached --quiet && git diff --quiet; then
+              echo "::error::Back-sync produced no changes after cherry-pick conflict; refusing empty PR."
+              exit 1
+            fi
+            git add -A
+            git commit -m "chore(sync): back-sync ${TAG} version sources onto dev"
+          fi
+
           git push "git@github.com:${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${SYNC_BRANCH}"
 
           if gh pr list --base dev --head "$SYNC_BRANCH" --state open --json number --jq 'length' | grep -qv '^0$'; then
