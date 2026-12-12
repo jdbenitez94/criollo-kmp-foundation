@@ -13,9 +13,6 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
-  # Needed so create-maintenance-branch can push support/* when the tag tree
-  # updates .github/workflows/** relative to the default branch.
-  workflows: write
 
 env:
   # Prefer Node.js 24 LTS for JS actions; release-please-action@v5 already declares node24.
@@ -136,15 +133,28 @@ jobs:
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-      workflows: write
+    # GITHUB_TOKEN cannot push refs that introduce/update workflow files.
+    # Use the same write Deploy Key as post-cut sync (ruleset bypass).
     steps:
+      - name: Require DEV_SYNC_SSH_KEY
+        env:
+          DEV_SYNC_SSH_KEY: ${{ secrets.DEV_SYNC_SSH_KEY }}
+        run: |
+          if [ -z "${DEV_SYNC_SSH_KEY}" ]; then
+            echo "::error::Secret DEV_SYNC_SSH_KEY is required to create support/* (push may include workflow paths)."
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          token: ${{ github.token }}
+          persist-credentials: false
+
+      - name: Start ssh-agent with Deploy Key
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.DEV_SYNC_SSH_KEY }}
 
       - name: Create support/<version> branch from tag
         env:
@@ -158,7 +168,7 @@ jobs:
             echo "Maintenance branch $BRANCH already exists; skipping."
             exit 0
           fi
-          git push origin "refs/tags/${TAG}:refs/heads/${BRANCH}"
+          git push "git@github.com:${GITHUB_REPOSITORY}.git" "refs/tags/${TAG}:refs/heads/${BRANCH}"
           echo "Created maintenance branch $BRANCH at $TAG"
 
   publish:
