@@ -81,7 +81,8 @@ jobs:
           target-branch: release
 
       # release-please pushes with GITHUB_TOKEN do not trigger other workflows, so
-      # normalize-release-changelog.yml never sees that branch push. Fix MD012 here.
+      # normalize-release-changelog.yml never sees that branch push. Fold MD012
+      # into the tip (chore(release): …) instead of a permanent normalize tip.
       - name: Checkout for CHANGELOG normalize
         if: steps.release.outputs.pr != ''
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -89,7 +90,7 @@ jobs:
           fetch-depth: 0
           token: ${{ github.token }}
 
-      - name: Collapse consecutive CHANGELOG blank lines
+      - name: Fold CHANGELOG blank-line normalize into release tip
         if: steps.release.outputs.pr != ''
         env:
           PR_JSON: ${{ steps.release.outputs.pr }}
@@ -103,16 +104,13 @@ jobs:
           fi
           git fetch origin "$BRANCH"
           git checkout -B "$BRANCH" "origin/$BRANCH"
-          python3 scripts/normalize-changelog-blanks.py CHANGELOG.md
-          if git diff --quiet -- CHANGELOG.md; then
-            echo "CHANGELOG already clean"
+          BEFORE="$(git rev-parse HEAD)"
+          bash scripts/ci-commit-changelog-normalize.sh CHANGELOG.md
+          AFTER="$(git rev-parse HEAD)"
+          if [ "$BEFORE" = "$AFTER" ]; then
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add CHANGELOG.md
-          git commit -m "chore(changelog): collapse consecutive blank lines"
-          git push origin "HEAD:$BRANCH"
+          git push --force-with-lease origin "HEAD:$BRANCH"
 
       # Prefer the peeled tag commit for every fan-out job — never github.sha
       # (often a follow-up CHANGELOG normalize tip, which breaks sync).

@@ -1,5 +1,6 @@
 # release-please writes an extra blank line before ### sections (MD012 / Codacy).
-# Upstream will not change that formatting; normalize on the release PR branch.
+# Upstream will not change that formatting; fold the fix into the tip commit on the
+# release PR branch (no permanent chore(changelog) tip after merge).
 # https://github.com/googleapis/release-please/issues/2085
 name: Normalize release CHANGELOG
 
@@ -26,21 +27,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Push back to the release-please branch.
+          fetch-depth: 0
           token: ${{ github.token }}
 
-      - name: Normalize consecutive blank lines
-        run: python3 scripts/normalize-changelog-blanks.py CHANGELOG.md
-
-      - name: Commit and push if changed
+      - name: Normalize and amend into tip
         run: |
           set -euo pipefail
-          if git diff --quiet -- CHANGELOG.md; then
-            echo "CHANGELOG already clean"
+          BEFORE="$(git rev-parse HEAD)"
+          bash scripts/ci-commit-changelog-normalize.sh CHANGELOG.md
+          AFTER="$(git rev-parse HEAD)"
+          if [ "$BEFORE" = "$AFTER" ] && git diff --quiet -- CHANGELOG.md; then
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add CHANGELOG.md
-          git commit -m "chore(changelog): collapse consecutive blank lines"
-          git push
+          # Amend rewrites tip SHA → force-with-lease on the release-please branch only.
+          git push --force-with-lease origin "HEAD:$(git rev-parse --abbrev-ref HEAD)"
