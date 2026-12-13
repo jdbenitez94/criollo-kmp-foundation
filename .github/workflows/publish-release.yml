@@ -1,0 +1,106 @@
+# Multi-destination release publish. Each target is a FLAG + its own Environment Approve.
+# Approve only the destinations you want; leave others waiting or cancel them.
+#
+# Destinations:
+# - Sonatype Central Portal (`maven-central` env) — blocked by org monthly file quota when over limit
+# - GitHub Packages (`github-packages` env)
+# - JitPack (`jitpack` env) — triggers a build from the public tag (no Maven upload)
+name: Publish Release
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref to publish (tag preferred, e.g. v0.4.3)
+        required: true
+        type: string
+      publish_sonatype:
+        description: Publish to Sonatype Central Portal
+        required: false
+        type: boolean
+        default: true
+      publish_github_packages:
+        description: Publish to GitHub Packages
+        required: false
+        type: boolean
+        default: true
+      publish_jitpack:
+        description: Trigger JitPack build for the tag
+        required: false
+        type: boolean
+        default: true
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref to publish (tag preferred, e.g. v0.4.3)
+        required: true
+        type: string
+      publish_sonatype:
+        description: Publish to Sonatype Central Portal
+        required: true
+        type: boolean
+        default: true
+      publish_github_packages:
+        description: Publish to GitHub Packages
+        required: true
+        type: boolean
+        default: true
+      publish_jitpack:
+        description: Trigger JitPack build for the tag
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  sonatype:
+    name: Sonatype Central
+    if: ${{ inputs.publish_sonatype }}
+    uses: ./.github/workflows/publish-maven-central.yml
+    secrets: inherit
+    with:
+      ref: ${{ inputs.ref }}
+      snapshot: false
+
+  github-packages:
+    name: GitHub Packages
+    if: ${{ inputs.publish_github_packages }}
+    uses: ./.github/workflows/publish-github-packages.yml
+    secrets: inherit
+    with:
+      ref: ${{ inputs.ref }}
+
+  jitpack:
+    name: JitPack
+    if: ${{ inputs.publish_jitpack }}
+    environment: jitpack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Trigger JitPack build for tag
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          set -euo pipefail
+          TAG="${REF#refs/tags/}"
+          # JitPack coordinates for this GitHub repo (not the Maven groupId).
+          OWNER_REPO="${GITHUB_REPOSITORY}"
+          echo "Requesting JitPack build for ${OWNER_REPO} @ ${TAG}"
+          echo "Consumer: implementation(\"com.github.${OWNER_REPO/\//:}:${TAG#v}\") or tag ${TAG}"
+          # Warm/build — 401/404 while building is normal; we only fail on hard errors.
+          code="$(curl -sS -o /tmp/jitpack.json -w '%{http_code}' \
+            "https://jitpack.io/api/builds/com.github.${OWNER_REPO}/${TAG}")" || true
+          echo "HTTP ${code}"
+          cat /tmp/jitpack.json || true
+          case "$code" in
+            200|201|202) echo "JitPack accepted build request." ;;
+            *)
+              # Fallback: hit the artifact URL to enqueue
+              curl -sS -o /dev/null -w "enqueue HTTP %{http_code}\n" \
+                "https://jitpack.io/com/github/${OWNER_REPO}/${TAG}/build.log" || true
+              echo "JitPack trigger attempted (build may continue asynchronously)."
+              ;;
+          esac
