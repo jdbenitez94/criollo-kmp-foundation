@@ -103,6 +103,9 @@ All commits must follow **Conventional Commits** with imperative, present-tense 
 | `ci: ...`               | GitHub Actions workflows                    |
 | `chore(scope): ...`     | Maintenance tasks                           |
 
+Release Please bumps versions from commit **types** (`feat` / `fix` / `perf` / `!`), not scopes.
+Prefer `chore(ci): …` or `ci: …` for workflow-only changes — **`fix(ci):` opens a patch release and Maven publish lane**.
+
 Keep the subject line under **100 characters**.
 
 ## Merging to `dev` & `release`
