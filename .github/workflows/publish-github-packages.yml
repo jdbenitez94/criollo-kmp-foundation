@@ -1,0 +1,101 @@
+# Reusable GitHub Packages Maven publish (PGP signing).
+# Called from publish-release.yml when publish_github_packages=true.
+name: Publish GitHub Packages
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref to checkout (tag or SHA)
+        required: false
+        type: string
+        default: ''
+      version:
+        description: Override version (-Pcriollo.version)
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  JDK_VERSION: '21'
+  JDK_DISTRIBUTION: temurin
+  GRADLE_MEMORY: 3072M
+
+jobs:
+  publish:
+    name: Publish to GitHub Packages
+    environment: github-packages
+    runs-on: macos-15
+    timeout-minutes: 120
+    concurrency:
+      group: criollo-github-packages-publish-${{ inputs.ref != '' && inputs.ref || github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.ref != '' && inputs.ref || github.sha }}
+
+      - name: Setup Gradle for CI
+        uses: ./.github/actions/setup-gradle-ci
+        with:
+          jdk-version: ${{ env.JDK_VERSION }}
+          jdk-distribution: ${{ env.JDK_DISTRIBUTION }}
+          gradle-memory: ${{ env.GRADLE_MEMORY }}
+          cache-read-only: 'true'
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: Resolve publish version
+        id: ver
+        run: |
+          set -euo pipefail
+          BASE="$(grep 'const val version' \
+            build-logic/convention/src/main/kotlin/dev/jdbenitez94/criollo/buildlogic/ProjectConfig.kt \
+            | sed -E 's/.*"([^"]+)".*/\1/')"
+          OVERRIDE="${{ inputs.version }}"
+          VERSION="${OVERRIDE:-$BASE}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Publishing version: $VERSION"
+
+      - name: Verify tag matches project version
+        if: ${{ startsWith(github.ref, 'refs/tags/v') || startsWith(inputs.ref, 'v') }}
+        run: |
+          REF="${{ inputs.ref }}"
+          if [ -z "$REF" ]; then
+            REF="${GITHUB_REF_NAME}"
+          fi
+          TAG="${REF#v}"
+          EXPECTED="${{ steps.ver.outputs.version }}"
+          test "$TAG" = "$EXPECTED"
+
+      - name: Ensure Android SDK platform 37.2
+        uses: ./.github/actions/setup-android-sdk
+
+      - name: Quality checks and tests
+        run: |
+          ./gradlew qualityCheck jvmLibraryTests apiCheck koverVerify verifyKlibMetadata \
+            -Pcriollo.version=${{ steps.ver.outputs.version }} \
+            -Pcriollo.requireAppleTargets=true \
+            --configuration-cache \
+            --configuration-cache-problems=fail
+
+      - name: Publish all publications to GitHub Packages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ORG_GRADLE_PROJECT_githubPackagesUsername: ${{ github.actor }}
+          ORG_GRADLE_PROJECT_githubPackagesPassword: ${{ github.token }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryPassword: ${{ secrets.SIGNING_PASSWORD }}
+          ORG_GRADLE_PROJECT_signing.required: 'true'
+        run: |
+          ./gradlew publishAllPublicationsToGithubPackagesRepository \
+            -Pcriollo.version=${{ steps.ver.outputs.version }} \
+            -Pcriollo.requireAppleTargets=true \
+            --configuration-cache \
+            --configuration-cache-problems=fail

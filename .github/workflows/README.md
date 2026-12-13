@@ -51,7 +51,9 @@ cache; after release squash, `main` also writes a cache line.
 | [`release.yml`](release.yml)                             | push tag `v*`                              | Manual tag escape hatch → Maven publish (+ GitHub Release if missing) + CycloneDX SBOM; shares per-tag publish concurrency with RP |
 | [`dco.yml`](dco.yml)                                     | pull_request                               | Developer Certificate of Origin (`Signed-off-by`) check                                                                 |
 | [`publish-snapshots.yml`](publish-snapshots.yml)         | push to `*_snapshot` / `workflow_dispatch` | Next-patch `-SNAPSHOT` → Central Portal snapshots (no tag / no finalize)                                                |
-| [`publish-maven-central.yml`](publish-maven-central.yml) | `workflow_call` on **macos-15**            | Shared quality + publish incl. **iOS klibs**; concurrency group per tag/ref (RP + tag path share one lane)              |
+| [`publish-release.yml`](publish-release.yml)             | `workflow_call` / `workflow_dispatch`      | Flagged destinations: Sonatype / GitHub Packages / JitPack (each Environment Approve)                                   |
+| [`publish-maven-central.yml`](publish-maven-central.yml) | `workflow_call` on **macos-15**            | Sonatype Portal path; concurrency per tag/ref                                                                           |
+| [`publish-github-packages.yml`](publish-github-packages.yml) | `workflow_call` on **macos-15**         | GitHub Packages Maven publish (`github-packages` env)                                                                   |
 | [`sync-dev-to-main.yml`](sync-dev-to-main.yml)           | `workflow_call` / manual                   | Post-cut contract: FF `main` to `$TAG^{}`; FF or **force-with-lease** `dev` to the same SHA (no cherry-pick)            |
 
 `dev` never tags releases and does **not** auto-publish SNAPSHOTs (use `*_snapshot` branches).

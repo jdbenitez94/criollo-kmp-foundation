@@ -55,6 +55,9 @@ object ProjectConfig {
             "https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/"
         const val mavenCentralSnapshotUrl =
             "https://central.sonatype.com/repository/maven-snapshots/"
+
+        /** Default GitHub Packages Maven URL (override with -Pcriollo.githubPackagesRepository=owner/repo). */
+        const val githubPackagesRepository = "jdbenitez94/criollo-kmp-foundation"
     }
 
     object Android {
