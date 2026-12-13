@@ -170,17 +170,23 @@ jobs:
           echo "Created maintenance branch $BRANCH at $TAG"
 
   publish:
-    name: Publish Maven Central
+    name: Publish release destinations
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true'
-    uses: ./.github/workflows/publish-maven-central.yml
+    uses: ./.github/workflows/publish-release.yml
     secrets: inherit
     with:
       ref: ${{ needs.release-please.outputs.tag_name }}
+      # Flags default true; Approve only the Environments you want (maven-central /
+      # github-packages / jitpack). Reject or cancel the rest.
+      publish_sonatype: true
+      publish_github_packages: true
+      publish_jitpack: true
 
   attach-sbom:
     name: Attach CycloneDX SBOM to GitHub Release
-    needs: [release-please, publish]
+    # Independent of registry publish — SBOM attaches even if Sonatype is skipped.
+    needs: [release-please]
     if: needs.release-please.outputs.release_created == 'true'
     runs-on: ubuntu-24.04
     permissions:

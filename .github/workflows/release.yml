@@ -17,13 +17,18 @@ env:
 
 jobs:
   publish:
-    name: Publish Maven Central
-    uses: ./.github/workflows/publish-maven-central.yml
+    name: Publish release destinations
+    uses: ./.github/workflows/publish-release.yml
     secrets: inherit
+    with:
+      ref: ${{ github.ref_name }}
+      publish_sonatype: true
+      publish_github_packages: true
+      publish_jitpack: true
 
   github-release:
     name: GitHub Release notes + SBOM
-    needs: publish
+    # Runs in parallel with publish destinations (does not require Maven Central).
     runs-on: ubuntu-24.04
     # Skip if release-please (or a human) already created this release — still attach SBOM.
     steps:

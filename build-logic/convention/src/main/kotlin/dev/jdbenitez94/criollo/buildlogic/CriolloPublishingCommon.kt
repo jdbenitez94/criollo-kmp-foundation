@@ -174,6 +174,21 @@ private fun Project.configureMavenPublications(
                 name = "centralBundle"
                 url = uri(rootProject.layout.buildDirectory.dir("central-bundle"))
             }
+            maven {
+                name = "githubPackages"
+                val ghRepo = readCriolloProperty("githubPackagesRepository")
+                    ?: System.getenv("GITHUB_REPOSITORY")
+                    ?: ProjectConfig.Publishing.githubPackagesRepository
+                url = uri("https://maven.pkg.github.com/$ghRepo")
+                credentials {
+                    username = readCriolloProperty("githubPackagesUsername")
+                        ?: System.getenv("GITHUB_ACTOR")
+                        ?: ""
+                    password = readCriolloProperty("githubPackagesPassword")
+                        ?: System.getenv("GITHUB_TOKEN")
+                        ?: ""
+                }
+            }
         }
     }
 
