@@ -2,7 +2,6 @@
 
 ## [0.4.3](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.4.2...v0.4.3) (2026-12-13)
 
-
 ### Bug Fixes
 
 * **ci:** harden post-release topology and publish lanes ([fbc86cf](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/fbc86cffd02cf6ba9ce422b0837b6b115e745825))
