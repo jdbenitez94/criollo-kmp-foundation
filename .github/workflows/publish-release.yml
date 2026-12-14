@@ -1,10 +1,9 @@
-# Multi-destination release publish. Each target is a FLAG + its own Environment Approve.
-# Approve only the destinations you want; leave others waiting or cancel them.
+# Multi-destination release publish. Selection = Environment Approve per destination
+# (Codacy forbids non-empty workflow_dispatch inputs).
 #
-# Destinations:
-# - Sonatype Central Portal (`maven-central` env) — blocked by org monthly file quota when over limit
-# - GitHub Packages (`github-packages` env)
-# - JitPack (`jitpack` env) — triggers a build from the public tag (no Maven upload)
+# - workflow_call: Release Please / tag path pass ref + optional flags
+# - workflow_dispatch: no inputs — publishes the latest v* tag to all destinations;
+#   Approve only maven-central / github-packages / jitpack as needed
 name: Publish Release
 
 on:
@@ -29,68 +28,95 @@ on:
         required: false
         type: boolean
         default: true
+  # Empty on purpose (Codacy / script-injection): flags come from Environment Approve.
   workflow_dispatch:
-    inputs:
-      ref:
-        description: Git ref to publish (tag preferred, e.g. v0.4.3)
-        required: true
-        type: string
-      publish_sonatype:
-        description: Publish to Sonatype Central Portal
-        required: true
-        type: boolean
-        default: true
-      publish_github_packages:
-        description: Publish to GitHub Packages
-        required: true
-        type: boolean
-        default: true
-      publish_jitpack:
-        description: Trigger JitPack build for the tag
-        required: true
-        type: boolean
-        default: true
 
 permissions:
   contents: read
   packages: write
 
 jobs:
+  resolve:
+    name: Resolve ref and destination flags
+    runs-on: ubuntu-24.04
+    outputs:
+      ref: ${{ steps.out.outputs.ref }}
+      publish_sonatype: ${{ steps.out.outputs.publish_sonatype }}
+      publish_github_packages: ${{ steps.out.outputs.publish_github_packages }}
+      publish_jitpack: ${{ steps.out.outputs.publish_jitpack }}
+    steps:
+      - name: Checkout tags (manual dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Compute outputs
+        id: out
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CALL_REF: ${{ inputs.ref }}
+          CALL_SONATYPE: ${{ inputs.publish_sonatype }}
+          CALL_GH: ${{ inputs.publish_github_packages }}
+          CALL_JITPACK: ${{ inputs.publish_jitpack }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="$(git tag -l 'v[0-9]*' --sort=-v:refname | head -1)"
+            if [ -z "$TAG" ]; then
+              echo "::error::No v* tags found for manual Publish Release."
+              exit 1
+            fi
+            echo "Manual dispatch: using latest tag ${TAG}; all destinations enabled (Approve per Environment)."
+            echo "ref=${TAG}" >> "$GITHUB_OUTPUT"
+            echo "publish_sonatype=true" >> "$GITHUB_OUTPUT"
+            echo "publish_github_packages=true" >> "$GITHUB_OUTPUT"
+            echo "publish_jitpack=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=${CALL_REF}" >> "$GITHUB_OUTPUT"
+            # workflow_call booleans may be the strings true/false
+            echo "publish_sonatype=${CALL_SONATYPE:-true}" >> "$GITHUB_OUTPUT"
+            echo "publish_github_packages=${CALL_GH:-true}" >> "$GITHUB_OUTPUT"
+            echo "publish_jitpack=${CALL_JITPACK:-true}" >> "$GITHUB_OUTPUT"
+          fi
+
   sonatype:
     name: Sonatype Central
-    if: ${{ inputs.publish_sonatype }}
+    needs: resolve
+    if: needs.resolve.outputs.publish_sonatype == 'true'
     uses: ./.github/workflows/publish-maven-central.yml
     secrets: inherit
     with:
-      ref: ${{ inputs.ref }}
+      ref: ${{ needs.resolve.outputs.ref }}
       snapshot: false
 
   github-packages:
     name: GitHub Packages
-    if: ${{ inputs.publish_github_packages }}
+    needs: resolve
+    if: needs.resolve.outputs.publish_github_packages == 'true'
     uses: ./.github/workflows/publish-github-packages.yml
     secrets: inherit
     with:
-      ref: ${{ inputs.ref }}
+      ref: ${{ needs.resolve.outputs.ref }}
 
   jitpack:
     name: JitPack
-    if: ${{ inputs.publish_jitpack }}
+    needs: resolve
+    if: needs.resolve.outputs.publish_jitpack == 'true'
     environment: jitpack
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Trigger JitPack build for tag
         env:
-          REF: ${{ inputs.ref }}
+          REF: ${{ needs.resolve.outputs.ref }}
         run: |
           set -euo pipefail
           TAG="${REF#refs/tags/}"
-          # JitPack coordinates for this GitHub repo (not the Maven groupId).
           OWNER_REPO="${GITHUB_REPOSITORY}"
           echo "Requesting JitPack build for ${OWNER_REPO} @ ${TAG}"
           echo "Consumer: implementation(\"com.github.${OWNER_REPO/\//:}:${TAG#v}\") or tag ${TAG}"
-          # Warm/build — 401/404 while building is normal; we only fail on hard errors.
           code="$(curl -sS -o /tmp/jitpack.json -w '%{http_code}' \
             "https://jitpack.io/api/builds/com.github.${OWNER_REPO}/${TAG}")" || true
           echo "HTTP ${code}"
@@ -98,7 +124,6 @@ jobs:
           case "$code" in
             200|201|202) echo "JitPack accepted build request." ;;
             *)
-              # Fallback: hit the artifact URL to enqueue
               curl -sS -o /dev/null -w "enqueue HTTP %{http_code}\n" \
                 "https://jitpack.io/com/github/${OWNER_REPO}/${TAG}/build.log" || true
               echo "JitPack trigger attempted (build may continue asynchronously)."
