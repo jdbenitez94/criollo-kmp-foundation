@@ -32,7 +32,8 @@ After a cut, [`publish-release.yml`](https://github.com/jdbenitez94/criollo-kmp-
 | `publish_github_packages` | `github-packages` | `publishAllPublicationsToGithubPackagesRepository` |
 | `publish_jitpack` | `jitpack` | Trigger JitPack build for the tag (public repo) |
 
-Manual re-publish: Actions → **Publish Release** → `workflow_dispatch` with the same flags + `ref` (e.g. `v0.4.3`).
+Manual re-publish: Actions → **Publish Release** → Run workflow (no inputs; uses latest `v*` tag).
+Approve only the Environments you want (`maven-central` / `github-packages` / `jitpack`).
 
 ### Consumers
 
