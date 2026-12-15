@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.4](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.4.3...v0.4.4) (2026-12-15)
+
+### Bug Fixes
+
+* **ci:** grant packages:write to release callers ([107a744](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/107a744847d4e1565a66e8e778c3fc20ba274457))
+* **ci:** open patch release for GitHub Packages publish ([04a3250](https://github.com/jdbenitez94/criollo-kmp-foundation/commit/04a325022b02a784898fb0717c8e1fbbdceddbdd))
+
 ## [0.4.3](https://github.com/jdbenitez94/criollo-kmp-foundation/compare/v0.4.2...v0.4.3) (2026-12-13)
 
 ### Bug Fixes
