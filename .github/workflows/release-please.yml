@@ -13,6 +13,8 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  # Required so the nested publish-release → publish-github-packages call can write packages.
+  packages: write
 
 env:
   # Prefer Node.js 24 LTS for JS actions; release-please-action@v5 already declares node24.

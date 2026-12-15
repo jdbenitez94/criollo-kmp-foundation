@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: write
+  # Nested publish-release → publish-github-packages needs packages: write.
+  packages: write
 
 env:
   JDK_VERSION: '21'
