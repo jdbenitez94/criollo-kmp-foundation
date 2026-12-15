@@ -35,7 +35,7 @@ jna = "5.19.1"
 
 # --- Quality & publishing ---
 detekt = "1.23.8"
-detekt2 = "2.0.0-alpha.7"
+detekt2 = "2.0.0-alpha.8"
 # Used via libsVersion() in KtLintConventionPlugin (not libs.versions.* accessors).
 ktlint-engine = "1.8.0"
 ktlint-engine-legacy = "1.5.0"
