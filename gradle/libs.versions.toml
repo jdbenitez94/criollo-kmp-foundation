@@ -15,7 +15,7 @@ compose-multiplatform = "1.13.0"
 androidx-lifecycle-kmp = "2.11.0"
 
 # --- AndroidX ---
-androidx-core = "1.19.1"
+androidx-core = "1.20.0"
 androidx-test-ext-junit = "1.3.0"
 androidx-test-runner = "1.7.0"
 
@@ -26,7 +26,7 @@ kotlinx-serialization = "1.13.0"
 # --- DataStore / Okio ---
 # Okio is also pulled transitively via datastore-core-okio; okio version pins fakefilesystem for tests.
 androidx-datastore = "1.3.0"
-okio = "3.18.2"
+okio = "3.19.0"
 
 # --- Crypto (kryptostore) ---
 tink = "1.24.0"
@@ -35,7 +35,7 @@ jna = "5.19.1"
 
 # --- Quality & publishing ---
 detekt = "1.23.8"
-detekt2 = "2.0.0-alpha.7"
+detekt2 = "2.0.0-alpha.8"
 # Used via libsVersion() in KtLintConventionPlugin (not libs.versions.* accessors).
 ktlint-engine = "1.8.0"
 ktlint-engine-legacy = "1.5.0"
